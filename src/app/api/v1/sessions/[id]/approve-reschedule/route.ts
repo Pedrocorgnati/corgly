@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { UserRole } from '@/lib/constants/enums';
+import { requireAdmin } from '@/lib/auth-guard';
 import { sessionService } from '@/services/session.service';
 import { apiResponse } from '@/lib/auth';
 import { AppError } from '@/lib/errors';
 
 /** PATCH /api/v1/sessions/[id]/approve-reschedule (ADMIN only) */
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const role = request.headers.get('x-user-role');
-  if (role !== UserRole.ADMIN) {
-    return NextResponse.json(apiResponse(null, 'Acesso restrito a administradores.'), { status: 403 });
-  }
+  const auth = await requireAdmin(request);
+  if (auth instanceof NextResponse) return auth;
 
   try {
     const { id } = await params;

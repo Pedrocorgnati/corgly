@@ -2,6 +2,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
 
+const mockFindUnique = vi.hoisted(() => vi.fn());
+
+// requireAdmin confere a versao do token no banco (F02.1).
+vi.mock('@/lib/prisma', () => ({ prisma: { user: { findUnique: mockFindUnique } } }));
+
 vi.mock('@/lib/auth', () => ({
   apiResponse: (data: unknown, error?: string | null, message?: string | null) => ({
     data,
@@ -19,15 +24,30 @@ import { GET, POST } from '@/app/api/v1/sessions/bulk-cancel/route';
 const mockPreview = vi.mocked(sessionService.bulkCancelPreview);
 const mockBulkCancel = vi.mocked(sessionService.bulkCancel);
 
-function pedido(query: string, role: string | null = 'ADMIN'): NextRequest {
+/** Usuarios do banco simulado: sessao vigente na tokenVersion 0. */
+const USUARIOS: Record<string, { id: string; role: string; tokenVersion: number }> = {
+  'admin-1': { id: 'admin-1', role: 'ADMIN', tokenVersion: 0 },
+  'student-1': { id: 'student-1', role: 'STUDENT', tokenVersion: 0 },
+};
+
+/**
+ * Headers que o proxy injeta para o papel pedido (identidade coerente com o
+ * banco simulado); `null` = pedido sem identidade.
+ */
+function identidade(role: string | null, tokenVersion = '0'): Record<string, string> {
+  if (!role) return {};
+  const userId = role === 'ADMIN' ? 'admin-1' : 'student-1';
+  return { 'x-user-id': userId, 'x-user-role': role, 'x-token-version': tokenVersion };
+}
+
+function pedido(query: string, role: string | null = 'ADMIN', tokenVersion = '0'): NextRequest {
   return new NextRequest(`http://localhost/api/v1/sessions/bulk-cancel${query}`, {
-    headers: role ? { 'x-user-role': role } : {},
+    headers: identidade(role, tokenVersion),
   });
 }
 
-function pedidoPost(body: unknown, role: string | null = 'ADMIN'): NextRequest {
-  const headers: Record<string, string> = { 'content-type': 'application/json' };
-  if (role) headers['x-user-role'] = role;
+function pedidoPost(body: unknown, role: string | null = 'ADMIN', tokenVersion = '0'): NextRequest {
+  const headers: Record<string, string> = { 'content-type': 'application/json', ...identidade(role, tokenVersion) };
   return new NextRequest('http://localhost/api/v1/sessions/bulk-cancel', {
     method: 'POST',
     body: JSON.stringify(body),
@@ -35,19 +55,26 @@ function pedidoPost(body: unknown, role: string | null = 'ADMIN'): NextRequest {
   });
 }
 
-// GAP-09: a rota nao muda nesta task. Os casos travam o guard, a validacao da
-// previa e a serializacao do resultado do POST sem campo acrescentado.
+// GAP-09: os casos travam o guard, a validacao da previa e a serializacao do
+// resultado do POST sem campo acrescentado. F02.1: o guard passou a ser o
+// requireAdmin (versao do token conferida no banco).
 describe('GET e POST /api/v1/sessions/bulk-cancel (GAP-09)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFindUnique.mockImplementation(async ({ where }: { where: { id: string } }) => USUARIOS[where.id] ?? null);
   });
 
-  it('[REGRESSAO e1] deve recusar a previa com 403 para aluno e para pedido sem papel', async () => {
-    for (const role of ['STUDENT', null]) {
-      const res = await GET(pedido('?startDate=2026-04-01&endDate=2026-04-30', role));
-      expect(res.status).toBe(403);
-      expect((await res.json()).error).toBe('Acesso restrito a administradores.');
-    }
+  it('[REGRESSAO e1] deve recusar a previa com 403 para aluno e 401 para pedido sem papel', async () => {
+    const aluno = await GET(pedido('?startDate=2026-04-01&endDate=2026-04-30', 'STUDENT'));
+    expect(aluno.status).toBe(403);
+    expect((await aluno.json()).error).toBe('Acesso restrito a administradores.');
+
+    // F02.1: sem identidade o requireAuth responde 401 (antes 403). Em producao o
+    // proxy ja respondia 401 a pedido sem JWT neste prefixo nao publico.
+    const semPapel = await GET(pedido('?startDate=2026-04-01&endDate=2026-04-30', null));
+    expect(semPapel.status).toBe(401);
+    expect((await semPapel.json()).error).toBe('Não autorizado.');
+
     expect(mockPreview).not.toHaveBeenCalled();
   });
 
@@ -98,6 +125,26 @@ describe('GET e POST /api/v1/sessions/bulk-cancel (GAP-09)', () => {
     expect(await res.text()).toBe(JSON.stringify({ data: resultado, error: null, message: 'Aulas canceladas em lote.' }));
     expect(mockBulkCancel).toHaveBeenCalledTimes(1);
   });
+
+  it('[F02.1] deve recusar a previa com 401 quando a sessao admin foi emitida antes da revogacao', async () => {
+    mockFindUnique.mockResolvedValue({ id: 'admin-1', role: 'ADMIN', tokenVersion: 1 });
+
+    const res = await GET(pedido('?startDate=2026-04-01&endDate=2026-04-30', 'ADMIN', '0'));
+
+    expect(res.status).toBe(401);
+    expect((await res.json()).error).toBe('Sessão invalidada. Faça login novamente.');
+    expect(mockPreview).not.toHaveBeenCalled();
+  });
+
+  it('[F02.1] deve recusar o cancelamento em massa com 401 quando a sessao admin foi revogada', async () => {
+    mockFindUnique.mockResolvedValue({ id: 'admin-1', role: 'ADMIN', tokenVersion: 1 });
+
+    const res = await POST(pedidoPost({ startDate: '2026-04-01', endDate: '2026-04-30', reason: 'Ferias' }, 'ADMIN', '0'));
+
+    expect(res.status).toBe(401);
+    expect((await res.json()).error).toBe('Sessão invalidada. Faça login novamente.');
+    expect(mockBulkCancel).not.toHaveBeenCalled();
+  });
 });
 
 // GAP-008: a previa ordena startDate e endDate pelo INSTANTE, nao pelo texto, dentro
@@ -107,11 +154,13 @@ describe('[GAP-008] GET bulk-cancel ordena por instante', () => {
   function pedidoPeriodo(startDate: string, endDate: string): NextRequest {
     return new NextRequest(
       'http://localhost/api/v1/sessions/bulk-cancel?' + new URLSearchParams({ startDate, endDate }),
-      { headers: { 'x-user-role': 'ADMIN' } },
+      { headers: identidade('ADMIN') },
     );
   }
 
   beforeEach(() => {
+    mockFindUnique.mockReset();
+    mockFindUnique.mockImplementation(async ({ where }: { where: { id: string } }) => USUARIOS[where.id] ?? null);
     mockPreview.mockReset();
     mockPreview.mockResolvedValue({ sessionsToCancel: 2, slotsToBlock: 4 });
   });

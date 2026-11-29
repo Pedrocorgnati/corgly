@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { UserRole } from '@/lib/constants/enums';
+import { requireAdmin } from '@/lib/auth-guard';
 import { BulkCancelSchema } from '@/schemas/session.schema';
 import { sessionService } from '@/services/session.service';
 import { apiResponse } from '@/lib/auth';
@@ -13,16 +13,14 @@ import { apiResponse } from '@/lib/auth';
  * handler exportado), engolia o erro num `catch` vazio e mostrava a semente de
  * zeros como se fosse a contagem real do periodo.
  *
- * O guard e o mesmo do POST abaixo (header `x-user-role`) de proposito: mudar o
- * modelo de auth so deste handler deixaria dois modelos no mesmo module.
- * Unificar a familia `/api/v1/sessions/*` em `requireAdmin` e trabalho de outro
- * item.
+ * O guard e o mesmo do POST abaixo: `requireAdmin`, que compara a versao do
+ * token (`x-token-version`) com `User.tokenVersion` no banco e recusa com 401 a
+ * sessao emitida antes de troca de senha ou revogacao (F02.1). Autorizar pelo
+ * header `x-user-role` cru aceitaria token admin revogado ate ele expirar.
  */
 export async function GET(request: NextRequest) {
-  const role = request.headers.get('x-user-role');
-  if (role !== UserRole.ADMIN) {
-    return NextResponse.json(apiResponse(null, 'Acesso restrito a administradores.'), { status: 403 });
-  }
+  const auth = await requireAdmin(request);
+  if (auth instanceof NextResponse) return auth;
 
   try {
     const { searchParams } = request.nextUrl;
@@ -70,10 +68,8 @@ export async function GET(request: NextRequest) {
 
 /** POST /api/v1/sessions/bulk-cancel (ADMIN only) */
 export async function POST(request: NextRequest) {
-  const role = request.headers.get('x-user-role');
-  if (role !== UserRole.ADMIN) {
-    return NextResponse.json(apiResponse(null, 'Acesso restrito a administradores.'), { status: 403 });
-  }
+  const auth = await requireAdmin(request);
+  if (auth instanceof NextResponse) return auth;
 
   try {
     const body = await request.json();
