@@ -12,7 +12,7 @@
 
 import { describe, it, expect, afterAll, beforeEach } from 'vitest'
 import { NextRequest } from 'next/server'
-import { POST } from '@/app/api/v1/auth/route'
+import { POST } from '@/app/api/v1/auth/register/route'
 import { buildRequest } from '../helpers/auth.helper'
 import { testPrisma, cleanDatabase } from '../setup'
 
@@ -46,7 +46,7 @@ let ipCounter = 0
  */
 function registerRequest(body: unknown): NextRequest {
   ipCounter += 1
-  return buildRequest('/api/v1/auth', {
+  return buildRequest('/api/v1/auth/register', {
     method: 'POST',
     body,
     headers: { 'x-forwarded-for': `203.0.113.${ipCounter % 240 + 1}` },

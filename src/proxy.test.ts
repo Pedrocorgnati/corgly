@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { NextRequest } from 'next/server';
 
 const mockGetPayload = vi.hoisted(() => vi.fn());
@@ -29,6 +31,7 @@ vi.mock('@/lib/rate-limit', () => {
 });
 
 import { proxy } from './proxy';
+import { API } from '@/lib/constants/routes';
 
 function req(path: string) {
   return new NextRequest(`http://localhost${path}`, { method: 'GET' });
@@ -638,5 +641,67 @@ describe('proxy: CSP com nonce por requisicao nas paginas', () => {
     const a = nonceOf((await proxy(req('/'))).headers.get('Content-Security-Policy'));
     const b = nonceOf((await proxy(req('/'))).headers.get('Content-Security-Policy'));
     expect(a).not.toBe(b);
+  });
+});
+
+describe('proxy: cadastro alinhado ao proxy (F02.4)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mockCheckRateLimit.mockResolvedValue({ allowed: true, resetAt: Date.now() + 1000 });
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it('o caminho que o formulario usa (API.AUTH.REGISTER) e publico no proxy', async () => {
+    // Caso divergente de F02.4: o formulario postava em /api/v1/auth, que o proxy
+    // trata como rota autenticada; o anonimo recebia 401 antes do handler.
+    mockGetPayload.mockReturnValue(null);
+    const res = await proxy(apiReq(API.AUTH.REGISTER, 'POST'));
+    expect(res.status).not.toBe(401);
+    expect(mockCheckRateLimit).toHaveBeenCalledWith(
+      expect.stringMatching(/^register:/),
+      expect.anything(),
+    );
+  });
+
+  it('POST anonimo em /api/v1/auth/register atravessa sem headers internos e com AUTH_REGISTER', async () => {
+    mockGetPayload.mockReturnValue(null);
+    const res = await proxy(apiReq('/api/v1/auth/register', 'POST'));
+    expect(res.status).toBe(200);
+    expect(forwarded(res, 'x-user-id')).toBeNull();
+    expect(forwarded(res, 'x-user-role')).toBeNull();
+    expect(forwarded(res, 'x-token-version')).toBeNull();
+    expect(mockCheckRateLimit).toHaveBeenCalledTimes(1);
+    expect(mockCheckRateLimit.mock.calls[0]?.[0]).toMatch(/^register:/);
+  });
+
+  it('a rota de cadastro mora no caminho que o proxy libera, e a raiz /api/v1/auth nao tem handler', () => {
+    const authDir = path.join(process.cwd(), 'src/app/api/v1/auth');
+    expect(fs.existsSync(path.join(authDir, 'register/route.ts'))).toBe(true);
+    expect(fs.existsSync(path.join(authDir, 'route.ts'))).toBe(false);
+  });
+
+  it('POST anonimo na raiz /api/v1/auth falha fechado com 401', async () => {
+    mockGetPayload.mockReturnValue(null);
+    const res = await proxy(apiReq('/api/v1/auth', 'POST'));
+    expect(res.status).toBe(401);
+  });
+
+  it('com sessao, a raiz /api/v1/auth e rota autenticada comum (sem AUTH_REGISTER)', async () => {
+    mockGetPayload.mockReturnValue({ sub: 'u1', role: 'STUDENT', version: 0 });
+    const res = await proxy(apiReq('/api/v1/auth', 'POST'));
+    expect(res.status).toBe(200);
+    expect(forwarded(res, 'x-user-id')).toBe('u1');
+    expect(mockCheckRateLimit.mock.calls[0]?.[0]).toMatch(/^general:/);
+  });
+
+  it('GET anonimo em /api/v1/auth/me segue 401 (namespace nao foi aberto)', async () => {
+    mockGetPayload.mockReturnValue(null);
+    const res = await proxy(apiReq('/api/v1/auth/me'));
+    expect(res.status).toBe(401);
   });
 });

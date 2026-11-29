@@ -4,7 +4,7 @@ import { authService } from '@/services/auth.service';
 import { setAuthCookie, apiResponse } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 
-/** POST /api/v1/auth — alias for register */
+/** POST /api/v1/auth/register — cadastro anonimo (caminho publico no proxy) */
 export async function POST(request: NextRequest) {
   const ip = request.headers.get('x-forwarded-for') ?? 'unknown';
   const rl = await checkRateLimit(`register:${ip}`, RATE_LIMITS.AUTH_REGISTER);

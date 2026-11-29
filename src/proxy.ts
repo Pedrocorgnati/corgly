@@ -10,6 +10,12 @@ import { buildContentSecurityPolicy, generateNonce, NONCE_HEADER } from '@/lib/s
 import { ebookRegistry } from '../content/ebooks/index';
 
 const PUBLIC_API_PATHS = [
+  // Cadastro anonimo: quem se cadastra chega sem sessao por construcao. A rota
+  // mora em `api/v1/auth/register` (F02.4: antes o formulario postava na raiz
+  // `/api/v1/auth`, que caia no ramo autenticado e devolvia 401). Caminho
+  // COMPLETO de proposito: listar `/api/v1/auth` abriria todo `/api/v1/auth/*`
+  // (me, delete-account, export-data, mfa). A rota repete o rate limit
+  // AUTH_REGISTER na mesma chave `register:{ip}`, como o login.
   '/api/v1/auth/register',
   '/api/v1/auth/login',
   '/api/v1/auth/confirm-email',

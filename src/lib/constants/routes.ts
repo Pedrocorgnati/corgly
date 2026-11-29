@@ -73,7 +73,7 @@ export const ROUTES = {
 export const API = {
   V1: '/api/v1',
   AUTH: {
-    REGISTER: '/api/v1/auth',
+    REGISTER: '/api/v1/auth/register',
     LOGIN: '/api/v1/auth/login',
     LOGOUT: '/api/v1/auth/logout',
     ME: '/api/v1/auth/me',
