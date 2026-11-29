@@ -6,23 +6,29 @@
 import { PrismaClient, UserRole, SupportedLanguage } from '@prisma/client';
 import { hash } from 'bcryptjs';
 
+import { readAdminSeedCredentials } from './seed-env';
+
 const prisma = new PrismaClient();
 
 async function main() {
+  // Credenciais do admin vem do ambiente (F02.2); variavel ausente falha aqui,
+  // antes de qualquer consulta ou escrita no banco.
+  const { email, password } = readAdminSeedCredentials();
+
   const existingAdmin = await prisma.user.findFirst({
     where: { role: UserRole.ADMIN },
   });
 
   if (existingAdmin) {
-    console.log(`Admin ja existe: ${existingAdmin.email}`);
+    console.log(`Admin ja existe: ${existingAdmin.id}`);
     return;
   }
 
-  const passwordHash = await hash('Admin123!', 10);
+  const passwordHash = await hash(password, 10);
 
   const admin = await prisma.user.create({
     data: {
-      email: 'admin@corgly.app',
+      email,
       passwordHash,
       name: 'Admin',
       role: UserRole.ADMIN,
@@ -32,7 +38,7 @@ async function main() {
     },
   });
 
-  console.log(`Admin criado: ${admin.email}`);
+  console.log(`Admin criado: ${admin.id}`);
 }
 
 main()

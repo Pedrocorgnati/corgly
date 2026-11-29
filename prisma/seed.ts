@@ -40,6 +40,8 @@ import { createHash } from 'crypto'
 import bcrypt from 'bcryptjs'
 import { addDays, subDays, setHours, setMinutes, setSeconds, startOfDay } from 'date-fns'
 
+import { readAdminSeedCredentials } from './seed-env'
+
 const prisma = new PrismaClient()
 
 function sha256Hex(input: string) {
@@ -47,15 +49,19 @@ function sha256Hex(input: string) {
 }
 
 async function main() {
+  // Le e valida as credenciais do admin ANTES de qualquer escrita no banco (F02.2):
+  // variavel ausente interrompe aqui, sem deixar seed pela metade.
+  const adminCredentials = readAdminSeedCredentials()
+
   console.log('🌱 Iniciando seed...')
 
   // ─── Admin user (Pedro) ─────────────────────────────────────────────
-  const adminHash = await bcrypt.hash('Admin@123!', 12)
+  const adminHash = await bcrypt.hash(adminCredentials.password, 12)
   const admin = await prisma.user.upsert({
-    where: { email: 'pedro@corgly.app' },
+    where: { email: adminCredentials.email },
     update: {},
     create: {
-      email: 'pedro@corgly.app',
+      email: adminCredentials.email,
       passwordHash: adminHash,
       name: 'Pedro',
       role: UserRole.ADMIN,

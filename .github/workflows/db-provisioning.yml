@@ -56,6 +56,15 @@ jobs:
           echo "::add-mask::$pw"
           echo "CI_DB_PASSWORD=$pw" >> "$GITHUB_ENV"
 
+      # F02.2: o seed le o admin de SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD (prisma/seed-env.ts).
+      # O banco do job e descartavel, entao as credenciais tambem sao efemeras e mascaradas.
+      - name: Credenciais efemeras do admin do seed
+        run: |
+          admin_pw="$(openssl rand -hex 24)"
+          echo "::add-mask::$admin_pw"
+          echo "SEED_ADMIN_EMAIL=admin-ci@example.invalid" >> "$GITHUB_ENV"
+          echo "SEED_ADMIN_PASSWORD=$admin_pw" >> "$GITHUB_ENV"
+
       - name: MySQL descartavel
         id: mysql
         run: |
