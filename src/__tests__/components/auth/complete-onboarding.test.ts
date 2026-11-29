@@ -7,6 +7,12 @@ const mocks = vi.hoisted(() => ({
   cookies: vi.fn(),
   internalApiOrigin: vi.fn(),
   completeOnboardingService: vi.fn(),
+  findUser: vi.fn(),
+}));
+
+// A rota passa pelo requireAuth, que confere a versao do token no banco (F02.1).
+vi.mock('@/lib/prisma', () => ({
+  prisma: { user: { findUnique: mocks.findUser } },
 }));
 
 vi.mock('next/headers', () => ({
@@ -131,8 +137,18 @@ describe('POST /api/v1/auth/onboarding', () => {
     });
   }
 
+  /** Headers que o proxy injeta para uma sessao vigente (tokenVersion 0). */
+  function authHeaders(userId: string) {
+    return { 'x-user-id': userId, 'x-user-role': 'STUDENT', 'x-token-version': '0' };
+  }
+
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.findUser.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      id: where.id,
+      role: 'STUDENT',
+      tokenVersion: 0,
+    }));
   });
 
   it('sem x-user-id devolve 401 e nao toca no servico', async () => {
@@ -150,7 +166,7 @@ describe('POST /api/v1/auth/onboarding', () => {
   it('com x-user-id conclui o onboarding do usuario do token', async () => {
     mocks.completeOnboardingService.mockResolvedValue(undefined);
 
-    const res = await POST(request({ 'x-user-id': 'user-1' }));
+    const res = await POST(request(authHeaders('user-1')));
 
     expect(res.status).toBe(200);
     await expect(res.json()).resolves.toEqual({
@@ -164,7 +180,7 @@ describe('POST /api/v1/auth/onboarding', () => {
   it('ignora userId vindo do corpo: so o header confiavel decide (anti-IDOR)', async () => {
     mocks.completeOnboardingService.mockResolvedValue(undefined);
 
-    const res = await POST(request({ 'x-user-id': 'user-1' }, { userId: 'user-2' }));
+    const res = await POST(request(authHeaders('user-1'), { userId: 'user-2' }));
 
     expect(res.status).toBe(200);
     expect(mocks.completeOnboardingService).toHaveBeenCalledWith('user-1');
@@ -174,7 +190,7 @@ describe('POST /api/v1/auth/onboarding', () => {
   it('servico lancando devolve 500 no envelope, sem vazar a excecao', async () => {
     mocks.completeOnboardingService.mockRejectedValue(new Error('db down'));
 
-    const res = await POST(request({ 'x-user-id': 'user-1' }));
+    const res = await POST(request(authHeaders('user-1')));
 
     expect(res.status).toBe(500);
     await expect(res.json()).resolves.toEqual({

@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authService } from '@/services/auth.service';
 import { apiResponse } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guard';
 
 /** POST /api/v1/auth/onboarding — mark onboarding as complete */
 export async function POST(request: NextRequest) {
-  const userId = request.headers.get('x-user-id');
-  if (!userId) {
-    return NextResponse.json(apiResponse(null, 'Não autorizado.'), { status: 401 });
-  }
+  const auth = await requireAuth(request);
+  if (auth instanceof NextResponse) return auth;
+  const userId = auth.id;
 
   try {
     await authService.completeOnboarding(userId);

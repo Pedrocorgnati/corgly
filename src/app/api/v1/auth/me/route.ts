@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { authService } from '@/services/auth.service';
 import { creditService } from '@/services/credit.service';
 import { apiResponse } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guard';
 
 /**
  * GET /api/v1/auth/me
@@ -16,10 +17,9 @@ import { apiResponse } from '@/lib/auth';
  * fonte de verdade do saldo (soma lotes nao expirados com credito sobrando).
  */
 export async function GET(request: NextRequest) {
-  const userId = request.headers.get('x-user-id');
-  if (!userId) {
-    return NextResponse.json(apiResponse(null, 'Não autorizado.'), { status: 401 });
-  }
+  const auth = await requireAuth(request);
+  if (auth instanceof NextResponse) return auth;
+  const userId = auth.id;
 
   try {
     const user = await authService.getMe(userId);

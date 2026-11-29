@@ -3,7 +3,8 @@ import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { UserRole } from '@/lib/constants/enums';
-import { COOKIE_NAME, verifyJWT } from '@/lib/auth';
+import { COOKIE_NAME, verifyJWT, type JwtPayload } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
 import { authService } from '@/services/auth.service';
 import { creditService } from '@/services/credit.service';
 
@@ -56,20 +57,37 @@ export type AuthUser = z.infer<typeof authUserSchema>;
  * (`/auth/mfa/*` chamam `mfaService` direto). A verificacao de credencial e a
  * MESMA do proxy: assinatura do JWT do cookie `corgly_token`.
  *
- * Devolve null quando nao ha cookie, quando o token nao valida, quando o
- * usuario nao existe mais ou quando o registro nao casa com o contrato acima.
+ * A assinatura nao basta: como o `getSession` e o `requireAuth`, a versao do
+ * token (`payload.version`) e comparada com `User.tokenVersion`. Sessao emitida
+ * antes de troca de senha ou revogacao (logout incrementa a versao) devolve
+ * null (F02.1). A versao e lida por um `select` proprio, e nao pelo
+ * `AuthService.getMe`, porque o select do getMe vira o corpo de
+ * `GET /api/v1/auth/me` e a versao nao e dado a expor; pelo mesmo motivo ela
+ * nao entra no `authUserSchema`.
+ *
+ * Devolve null quando nao ha cookie, quando o token nao valida, quando a versao
+ * do token esta desatualizada, quando o usuario nao existe mais ou quando o
+ * registro nao casa com o contrato acima.
  */
 export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
   try {
     const token = (await cookies()).get(COOKIE_NAME)?.value;
     if (!token) return null;
 
-    let userId: string;
+    let payload: JwtPayload;
     try {
-      userId = verifyJWT(token).sub;
+      payload = verifyJWT(token);
     } catch {
       return null; // expirado, assinatura invalida ou adulterado
     }
+    const userId = payload.sub;
+
+    // Sessao revogada (troca de senha, logout): versao do token != versao atual.
+    const current = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { tokenVersion: true },
+    });
+    if (!current || current.tokenVersion !== payload.version) return null;
 
     const user = await authService.getMe(userId);
     if (!user) return null;

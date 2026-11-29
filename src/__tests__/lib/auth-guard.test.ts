@@ -62,6 +62,22 @@ describe('auth-guard', () => {
       }
     });
 
+    it('retorna 401 quando x-token-version está ausente, sem consultar o banco', async () => {
+      const request = createRequest({
+        'x-user-id': 'user-123',
+        'x-user-role': 'STUDENT',
+      });
+      const result = await requireAuth(request);
+
+      expect(isNextResponse(result)).toBe(true);
+      if (isNextResponse(result)) {
+        expect(result.status).toBe(401);
+        const body = await getResponseBody(result);
+        expect(body.error).toBe('Não autorizado.');
+      }
+      expect(mockFindUnique).not.toHaveBeenCalled();
+    });
+
     it('retorna 401 quando usuário não existe no banco', async () => {
       mockFindUnique.mockResolvedValue(null);
 
@@ -143,6 +159,28 @@ describe('auth-guard', () => {
       expect(isNextResponse(result)).toBe(false);
       if (!isNextResponse(result)) {
         expect(result.role).toBe('ADMIN');
+      }
+    });
+
+    it('retorna 401 (nao 403) para admin com sessao emitida antes da revogacao', async () => {
+      mockFindUnique.mockResolvedValue({
+        id: 'admin-1',
+        role: 'ADMIN',
+        tokenVersion: 2,
+      } as never);
+
+      const request = createRequest({
+        'x-user-id': 'admin-1',
+        'x-user-role': 'ADMIN',
+        'x-token-version': '1',
+      });
+      const result = await requireAdmin(request);
+
+      expect(isNextResponse(result)).toBe(true);
+      if (isNextResponse(result)) {
+        expect(result.status).toBe(401);
+        const body = await getResponseBody(result);
+        expect(body.error).toBe('Sessão invalidada. Faça login novamente.');
       }
     });
 

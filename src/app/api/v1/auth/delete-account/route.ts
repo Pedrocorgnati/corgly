@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { DeleteAccountSchema } from '@/schemas/auth.schema';
 import { authService } from '@/services/auth.service';
 import { clearAuthCookie, apiResponse } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guard';
 
 /**
  * Recusa de exclusao de conta, no contrato de erro por CODIGO.
@@ -29,13 +30,15 @@ function errorResponse(
 
 /** POST /api/v1/auth/delete-account */
 export async function POST(request: NextRequest) {
-  const userId = request.headers.get('x-user-id');
-  if (!userId) {
+  const auth = await requireAuth(request);
+  if (auth instanceof NextResponse) {
     // AUTH_002 (sessao expirada), nao AUTH_001: aqui nao houve senha errada, e
     // o cliente precisa distinguir os dois para nao expulsar da conta quem so
-    // digitou a senha errada.
+    // digitou a senha errada. Vale tambem para sessao emitida antes de troca de
+    // senha ou revogacao (tokenVersion divergente), recusada pelo guard.
     return errorResponse('AUTH_002', 401);
   }
+  const userId = auth.id;
 
   try {
     const body = await request.json();

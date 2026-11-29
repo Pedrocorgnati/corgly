@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { apiResponse } from '@/lib/auth'
+import { requireAuth } from '@/lib/auth-guard'
 import { sessionService } from '@/services/session.service'
 import { signalingService } from '@/services/signaling.service'
 
@@ -14,8 +15,10 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const userId = request.headers.get('x-user-id')!
-  const role = request.headers.get('x-user-role')!
+  const auth = await requireAuth(request)
+  if (auth instanceof NextResponse) return auth
+  const userId = auth.id
+  const role = auth.role
   const { id: sessionId } = await params
 
   // Verificar que o usuário é participante da sessão

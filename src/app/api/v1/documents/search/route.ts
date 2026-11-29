@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { apiResponse } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guard';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 
 /**
@@ -34,12 +35,14 @@ function errorResponse(code: string, status: number, headers?: HeadersInit) {
  * Retorna itens com snippet contendo o termo destacado (marcadores <mark>).
  */
 export async function GET(request: NextRequest) {
-  const userId = request.headers.get('x-user-id');
-  const role = request.headers.get('x-user-role');
-
-  if (!userId || !role) {
+  // Sessao ausente OU emitida antes de troca de senha/revogacao (tokenVersion
+  // divergente): mesmo AUTH_001 sem copy, o contrato de erro desta rota.
+  const auth = await requireAuth(request);
+  if (auth instanceof NextResponse) {
     return errorResponse('AUTH_001', 401);
   }
+  const userId = auth.id;
+  const role = auth.role;
 
   const rl = await checkRateLimit(`docs-search:${userId}`, RATE_LIMITS.SESSIONS_CREATE);
   if (!rl.allowed) {

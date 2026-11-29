@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { apiResponse } from '@/lib/auth'
+import { requireAuth } from '@/lib/auth-guard'
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { realtimeSignalingService } from '@/lib/sessions/realtime-signaling.service'
 import type { SessionSignal, SignalType } from '@/types/sala-virtual'
@@ -35,11 +36,10 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const userId = request.headers.get('x-user-id')
-  const role = request.headers.get('x-user-role')
-  if (!userId || !role) {
-    return NextResponse.json(apiResponse(null, 'Não autorizado.'), { status: 401 })
-  }
+  const auth = await requireAuth(request)
+  if (auth instanceof NextResponse) return auth
+  const userId = auth.id
+  const role = auth.role
   const { id: sessionId } = await params
 
   const rl = await checkRateLimit(`realtime-get:${userId}`, RATE_LIMITS.SIGNAL_GET)
@@ -72,11 +72,10 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const userId = request.headers.get('x-user-id')
-  const role = request.headers.get('x-user-role')
-  if (!userId || !role) {
-    return NextResponse.json(apiResponse(null, 'Não autorizado.'), { status: 401 })
-  }
+  const auth = await requireAuth(request)
+  if (auth instanceof NextResponse) return auth
+  const userId = auth.id
+  const role = auth.role
   const { id: sessionId } = await params
 
   const rl = await checkRateLimit(`realtime-post:${userId}`, RATE_LIMITS.SIGNAL_POST)

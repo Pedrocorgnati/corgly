@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { apiResponse } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guard';
 import { withApiHandler } from '@/lib/api-handler';
 import { UserRole } from '@/lib/constants/enums';
 import { createSignedDownloadUrl, verifySignedUrl } from '@/lib/assets/storage';
@@ -107,11 +108,10 @@ export const GET = withApiHandler(async (
   }
 
   // --- Modo 1: emissão autenticada da URL assinada ---
-  const userId = request.headers.get('x-user-id');
-  const role = request.headers.get('x-user-role');
-  if (!userId || !role) {
-    return NextResponse.json(apiResponse(null, 'Não autenticado.'), { status: 401 });
-  }
+  const auth = await requireAuth(request);
+  if (auth instanceof NextResponse) return auth;
+  const userId = auth.id;
+  const role = auth.role;
 
   const asset = (await prisma.asset.findUnique({
     where: { id },

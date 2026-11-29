@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { apiResponse } from '@/lib/auth'
+import { requireAuth } from '@/lib/auth-guard'
 import { generateTurnCredentials } from '@/lib/turn'
 
 /** GET /api/v1/sessions/:id/turn-credentials — credenciais TURN temporárias (HMAC 24h) */
@@ -8,8 +9,10 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const userId = request.headers.get('x-user-id')!
-  const role = request.headers.get('x-user-role')!
+  const auth = await requireAuth(request)
+  if (auth instanceof NextResponse) return auth
+  const userId = auth.id
+  const role = auth.role
   const { id: sessionId } = await params
 
   const session = await prisma.session.findUnique({
