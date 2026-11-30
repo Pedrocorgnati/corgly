@@ -714,13 +714,22 @@ export class StripeService {
     // lido, entao uma volta para o plano legado deixava o valor mensal antigo no
     // banco. Metadata sem eixo nenhum NAO apaga o que ja esta gravado.
     const planAxis = readPlanAxis(stripeSub.metadata);
+    const periodItem = stripeSub.items?.data?.[0];
+
+    if (!periodItem) {
+      console.error('[Webhook] customer.subscription.updated: assinatura sem item no Stripe', stripeSub.id);
+    }
 
     await prisma.subscription.updateMany({
       where: { stripeSubscriptionId: stripeSub.id },
       data: {
         status: this.mapSubscriptionStatus(stripeSub.status),
-        currentPeriodStart: new Date((stripeSub as Stripe.Subscription & { current_period_start: number }).current_period_start * 1000),
-        currentPeriodEnd: new Date((stripeSub as Stripe.Subscription & { current_period_end: number }).current_period_end * 1000),
+        ...(periodItem
+          ? {
+              currentPeriodStart: new Date(periodItem.current_period_start * 1000),
+              currentPeriodEnd: new Date(periodItem.current_period_end * 1000),
+            }
+          : {}),
         ...(planAxis
           ? {
               monthlyLessons: planAxis.monthlyLessons,
@@ -848,13 +857,19 @@ export class StripeService {
       case 'trialing':
         return SubscriptionStatus.TRIAL;
       case 'past_due':
+      case 'unpaid':
+      case 'incomplete':
         return SubscriptionStatus.PAST_DUE;
       case 'canceled':
+      case 'incomplete_expired':
         return SubscriptionStatus.CANCELLED;
       case 'paused':
         return SubscriptionStatus.PAUSED;
-      default:
-        return SubscriptionStatus.ACTIVE;
+      default: {
+        const unknownStatus: never = stripeStatus;
+        console.error('[Webhook] status de assinatura desconhecido', unknownStatus);
+        return SubscriptionStatus.PAST_DUE;
+      }
     }
   }
 }

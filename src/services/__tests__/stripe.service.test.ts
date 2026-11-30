@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { StripeService } from '../stripe.service';
 import { AppError } from '@/lib/errors';
+import type Stripe from 'stripe';
 
 // ─── Mock Prisma ──────────────────────────────────────────────────────────────
 const prismaMocks = vi.hoisted(() => {
@@ -79,6 +80,116 @@ describe('StripeService.handleWebhook', () => {
     prismaMocks.stripeWebhookEventUpdate.mockImplementation(async ({ data }) =>
       webhookEventRecord({ ...data, status: data.status ?? 'PROCESSED' }),
     );
+  });
+
+  describe('customer.subscription.updated', () => {
+    const periodStart = 1767225600;
+    const periodEnd = 1769904000;
+
+    function mockSubscriptionUpdated(
+      status: Stripe.Subscription.Status,
+      items = [{ current_period_start: periodStart, current_period_end: periodEnd }],
+    ) {
+      stripeMocks.webhooksConstructEvent.mockReturnValue({
+        id: 'evt_subscription_updated',
+        type: 'customer.subscription.updated',
+        data: {
+          object: {
+            id: 'sub_updated',
+            status,
+            metadata: { monthlyLessons: '10' },
+            items: { data: items },
+          },
+        },
+      });
+    }
+
+    it.each<[Stripe.Subscription.Status, string]>([
+      ['active', 'ACTIVE'],
+      ['trialing', 'TRIAL'],
+      ['past_due', 'PAST_DUE'],
+      ['unpaid', 'PAST_DUE'],
+      ['incomplete', 'PAST_DUE'],
+      ['canceled', 'CANCELLED'],
+      ['incomplete_expired', 'CANCELLED'],
+      ['paused', 'PAUSED'],
+    ])('mapeia %s para %s', async (status, expectedStatus) => {
+      mockSubscriptionUpdated(status);
+
+      await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+
+      expect(prismaMocks.subscriptionUpdateMany.mock.calls[0][0].data.status).toBe(expectedStatus);
+    });
+
+    it('grava PAST_DUE e registra erro para status desconhecido', async () => {
+      const status = 'mystery_status' as Stripe.Subscription.Status;
+      mockSubscriptionUpdated(status);
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      try {
+        await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+
+        expect(prismaMocks.subscriptionUpdateMany.mock.calls[0][0].data.status).toBe('PAST_DUE');
+        expect(consoleError).toHaveBeenCalledWith('[Webhook] status de assinatura desconhecido', status);
+      } finally {
+        consoleError.mockRestore();
+      }
+    });
+
+    it('grava o periodo informado no primeiro item da assinatura', async () => {
+      mockSubscriptionUpdated('active', [
+        { current_period_start: periodStart, current_period_end: periodEnd },
+        { current_period_start: periodEnd, current_period_end: periodEnd + 3600 },
+      ]);
+
+      await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+
+      expect(prismaMocks.subscriptionUpdateMany.mock.calls[0][0].data).toMatchObject({
+        currentPeriodStart: new Date(periodStart * 1000),
+        currentPeriodEnd: new Date(periodEnd * 1000),
+      });
+    });
+
+    it('grava status e eixo do plano e omite o periodo se faltar o item', async () => {
+      mockSubscriptionUpdated('past_due', []);
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      try {
+        await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+
+        const { data } = prismaMocks.subscriptionUpdateMany.mock.calls[0][0];
+        expect(data).toMatchObject({ status: 'PAST_DUE', monthlyLessons: 10, weeklyFrequency: 3 });
+        expect(data).not.toHaveProperty('currentPeriodStart');
+        expect(data).not.toHaveProperty('currentPeriodEnd');
+        expect(consoleError).toHaveBeenCalledWith(
+          '[Webhook] customer.subscription.updated: assinatura sem item no Stripe',
+          'sub_updated',
+        );
+      } finally {
+        consoleError.mockRestore();
+      }
+    });
+
+    it('envia a mesma atualizacao ao Prisma quando o mesmo evento e processado duas vezes', async () => {
+      mockSubscriptionUpdated('active');
+
+      await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+      await service.handleWebhook(Buffer.from('{}'), 'valid-sig');
+
+      expect(prismaMocks.subscriptionUpdateMany).toHaveBeenCalledTimes(2);
+      const [[firstUpdate], [secondUpdate]] = prismaMocks.subscriptionUpdateMany.mock.calls;
+      expect(firstUpdate).toEqual(secondUpdate);
+      expect(firstUpdate).toEqual({
+        where: { stripeSubscriptionId: 'sub_updated' },
+        data: {
+          status: 'ACTIVE',
+          currentPeriodStart: new Date(periodStart * 1000),
+          currentPeriodEnd: new Date(periodEnd * 1000),
+          monthlyLessons: 10,
+          weeklyFrequency: 3,
+        },
+      });
+    });
   });
 
   // Caso 1: assinatura inválida → lança erro (capturado pela route como 400 PAYMENT_001)
