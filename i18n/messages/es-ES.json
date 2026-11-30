@@ -272,7 +272,7 @@
         },
         "02": {
           "title": "Clase en vivo 1:1",
-          "body": "Una clase particular en vivo con un profesor especializado, en Zoom."
+          "body": "Una clase particular en vivo con un profesor especializado, en Google Meet."
         },
         "03": {
           "title": "Feedback estructurado",
@@ -433,7 +433,7 @@
         },
         "platform": {
           "q": "¿Dónde ocurre la clase?",
-          "a": "En vivo en Zoom. El enlace llega por correo."
+          "a": "En vivo en Google Meet. El enlace llega por correo."
         },
         "payment": {
           "q": "¿Cómo pago?",
@@ -443,7 +443,7 @@
     },
     "cta": {
       "title": "¿Listo para la primera conversación de verdad?",
-      "subtitle": "Clase particular en vivo en Zoom. Primera clase US$ 12,50.",
+      "subtitle": "Clase particular en vivo en Google Meet. Primera clase US$ 12,50.",
       "button": "Quiero mi clase por {price}",
       "button_secondary": "Ver planes"
     },

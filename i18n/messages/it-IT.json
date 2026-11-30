@@ -272,7 +272,7 @@
         },
         "02": {
           "title": "Lezione dal vivo 1:1",
-          "body": "Una lezione privata dal vivo con un insegnante specializzato, su Zoom."
+          "body": "Una lezione privata dal vivo con un insegnante specializzato, su Google Meet."
         },
         "03": {
           "title": "Feedback strutturato",
@@ -433,7 +433,7 @@
         },
         "platform": {
           "q": "Dove avviene la lezione?",
-          "a": "Dal vivo su Zoom. Il link arriva via email."
+          "a": "Dal vivo su Google Meet. Il link arriva via email."
         },
         "payment": {
           "q": "Come pago?",
@@ -443,7 +443,7 @@
     },
     "cta": {
       "title": "Pronto per la prima conversazione vera?",
-      "subtitle": "Lezione privata dal vivo su Zoom. Prima lezione US$ 12.50.",
+      "subtitle": "Lezione privata dal vivo su Google Meet. Prima lezione US$ 12.50.",
       "button": "Voglio la mia lezione a {price}",
       "button_secondary": "Vedi i piani"
     },

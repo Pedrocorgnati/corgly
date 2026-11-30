@@ -272,7 +272,7 @@
         },
         "02": {
           "title": "Aula ao vivo 1:1",
-          "body": "Aula particular ao vivo com um professor especializado, no Zoom."
+          "body": "Aula particular ao vivo com um professor especializado, no Google Meet."
         },
         "03": {
           "title": "Feedback estruturado",
@@ -433,7 +433,7 @@
         },
         "platform": {
           "q": "Onde a aula acontece?",
-          "a": "Ao vivo no Zoom. O link chega por e-mail."
+          "a": "Ao vivo no Google Meet. O link chega por e-mail."
         },
         "payment": {
           "q": "Como eu pago?",
@@ -443,7 +443,7 @@
     },
     "cta": {
       "title": "Pronto para a primeira conversa de verdade?",
-      "subtitle": "Aula particular ao vivo no Zoom. Primeira aula US$ 12,50.",
+      "subtitle": "Aula particular ao vivo no Google Meet. Primeira aula US$ 12,50.",
       "button": "Quero minha aula por {price}",
       "button_secondary": "Ver planos"
     },

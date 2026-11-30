@@ -174,7 +174,7 @@ export const LANDING_FAQ_SCHEMA: Array<{ question: string; answer: string }> = [
   { question: 'Brazilian or European Portuguese?', answer: 'Brazilian only. The Portuguese Brazilians actually speak.' },
   { question: 'How does the first-lesson price work?', answer: `${formatUsd(FIRST_LESSON_USD, SCHEMA_COPY_LOCALE)} once per new student (50% off ${formatUsd(SINGLE_USD, SCHEMA_COPY_LOCALE)}). In that lesson we map your level, goals and blockers and set a simple plan.` },
   { question: 'How do time zones work?', answer: 'You book in your local time. The calendar converts.' },
-  { question: 'Where does the lesson happen?', answer: 'Live on Zoom. You get the link by email.' },
+  { question: 'Where does the lesson happen?', answer: 'Live on Google Meet. You get the link by email.' },
   { question: 'How do I pay?', answer: 'USD, card via Stripe.' },
 ];
 

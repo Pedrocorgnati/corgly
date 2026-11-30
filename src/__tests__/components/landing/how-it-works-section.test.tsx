@@ -5,7 +5,7 @@ import { HowItWorksSection } from '@/components/landing/how-it-works-section';
 import en from '../../../../i18n/messages/en-US.json';
 
 describe('HowItWorksSection', () => {
-  it('renders four Zoom-aware steps', () => {
+  it('renders four Google Meet-aware steps', () => {
     render(
       <NextIntlClientProvider locale="en-US" messages={en}>
         <HowItWorksSection />
@@ -14,6 +14,6 @@ describe('HowItWorksSection', () => {
     expect(document.getElementById('como-funciona')).toBeTruthy();
     expect(screen.getByTestId('landing-how-it-works-step-01')).toBeInTheDocument();
     expect(screen.getByTestId('landing-how-it-works-step-04')).toBeInTheDocument();
-    expect(screen.getAllByText(/Zoom/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Google Meet/).length).toBeGreaterThan(0);
   });
 });

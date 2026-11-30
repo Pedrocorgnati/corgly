@@ -272,7 +272,7 @@
         },
         "02": {
           "title": "Live 1:1 lesson",
-          "body": "A private live lesson with a specialist teacher, on Zoom."
+          "body": "A private live lesson with a specialist teacher, on Google Meet."
         },
         "03": {
           "title": "Structured feedback",
@@ -433,7 +433,7 @@
         },
         "platform": {
           "q": "Where does the lesson happen?",
-          "a": "Live on Zoom. You get the link by email."
+          "a": "Live on Google Meet. You get the link by email."
         },
         "payment": {
           "q": "How do I pay?",
@@ -443,7 +443,7 @@
     },
     "cta": {
       "title": "Ready for the first real conversation?",
-      "subtitle": "Private live lesson on Zoom. First lesson US$ 12.50.",
+      "subtitle": "Private live lesson on Google Meet. First lesson US$ 12.50.",
       "button": "I want my lesson for {price}",
       "button_secondary": "See plans"
     },
