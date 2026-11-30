@@ -13,7 +13,7 @@ import type {
   CookieConsentInput,
 } from '@/schemas/auth.schema';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.app';
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.vip';
 
 function generateToken(): string {
   return crypto.randomBytes(32).toString('hex');

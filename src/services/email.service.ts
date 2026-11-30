@@ -351,7 +351,7 @@ const TEMPLATES: Record<EmailType, TemplateRenderer> = {
     const startTime = typeof data.startTime === 'string' ? data.startTime : null;
     const reasonKey = typeof data.reason === 'string' ? data.reason : null;
     const reasonText = reasonKey ? (RECURRING_FAILURE_REASONS[reasonKey]?.[locale] ?? null) : null;
-    const bookLink = `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.app'}/schedule`;
+    const bookLink = `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.vip'}/schedule`;
     const slot = weekday && startTime ? `${weekday}, ${startTime}` : (weekday ?? startTime ?? FALLBACK_SLOT[locale]);
 
     const bodies: Record<SupportedLanguage, string> = {
@@ -702,7 +702,7 @@ export class EmailService implements IEmailService {
       }
 
       const token = signUnsubscribeToken(params.userId);
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.app';
+      const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.vip';
       const footer = renderUnsubscribeFooter(token, locale, baseUrl);
       // Injeta footer dentro do .content do layout padrao.
       html = html.replace('</div>\n    <div class="footer">', `${footer}</div>\n    <div class="footer">`);

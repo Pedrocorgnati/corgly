@@ -14,8 +14,8 @@ describe('landing metadata', () => {
   });
 
   it('rejects localhost when NODE_ENV is production', () => {
-    expect(resolveSiteUrl('http://localhost:3000', 'production')).toBe('https://corgly.app');
-    expect(resolveSiteUrl('http://127.0.0.1:3000', 'production')).toBe('https://corgly.app');
-    expect(resolveSiteUrl('https://corgly.app', 'production')).toBe('https://corgly.app');
+    expect(resolveSiteUrl('http://localhost:3000', 'production')).toBe('https://corgly.vip');
+    expect(resolveSiteUrl('http://127.0.0.1:3000', 'production')).toBe('https://corgly.vip');
+    expect(resolveSiteUrl('https://corgly.vip', 'production')).toBe('https://corgly.vip');
   });
 });

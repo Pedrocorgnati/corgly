@@ -6,7 +6,7 @@ import { VideoPlayer } from '@/components/content/video-player';
 import { NotesEditor } from '@/components/content/notes-editor';
 import { Badge } from '@/components/ui/badge';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://corgly.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://corgly.vip';
 
 // Placeholder content data for MVP — same source as listing page
 const CONTENT_MAP: Record<

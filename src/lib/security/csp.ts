@@ -43,7 +43,7 @@ export function buildContentSecurityPolicy(nonce: string, isDev: boolean): strin
     "media-src 'self' blob:",
     "font-src 'self' https://fonts.gstatic.com",
     // wss para Hocuspocus (module-7) + Stripe
-    "connect-src 'self' wss://collab.corgly.app https://api.stripe.com",
+    "connect-src 'self' wss://collab.corgly.vip https://api.stripe.com",
     // YouTube para embeds (module-8) + Stripe
     "frame-src 'self' https://www.youtube.com https://js.stripe.com https://hooks.stripe.com",
     "object-src 'none'",

@@ -10,7 +10,7 @@ import {
 } from './landing';
 
 export const APP_NAME = 'Corgly';
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://corgly.app';
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://corgly.vip';
 
 /**
  * Preços públicos em USD.

@@ -19,7 +19,7 @@ import { SupportedLanguage as SupportedLanguageEnum } from '@/lib/constants/enum
  *   - Sem email enumeration: requestMagicLink resolve igual para email existente ou não.
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.app';
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.vip';
 
 /** Janela de validade do magic-link (AC1). */
 const TOKEN_TTL_MS = 15 * 60 * 1000; // 15 minutos

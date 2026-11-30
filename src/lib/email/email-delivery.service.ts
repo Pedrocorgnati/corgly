@@ -110,7 +110,7 @@ function describeError(err: unknown): { errorCode: string; errorMessage: string 
 /** Footer de unsubscribe multilingue (espelha email.service para broadcasts). */
 function renderUnsubscribeFooter(userId: string, locale: SupportedLanguage): string {
   const token = signUnsubscribeToken(userId);
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.app';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://corgly.vip';
   const url = `${baseUrl}/unsubscribe?token=${encodeURIComponent(token)}`;
   const labels: Record<SupportedLanguage, { line: string; link: string }> = {
     PT_BR: { line: 'Você está recebendo este email porque autorizou comunicações de marketing.', link: 'Descadastrar' },

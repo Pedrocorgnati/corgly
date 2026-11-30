@@ -71,6 +71,6 @@ describe('RECURRING_BOOKING_FAILED — payload do cron nos 4 locales', () => {
     // `undefined`, nao string vazia: `??` so cai no fallback em null/undefined.
     vi.stubEnv('NEXT_PUBLIC_APP_URL', undefined as unknown as string);
     const { html } = render(PAYLOAD_SEM_MOTIVO, SupportedLanguage.EN_US);
-    expect(html).toContain('https://corgly.app/schedule');
+    expect(html).toContain('https://corgly.vip/schedule');
   });
 });

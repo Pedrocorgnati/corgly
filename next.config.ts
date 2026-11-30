@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**.corgly.app',
+        hostname: '**.corgly.vip',
       },
     ],
     formats: ['image/avif', 'image/webp'],
