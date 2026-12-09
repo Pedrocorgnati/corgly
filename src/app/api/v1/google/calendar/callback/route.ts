@@ -9,6 +9,7 @@ import {
   GOOGLE_CALENDAR_READONLY_SCOPE,
 } from '@/lib/google/oauth-config';
 import { verifyOAuthState } from '@/lib/google/oauth-state';
+import { publicUrl } from '@/lib/public-url';
 import { googleCalendarPushService } from '@/services/google-calendar-push.service';
 
 /**
@@ -64,7 +65,7 @@ function redirectToGoogleCalendar(
   // O redirect volta para /admin/google-calendar (que renderiza o banner com
   // esses searchParams), nao para /admin/schedule, onde o professor nao via
   // confirmacao alguma (Zero Silencio).
-  const url = new URL('/admin/google-calendar', request.url);
+  const url = publicUrl('/admin/google-calendar', request);
   for (const [k, v] of Object.entries(params)) {
     url.searchParams.set(k, v);
   }

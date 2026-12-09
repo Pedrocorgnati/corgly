@@ -4,6 +4,7 @@ import { magicLinkService } from '@/lib/auth/magic-link.service';
 import { resolvePostLoginDestination } from '@/lib/auth/post-login-destination';
 import { authService } from '@/services/auth.service';
 import { ROUTES } from '@/lib/constants/routes';
+import { publicUrl } from '@/lib/public-url';
 import {
   MAGIC_LINK_ERROR_PARAM,
   MAGIC_LINK_ERRORS,
@@ -72,7 +73,8 @@ export async function GET(request: NextRequest) {
     onboardingCompletedAt,
   });
 
-  const response = NextResponse.redirect(new URL(destination, request.url), { status: 303 });
+  // Origem publica, nunca `request.url` (localhost:3000 atras do Passenger).
+  const response = NextResponse.redirect(publicUrl(destination, request), { status: 303 });
   setAuthCookie(response, result.token);
   return response;
 }
@@ -82,7 +84,7 @@ export async function GET(request: NextRequest) {
  * `?token=`, entao nao ha risco de loop: ela renderiza o card de erro.
  */
 function redirectToPageWithError(request: NextRequest, code: MagicLinkErrorCode): NextResponse {
-  const url = new URL(ROUTES.MAGIC_LINK, request.url);
+  const url = publicUrl(ROUTES.MAGIC_LINK, request);
   url.searchParams.set(MAGIC_LINK_ERROR_PARAM, code);
   return NextResponse.redirect(url, { status: 303 });
 }

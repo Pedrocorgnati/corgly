@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyUnsubscribeToken } from '@/lib/email/unsubscribe-token';
 import { logger } from '@/lib/logger';
+import { publicUrl } from '@/lib/public-url';
 
 /**
  * GET /api/v1/email/unsubscribe?token=...
@@ -10,7 +11,8 @@ import { logger } from '@/lib/logger';
  */
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get('token');
-  const redirectBase = new URL('/unsubscribe', request.nextUrl.origin);
+  // Origem publica, nunca a do request (localhost:3000 atras do Passenger).
+  const redirectBase = publicUrl('/unsubscribe', request);
 
   if (!token) {
     redirectBase.searchParams.set('status', 'invalid');
