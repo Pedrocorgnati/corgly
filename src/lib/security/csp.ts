@@ -44,8 +44,8 @@ export function buildContentSecurityPolicy(nonce: string, isDev: boolean): strin
     "font-src 'self' https://fonts.gstatic.com",
     // wss para Hocuspocus (module-7) + Stripe
     "connect-src 'self' wss://collab.corgly.vip https://api.stripe.com",
-    // YouTube para embeds (module-8) + Stripe
-    "frame-src 'self' https://www.youtube.com https://js.stripe.com https://hooks.stripe.com",
+    // YouTube para embeds (module-8) + Stripe + iframe do Turnstile (/contact)
+    "frame-src 'self' https://www.youtube.com https://js.stripe.com https://hooks.stripe.com https://challenges.cloudflare.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
