@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>4. Le vocali nasali</title>
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identità visiva di «Portoghese brasiliano per italofoni».
+ *
+ * Direzione: editoriale educativo premium, infografica piana, oggetti soft 3D
+ * solo nelle figure. Il corpo resta EB Garamond. Source Sans 3 (OFL, Adobe)
+ * entra in etichette, tabelle, didascalie e numeri: è in layout/fonts/.
+ *
+ * Questo foglio è incassato nel <body> di ogni pagina (autore). book.css del
+ * generatore arriva come foglio utente e, a parità di proprietà, vince.
+ * Le dichiarazioni che devono correggere corpo, colore e interlinea usano
+ * !important per questo motivo, e solo quelle.
+ *
+ * Paleta (funzione fissa, non decorazione):
+ *   verde #126B55   portoghese, regola, istituzionale
+ *   blu   #285E78   italiano, lettura, campione di lingua
+ *   ocra  #E5B45C   attività
+ *   corallo #D67A65 attenzione al falso amico
+ *   carta #FAF9F6   fondo pagina
+ *   crema #F4EFE6   fondo di quadro
+ *   grafite #252B2A testo
+ *   linea #D9DDD8   divisori
+ * Il colore non è mai l'unico segno: ogni quadro ha anche un'etichetta.
+ */
+
+/* --- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina -------------------------------------------------------------- */
+
+@page {
+  background: #faf9f6;
+  @top-center {
+    content: string(chapter-running);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #5e6864;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8.5pt;
+    color: #126b55;
+  }
+}
+
+@page cover {
+  background: #243530;
+  @top-center {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+body {
+  font-size: 10.5pt !important;
+  line-height: 1.30 !important;
+  color: #252b2a !important;
+}
+
+/* --- Copertina ----------------------------------------------------------- */
+/* Stessa struttura della copertina inglese: campo pieno, titolo chiaro,
+   scena a tutta larghezza fino al bordo. Il nome di pagina "cover" azzera
+   il margine nel foglio del generatore. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 11mm 12mm 0 12mm;
+  background: #243530;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf9f6;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e5b45c;
+  margin: 0 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-family: "EB Garamond", serif;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 0.98;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 0 0 3.2mm 0;
+}
+
+.ebook-cover .cover-author {
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 3.4mm 0 0 0;
+}
+
+.ebook-cover .cover-dek {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #d7e6df;
+  margin: 0 6mm;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  border: 0;
+  border-top: 1.8pt solid #e5b45c;
+  background: transparent;
+  margin: 4mm auto 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ebook-cover .cover-art {
+  margin: 4.5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 114mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+  margin: 0;
+}
+
+/* --- Corpo e titoli ------------------------------------------------------ */
+
+.ebook-page p {
+  margin: 0 0 1.7mm 0;
+  text-indent: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.ebook-page > h1 {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter > .opener + h1.chapter-title {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.ebook-page h1 {
+  bookmark-level: 1;
+  font-family: "EB Garamond", serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #252b2a;
+  text-align: left;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-page h1.chapter-title {
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page h1 .chapter-kicker {
+  display: block;
+  string-set: chapter-running content(text);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  color: #126b55;
+}
+
+.tema-pronuncia h1 .chapter-kicker {
+  color: #285e78;
+}
+
+.tema-lessico h1 .chapter-kicker {
+  color: #9a5346;
+}
+
+.tema-parlato h1 .chapter-kicker {
+  color: #8a6424;
+}
+
+.tema-piano h1 .chapter-kicker,
+.tema-grammatica h1 .chapter-kicker,
+.tema-scelta h1 .chapter-kicker {
+  color: #126b55;
+}
+
+.ebook-page h1 .chapter-name {
+  display: block;
+}
+
+.ebook-page h1 .chapter-name::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 1.5pt;
+  background: #e5b45c;
+  margin-top: 2.4mm;
+}
+
+.ebook-page h2 {
+  bookmark-level: 2;
+  font-family: "EB Garamond", serif;
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.4mm 0 1.4mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h3 {
+  bookmark-level: 3;
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.2mm 0 1.3mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2 + p,
+.ebook-page h3 + p,
+.ebook-page h1 + p {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+.ebook-credits h1 {
+  font-size: 18pt;
+}
+
+.ebook-credits {
+  font-size: 10pt;
+}
+
+/* --- Figure -------------------------------------------------------------- */
+
+figure.scene {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure.scene img {
+  width: 100%;
+  height: 69.333mm;
+  max-height: 69.333mm;
+  object-fit: cover;
+  display: block;
+}
+
+.chapter > figure.opener {
+  width: 140mm;
+  max-width: none;
+  margin: 0 -18mm 6mm;
+  height: 70mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chapter > .opener img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+figure,
+.ebook-figure {
+  max-width: 100%;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-figure {
+  background: #f4efe6;
+  padding: 2.5mm 2.5mm 1.5mm 2.5mm;
+}
+
+.ebook-figure.diagramma-vetorial {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.diagramma-vetorial figcaption {
+  margin-left: 2.5mm;
+  margin-right: 2.5mm;
+}
+
+.diagramma-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img,
+.ebook-figure img {
+  max-width: 100%;
+  max-height: 7.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  color: #3d4744;
+  margin-top: 1.8mm;
+}
+
+/* --- Tabelle ------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  line-height: 1.24;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page .keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: none;
+  border-bottom: 0.35pt solid #d9ddd8;
+  padding: 1mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+  font-weight: 400;
+}
+
+.ebook-page th {
+  background: #126b55;
+  color: #faf9f6;
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.01em;
+  border-bottom: none;
+  hyphens: none;
+}
+
+.ebook-page tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+/* Falso amico: corallo + etichetta già nel titolo di colonna. Testo scuro. */
+.ebook-page table.table-falso th {
+  background: #f8ebe7;
+  color: #6e3a30;
+  border-bottom: 1.3pt solid #d67a65;
+}
+
+/* Suono e lettura: blu petrolio. */
+.ebook-page table.table-suono th {
+  background: #285e78;
+  color: #faf9f6;
+}
+
+/* Confronto fra costruzioni: verde, come la regola. */
+.ebook-page table.table-confronto th {
+  background: #126b55;
+  color: #faf9f6;
+}
+
+/* Piano a cinque colonne: il testo resta leggibile, senza scendere sotto 8pt. */
+.ebook-page table.table-piano {
+  font-size: 8.5pt;
+  line-height: 1.22;
+}
+
+.ebook-page table.table-piano th,
+.ebook-page table.table-piano td {
+  padding: 1.15mm 1.15mm;
+}
+
+.ebook-page table.table-piano th {
+  background: #126b55;
+  color: #faf9f6;
+  font-size: 8pt;
+}
+
+.comp-nota a {
+  color: #285e78;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* --- Liste --------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.1mm 0 1.8mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-page li {
+  margin: 0.45mm 0;
+  text-align: left;
+}
+
+.ebook-page li::marker {
+  color: #126b55;
+}
+
+/* --- Lingua in linea ----------------------------------------------------- */
+
+.ebook-page code {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  color: #285e78;
+}
+
+/* --- Collegamenti -------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #285e78;
+  text-decoration: underline;
+}
+
+table.errore {
+  width: 100%;
+  margin: 2.4mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.errore td {
+  width: 50%;
+  border: none;
+  padding: 2.4mm 3mm;
+  font-size: 10.5pt;
+}
+
+table.errore td.diresti {
+  background: #f8ebe7;
+  color: #6e3a30;
+}
+
+table.errore td.pt {
+  background: #dcede8;
+  color: #126b55;
+}
+
+table.errore s {
+  text-decoration: line-through;
+}
+
+table.diagramma td {
+  border: none;
+  text-align: center;
+  background: #faf9f6;
+  padding: 2.2mm 1.6mm;
+  font-size: 9.5pt;
+}
+
+table.diagramma td.giusto { background: #dcede8; color: #126b55; }
+table.diagramma td.suono { background: #e4eef3; color: #285e78; }
+table.diagramma td.sbagliato { background: #f8ebe7; color: #6e3a30; }
+table.diagramma td.neutro { background: #f4efe6; }
+table.diagramma.barre td { font-family: "Source Sans 3", sans-serif; }
+table.diagramma.settimane td {
+  font-weight: 700;
+  background: #1f3a33;
+  color: #faf9f6;
+}
+
+blockquote.tr,
+span.tr {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: italic;
+  color: #285e78;
+}
+
+blockquote.tr {
+  margin: 1.2mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 1.4pt solid #285e78;
+}
+
+/* --- Indice -------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1mm 0 2mm 0;
+}
+
+.ebook-contents li {
+  margin: 1.6mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #5e6864;
+}
+
+.ebook-contents .contents-extra {
+  margin: 3mm 0 1.5mm 0;
+  hyphens: none;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #126b55;
+}
+
+.ebook-contents .contents-extra a {
+  font-family: "EB Garamond", serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #252b2a;
+}
+
+/* --- A. Regola ------------------------------------------------------------ */
+
+.tieni {
+  border-left: 2.4pt solid #126b55;
+  background: #f4efe6;
+  padding: 2.4mm 3.4mm 2.4mm 3.6mm;
+  margin: 3mm 0 4mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tieni::before {
+  content: "Obiettivo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 0 0 1mm 0;
+}
+
+.tieni p {
+  margin: 0;
+  text-align: left;
+}
+
+/* --- H. Da ricordare ------------------------------------------------------ */
+
+.comp-ricordare {
+  background: #f3f7f5;
+  border-left: 2.4pt solid #126b55;
+  padding: 1.3mm 3.4mm 1.6mm 3.6mm;
+  margin: 1.8mm 0;
+}
+
+.comp-ricordare h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 1.5mm 0 1.5mm 0;
+}
+
+.comp-ricordare li::marker {
+  color: #126b55;
+}
+
+/* --- F. Esercizio --------------------------------------------------------- */
+
+.comp-esercizio {
+  background: #fbf6ea;
+  border-top: 1.6pt solid #e5b45c;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.8mm 0;
+}
+
+.comp-esercizio h2::before {
+  content: "Attività";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 0.6mm;
+}
+
+.comp-esercizio h2 {
+  color: #252b2a;
+  margin-top: 2mm;
+}
+
+.comp-esercizio li::marker {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* --- G. Gabarito ---------------------------------------------------------- */
+
+.comp-chiave {
+  background: #f3f7f5;
+  border-top: 1.6pt solid #126b55;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.6mm 0 1.2mm 0;
+}
+
+.comp-chiave h2::before {
+  content: "Risposte";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.6mm;
+}
+
+.comp-chiave h2 {
+  margin-top: 2mm;
+}
+
+.comp-chiave li::marker {
+  color: #126b55;
+}
+
+/* O capítulo 9 fechava com uma nota de uma linha sozinha. As listas
+   deste capítulo ficam um pouco mais juntas para a nota caber na página
+   da chave. Os outros capítulos não mudam. */
+.cap-09 .comp-esercizio li,
+.cap-09 .comp-chiave li {
+  margin: 0.15mm 0;
+  line-height: 1.28;
+}
+
+.cap-09 .comp-esercizio,
+.cap-09 .comp-chiave {
+  margin-top: 1.6mm;
+  margin-bottom: 1mm;
+}
+
+.cap-09 .comp-esercizio h2,
+.cap-09 .comp-chiave h2 {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
+}
+
+/* --- E. Dialogo e campione ------------------------------------------------ */
+
+.comp-dialogo {
+  margin: 2mm 0;
+}
+
+.ebook-page blockquote {
+  margin: 2mm 0 2.2mm 0;
+  padding: 2mm 3.4mm 2mm 3.6mm;
+  background: #f3f7f5;
+  border-left: 2pt solid #126b55;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page blockquote p {
+  margin: 0.5mm 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.comp-dialogo blockquote::before {
+  content: "Dialogo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.8mm;
+}
+
+/* --- J. Note e fonti ------------------------------------------------------ */
+
+.comp-nota {
+  border-top: 0.5pt solid #d9ddd8;
+  margin-top: 2.2mm;
+  padding-top: 1.1mm;
+  font-size: 8pt;
+  line-height: 1.24;
+  color: #3a4240;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.comp-nota h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #285e78;
+  margin-top: 2mm;
+}
+
+.comp-nota li {
+  margin: 0.45mm 0;
+}
+
+/* --- Vocabolario illustrato ---------------------------------------------- */
+
+table.vocab {
+  border-collapse: separate;
+  border-spacing: 1.8mm;
+  margin: 2mm 0 3.5mm 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  background: transparent;
+  font-family: "EB Garamond", serif;
+}
+
+table.vocab tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.vocab td {
+  width: 33.33%;
+  border: none;
+  border-bottom: none;
+  background: #f4efe6;
+  text-align: center;
+  vertical-align: top;
+  padding: 2.4mm 1.6mm 2.6mm 1.6mm;
+  hyphens: none;
+}
+
+table.vocab td.vocab-pad {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+table.vocab tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+table.vocab tbody tr:nth-child(even) td.vocab-pad {
+  background: transparent;
+}
+
+table.vocab img {
+  display: block;
+  width: 32mm;
+  height: 32mm;
+  margin: 0 auto 1.4mm auto;
+  object-fit: contain;
+}
+
+table.vocab .pt,
+table.vocab .it {
+  display: block;
+  text-align: center;
+  hyphens: none;
+}
+
+table.vocab .pt {
+  font-family: "EB Garamond", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 12pt;
+  color: #126b55;
+  line-height: 1.15;
+}
+
+table.vocab .pt::before {
+  content: "PT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #126b55;
+}
+
+table.vocab .it {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #285e78;
+  margin-top: 0.7mm;
+}
+
+table.vocab .it::before {
+  content: "IT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #285e78;
+}
+</style>
+<div lang="it">
+<div class="ebook-page ebook-chapter tema-pronuncia cap-04">
+<section class="chapter">
+<figure class="opener" data-opener="04"><img src="../../illustrations/openers/op-04.jpg" alt="Luca prova le vocali nasali allo specchio." /></figure><h1 id="cap04" class="chapter-title" data-bookmark="4. Le vocali nasali"><span class="chapter-kicker">Capitolo 04 · Pronuncia </span><span class="chapter-name">Le vocali nasali</span></h1>
+<p>L'italiano non ha vocali nasali [F5]. Il portoghese brasiliano sì: parte dell'aria esce dal naso mentre dici la vocale. Per questo <em>lã</em> e <em>lá</em> sono due parole [F4].</p>
+<p>La legenda di lettura è nel capitolo 3. L'apostrofo è il naso: piccolo di proposito, perché nel suono non si aggiunge una lettera. Qui lo applico alle nasali. Non cancella la <em>n</em> o la <em>m</em> che aprono la sillaba.</p>
+<div class="tieni">
+<p><strong>Alla fine del capitolo</strong> distingui <em>lã</em> da <em>lá</em> e <em>mão</em> da <em>mau</em>. In <em>não</em> pronunci la <em>n</em> iniziale e non aggiungi una <em>n</em> finale.</p>
+</div><table class="errore"><tr><td class="diresti"><strong>Diresti</strong><br /><s>não chiuso come «anno»</s></td><td class="pt"><strong>In portoghese</strong><br />nàu'</td></tr></table>
+
+<h2>Come si fa il suono</h2>
+<p>Prova con una <em>a</em>. Di' la <em>a</em> di «lana» e, senza chiudere la bocca, fai uscire l'aria anche dal naso. Quella è <em>lã</em>, la lana. Se chiudi con la <em>n</em> di «anno», hai già cambiato suono.</p>
+<p>Non è sempre lo stesso fatto. Una vocale nasale è un suono solo, con l'aria che esce anche dal naso. Un dittongo nasale sono due vocali, tutte e due nasali [F2].</p>
+<p>Traccia ▶ 04-02.</p>
+<table class="table-suono keep-together">
+<thead>
+<tr>
+<th>Scritto</th>
+<th>Che cosa è</th>
+<th>Esempio</th>
+<th>Si legge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ã</em></td>
+<td>vocale nasale</td>
+<td><em>lã</em>, la lana</td>
+<td><span class="tr" lang="it-x-trascr">là'</span></td>
+</tr>
+<tr>
+<td><em>im</em>, <em>in</em></td>
+<td>vocale nasale</td>
+<td><em>sim</em>, sì</td>
+<td><span class="tr" lang="it-x-trascr">sì'</span></td>
+</tr>
+<tr>
+<td><em>um</em>, <em>un</em></td>
+<td>vocale nasale</td>
+<td><em>um</em>, uno</td>
+<td><span class="tr" lang="it-x-trascr">ù'</span></td>
+</tr>
+<tr>
+<td><em>om</em>, <em>on</em> davanti a consonante</td>
+<td>vocale nasale</td>
+<td><em>onda</em></td>
+<td><span class="tr" lang="it-x-trascr">ò'da</span></td>
+</tr>
+<tr>
+<td><em>em</em>, <em>en</em> davanti a consonante</td>
+<td>vocale nasale</td>
+<td><em>entrar</em></td>
+<td><span class="tr" lang="it-x-trascr">e'trà</span></td>
+</tr>
+<tr>
+<td><em>ão</em></td>
+<td>dittongo nasale</td>
+<td><em>mão</em>, la mano; <em>pão</em>, il pane</td>
+<td><span class="tr" lang="it-x-trascr">màu', pàu'</span></td>
+</tr>
+<tr>
+<td><em>ãe</em></td>
+<td>dittongo nasale</td>
+<td><em>mãe</em>, la madre</td>
+<td><span class="tr" lang="it-x-trascr">mài'</span></td>
+</tr>
+<tr>
+<td><em>-am</em> in fondo, senza accento</td>
+<td>dittongo nasale</td>
+<td><em>falam</em></td>
+<td><span class="tr" lang="it-x-trascr">fàlau'</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>An</em> e <em>am</em> davanti a una consonante lavorano come <em>campo</em>: la vocale è nasale, e la lettera in coda non è una consonante intera. Lo stesso vale per <em>sim</em>, <em>tinta</em> e <em>ontem</em>. In fondo alla parola, <em>-ão</em> e <em>-ãe</em> restano dittonghi [F2]. A inizio di sillaba il lavoro è un altro: in <em>não</em>, <em>mão</em>, <em>nada</em> e <em>nome</em> la <em>n</em> o la <em>m</em> si pronunciano. La stessa lettera, in un altro posto, non autorizza a nasalizzare tutto, e non autorizza a cancellare la consonante iniziale.</p>
+<figure class="ebook-figure diagramma diagramma-vetorial" data-diagram="svg-01"><svg class="diagramma-svg" role="img" aria-label="Due profili della testa: in lá il palato molle è sollevato e l'aria esce dalla bocca; in lã è abbassato e l'aria esce da bocca e naso. Letture là e là'." viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg"><title>Due profili della testa: in lá il palato molle è sollevato e l'aria esce dalla bocca; in lã è abbassato e l'aria esce da bocca e naso. Letture là e là'.</title><desc>Due profili della testa: in lá il palato molle è sollevato e l&#x27;aria esce dalla bocca; in lã è abbassato e l&#x27;aria esce da bocca e naso. Letture là e là&#x27;.</desc><defs><marker id="arrow-svg-01" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#126B55" /></marker></defs><text x="250" y="38" font-family="Source Sans 3, sans-serif" font-size="32" fill="#285E78" text-anchor="middle" font-weight="700" font-style="normal"><tspan x="250" dy="0">lá — orale</tspan></text><text x="750" y="38" font-family="Source Sans 3, sans-serif" font-size="32" fill="#126B55" text-anchor="middle" font-weight="700" font-style="normal"><tspan x="750" dy="0">lã — nasale</tspan></text><g transform="translate(0 45) scale(1 0.58) translate(0 -45)"><path d="M180 330 C95 305 70 230 92 145 C112 65 220 50 278 108 C305 135 298 163 330 184 L301 199 C306 252 270 289 228 301 L228 345" fill="none" stroke="#252B2A" stroke-width="7" stroke-linecap="round" /><path d="M680 330 C595 305 570 230 592 145 C612 65 720 50 778 108 C805 135 798 163 830 184 L801 199 C806 252 770 289 728 301 L728 345" fill="none" stroke="#252B2A" stroke-width="7" stroke-linecap="round" /><path d="M202 157 Q244 132 280 153" fill="none" stroke="#285E78" stroke-width="12" stroke-linecap="round" /><path d="M702 153 Q748 170 779 205" fill="none" stroke="#126B55" stroke-width="12" stroke-linecap="round" /><line x1="230" y1="214" x2="350" y2="214" stroke="#285E78" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-svg-01)" /><line x1="730" y1="214" x2="850" y2="214" stroke="#126B55" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-svg-01)" /><path d="M735 195 C770 145 806 133 850 143" fill="none" stroke="#126B55" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-svg-01)" /></g><text x="250" y="250" font-family="Source Sans 3, sans-serif" font-size="28" fill="#285E78" text-anchor="middle" font-weight="400" font-style="normal"><tspan x="250" dy="0">aria dalla bocca</tspan></text><text x="750" y="238" font-family="Source Sans 3, sans-serif" font-size="28" fill="#126B55" text-anchor="middle" font-weight="400" font-style="normal"><tspan x="750" dy="0">aria da bocca</tspan><tspan x="750" dy="33.0">e naso</tspan></text><text x="250" y="305" font-family="Source Sans 3, sans-serif" font-size="36" fill="#285E78" text-anchor="middle" font-weight="400" font-style="italic"><tspan x="250" dy="0">là</tspan></text><text x="750" y="305" font-family="Source Sans 3, sans-serif" font-size="36" fill="#126B55" text-anchor="middle" font-weight="400" font-style="italic"><tspan x="750" dy="0">là&#x27;</tspan></text></svg><figcaption>Cambia soprattutto il naso, e la a nasale è un po' più chiusa. Mão è la mano, mau è cattivo.</figcaption></figure><h2>Coppie minime</h2>
+<p>Una coppia minima è due parole che cambiano per un solo suono. Qui quello che cambia di più è la nasalità. La <em>a</em> nasale è anche un po' più chiusa della <em>a</em> di <em>là</em>: la bocca si apre meno.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Nasale</th>
+<th>Orale</th>
+<th>Differenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>lã</em> (lana) → là'</td>
+<td><em>lá</em> (là) → là</td>
+<td>soprattutto il naso</td>
+</tr>
+<tr>
+<td><em>mão</em> (mano) → màu'</td>
+<td><em>mau</em> (cattivo) → màu</td>
+<td>soprattutto il naso</td>
+</tr>
+</tbody>
+</table>
+<p><em>Pão</em> e <em>pau</em> sono un'altra coppia. <em>Pão</em> è il pane. <em>Pau</em> è un bastone e, nel parlato, è anche una parola volgare. La differenza è la vocale nasale. Conoscila, così non scambi il pane con l'altra parola. Allenati ad alta voce su <em>lã/lá</em> e su <em>mão/mau</em>. Non serve ripetere <em>pau</em> in mezzo alla gente.</p>
+<table class="vocab">
+<tr><td><img src="../../illustrations/vocab/la.png" alt="Un gomitolo di lana" /><span class="pt">lã</span><span class="it">la lana, con la vocale nasale</span></td><td><img src="../../illustrations/vocab/mao.png" alt="Una mano aperta" /><span class="pt">mão</span><span class="it">la mano, nasale</span></td><td><img src="../../illustrations/vocab/pao.png" alt="Una pagnotta di pane" /><span class="pt">pão</span><span class="it">il pane, nasale</span></td></tr>
+</table>
+
+<h2>Allenamento</h2>
+<p>Traccia ▶ 04-01. Ascolta prima la coppia, poi altre voci. Prima <em>lã</em>, poi <em>lá</em>. Cambia soprattutto il naso, e la <em>a</em> nasale si chiude un poco.</p>
+<blockquote class="tr"><p>lã – lá – lã – lá</p>
+<p><span class="tr" lang="it-x-trascr">là' – là – là' – là</span></p></blockquote>
+<p>Poi la mano e «cattivo». Stessa regola.</p>
+<blockquote class="tr"><p>mão – mau – mão – mau</p>
+<p><span class="tr" lang="it-x-trascr">màu' – màu – màu' – màu</span></p></blockquote>
+<p>Quando la coppia ti esce distinta, ascolta le stesse parole dette da persone diverse: video, podcast, conversazioni. Più voci allenano l'orecchio meglio di una sola, compresa la tua [F16].</p>
+<p><em>Nota regionale.</em> In una comunità di origine veneta dello stato di Espírito Santo, studiata in [F12], <em>ão</em> può suonare come una <em>o</em> nasale sola, senza la <em>u</em> finale. È una variante locale. Non è il modello di questo libro: qui <em>ão</em> resta un dittongo nasale. <em>Mão</em> → màu', <em>pão</em> → pàu', <em>são</em> → sàu'.</p>
+<section class="keep-together comp-ricordare"><h2>Da ricordare</h2>
+<ul>
+<li>A inizio di sillaba, <em>n</em> e <em>m</em> si pronunciano: <em>não</em>, <em>mão</em>, <em>nada</em>, <em>nome</em>.</li>
+<li>In coda, come in <em>sim</em> e <em>campo</em>, la lettera segna la vocale nasale. Non chiudere <em>mão</em> con la <em>n</em> di «anno».</li>
+<li><em>Lã</em> è lana, <em>lá</em> è «là». <em>Mão</em> è mano, <em>mau</em> è cattivo.</li>
+<li><em>Pão</em> è pane. <em>Pau</em> è un'altra parola, e nel parlato è volgare.</li>
+<li>Per fissare il suono, ascolta più voci, non solo la tua [F16].</li>
+</ul>
+</section><section class="keep-together comp-esercizio"><h2>Esercizi di recupero</h2>
+<ol>
+<li>Perché l'italiano non ti prepara a <em>lã</em>?</li>
+<li>Che cosa cambia tra <em>lã</em> e <em>lá</em>?</li>
+<li>Che cosa cambia tra <em>mão</em> e <em>mau</em>?</li>
+<li>Che errore fai se chiudi <em>mão</em> con una <em>n</em> di «anno»?</li>
+<li>Perché alleni <em>lã/lá</em> e <em>mão/mau</em>, e non ripeti <em>pau</em> in mezzo alla gente?</li>
+<li>Dove puoi sentire <em>ão</em> come una <em>o</em> nasale sola?</li>
+</ol>
+</section><section class="keep-together comp-chiave"><h2>Chiave</h2>
+<ol>
+<li>Perché l'italiano non ha vocali nasali [F5].</li>
+<li><em>Lã</em> è nasale (lana). <em>Lá</em> è orale («là») [F4].</li>
+<li><em>Mão</em> è nasale (mano). <em>Mau</em> è orale (cattivo).</li>
+<li>Aggiungi una consonante che nel suono non c'è. La nasalità sta nella vocale.</li>
+<li>Perché la coppia va conosciuta, e <em>pau</em> nel parlato è volgare. L'allenamento ad alta voce si fa su <em>lã/lá</em> e <em>mão/mau</em>. <em>Pão</em> è il pane.</li>
+<li>In alcune zone di immigrazione veneta. È una variante locale, non il modello del libro [F12].</li>
+</ol>
+</section><section class="comp-nota"><h2>Note e fonti</h2>
+<p>F2, F4, F5, F12, F16, F83. Le trascrizioni seguono la legenda del capitolo 3. L'avviso su <em>pau</em> è una scelta di questo libro: la coppia va conosciuta, non esercitata in pubblico. Per la varietà urbana di São Paulo, [F83] documenta vocali nasalizzate e dittonghi nasali; non è la fonte della variante regionale di [F12]. La distinzione tra nasalizzazione condizionata e nasalità fonemica è discussa anche nella recensione di Cristófaro Silva [F84].</p></section>
+</section>
+</div>
+</div>
+</body>
+</html>

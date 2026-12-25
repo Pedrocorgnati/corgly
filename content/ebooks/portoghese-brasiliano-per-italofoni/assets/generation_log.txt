@@ -1,0 +1,57 @@
+Registro de geração e recuperação — 2026-10-23
+Uma imagem solicitada por chamada Codex e inspeção antes da seguinte; a edição 01a169cd da capa produziu duas saídas no mesmo fluxo, ambas preservadas e revisadas. Originais preservados antes de qualquer processamento.
+
+RECUPERADA la | _originals/recovered/la.png | sha256 be73608373cf1ee7752d347261227c2e97eaccfa87260887003764bca0c82e97 | fonte 01a16936-c01b-73b3-be08-92b3546141fa | cópia verificada; alfa corrigido e aprovado.
+RECUPERADA roxo | _originals/recovered/roxo.png | sha256 a6540b83d130e6a2ca2558ff67b53334b9822e57440fef3cc375828256de56b0 | fonte 01a16939-0e07-7e61-a9d4-049ad6894dc3 | cópia verificada; alfa corrigido e aprovado.
+RECUPERADA figa | _originals/recovered/figa.png | sha256 33d2806fa267484b36a78d269858b3d31e92d0fd03292ca768c6353959408610 | fonte 01a16939-e129-7010-8524-9615a53696d4 | cópia verificada; reprovada porque o polegar não protrui.
+RECUPERADA estancia | _originals/recovered/estancia.png | sha256 c355c7ac89995a9846b26a27cc5ec2bd74a8cb401bc555e6e19703eabe3c8740 | fonte 01a1693a-99e8-7542-8f3d-5c113d32f719 | cópia verificada; alfa corrigido e aprovado.
+RECUPERADA sc-09 | _originals/recovered/sc-09.png | sha256 be29bd2518eb17b0e99bb4d1f258fdbeb0754056db91600f5643011fb450b782 | fonte 01a1693b-4405-7c33-ac7f-46c30ceb2c70 | cópia verificada; cena aprovada sem estátua.
+RECUPERADA sc-15b | _originals/recovered/sc-15b.png | sha256 050d11d8a533675b7cc06746df62de93cbea8e8a8e220595893ff759da5a9dd2 | fonte 01a1693c-1b05-7723-8f6b-6f8e31a61af5 | cópia verificada; reprovada por elenco fora do modelo.
+
+## Ativos gerados ou recuperados
+Uma imagem solicitada por chamada Codex e inspeção antes da seguinte; a edição 01a169cd da capa produziu duas saídas no mesmo fluxo, ambas preservadas e revisadas. Originais preservados antes de qualquer processamento. Hashes abaixo são SHA-256.
+
+IMG-00 | illustrations/cover.png | raw _originals/cover-cafe-ana-luca.png | raw sha256 9e9681840cbad12a91dbe84407f88296d4b29f80529a198e019cc3864bbf3728 | final sha256 b5ba83980412af8e6100f1447a5763e283e6c9cc5052405f56d24c23e632cd57 | QA aprovado
+  original adicional | rejected edit output 1 | _originals/cover-title-edit-1.png | sha256 f00536bddebc5728b4aa2a029a211b234249cce8c9cfb1685476fda5be322d01
+  original adicional | title-zone edit output 2 | _originals/cover-title-edit-2.png | sha256 808b00e9d22133efb1e891d10a8320f2153b7239859d700035e60ebde8574e36
+  original adicional | rejected hard-seam composite | _originals/cover-title-zone-v2.png | sha256 51b3f226c3d4a9de6602a1b7344bd96f8add687e4dd674077b11a181ff798447
+IMG-01 | illustrations/openers/op-05.jpg | raw _originals/IMG-01.png | raw sha256 53d709dfb3d58d5d01555a4e1f3087f1504aa703261ab80f483efa6b8601879e | final sha256 9d7ad00b1174acec32868a435b2e7952b7578ec768e7b9fb49bffd1f6830015e | QA aprovado
+IMG-02 | illustrations/openers/op-06.jpg | raw _originals/IMG-02.png | raw sha256 ee31b8eaeba99ad0677e94ebc22dca1df6e6e1cb730a54622535e8a8cffb8e44 | final sha256 0c4552d12deb5e11f702255c88042c72dabaa643b40cfde6ee77bc075eb8c43f | QA aprovado
+IMG-04 | illustrations/openers/op-09.jpg | raw _originals/IMG-04.png | raw sha256 97dba327d3be5b0c9a8b6c1341b1f641e014d9d5918e64462b6e3c2147c3f650 | final sha256 e5b8fb72512a15a42335fb65378552f2743fc653fd360d1f0be2c423d9dda952 | QA aprovado
+IMG-05 | illustrations/openers/op-10.jpg | raw _originals/IMG-05.png | raw sha256 5977582dbf51e42382a88f87996c07521118021bb4796936ea4e4ef70d3748ab | final sha256 a3557617991e6948c56cfd07878e461600e28853fba0f1b324db03ecd18d06bf | QA aprovado
+IMG-06 | illustrations/openers/op-11.jpg | raw _originals/IMG-06.png | raw sha256 a6291d1204c94dff748995fac96fda8d4fe1323af29607f81c65a74fb9af8e62 | final sha256 073450381c5082aa305631b4f6e70eca123d50436ddf320cd2cf4c9eb6c6b55c | QA aprovado
+IMG-07 | illustrations/openers/op-12.jpg | raw _originals/IMG-07.png | raw sha256 95e5b6c4b5ec5eb5bd650c2ba9f04acac7f3821441955a071807e009fcb44e9e | final sha256 4277454aa2496635f43e6511653ef7b12b60aa0458b333be0eec9539c30ce58a | QA aprovado
+IMG-08 | illustrations/openers/op-13.jpg | raw _originals/IMG-08.png | raw sha256 636f6452b121210bf4928a1c0cecae2a84be88b521e2c57ae1e6643845116439 | final sha256 24ba07e19b57e17f45fad634eb28c939debc2651bfc8631df20daa9124570a37 | QA aprovado
+IMG-09 | illustrations/openers/op-14.jpg | raw _originals/IMG-09.png | raw sha256 29a4c7776b837498872e49c01a2377a632196485bd9b68e0029fc799daf5d566 | final sha256 4a2f8dd77de2f1891bfcb9a838bee35fff9f701f6861c468055cc1502093fcc4 | QA aprovado
+IMG-10 | illustrations/openers/op-15.jpg | raw _originals/IMG-10.png | raw sha256 7312144bbd516fbde8ac203f685f0578b96d2453252abf3c3f31238da3d41e6d | final sha256 ecfe3f9e2ab2f5d46926ab92f7aee4eca6c7c542374c2e47eb0f0d03513c4e0d | QA aprovado
+IMG-11 | illustrations/openers/op-16.jpg | raw _originals/IMG-11.png | raw sha256 3ce78679a6cffa598f696c8e77a744c7aade5c7a2c3278234115d08a8e421a3e | final sha256 b17f93d2299dd9f0713847d318d270c1d67da00443711a9094af23eabdee033d | QA aprovado
+IMG-12 | illustrations/openers/op-ALL.jpg | raw _originals/IMG-12.png | raw sha256 11319efcc21a15c0968e8ef2419eee8bc4a7c3a3e79af6927c82f10a4090e444 | final sha256 790c0ec2811dbd30b77d2ef9ca34c0c0c1be485713c53aa1a35cb6a2f067d0fe | QA aprovado
+IMG-13 | illustrations/scenes/sc-03a.jpg | raw _originals/IMG-13.png | raw sha256 56ed3835148a775ee5552bad0e146a27352f9956dc91af026d0b7daa58bef3bc | final sha256 6b51fcabe6e74f62c935398d295f02d7803f0c17048f85b18d4711e14b88b023 | QA aprovado
+IMG-14 | illustrations/scenes/sc-03b.jpg | raw _originals/IMG-14.png | raw sha256 b5f43b1bcc16bfe61d7229008effea3658e12cbeb0bd4ab5c45574592cf85df6 | final sha256 48d079bbd05112959ffcde399d71ece5c27cf38d69df46f7dd4d6d2510974482 | QA aprovado
+IMG-15 | illustrations/scenes/sc-07a.jpg | raw _originals/IMG-15.png | raw sha256 42d94c9211c6354dc88670bb8b51ff8369e79c2cb9b0e9ffc058d980c503c3d8 | final sha256 eafcd304c3b0bcf9c830ff1331033bfe8c7538ff9fccf5607fc0f1a86ed6db67 | QA aprovado
+IMG-16 | illustrations/scenes/sc-07b.jpg | raw _originals/IMG-16.png | raw sha256 9943196fd3a642093df04b15af7a3daa3ef89dccf11a416b0857eb051130b8fb | final sha256 b81b3ba9d4b6de4a5a8d84fe9d8c16ac7f074796e04777ac9500adf0fe0e5958 | QA aprovado
+IMG-17 | illustrations/scenes/sc-10.jpg | raw _originals/IMG-17.png | raw sha256 985dab84507ba33d7f1e0dc640134a82703f5db1e3cb78acd3e8f529d1d8104e | final sha256 840a7d14aa4737fe07a09ea8f4e927cd64bdaff4438df748c7a4ea3b13740adc | QA aprovado
+IMG-18 | illustrations/scenes/sc-12.jpg | raw _originals/IMG-18.png | raw sha256 f41415520aef411c5e3418f5b1dec346c3d364f23869d44f31490dd9273a6e55 | final sha256 f0cfe28a3ed70382ca8438b575e656de11888fb8afb2810d5e31172643b50792 | QA aprovado
+IMG-19 | illustrations/scenes/sc-13.jpg | raw _originals/IMG-sc13.png | raw sha256 d63afe409e6c8324bdcdc95faee5b0ed58af464d2e7f9974b8eb0fc1bd46c325 | final sha256 9e355aaa686b1081cb4a45c3e542aecfc87e923630559a5d7f440a59dffa22ce | QA aprovado
+IMG-20 | illustrations/scenes/sc-14.jpg | raw _originals/IMG-20.png | raw sha256 fd68cd6a87dca2f04185658771b53e896028f9e6138389eca0df3a70c73135e8 | final sha256 389c0583902ba0e9a0b54f1646423c462a0aa9a601bed2e4c84f2d2e9a33ddc5 | QA aprovado
+IMG-21 | illustrations/scenes/sc-15a.jpg | raw _originals/IMG-21.png | raw sha256 92d4bdb8d166716da311271a68a28b106bdcc420f51b852a4c97bba3e114dd4b | final sha256 6884878294eae46b57564ead91ed32bf8ac6bccca24d36dca6d5f862d39b3388 | QA aprovado
+IMG-22 | illustrations/scenes/sc-15b.jpg | raw _originals/IMG-22.png | raw sha256 c833162421982bacf2bb87d534a084b6ecc39143e233b751bd84df3afa1583d1 | final sha256 9333bc3d4db6192082bc81a68329a7ff5a181853580b2a735183d414351b4f9c | QA aprovado
+IMG-23 | illustrations/vocab/guardar.png | raw _originals/IMG-23.png | raw sha256 10846405e30072cb69a4a68f0c3b8f96484680084326bb3c211916def01b27d0 | final sha256 f3d2cf9ef17e5d6a594c14f00c2683e8ecfd65fdf4e30f1b770faf7192a4b4c9 | QA aprovado
+IMG-24 | illustrations/vocab/olhar.png | raw _originals/IMG-24.png | raw sha256 6e411d459da19e83bc486f595ce71511f7f209f0c6467c6e40ec04f18f66236f | final sha256 d6a43e35a0f1206b795708a3d60bb948880b3ffe7059c1e68beceeb98c9cc289 | QA aprovado
+IMG-25 | illustrations/vocab/la.png | raw _originals/recovered/la.png | raw sha256 be73608373cf1ee7752d347261227c2e97eaccfa87260887003764bca0c82e97 | final sha256 76abf75f8743922b3cced7f8ac8abe411674609d3d84bfc2d8e561546a841ee4 | QA aprovado
+IMG-27 | illustrations/vocab/pesca.png | raw _originals/IMG-27.png | raw sha256 b5403e6e0e5032f636291acf50b58d3b5da4bfc0d7fe1d02494054428bb3da98 | final sha256 c051a0a643da86f3450ce234acdce05b73381f8ba217c7fc7be072a51f806db8 | QA aprovado
+  original adicional | rejected: no visible spiral coil of fishing line | _originals/IMG-27-v1-no-coil.png | sha256 03da5cb91a25eb7509211e56bbc8cfb901d089a26529e20d0476bf579f67c935
+IMG-28 | illustrations/vocab/pessego.png | raw _originals/IMG-28.png | raw sha256 61382cce1e4d1045ac2e7a6ee3ff9996eccbe3c7a9bb522b0b8fcf013de80571 | final sha256 76e324b25777cae8a5fd77c3d18803a39dafb003bde71a7c841345d493c99320 | QA aprovado
+IMG-29 | illustrations/vocab/lenco.png | raw _originals/IMG-29.png | raw sha256 e2795a64c943ca7e6c559fc3b9eb74e09b926c17f5f295dd001fdd371d2326df | final sha256 49dba624f152ae2a2ec4c7452e1176d160c049df33bed47e5b7393960b957a79 | QA aprovado
+IMG-30 | illustrations/vocab/lencol.png | raw _originals/IMG-30.png | raw sha256 acd8245fa482ee11967c1cacadbac6adaab58fa18c619a6cf1df00bc75b33b7f | final sha256 35d348825c019661e7b86486b17cf86329459acc769dd339b1fe9c237bb983ff | QA aprovado
+IMG-31 | illustrations/vocab/estancia.png | raw _originals/recovered/estancia.png | raw sha256 c355c7ac89995a9846b26a27cc5ec2bd74a8cb401bc555e6e19703eabe3c8740 | final sha256 a7f2e24297ee337f2699ce12b54e0dceb725a21c2da8f6992e727d93b6ebfacf | QA aprovado
+IMG-32 | illustrations/vocab/palestra.png | raw _originals/IMG-32.png | raw sha256 8b34726c93d114a8a4565b817260c87d2482a601572c72187aaf62c6e46c326a | final sha256 1f52adbcfd9450e95fc246b350d3e1475f67915ff658991218bcd1c236a2c5ce | QA aprovado
+IMG-35 | illustrations/vocab/roxo.png | raw _originals/recovered/roxo.png | raw sha256 a6540b83d130e6a2ca2558ff67b53334b9822e57440fef3cc375828256de56b0 | final sha256 64a03299c60b01314df62731d0aec46ba9a8b6c373fe0c4062d88d9474172eec | QA aprovado
+IMG-38 | illustrations/vocab/figa.png | raw _originals/IMG-38.png | raw sha256 e6be8aec70b8d550d6d2d4a17535945da9dc18a88b8b444b7852cfe3cc45902c | final sha256 d932238cd1ac674255b0256cadb0dd601603ff08703dea74209418aadad28697 | QA aprovado
+SC-09 | illustrations/scenes/sc-09.jpg | raw _originals/recovered/sc-09.png | raw sha256 be29bd2518eb17b0e99bb4d1f258fdbeb0754056db91600f5643011fb450b782 | final sha256 eac138a1c324d65e19dd2b186b6289e84e8423980032ae3c7e91656daca73679 | QA aprovado
+SALES-COVER-DERIVATIVE | sales/cover.webp | 1200x1800 WebP q90 | sha256 3f220eceacb945db7fec8dce27613b072a11b1c49731ec9119ab5d6f2a981d67 | derivada de illustrations/cover.png; anterior em _originals/pre-m-final/sales/cover.webp
+
+## Tentativas sem asset
+
+IMG-02 | sessão 01a169d6-c992-7fe1-a0a4-e147938d0c20 | limite de uso antes da geração; nenhuma imagem produzida; nova tentativa autorizada pelo serviço a partir das 15:27 de 2026-10-23; concluída depois na sessão 01a16a74-5a0d-70e3-9806-0f5b28133571.
+IMG-15 | sessão 01a16a8e-5aeb-7150-a843-960385cb6cec | limite de uso antes da geração; nenhuma imagem produzida; nova tentativa autorizada pelo serviço a partir das 19:47 de 2026-10-23.

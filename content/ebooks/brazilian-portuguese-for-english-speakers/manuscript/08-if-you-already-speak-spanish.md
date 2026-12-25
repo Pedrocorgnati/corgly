@@ -1,141 +1,122 @@
-# Chapter 8: If You Already Speak Spanish
+# Chapter 8: Optional Track: If You Also Speak Spanish
 
-Many readers of this book speak English and Spanish. If that is you, you start Portuguese with a large advantage, and you also start with a hidden risk. The advantage is obvious the first time you read a Portuguese menu or a street sign. The risk is quieter: the Spanish you already own will answer for Portuguese before you have decided anything, and the result can harden into a mixed speech that is neither language.
+If you do not speak Spanish, skip this chapter. Nothing in Chapter 9 depends on it. The short boxes in the other chapters are the same kind of note. Skip those too.
 
-The objective of this chapter is to reconfigure your Spanish base quickly instead of letting it fossilize early. The work is concentrated in three places: the sounds, where Spanish approximants stand in for full stops; the vowels, where Spanish-trained ears flatten contrasts Portuguese keeps; and the vocabulary, where words look identical and are not. Those are the English-speaker difficulties this chapter addresses, now seen from a reader who also brings Spanish.
+If you speak English and Spanish, you start Portuguese with a real advantage and a quiet risk. The advantage shows up the first time you read a menu. The risk is that Spanish will answer for Portuguese before you have decided anything, and the mixture can harden into a speech that is neither language. Teaching materials for this profile call that mixture portunhol [68](#src-68).
 
-A word on how to read the claims. The sources in this book study English-Spanish bilinguals learning Portuguese as a third language, so they speak directly to you. The sentences and respellings are the author's illustrations, and every practical suggestion is marked as the author's suggestion.
+**After this chapter you can:** close b, d and g between vowels in cada, lado and fogo; treat a Spanish look-alike as a hypothesis and check the Brazilian sense; and keep a short list of your own mismatches.
 
-## Why Spanish helps and why it misleads
+<p class="chapter-audio">Chapter 8 audio · A8.01–A8.03 · corgly.app</p>
 
-Start with the dependence itself. English-Spanish bilinguals depend on Spanish when learning Portuguese, whatever the order in which they acquired the two languages [F62]. It does not matter whether Spanish came first or English did. When Portuguese arrives as a third language, Spanish is the base the learner reaches for.
+This chapter helps you retune your Spanish habits for Portuguese. The sources study English–Spanish bilinguals learning Portuguese as a third language. The closer language is the one that transfers, and that idea has been tested on adjective interpretation with English first, Spanish second and Brazilian Portuguese third [69](#src-69). Early transfer from Spanish still has to be reconfigured [70](#src-70). The sentences below are illustrations.
 
-That sounds like good news, and partly it is. A related line of research tests a model in which the typological similarity of a language decides which one transfers, using adjective interpretation in learners with English as first language, Spanish as second and Brazilian Portuguese as third [F75]. For you, the practical reading, offered as the author's suggestion, is that the closeness between Spanish and Portuguese is real, and your mind will treat it as real.
+## What to retrain before the head start hardens
 
-The catch is documented too. Initial transfer from Spanish to Portuguese as a third language does not facilitate and requires reconfiguration [F76]. Put plainly, the first guess your Spanish makes is not a shortcut you can trust. It is a starting point that has to be adjusted. As the author's suggestion, treat every Spanish-shaped answer that comes to you in Portuguese as a hypothesis to check, not as a result.
+If Spanish is also yours, you will reach for it while you learn Portuguese, whether you learned Spanish or English first [5](#src-5). When Portuguese arrives as a third language, Spanish is the base the learner reaches for. The closeness is real. The first guess Spanish makes is still a hypothesis. Check it.
 
-### The two layers of the problem
+Separate two layers. The first is what really is shared. You can use it from day one, and you do not need to study it as if it were new. The second is the surface that only looks shared: sounds that feel the same and are not, words that are written the same and mean something else. Spend the first weeks on the second layer. The first layer will take care of itself.
 
-It helps to separate two layers. The first layer is the words and structures that really are shared. You can use them from day one, and the book has pointed to many already. The second layer is the surface that only looks shared: sounds that feel the same and are not, words that are written the same and mean different things. This chapter is about the second layer, because that is where fossilization starts. The author's suggestion is to spend your first weeks on the second layer on purpose, since the first layer will take care of itself.
+### The sound that hardens first
 
-## The sound risk: approximants and early fossilization
+Between vowels, English–Spanish bilinguals produce b, d and g as soft, incomplete consonants, the Spanish way [6](#src-6). In Spanish that softening is correct. In Portuguese the closure is part of the sound. The lips or the tongue meet, then release.
 
-The best documented sound problem for your profile is specific. English-Spanish bilinguals produce voiced stops as Spanish-style approximants [F36]. In practice, between vowels the b, d and g of your Portuguese can come out soft and continuous, the way they do in Spanish, instead of closed. In Spanish that softening is correct. In Portuguese the closure is part of the sound.
+Teaching materials for Spanish speakers point to an early risk that this kind of mixture settles. The usual name for the result is portunhol [68](#src-68). An error that feels natural is an error that stays. Spanish feels natural here. That is why the fix has to be early and small.
 
-The second documented risk is about time. Teaching materials for Spanish speakers who study Portuguese through readings point to the risk of early fossilization, with the mixed result usually called portunhol [F108]. Fossilization means that an error settles into a stable habit. The reason this matters for you is the one stated above: because Spanish answers so readily, the errors it produces feel natural, and a feeling of naturalness is what lets an error stay.
+### The reason to hurry, in the good sense
 
-As the author's suggestion, make the fix early and make it small. A short daily drill on full stops, done in the first weeks, costs little and removes the first fossilizing habit before it sets. The drill plan below is built for exactly that.
+A head start can spread an uncorrected habit. The more you can say, the more you can say wrongly with confidence. Spend part of the time you save on the checks in this chapter, so the vocabulary you gain sits on sounds you have already fixed.
 
-## The upside: why this is still the fast route
+### Words that are written the same and are not
 
-None of this means that Spanish speakers are slow. The opposite is documented. An advanced-beginning Portuguese course for Spanish speakers reports that Spanish speakers advance very fast in Portuguese courses [F107]. The source does not give a number in the material used for this book, so no figure is claimed here.
+Chapter 2 and the appendix handle English false friends. You have a second set, between Spanish and Portuguese. When a Portuguese word feels free because you know it from Spanish, that feeling is the signal to check, not the proof.
 
-Hold the two facts together, because they describe one situation. You will progress fast, and fast progress is exactly the condition under which an uncorrected habit spreads: the more you can say, the more you can say wrongly with confidence. The author's suggestion is to use the speed on purpose. Spend part of the time you save on the checks in this chapter, so that the large vocabulary you gain rests on sounds you have already corrected.
+1. Notice the moment it feels free.
+2. Look it up in a Brazilian dictionary. Read the sense marked for Brazil. Some senses are marked for Portugal, and some are informal.
+3. Write one line: the word, the Brazilian meaning, the Spanish meaning you had assumed.
 
-## Vocabulary that looks the same and is not
+Keep the list short — five or six lines. When an entry stops tempting you, remove it. Review the list on the rhythm in How to use this book.
 
-The third area is vocabulary. Earlier chapters met the false friends between English and Portuguese. For a Spanish speaker there is a second set, between Spanish and Portuguese, where a written word you recognize carries a different meaning, or a different register, on the Brazilian side.
+One item is documented in this book, and only inside these Spanish sections. Read the three lines as three different words. Do not collapse them.
 
-The approach is the same as before, and it is the author's suggestion. When a Portuguese word looks exactly like a Spanish one, do not stop at the recognition. Ask whether the meaning you assumed has been checked in a Brazilian dictionary. Keep a short list of the words that failed that check, and review it with the spaced plan at the end of this chapter. The one item this book documents for the Spanish box, and only there, is described in the box itself.
+- Spanish propina is the tip on a restaurant table. In informal Brazilian usage, propina is a bribe [26](#src-26). The tip is gorjeta. Do not use propina for a tip.
+- In Brazil, constipação usually means constipation — an English look-alike too. A cold is resfriado (or, loosely, gripe). The "cold" sense of constipação is European Portuguese [26](#src-26). Do not announce a cold with constipação.
 
-### How to run the check on a suspicious word
+<div class="vffwrap" role="img" aria-label="Spanish false friends. Propina: in Spanish the tip on a table, shown with a coin; in Brazilian Portuguese informal usage a bribe, shown with an envelope; the Brazilian word for the tip is gorjeta. Constipação in Brazil does not mean a cold; a cold is resfriado, shown with a handkerchief.">
+<div class="vff"><span class="pt" lang="pt-BR">propina</span>
+<div class="vff-sense es"><img class="vobj" src="../../illustrations/objects/moeda.jpg" alt="A coin, for the Spanish sense of propina, a tip." /><p><span class="vff-lang">ES:</span> the tip on a table. In Brazil say <span class="pt" lang="pt-BR">gorjeta</span>.</p></div>
+<div class="vff-sense"><img class="vobj" src="../../illustrations/objects/envelope.jpg" alt="An envelope, for the Brazilian informal sense of propina, a bribe." /><p><span class="vff-lang">PT:</span> a bribe, informal usage. Not the tip.</p></div>
+</div>
+<div class="vff"><span class="pt" lang="pt-BR">constipa&#231;&#227;o &#215; resfriado</span>
+<div class="vff-sense"><span class="vobj-vowel" lang="pt-BR">BR</span><p><span class="vff-lang">In Brazil:</span> <span class="pt" lang="pt-BR">constipa&#231;&#227;o</span> does not mean a cold.</p></div>
+<div class="vff-sense"><img class="vobj" src="../../illustrations/objects/lenco.jpg" alt="A woman holding a handkerchief, for resfriado, a cold." /><p>A cold is <span class="pt" lang="pt-BR">resfriado</span> (loosely, <span class="pt" lang="pt-BR">gripe</span>).</p></div>
+</div>
+</div>
 
-The check is a habit of three steps, and it is the author's suggestion. First, notice the moment when a Portuguese word feels free because you already know it from Spanish. That feeling is the signal, not the proof. Second, look the word up in a Brazilian dictionary and read the meaning that is marked for Brazil, since some senses are marked for Portugal and some for informal use. Third, write the result on your short list in one line: the word, the Brazilian meaning and the Spanish meaning you had assumed.
+### A first month
 
-The list should stay short. Five or six entries that you review carefully will do more for you than a long list you never open. When an entry stops tempting you, remove it, and keep the list as a record of what your Spanish base still gets wrong.
+Three goals, and nothing else.
 
-### What a good first month looks like
+1. Close b, d and g between vowels, a few minutes a day.
+2. Hear the vowel pairs from Chapter 3 before you try to say them. Spanish has five vowels. Portuguese splits stressed e and stressed o into closed and open. Avô and avó, pôde and pode. Your ear will report one vowel. Chapter 3 is the training.
+3. A short list of Spanish–Portuguese mismatches, built from your own mistakes, not from a generic table.
 
-Because the upside and the risk grow together, a first month for a reader like you can be planned around three goals, again as the author's suggestion. The first goal is the closure of b, d and g between vowels, drilled a few minutes a day. The second goal is hearing the vowel pairs from Chapter 3, which means listening before producing. The third goal is the false-friend list, built from your own mistakes and not from a generic table.
+The month does not include the shared vocabulary. You already have it. It does not include the grammar Spanish hands you. After the month, the drills fold into ordinary speaking, and the list grows only when a real mistake appears.
 
-Notice what the plan leaves out. It does not ask you to study the shared vocabulary, because you already have it, and it does not ask you to study grammar that Spanish hands you for free. It spends the first month on the thin layer that only looks shared. After that month, the drills fold into ordinary reading and speaking, and the list keeps growing slowly as real mistakes appear.
+Do not treat a mixed sentence as a cute stage you will outgrow. The documented risk is that the mixture settles [68](#src-68). Notice it, say the sentence again in Portuguese, and move on.
 
-One last caution, in the same spirit. Do not treat a mixed sentence as a harmless stage you will outgrow. The documented risk is that the mixture settles [F108], and the author's suggestion is to notice the mixed sentence at once, say it again in Portuguese, and move on without drama.
+### The drill
 
-## Drill plan for full stops and the mid-vowel warning
+The routine below is built on the documented substitution [6](#src-6).
 
-This section turns the sound risk into a routine. Everything here is the author's suggestion, built on the documented fact that the approximant substitution exists [F36].
+- Say cada, lado and fogo slowly, with a closure you can hear: KAH-dah; <span class="track" role="img" aria-label="Audio track">▶ A8.01</span> LAH-doo; <span class="track" role="img" aria-label="Audio track">▶ A8.02</span> FÔ-goo. <span class="track" role="img" aria-label="Audio track">▶ A8.03</span> The ô is held still.
+- Put each word in a short phrase. Say the phrase once slowly and once at conversation speed.
+- Compare yourself with tracks A8.01–A8.03. When you can, get a Brazilian speaker's reaction too.
+- Do it daily for the first weeks, then fold it into normal speech.
 
-### Full stops: b, d and g
-
-The target is simple to state: in Portuguese, produce b, d and g between vowels with a complete closure and a clean release, as you would at the start of a word. The routine is short.
-
-- Say the three drill words slowly, with an audible closure before each consonant: cada, lado, fogo.
-- Put each word into a short phrase of your own and say the phrase once slowly and once at conversational speed.
-- Record nothing and promise yourself nothing about audio: this book offers transcription only, so use your own ear and, when you can, a Brazilian speaker's reaction as the check.
-- Repeat daily for the first weeks, and then fold the drill into your normal speaking practice.
-
-The respellings are the author's illustrations of where the closure sits: KAH-dah, LAH-doo, FOH-goo. Keep the consonant hard in each one.
-
-### The mid-vowel warning
-
-The second warning concerns vowels. A Spanish-trained ear has five vowels, and it tends to merge the pairs that Portuguese separates in stressed syllables, such as the closed and open o in avô and avó, or in pôde and pode. Chapter 3 treats those pairs in detail. The warning here is only that your Spanish base will hear a single vowel where Portuguese has two. As the author's suggestion, practice the pairs from Chapter 3 aloud, and listen for the difference before you try to produce it.
-
-### A simple weekly shape
-
-Put the two parts into one weekly routine, again as the author's suggestion. On three days, run the full-stop drill. On two days, run the vowel pairs. On the remaining days, read something short in Portuguese aloud and stop at every b, d and g between vowels to check the closure. The routine takes a few minutes, which is the point: the habit is small enough to survive a busy week.
+A week that will actually happen: three days on the stops, two days on the vowel pairs from Chapter 3, and on the other days a short paragraph read aloud, stopping at every b, d and g between vowels to check the closure. A few minutes is the point. A drill that does not fit in a busy week will not get done.
 
 ## Where to spend your time
 
-Spend the most time on the sound that fossilizes first: the full b, d and g between vowels. It is documented, it is cheap to fix and it matters in every sentence you will say. Next, pay attention to the vowel pairs, since your Spanish base is least likely to flag them. Last, keep the short list of false friends between the two languages and review it on the spaced plan. Use the speed that Spanish gives you to cover these checks early, because the upside and the risk grow together.
+The full closure of b, d and g first. It is documented, it is in every sentence, and it is cheap to fix if you do it before it feels like your Portuguese. Then the vowel pairs, because Spanish will not flag them. Then the short list of words. Use the speed. Do not spend it on what you already know.
 
 ## If you speak Spanish
 
-Spanish is both support and trap. English-Spanish bilinguals depend on Spanish when learning Portuguese, whatever the order in which they acquired their languages [F62]. This whole chapter is that box in long form, and this section is its short, usable version: three traps, one vocabulary item and one sound drill.
+Three lines to keep:
 
-The three traps most relevant to this chapter are the author's suggestions, not sourced claims.
-
-- Do not let Spanish approximants stand in for Portuguese stops. Between vowels, close the b, d and g fully.
-- Do not hear one vowel where Portuguese has two. The closed and open pairs from Chapter 3 are exactly where a Spanish-trained ear flattens the contrast.
-- Do not trust a word because it is written exactly like its Spanish twin. Check the Brazilian meaning before you reuse it.
-
-Here is the vocabulary item this book documents for Spanish readers, and it appears only in this box. Propina means a bribe in informal Brazilian usage, according to the Priberam dictionary [F48]. A Spanish speaker who reads propina as the tip left at a restaurant is carrying the Spanish meaning into Brazilian Portuguese. The same dictionary entry records constipação with a sense marked as European Portuguese, with resfriado as the equivalent in Brazilian Portuguese, and a sense of constipation [F48]. As the author's suggestion, do not use propina for a restaurant tip in Brazil, and do not announce a cold with a word you have not checked.
-
-Now the sound drill. English-Spanish bilinguals produce voiced stops as Spanish-style approximants [F36], so b, d and g can come out soft and continuous instead of closed. In Portuguese, produce them as real stops, with a complete closure and a clean release. Say these author's illustrations slowly and keep the consonant hard:
-
-- cada = KAH-dah
-- lado = LAH-doo
-- fogo = FOH-goo
-
-Put each word into a short phrase of your own, then say it again at conversational speed without letting the consonant soften. The dependence described above [F62] is the reason this drill is not optional polish.
+1. Close b, d and g between vowels [6](#src-6). The drill is cada, lado, fogo.
+2. Avô and avó are two vowels. Hear the pair before you say it.
+3. Propina is a bribe in informal Brazilian usage. The tip is gorjeta. A cold is resfriado, not constipação [26](#src-26).
 
 ## Self-test
 
-Retrieving what you just read is what makes it stick: research comparing self-testing with rereading favors testing [F94]. Answer from memory first, then check the key.
+Cover the key. Answer from memory. Testing yourself beats rereading [7](#src-7). This chapter is the optional Spanish track. The questions use Spanish on purpose.
 
-1. What does the research say about the role of Spanish when English-Spanish bilinguals learn Portuguese, and does the acquisition order matter?
-2. What does the source say about initial transfer from Spanish to Portuguese as a third language?
-3. What does a model of typological similarity in third language acquisition test in learners with English first, Spanish second and Brazilian Portuguese third?
-4. What happens to voiced stops between vowels in the Portuguese of English-Spanish bilinguals?
-5. What risk do teaching materials for Spanish speakers name, and what is the mixed result usually called?
-6. What do Spanish speakers' courses report about the pace of progress, and does this book claim a number?
-7. Why does fast progress make an uncorrected habit more dangerous, in the author's suggestion?
-8. What are the three steps of the full-stop routine for b, d and g?
-9. What does a Spanish-trained ear tend to do with the closed and open vowel pairs?
-10. Which vocabulary item does this book document for Spanish readers, and where in the book does that item appear?
+1. Say cada, lado and fogo the way this chapter wants them. What must the middle consonant do, and what does a Spanish-trained mouth do instead?
+2. Write one sentence that leaves a tip, using the Brazilian word. Which word do you refuse for that tip?
+3. You have a cold in Brazil. Which word do you use? Name the two readings of constipação you do not use for that cold.
+4. Avô and avó: which is the grandfather, which is the grandmother, and why does a five-vowel ear miss the pair?
+5. A Portuguese word feels free because you know it from Spanish. What are the three steps?
+6. You hear yourself produce a mixed sentence. What do you do next, and what is the risk of treating the mixture as a stage you will outgrow?
+7. What are the three goals of the first month, and what does that month leave out?
+8. Put lado in a short phrase and say it once slowly and once at conversation speed. What are you checking?
+9. pôde and pode: what collapses if you hear only one o?
+10. Your mismatch list has six lines. When do you remove a line, and when do you add one?
 
 ## Answer key
 
-Checking against the text is part of the work, not a failure [F94].
+1. KAH-dah, LAH-doo, FÔ-goo. The lips or the tongue meet, then release. Between vowels, English–Spanish bilinguals produce b, d and g as soft, incomplete Spanish consonants [6](#src-6). In Portuguese the closure is part of the sound. The ô of fogo is held still.
+2. Any sentence with gorjeta, for example A gorjeta fica na mesa. Refuse propina for a tip. In informal Brazilian usage, propina is a bribe [26](#src-26). It stays in these Spanish sections, not in the main false-friend list.
+3. Resfriado, or, loosely, gripe. In Brazil, constipação usually means constipation, an English look-alike too. The "cold" sense is European Portuguese [26](#src-26).
+4. Avô, closed o, is the grandfather. Avó, open o, is the grandmother. Spanish has one o. The ear reports one vowel. Chapter 3 is the training. Hear the pair before you produce it.
+5. Notice the moment it feels free. Look up the Brazilian sense, including whether a sense is marked for Portugal or as informal. Write one line with the word, the Brazilian meaning, and the Spanish meaning you had assumed.
+6. Say the sentence again in Portuguese and move on. The documented risk is that the mixture settles. Teaching materials call it portunhol [68](#src-68).
+7. Close b, d and g. Hear the Chapter 3 vowel pairs before you say them. Keep a short list of your own mismatches, not a generic table. Leave out the vocabulary you already share, and the grammar Spanish already hands you.
+8. Any short phrase, said both speeds. You are checking that the d is a full stop, not a soft Spanish consonant. The drill is daily for the first weeks, then it folds into ordinary speech.
+9. "Managed to" and "can". Pôde is closed. Pode is open. They are different words.
+10. Remove a line when it stops tempting you. Add one only when a real mistake appears. Keep the list to five or six lines. Early transfer still has to be reconfigured [70](#src-70).
 
-1. English-Spanish bilinguals depend on Spanish whatever the order in which they acquired their languages. The order does not change the dependence [F62].
-2. Initial transfer from Spanish does not facilitate and requires reconfiguration [F76].
-3. The typological primacy model, tested with adjective interpretation in learners with English as first language, Spanish as second and Brazilian Portuguese as third [F75].
-4. They are produced as Spanish-style approximants [F36].
-5. The risk of early fossilization, with the mixed result usually called portunhol [F108].
-6. They report that Spanish speakers advance very fast [F107]. This book claims no number.
-7. Because the more you can say, the more you can say wrongly with confidence, so a habit spreads faster. This is the author's suggestion.
-8. Say the three words slowly with an audible closure, put each into a short phrase at two speeds, and repeat daily in the first weeks. The routine is the author's suggestion built on the documented substitution [F36].
-9. It tends to hear a single vowel where Portuguese has two. Chapter 3 gives the pairs, and the warning is the author's suggestion.
-10. The item is the one in the Spanish box of this chapter, a word that means a bribe in informal Brazilian usage in the Priberam dictionary [F48]. In this book it appears only inside the Spanish boxes.
+## Come back to this chapter
 
-## Spaced review plan
+Come back on the rhythm in How to use this book. Answer from memory before you reread.
 
-As the author's suggestion, here is a simple calendar for this chapter. Read it once today, then come back on these days:
-
-- D+1 after reading
-- D+3 after reading
-- D+8 after reading
-- D+27 after reading
-
-On each return, run the self-test from memory before you reread anything, then reread only the parts you missed. These review points are the author's adaptation of the interval idea in a spacing study [F90], which measured a single gap between two study sessions. That source did not test this calendar, and the points above are a suggestion, not a result reported by that study. Adjust the timing to your own week if you need to; the habit of returning and retrieving matters more than the exact day.
+On the way back, do the three-word drill once slowly and once fast, and reread your own mismatch list, not this chapter. The drill lives here, and in Chapters 3 and 4. It is not repeated in the other chapters.

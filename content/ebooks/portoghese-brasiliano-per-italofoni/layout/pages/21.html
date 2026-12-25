@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Allegati</title>
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identità visiva di «Portoghese brasiliano per italofoni».
+ *
+ * Direzione: editoriale educativo premium, infografica piana, oggetti soft 3D
+ * solo nelle figure. Il corpo resta EB Garamond. Source Sans 3 (OFL, Adobe)
+ * entra in etichette, tabelle, didascalie e numeri: è in layout/fonts/.
+ *
+ * Questo foglio è incassato nel <body> di ogni pagina (autore). book.css del
+ * generatore arriva come foglio utente e, a parità di proprietà, vince.
+ * Le dichiarazioni che devono correggere corpo, colore e interlinea usano
+ * !important per questo motivo, e solo quelle.
+ *
+ * Paleta (funzione fissa, non decorazione):
+ *   verde #126B55   portoghese, regola, istituzionale
+ *   blu   #285E78   italiano, lettura, campione di lingua
+ *   ocra  #E5B45C   attività
+ *   corallo #D67A65 attenzione al falso amico
+ *   carta #FAF9F6   fondo pagina
+ *   crema #F4EFE6   fondo di quadro
+ *   grafite #252B2A testo
+ *   linea #D9DDD8   divisori
+ * Il colore non è mai l'unico segno: ogni quadro ha anche un'etichetta.
+ */
+
+/* --- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina -------------------------------------------------------------- */
+
+@page {
+  background: #faf9f6;
+  @top-center {
+    content: string(chapter-running);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #5e6864;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8.5pt;
+    color: #126b55;
+  }
+}
+
+@page cover {
+  background: #243530;
+  @top-center {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+body {
+  font-size: 10.5pt !important;
+  line-height: 1.30 !important;
+  color: #252b2a !important;
+}
+
+/* --- Copertina ----------------------------------------------------------- */
+/* Stessa struttura della copertina inglese: campo pieno, titolo chiaro,
+   scena a tutta larghezza fino al bordo. Il nome di pagina "cover" azzera
+   il margine nel foglio del generatore. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 11mm 12mm 0 12mm;
+  background: #243530;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf9f6;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e5b45c;
+  margin: 0 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-family: "EB Garamond", serif;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 0.98;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 0 0 3.2mm 0;
+}
+
+.ebook-cover .cover-author {
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 3.4mm 0 0 0;
+}
+
+.ebook-cover .cover-dek {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #d7e6df;
+  margin: 0 6mm;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  border: 0;
+  border-top: 1.8pt solid #e5b45c;
+  background: transparent;
+  margin: 4mm auto 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ebook-cover .cover-art {
+  margin: 4.5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 114mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+  margin: 0;
+}
+
+/* --- Corpo e titoli ------------------------------------------------------ */
+
+.ebook-page p {
+  margin: 0 0 1.7mm 0;
+  text-indent: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.ebook-page > h1 {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter > .opener + h1.chapter-title {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.ebook-page h1 {
+  bookmark-level: 1;
+  font-family: "EB Garamond", serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #252b2a;
+  text-align: left;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-page h1.chapter-title {
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page h1 .chapter-kicker {
+  display: block;
+  string-set: chapter-running content(text);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  color: #126b55;
+}
+
+.tema-pronuncia h1 .chapter-kicker {
+  color: #285e78;
+}
+
+.tema-lessico h1 .chapter-kicker {
+  color: #9a5346;
+}
+
+.tema-parlato h1 .chapter-kicker {
+  color: #8a6424;
+}
+
+.tema-piano h1 .chapter-kicker,
+.tema-grammatica h1 .chapter-kicker,
+.tema-scelta h1 .chapter-kicker {
+  color: #126b55;
+}
+
+.ebook-page h1 .chapter-name {
+  display: block;
+}
+
+.ebook-page h1 .chapter-name::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 1.5pt;
+  background: #e5b45c;
+  margin-top: 2.4mm;
+}
+
+.ebook-page h2 {
+  bookmark-level: 2;
+  font-family: "EB Garamond", serif;
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.4mm 0 1.4mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h3 {
+  bookmark-level: 3;
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.2mm 0 1.3mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2 + p,
+.ebook-page h3 + p,
+.ebook-page h1 + p {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+.ebook-credits h1 {
+  font-size: 18pt;
+}
+
+.ebook-credits {
+  font-size: 10pt;
+}
+
+/* --- Figure -------------------------------------------------------------- */
+
+figure.scene {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure.scene img {
+  width: 100%;
+  height: 69.333mm;
+  max-height: 69.333mm;
+  object-fit: cover;
+  display: block;
+}
+
+.chapter > figure.opener {
+  width: 140mm;
+  max-width: none;
+  margin: 0 -18mm 6mm;
+  height: 70mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chapter > .opener img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+figure,
+.ebook-figure {
+  max-width: 100%;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-figure {
+  background: #f4efe6;
+  padding: 2.5mm 2.5mm 1.5mm 2.5mm;
+}
+
+.ebook-figure.diagramma-vetorial {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.diagramma-vetorial figcaption {
+  margin-left: 2.5mm;
+  margin-right: 2.5mm;
+}
+
+.diagramma-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img,
+.ebook-figure img {
+  max-width: 100%;
+  max-height: 7.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  color: #3d4744;
+  margin-top: 1.8mm;
+}
+
+/* --- Tabelle ------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  line-height: 1.24;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page .keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: none;
+  border-bottom: 0.35pt solid #d9ddd8;
+  padding: 1mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+  font-weight: 400;
+}
+
+.ebook-page th {
+  background: #126b55;
+  color: #faf9f6;
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.01em;
+  border-bottom: none;
+  hyphens: none;
+}
+
+.ebook-page tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+/* Falso amico: corallo + etichetta già nel titolo di colonna. Testo scuro. */
+.ebook-page table.table-falso th {
+  background: #f8ebe7;
+  color: #6e3a30;
+  border-bottom: 1.3pt solid #d67a65;
+}
+
+/* Suono e lettura: blu petrolio. */
+.ebook-page table.table-suono th {
+  background: #285e78;
+  color: #faf9f6;
+}
+
+/* Confronto fra costruzioni: verde, come la regola. */
+.ebook-page table.table-confronto th {
+  background: #126b55;
+  color: #faf9f6;
+}
+
+/* Piano a cinque colonne: il testo resta leggibile, senza scendere sotto 8pt. */
+.ebook-page table.table-piano {
+  font-size: 8.5pt;
+  line-height: 1.22;
+}
+
+.ebook-page table.table-piano th,
+.ebook-page table.table-piano td {
+  padding: 1.15mm 1.15mm;
+}
+
+.ebook-page table.table-piano th {
+  background: #126b55;
+  color: #faf9f6;
+  font-size: 8pt;
+}
+
+.comp-nota a {
+  color: #285e78;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* --- Liste --------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.1mm 0 1.8mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-page li {
+  margin: 0.45mm 0;
+  text-align: left;
+}
+
+.ebook-page li::marker {
+  color: #126b55;
+}
+
+/* --- Lingua in linea ----------------------------------------------------- */
+
+.ebook-page code {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  color: #285e78;
+}
+
+/* --- Collegamenti -------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #285e78;
+  text-decoration: underline;
+}
+
+table.errore {
+  width: 100%;
+  margin: 2.4mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.errore td {
+  width: 50%;
+  border: none;
+  padding: 2.4mm 3mm;
+  font-size: 10.5pt;
+}
+
+table.errore td.diresti {
+  background: #f8ebe7;
+  color: #6e3a30;
+}
+
+table.errore td.pt {
+  background: #dcede8;
+  color: #126b55;
+}
+
+table.errore s {
+  text-decoration: line-through;
+}
+
+table.diagramma td {
+  border: none;
+  text-align: center;
+  background: #faf9f6;
+  padding: 2.2mm 1.6mm;
+  font-size: 9.5pt;
+}
+
+table.diagramma td.giusto { background: #dcede8; color: #126b55; }
+table.diagramma td.suono { background: #e4eef3; color: #285e78; }
+table.diagramma td.sbagliato { background: #f8ebe7; color: #6e3a30; }
+table.diagramma td.neutro { background: #f4efe6; }
+table.diagramma.barre td { font-family: "Source Sans 3", sans-serif; }
+table.diagramma.settimane td {
+  font-weight: 700;
+  background: #1f3a33;
+  color: #faf9f6;
+}
+
+blockquote.tr,
+span.tr {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: italic;
+  color: #285e78;
+}
+
+blockquote.tr {
+  margin: 1.2mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 1.4pt solid #285e78;
+}
+
+/* --- Indice -------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1mm 0 2mm 0;
+}
+
+.ebook-contents li {
+  margin: 1.6mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #5e6864;
+}
+
+.ebook-contents .contents-extra {
+  margin: 3mm 0 1.5mm 0;
+  hyphens: none;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #126b55;
+}
+
+.ebook-contents .contents-extra a {
+  font-family: "EB Garamond", serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #252b2a;
+}
+
+/* --- A. Regola ------------------------------------------------------------ */
+
+.tieni {
+  border-left: 2.4pt solid #126b55;
+  background: #f4efe6;
+  padding: 2.4mm 3.4mm 2.4mm 3.6mm;
+  margin: 3mm 0 4mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tieni::before {
+  content: "Obiettivo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 0 0 1mm 0;
+}
+
+.tieni p {
+  margin: 0;
+  text-align: left;
+}
+
+/* --- H. Da ricordare ------------------------------------------------------ */
+
+.comp-ricordare {
+  background: #f3f7f5;
+  border-left: 2.4pt solid #126b55;
+  padding: 1.3mm 3.4mm 1.6mm 3.6mm;
+  margin: 1.8mm 0;
+}
+
+.comp-ricordare h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 1.5mm 0 1.5mm 0;
+}
+
+.comp-ricordare li::marker {
+  color: #126b55;
+}
+
+/* --- F. Esercizio --------------------------------------------------------- */
+
+.comp-esercizio {
+  background: #fbf6ea;
+  border-top: 1.6pt solid #e5b45c;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.8mm 0;
+}
+
+.comp-esercizio h2::before {
+  content: "Attività";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 0.6mm;
+}
+
+.comp-esercizio h2 {
+  color: #252b2a;
+  margin-top: 2mm;
+}
+
+.comp-esercizio li::marker {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* --- G. Gabarito ---------------------------------------------------------- */
+
+.comp-chiave {
+  background: #f3f7f5;
+  border-top: 1.6pt solid #126b55;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.6mm 0 1.2mm 0;
+}
+
+.comp-chiave h2::before {
+  content: "Risposte";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.6mm;
+}
+
+.comp-chiave h2 {
+  margin-top: 2mm;
+}
+
+.comp-chiave li::marker {
+  color: #126b55;
+}
+
+/* O capítulo 9 fechava com uma nota de uma linha sozinha. As listas
+   deste capítulo ficam um pouco mais juntas para a nota caber na página
+   da chave. Os outros capítulos não mudam. */
+.cap-09 .comp-esercizio li,
+.cap-09 .comp-chiave li {
+  margin: 0.15mm 0;
+  line-height: 1.28;
+}
+
+.cap-09 .comp-esercizio,
+.cap-09 .comp-chiave {
+  margin-top: 1.6mm;
+  margin-bottom: 1mm;
+}
+
+.cap-09 .comp-esercizio h2,
+.cap-09 .comp-chiave h2 {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
+}
+
+/* --- E. Dialogo e campione ------------------------------------------------ */
+
+.comp-dialogo {
+  margin: 2mm 0;
+}
+
+.ebook-page blockquote {
+  margin: 2mm 0 2.2mm 0;
+  padding: 2mm 3.4mm 2mm 3.6mm;
+  background: #f3f7f5;
+  border-left: 2pt solid #126b55;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page blockquote p {
+  margin: 0.5mm 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.comp-dialogo blockquote::before {
+  content: "Dialogo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.8mm;
+}
+
+/* --- J. Note e fonti ------------------------------------------------------ */
+
+.comp-nota {
+  border-top: 0.5pt solid #d9ddd8;
+  margin-top: 2.2mm;
+  padding-top: 1.1mm;
+  font-size: 8pt;
+  line-height: 1.24;
+  color: #3a4240;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.comp-nota h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #285e78;
+  margin-top: 2mm;
+}
+
+.comp-nota li {
+  margin: 0.45mm 0;
+}
+
+/* --- Vocabolario illustrato ---------------------------------------------- */
+
+table.vocab {
+  border-collapse: separate;
+  border-spacing: 1.8mm;
+  margin: 2mm 0 3.5mm 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  background: transparent;
+  font-family: "EB Garamond", serif;
+}
+
+table.vocab tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.vocab td {
+  width: 33.33%;
+  border: none;
+  border-bottom: none;
+  background: #f4efe6;
+  text-align: center;
+  vertical-align: top;
+  padding: 2.4mm 1.6mm 2.6mm 1.6mm;
+  hyphens: none;
+}
+
+table.vocab td.vocab-pad {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+table.vocab tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+table.vocab tbody tr:nth-child(even) td.vocab-pad {
+  background: transparent;
+}
+
+table.vocab img {
+  display: block;
+  width: 32mm;
+  height: 32mm;
+  margin: 0 auto 1.4mm auto;
+  object-fit: contain;
+}
+
+table.vocab .pt,
+table.vocab .it {
+  display: block;
+  text-align: center;
+  hyphens: none;
+}
+
+table.vocab .pt {
+  font-family: "EB Garamond", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 12pt;
+  color: #126b55;
+  line-height: 1.15;
+}
+
+table.vocab .pt::before {
+  content: "PT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #126b55;
+}
+
+table.vocab .it {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #285e78;
+  margin-top: 0.7mm;
+}
+
+table.vocab .it::before {
+  content: "IT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #285e78;
+}
+</style>
+<div lang="it">
+<div class="ebook-page ebook-chapter tema-nota">
+<section class="chapter">
+<figure class="opener" data-opener="ALL"><img src="../../illustrations/openers/op-ALL.jpg" alt="Gli strumenti da consultare." /></figure><h1 id="allegati" class="chapter-title" data-bookmark="Allegati"><span class="chapter-kicker">Consulta </span><span class="chapter-name">Allegati</span></h1>
+<p>Qui si consulta. La spiegazione sta nei capitoli. Ogni allegato fa un lavoro solo.</p>
+<h2>A. Legenda di pronuncia</h2>
+<p>Vale per tutto il libro. È un avvicinamento con lettere italiane, non un alfabeto fonetico. Il modello è una pronuncia brasiliana diffusa, non l'unica.</p>
+<table class="table-suono">
+<thead>
+<tr>
+<th>Segno</th>
+<th>Vale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accento grave</td>
+<td>solo la sillaba forte. Non dice se la vocale è aperta o chiusa</td>
+</tr>
+<tr>
+<td>accento circonflesso</td>
+<td>vocale tonica chiusa, quando la chiusura conta: <em>você</em> → vosê. <em>Vier</em> e <em>quer</em> hanno la <em>e</em> aperta</td>
+</tr>
+<tr>
+<td>apostrofo</td>
+<td>la vocale prima dell'apostrofo è nasale. Non è una <em>n</em> da pronunciare: <em>sim</em> → sì'. Se <em>n</em> o <em>m</em> aprono la sillaba, si pronunciano: <em>não</em> → nàu'</td>
+</tr>
+<tr>
+<td><em>h</em> nella lettura</td>
+<td>la <em>r</em> forte, in gola: <em>rua</em> → hùa. Non è la <em>h</em> di <em>hoje</em>, che non si pronuncia</td>
+</tr>
+<tr>
+<td><em>s</em></td>
+<td>sempre sorda, come in <em>sole</em>, anche tra due vocali: <em>corasàu'</em></td>
+</tr>
+<tr>
+<td><em>z</em></td>
+<td>la <em>s</em> sonora di <em>rosa</em> come la dice il Nord Italia. Mai la <em>z</em> di <em>zio</em>: <em>casa</em> → càza</td>
+</tr>
+<tr>
+<td><em>sh</em></td>
+<td>il suono di <em>scena</em> prima di consonante o in fondo alla parola, a Rio: <em>festa</em> → fèshta</td>
+</tr>
+<tr>
+<td><em>lh</em>, <em>nh</em>, <em>ch</em></td>
+<td><em>gli</em>, <em>gn</em>, <em>sci</em>, brevi: <em>filho</em> → fìgliu, <em>sonho</em> → sògnu, <em>chave</em> → sciàvi</td>
+</tr>
+<tr>
+<td><em>j</em></td>
+<td>la <em>j</em> francese, non <em>giorno</em></td>
+</tr>
+<tr>
+<td>vocale finale</td>
+<td><em>e</em> verso <em>i</em>, <em>o</em> verso <em>u</em>. Non sparisce</td>
+</tr>
+<tr>
+<td><em>t</em>/<em>d</em> prima di <em>i</em></td>
+<td><em>ci</em> di <em>cinema</em> e <em>gi</em> di <em>giro</em>: <em>leite</em> → lèici, <em>onde</em> → ò'gi, <em>dia</em> → gìa. In altre zone restano dure</td>
+</tr>
+<tr>
+<td><em>l</em> in coda</td>
+<td>diventa <em>u</em> nella maggior parte del Brasile: <em>Brasil</em> → brazìu. In alcune zone del Sud resta una <em>l</em></td>
+</tr>
+<tr>
+<td><em>r</em> finale</td>
+<td>nel modello del libro, un soffio o quasi niente: <em>falar</em> → falà, <em>senhor</em> → signòh. Altre zone differiscono</td>
+</tr>
+<tr>
+<td><em>qu</em>/<em>gu</em></td>
+<td>davanti a <em>e</em>/<em>i</em> la <em>u</em> di solito cade, non sempre: <em>queijo</em> → chèiju, <em>guerra</em> → ghèha, <em>aguentar</em> → ague'tà</td>
+</tr>
+</tbody>
+</table>
+<h2>B. Falsi amici</h2>
+<p>Quando una parola portoghese ti sembra italiana, fermati su questa tabella prima di usarla. Tre mosse.</p>
+<ol>
+<li>Cerchi la parola italiana: è il senso da cui parti.</li>
+<li>Leggi che cosa vuol dire la forma portoghese che le assomiglia.</li>
+<li>Dici la parola della colonna «Che cosa dire», non la forma che ti sembrava italiana.</li>
+</ol>
+<p>L'ultima colonna ti manda al capitolo in cui la coppia è spiegata.</p>
+<p>Il segno † è una scelta di questo libro, senza una fonte su quella parola. Le righe senza † poggiano sulla fonte indicata nel capitolo.</p>
+<table class="table-falso">
+<thead>
+<tr>
+<th>N</th>
+<th>Parola italiana</th>
+<th>Forma portoghese e significato</th>
+<th>Che cosa dire</th>
+<th>Si legge</th>
+<th>Cap.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>accordarsi</td>
+<td><em>acordar</em>: svegliarsi. A volte anche «mettersi d'accordo»: nel parlato non contarci †</td>
+<td><em>combinar</em></td>
+<td><span class="tr" lang="it-x-trascr">co'binà</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>assistere, aiutare</td>
+<td><em>assistir</em>: guardare un film o una partita. Il senso «aiutare» non è quello del parlato †</td>
+<td><em>ajudar</em></td>
+<td><span class="tr" lang="it-x-trascr">ajudà</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>borsa</td>
+<td><em>bolso</em>: tasca [F32]</td>
+<td><em>bolsa</em></td>
+<td><span class="tr" lang="it-x-trascr">bòusa</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>bravo, capace</td>
+<td><em>bravo</em>: arrabbiato, feroce, e anche coraggioso [F26]</td>
+<td><em>Foi ótimo</em> per un evento; <em>Mandou bem</em> è informale; <em>hábil</em> solo per una capacità †</td>
+<td><span class="tr" lang="it-x-trascr">fòi òcimu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>burro</td>
+<td><em>burro</em>: asino [F20]</td>
+<td><em>manteiga</em></td>
+<td><span class="tr" lang="it-x-trascr">ma'tèiga</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>caldo, di temperatura</td>
+<td><em>caldo</em>: brodo, liquido di cottura o succo. Non è «caldo» [F24]</td>
+<td><em>quente</em></td>
+<td><span class="tr" lang="it-x-trascr">chè'ci</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>calza</td>
+<td><em>calça</em>: pantaloni †</td>
+<td><em>meia</em></td>
+<td><span class="tr" lang="it-x-trascr">mèia</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>camera, la stanza</td>
+<td><em>câmera</em>: macchina fotografica o videocamera, anche del telefono †</td>
+<td><em>quarto</em></td>
+<td><span class="tr" lang="it-x-trascr">quàrtu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>9</td>
+<td>caro, di una persona</td>
+<td><em>caro</em>: soprattutto «costoso». <em>Meu caro</em> esiste, ed è formale †</td>
+<td><em>querido</em></td>
+<td><span class="tr" lang="it-x-trascr">cherìdu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>cena, il pasto della sera</td>
+<td><em>cena</em>: scena, di un film o a teatro [F20][F32]</td>
+<td><em>jantar</em></td>
+<td><span class="tr" lang="it-x-trascr">ja'tà</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>coppa</td>
+<td><em>copo</em>: bicchiere [F32]</td>
+<td><em>taça</em></td>
+<td><span class="tr" lang="it-x-trascr">tàsa</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>12</td>
+<td>dono</td>
+<td><em>dono</em>: proprietario [F32]</td>
+<td><em>presente</em></td>
+<td><span class="tr" lang="it-x-trascr">prezè'ci</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>13</td>
+<td>esperto</td>
+<td><em>esperto</em>: sveglio, furbo [F20]</td>
+<td><em>especialista</em></td>
+<td><span class="tr" lang="it-x-trascr">espesialìsta</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>14</td>
+<td>figa, parola volgare</td>
+<td><em>figa</em>: amuleto portafortuna a forma di mano [F62]. In Italia la parola è volgare e il gesto è un segno volgare fuori uso [F62]</td>
+<td>non usarla per quel senso</td>
+<td><span class="tr" lang="it-x-trascr">—</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>15</td>
+<td>galera, la prigione</td>
+<td><em>galera</em>: il gruppo, la compagnia † [F32]</td>
+<td><em>cadeia</em></td>
+<td><span class="tr" lang="it-x-trascr">cadèia</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>16</td>
+<td>gavetta</td>
+<td><em>gaveta</em>: cassetto [F32]</td>
+<td><em>marmita</em></td>
+<td><span class="tr" lang="it-x-trascr">marmìta</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>17</td>
+<td>guardare</td>
+<td><em>guardar</em>: conservare, mettere via †. «Guardare» è <em>olhar</em> [F22]</td>
+<td><em>olhar</em></td>
+<td><span class="tr" lang="it-x-trascr">oglià</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>18</td>
+<td>lenzuolo</td>
+<td><em>lenço</em>: fazzoletto †</td>
+<td><em>lençol</em></td>
+<td><span class="tr" lang="it-x-trascr">le'sòu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>19</td>
+<td>levare, togliere</td>
+<td><em>levar</em>: portare via da chi parla [F32]</td>
+<td><em>tirar</em></td>
+<td><span class="tr" lang="it-x-trascr">tirà</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>20</td>
+<td>macchina, l'auto</td>
+<td><em>máquina</em>: apparecchio [F20] †; anche veicolo, in uso popolare [F87]</td>
+<td><em>carro</em></td>
+<td><span class="tr" lang="it-x-trascr">càhu</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>21</td>
+<td>morbido</td>
+<td><em>mórbido</em>: morboso [F20]</td>
+<td><em>macio</em></td>
+<td><span class="tr" lang="it-x-trascr">masìu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>22</td>
+<td>negozio</td>
+<td><em>negócio</em>: affare, attività [F20]</td>
+<td><em>loja</em></td>
+<td><span class="tr" lang="it-x-trascr">lòja</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>23</td>
+<td>palestra</td>
+<td><em>palestra</em>: conferenza, intervento [F27]</td>
+<td><em>academia</em></td>
+<td><span class="tr" lang="it-x-trascr">academìa</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>24</td>
+<td>pasta, il piatto</td>
+<td><em>pasta</em>: impasto, crema o cartella † [F32]</td>
+<td><em>massa</em>, <em>macarrão</em></td>
+<td><span class="tr" lang="it-x-trascr">màsa, macahàu'</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>25</td>
+<td>pesca, il frutto</td>
+<td><em>pesca</em>: solo l'attività di pesca [F28]. Il frutto è un'altra parola</td>
+<td><em>pêssego</em></td>
+<td><span class="tr" lang="it-x-trascr">pêsegu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>26</td>
+<td>ponte, maschile</td>
+<td><em>ponte</em>: la stessa cosa, al femminile [F45]</td>
+<td><em>a ponte</em></td>
+<td><span class="tr" lang="it-x-trascr">a pò'ci</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>27</td>
+<td>prato</td>
+<td><em>prato</em>: piatto [F32]</td>
+<td><em>gramado</em>, <em>campo</em></td>
+<td><span class="tr" lang="it-x-trascr">gramàdu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>28</td>
+<td>prego, dopo un grazie</td>
+<td><em>prego</em>: chiodo [F20]</td>
+<td><em>de nada</em></td>
+<td><span class="tr" lang="it-x-trascr">gi nàda</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>29</td>
+<td>prendere</td>
+<td><em>prender</em>: legare, arrestare [F20]</td>
+<td><em>pegar</em></td>
+<td><span class="tr" lang="it-x-trascr">pegà</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>30</td>
+<td>presunto, supposto</td>
+<td><em>presunto</em>: prosciutto [F20]</td>
+<td><em>suposto</em></td>
+<td><span class="tr" lang="it-x-trascr">supòstu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>31</td>
+<td>pronto, al telefono</td>
+<td><em>pronto</em>: «preparato», anche in portoghese. Per la risposta telefonica il libro propone <em>Alô?</em>; anche <em>Pronto?</em> è documentato in PB †</td>
+<td><em>Alô?</em></td>
+<td><span class="tr" lang="it-x-trascr">alò</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>32</td>
+<td>rosso</td>
+<td><em>roxo</em>: viola [F20]</td>
+<td><em>vermelho</em></td>
+<td><span class="tr" lang="it-x-trascr">vermègliu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>33</td>
+<td>rubrica dei numeri</td>
+<td><em>rubrica</em>: il segno della firma, non l'elenco dei numeri †</td>
+<td><em>agenda de contatos</em></td>
+<td><span class="tr" lang="it-x-trascr">ajè'da gi co'tàtus</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>34</td>
+<td>salire</td>
+<td><em>sair</em>: uscire [F20]</td>
+<td><em>subir</em></td>
+<td><span class="tr" lang="it-x-trascr">subì</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>35</td>
+<td>salsa, il sugo</td>
+<td><em>salsa</em>: prezzemolo †. Il sugo italiano è un altro senso [F28]</td>
+<td><em>molho</em></td>
+<td><span class="tr" lang="it-x-trascr">mògliu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>36</td>
+<td>sete</td>
+<td><em>sete</em>: il numero sette. La sete è <em>sede</em>, che è anche la sede di un'azienda †</td>
+<td><em>sede</em></td>
+<td><span class="tr" lang="it-x-trascr">sègi</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>37</td>
+<td>squisito</td>
+<td><em>esquisito</em>: di solito «strano»; il senso raffinato è secondario [F23]</td>
+<td><em>delicioso</em></td>
+<td><span class="tr" lang="it-x-trascr">delisiòzu</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>38</td>
+<td>stanza</td>
+<td><em>estância</em>: grande fattoria (soprattutto nel Sud) o località turistica o termale. Non è una stanza †</td>
+<td><em>quarto</em> per la camera da letto; <em>cômodo</em> per una stanza della casa</td>
+<td><span class="tr" lang="it-x-trascr">quàrtu, còmodu</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>39</td>
+<td>subito</td>
+<td><em>súbito</em>: «improvviso», aggettivo; esiste anche l'uso avverbiale †. <em>Logo</em> dipende dal contesto: «presto», «subito dopo», «in fretta»</td>
+<td><em>já</em></td>
+<td><span class="tr" lang="it-x-trascr">jà</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>40</td>
+<td>tirare</td>
+<td><em>tirar</em>: togliere [F25]</td>
+<td><em>puxar</em></td>
+<td><span class="tr" lang="it-x-trascr">puscià</span></td>
+<td>7</td>
+</tr>
+<tr>
+<td>41</td>
+<td>tovaglia</td>
+<td><em>toalha</em>: asciugamano †</td>
+<td><em>toalha de mesa</em></td>
+<td><span class="tr" lang="it-x-trascr">toàglia gi mèza</span></td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p><em>Já</em> vuol dire «subito» e anche «già». <em>Já vou</em> è «arrivo subito». <em>Já comi</em> è «ho già mangiato».</p>
+<h2>C. Verbi da non confondere</h2>
+<p>Il presente di <em>ser</em>, <em>estar</em>, <em>ter</em>, <em>ir</em>, <em>fazer</em>, <em>querer</em>, <em>poder</em>, <em>precisar</em>, <em>saber</em>, <em>pedir</em>, <em>vir</em>, <em>trazer</em>, <em>ver</em> e <em>dizer</em> sta nei Fondamenti. Qui solo le scelte che l'italiano confonde.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Coppia</th>
+<th>Differenza</th>
+<th>Esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>pedir</em> / <em>perguntar</em></td>
+<td><em>pedir</em> chiede una cosa, un favore o un'informazione. <em>Perguntar</em> fa una domanda. Capitolo 8.</td>
+<td><em>Peço um café.</em> / <em>Pergunto onde fica o banheiro.</em></td>
+</tr>
+<tr>
+<td><em>levar</em> / <em>trazer</em></td>
+<td><em>levar</em> porta via da chi parla. <em>Trazer</em> porta verso chi parla. Stessa scena, due verbi. Capitolo 8 [F32].</td>
+<td><em>Vou levar o livro para a sua casa.</em> / <em>Pode trazer o livro?</em></td>
+</tr>
+<tr>
+<td><em>ir</em> / <em>vir</em></td>
+<td><em>ir</em> si allontana da chi parla. <em>Vir</em> si avvicina. Capitolo 8.</td>
+<td><em>Eu vou ao mercado.</em> / <em>Você vem comigo?</em></td>
+</tr>
+<tr>
+<td><em>ser</em> / <em>estar</em> / <em>ficar</em></td>
+<td><em>ser</em> classifica. <em>Estar</em> è lo stato o dove sei adesso. <em>Ficar</em> localizza, cambia, o vuol dire restare. Capitolo 9 [F34].</td>
+<td><em>É sujo.</em> / <em>Está sujo.</em> / <em>Vou ficar aqui.</em></td>
+</tr>
+<tr>
+<td><em>fui</em> / <em>foi</em></td>
+<td><em>fui</em> è «sono andato» o «sono stato», io. <em>Foi</em> è la stessa cosa per lui o per lei. Capitolo 10.</td>
+<td><em>Ontem eu fui.</em> / <em>Ontem ela foi.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Nel portoghese brasiliano il pronome va quasi sempre prima del verbo, capitolo 14 [F42]. <em>Pode me trazer o livro?</em> † «Puoi portarmi il libro?» Non <em>Pode trazer-me o livro?</em></p>
+<h2>D. Frasi da avere pronte</h2>
+<table class="table-confronto">
+<thead>
+<tr>
+<th>Vuoi</th>
+<th>Dici</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aprire un passaggio o una domanda</td>
+<td><em>Com licença.</em></td>
+</tr>
+<tr>
+<td>chiedere un caffè, breve</td>
+<td><em>Queria um café, por favor.</em></td>
+</tr>
+<tr>
+<td>chiedere aiuto, più piano</td>
+<td><em>Será que você tem como me ajudar?</em></td>
+</tr>
+<tr>
+<td>sapere dov'è un posto</td>
+<td><em>Onde fica a farmácia?</em></td>
+</tr>
+<tr>
+<td>dire sì ripetendo il verbo</td>
+<td><em>Você quer? Quero.</em></td>
+</tr>
+<tr>
+<td>dire di no, chiaro</td>
+<td><em>Hoje não vou poder.</em></td>
+</tr>
+<tr>
+<td>dire di no, più morbido</td>
+<td><em>Ah, que pena, hoje não vai dar.</em></td>
+</tr>
+<tr>
+<td>dire che controlli, non che rifiuti</td>
+<td><em>Vou ver se consigo e te aviso.</em></td>
+</tr>
+<tr>
+<td>ringraziare, se parli al maschile o al femminile</td>
+<td><em>Obrigado.</em> / <em>Obrigada.</em></td>
+</tr>
+<tr>
+<td>rispondere al grazie</td>
+<td><em>De nada.</em></td>
+</tr>
+<tr>
+<td>chiudere</td>
+<td><em>Até mais.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Traccia ▶ D-01.</p>
+<h2>E. Dove sono le chiavi</h2>
+<p>La chiave sta in fondo a ogni capitolo, in fondo all'orientamento, in fondo ai Fondamenti e in fondo al capitolo 16, insieme alle verifiche e alla prova finale. Si apre dopo la risposta. Una risposta-modello non è l'unica frase possibile: la chiave lo dice quando ce n'è un'altra legittima.</p>
+<section class="comp-nota"><h2>F. Scheda delle fonti</h2>
+<p>Ogni marchio [Fnn] del libro punta a una riga di questa scheda. Il titolo resta nella lingua della pubblicazione. La data è quella in cui la fonte è stata consultata per questo libro, non l'anno di edizione. La riga dice dove sta il testo. Che cosa il libro ne ricava è scritto nel capitolo, accanto al marchio. Una frase senza marchio è una scelta di questo libro. I numeri che mancano non sono stati rinumerati: quelle fonti non compaiono nel testo di questo libro.</p>
+<p>Le righe non hanno la stessa autorità. Un dizionario o una grammatica reggono un'affermazione meglio di una voce enciclopedica collaborativa. Wikipedia, qui, orienta. Non è trattata come unica base quando il capitolo indica anche un'altra fonte. Questa scheda non è una nuova verifica, frase per frase, di ogni studio.</p>
+<ul>
+<li><strong>F1.</strong> "Fonologia da lingua portuguesa", Wikipedia (pt), <a href="https://pt.wikipedia.org/wiki/Fonologia_da_l%C3%ADngua_portuguesa">https://pt.wikipedia.org/wiki/Fonologia_da_l%C3%ADngua_portuguesa</a>. Consultata il 2026-10-18</li>
+<li><strong>F2.</strong> "Portuguese phonology", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Portuguese_phonology">https://en.wikipedia.org/wiki/Portuguese_phonology</a>. Consultata il 2026-10-18</li>
+<li><strong>F3.</strong> "Fonologia della lingua italiana", Wikipedia (it), <a href="https://it.wikipedia.org/wiki/Fonologia_della_lingua_italiana">https://it.wikipedia.org/wiki/Fonologia_della_lingua_italiana</a>. Consultata il 2026-10-18</li>
+<li><strong>F4.</strong> "Brazilian Portuguese", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Brazilian_Portuguese">https://en.wikipedia.org/wiki/Brazilian_Portuguese</a>. Consultata il 2026-10-18</li>
+<li><strong>F5.</strong> "Italian phonology", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Italian_phonology">https://en.wikipedia.org/wiki/Italian_phonology</a>. Consultata il 2026-10-18</li>
+<li><strong>F6.</strong> "Gemination", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Gemination">https://en.wikipedia.org/wiki/Gemination</a>. Consultata il 2026-10-18</li>
+<li><strong>F7.</strong> "Raddoppiamento sintattico", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Raddoppiamento_sintattico">https://en.wikipedia.org/wiki/Raddoppiamento_sintattico</a>. Consultata il 2026-10-18</li>
+<li><strong>F8.</strong> "Help:IPA/Portuguese", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Help:IPA/Portuguese">https://en.wikipedia.org/wiki/Help:IPA/Portuguese</a>. Consultata il 2026-10-18</li>
+<li><strong>F9.</strong> "Isochrony", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Isochrony">https://en.wikipedia.org/wiki/Isochrony</a>. Consultata il 2026-10-18</li>
+<li><strong>F10.</strong> "Swiss Italian", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Swiss_Italian">https://en.wikipedia.org/wiki/Swiss_Italian</a>. Consultata il 2026-10-18</li>
+<li><strong>F11.</strong> "Um Exemplo de Analise Contrastiva: O grafema r/rr em portugues e italiano", CALIGRAMA (FALE/UFMG), <a href="https://periodicos.ufmg.br/index.php/caligrama/article/download/29835/23433/89118">https://periodicos.ufmg.br/index.php/caligrama/article/download/29835/23433/89118</a>. Consultata il 2026-10-18</li>
+<li><strong>F12.</strong> "Consequencias do contato entre o veneto e o portugues em Santa Maria do Engano, Alfredo Chaves/ES", Revista (Con)Textos Linguisticos (Ufes), <a href="https://periodicos.ufes.br/contextoslinguisticos/article/download/16930/11653/46988">https://periodicos.ufes.br/contextoslinguisticos/article/download/16930/11653/46988</a>. Consultata il 2026-10-18</li>
+<li><strong>F16.</strong> "High variability phonetic training (HVPT): A meta-analysis of L2 perceptual training studies", Cambridge University Press, <a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/6ABB8C1F32D88D53EA8D05A4565E76F6/S0272263125100879a.pdf/high-variability-phonetic-training-hvpt-a-meta-analysis-of-l2-perceptual-training-studies.pdf">https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/6ABB8C1F32D88D53EA8D05A4565E76F6/S0272263125100879a.pdf/high-variability-phonetic-training-hvpt-a-meta-analysis-of-l2-perceptual-training-studies.pdf</a>. Consultata il 2026-10-18</li>
+<li><strong>F17.</strong> "Foreign Accent, Comprehensibility, and Intelligibility in the Speech of Second Language Learners", FORRT / Wiley, <a href="https://forrt.org/flora-replication-atlas/doi/10.1111/j.1467-1770.1995.tb00963.x/">https://forrt.org/flora-replication-atlas/doi/10.1111/j.1467-1770.1995.tb00963.x/</a>. Consultata il 2026-10-18</li>
+<li><strong>F19.</strong> "Lexical similarity", Wikipedia (dados atribuidos ao Ethnologue), <a href="https://en.wikipedia.org/wiki/Lexical_similarity">https://en.wikipedia.org/wiki/Lexical_similarity</a>. Consultata il 2026-10-23</li>
+<li><strong>F20.</strong> "Dicionario italiano-portugues de 'falsos cognatos' e 'cognatos enganosos'", Editora UNESP, <a href="https://repositorio.unesp.br/server/api/core/bitstreams/b2e36b5e-874c-4bde-9eba-f70b99b058bb/content">https://repositorio.unesp.br/server/api/core/bitstreams/b2e36b5e-874c-4bde-9eba-f70b99b058bb/content</a>. Consultata il 2026-10-18</li>
+<li><strong>F22.</strong> "Analisi, riflessioni e prospettive sull'insegnamento dell'italiano in Portogallo", Estudos Italianos em Portugal (IIC Lisboa), <a href="https://iiclisbona.esteri.it/wp-content/uploads/resource/doc/2021/11/13._depperu_e_ricci_2012_7-143-159.pdf">https://iiclisbona.esteri.it/wp-content/uploads/resource/doc/2021/11/13._depperu_e_ricci_2012_7-143-159.pdf</a>. Consultata il 2026-10-18</li>
+<li><strong>F23.</strong> "esquisito - Dicionario Aulete Digital", Aulete Digital, <a href="https://aulete.com.br/esquisito">https://aulete.com.br/esquisito</a>. Consultata il 2026-10-18</li>
+<li><strong>F24.</strong> "caldo - Dicionario Aulete Digital", Aulete Digital, <a href="https://aulete.com.br/caldo">https://aulete.com.br/caldo</a>. Consultata il 2026-10-18</li>
+<li><strong>F25.</strong> "tirar - Dicionario Aulete Digital", Aulete Digital, <a href="https://aulete.com.br/tirar">https://aulete.com.br/tirar</a>. Consultata il 2026-10-18</li>
+<li><strong>F26.</strong> "bravo - Dicionario Aulete Digital", Aulete Digital, <a href="https://aulete.com.br/bravo">https://aulete.com.br/bravo</a>. Consultata il 2026-10-18</li>
+<li><strong>F27.</strong> "palestra - Dicionario Aulete Digital", Aulete Digital, <a href="https://aulete.com.br/palestra">https://aulete.com.br/palestra</a>. Consultata il 2026-10-18</li>
+<li><strong>F28.</strong> "salsa - Vocabolario Treccani", Istituto della Enciclopedia Italiana Treccani, <a href="https://www.treccani.it/vocabolario/salsa1/">https://www.treccani.it/vocabolario/salsa1/</a>. Consultata il 2026-10-18</li>
+<li><strong>F29.</strong> "A state-of-the-art review of distribution-of-practice effects on L2 learning", Studies in Second Language Learning and Teaching (via ERIC), <a href="https://files.eric.ed.gov/fulltext/EJ1365275.pdf">https://files.eric.ed.gov/fulltext/EJ1365275.pdf</a>. Consultata il 2026-10-18</li>
+<li><strong>F31.</strong> "Lingua portoghese (secao Falsi amici)", Wikipedia italiana, <a href="https://it.wikipedia.org/wiki/Lingua_portoghese">https://it.wikipedia.org/wiki/Lingua_portoghese</a>. Consultata il 2026-10-18</li>
+<li><strong>F32.</strong> "Glossario dei falsi amici della lingua portoghese", Wikipedia (it), <a href="https://it.wikipedia.org/wiki/Aiuto:Traduzioni/Glossario_dei_falsi_amici_della_lingua_portoghese">https://it.wikipedia.org/wiki/Aiuto:Traduzioni/Glossario_dei_falsi_amici_della_lingua_portoghese</a>. Consultata il 2026-10-18</li>
+<li><strong>F33.</strong> "congiuntivo (Enciclopedia dell'Italiano)", Treccani, <a href="https://www.treccani.it/enciclopedia/congiuntivo_(Enciclopedia-dell%27Italiano)/">https://www.treccani.it/enciclopedia/congiuntivo_(Enciclopedia-dell%27Italiano)/</a>. Consultata il 2026-10-18</li>
+<li><strong>F34.</strong> "Romance copula", Wikipedia, <a href="https://en.wikipedia.org/wiki/Romance_copula">https://en.wikipedia.org/wiki/Romance_copula</a>. Consultata il 2026-10-18</li>
+<li><strong>F35.</strong> "infinito (Enciclopedia dell'Italiano)", Treccani, <a href="https://www.treccani.it/enciclopedia/infinito_(Enciclopedia-dell%27Italiano)/">https://www.treccani.it/enciclopedia/infinito_(Enciclopedia-dell%27Italiano)/</a>. Consultata il 2026-10-18</li>
+<li><strong>F36.</strong> "Future subjunctive", Wikipedia, <a href="https://en.wikipedia.org/wiki/Future_subjunctive">https://en.wikipedia.org/wiki/Future_subjunctive</a>. Consultata il 2026-10-18</li>
+<li><strong>F37.</strong> "Infinitivo pessoal", Wikipedia (pt), <a href="https://pt.wikipedia.org/wiki/Infinitivo_pessoal">https://pt.wikipedia.org/wiki/Infinitivo_pessoal</a>. Consultata il 2026-10-18</li>
+<li><strong>F38.</strong> "clitici (Enciclopedia dell'Italiano)", Treccani, <a href="https://www.treccani.it/enciclopedia/clitici_(Enciclopedia-dell%27Italiano)/">https://www.treccani.it/enciclopedia/clitici_(Enciclopedia-dell%27Italiano)/</a>. Consultata il 2026-10-18</li>
+<li><strong>F39.</strong> "Partitive article", Wikipedia, <a href="https://en.wikipedia.org/wiki/Partitive_article">https://en.wikipedia.org/wiki/Partitive_article</a>. Consultata il 2026-10-18</li>
+<li><strong>F41.</strong> "Portuguese personal pronouns and possessives", Wikipedia, <a href="https://en.wikipedia.org/wiki/Portuguese_personal_pronouns_and_possessives">https://en.wikipedia.org/wiki/Portuguese_personal_pronouns_and_possessives</a>. Consultata il 2026-10-23</li>
+<li><strong>F42.</strong> "Colocacao pronominal", Wikipedia (pt), <a href="https://pt.wikipedia.org/wiki/Coloca%C3%A7%C3%A3o_pronominal">https://pt.wikipedia.org/wiki/Coloca%C3%A7%C3%A3o_pronominal</a>. Consultata il 2026-10-18</li>
+<li><strong>F43.</strong> "Portuguese grammar", Wikipedia, <a href="https://en.wikipedia.org/wiki/Portuguese_grammar">https://en.wikipedia.org/wiki/Portuguese_grammar</a>. Consultata il 2026-10-18</li>
+<li><strong>F45.</strong> "ponte - Wiktionary", Wiktionary, <a href="https://en.wiktionary.org/wiki/ponte">https://en.wiktionary.org/wiki/ponte</a>. Consultata il 2026-10-18</li>
+<li><strong>F46.</strong> "Analise intercultural: o panorama do ensino de portugues na Italia (PDF)", Revista Linguistica (UFRJ), <a href="https://revistas.ufrj.br/index.php/rl/article/download/64060/42816">https://revistas.ufrj.br/index.php/rl/article/download/64060/42816</a>. Consultata il 2026-10-18</li>
+<li><strong>F48.</strong> "Interlanguage", Wikipedia, <a href="https://en.wikipedia.org/wiki/Interlanguage">https://en.wikipedia.org/wiki/Interlanguage</a>. Consultata il 2026-10-18</li>
+<li><strong>F50.</strong> "A Otimizacao de Estrategias Didaticas atraves da Analise Contrastiva", Revista de Italianistica (USP), <a href="https://journals.usp.br/italianistica/article/download/116080/113734/212749">https://journals.usp.br/italianistica/article/download/116080/113734/212749</a>. Consultata il 2026-10-18</li>
+<li><strong>F51.</strong> "Celpe-Bras", Inep / Governo do Brasil, <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras">https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras</a>. Consultata il 2026-10-18</li>
+<li><strong>F58.</strong> "Italian Brazilians", Wikipedia (en), <a href="https://en.wikipedia.org/wiki/Italian_Brazilians">https://en.wikipedia.org/wiki/Italian_Brazilians</a>. Consultata il 2026-10-18</li>
+<li><strong>F59.</strong> "Estrategias de Cortesia no Ato de Fala da Recusa a Pedidos: Uma Investigacao do Portugues Brasileiro e do Italiano", Revista de Italianistica (USP), <a href="https://revistas.usp.br/italianistica/article/download/116196/113835">https://revistas.usp.br/italianistica/article/download/116196/113835</a>. Consultata il 2026-10-23</li>
+<li><strong>F60.</strong> Santoro, Elisabetta. "Richieste e attenuazione: un confronto tra italiano e portoghese brasiliano", Normas 7(2), 2017, 179-204, <a href="https://doi.org/10.7203/Normas.v7i2.11173">https://doi.org/10.7203/Normas.v7i2.11173</a>. Consultata il 2026-10-23</li>
+<li><strong>F61.</strong> Lunati, Manuela; Santoro, Elisabetta. "Transfer pragmatico e allocutivi in italiano: apprendenti brasiliani e parlanti nativi a confronto", Italiano LinguaDue 12(1), 2020, 237-258, <a href="https://riviste.unimi.it/index.php/promoitals/article/view/13756">https://riviste.unimi.it/index.php/promoitals/article/view/13756</a> (DOI <a href="https://doi.org/10.13130/2037-3597/13756">https://doi.org/10.13130/2037-3597/13756</a>). Consultata il 2026-10-23</li>
+<li><strong>F62.</strong> "Fig sign", Wikipedia, <a href="https://en.wikipedia.org/wiki/Fig_sign">https://en.wikipedia.org/wiki/Fig_sign</a>. Consultata il 2026-10-18</li>
+<li><strong>F63.</strong> "Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention", Psychological Science, <a href="https://www.evullab.org/pdf/CepedaVulRohrerWixtedPashler-PS-2008.pdf">https://www.evullab.org/pdf/CepedaVulRohrerWixtedPashler-PS-2008.pdf</a>. Consultata il 2026-10-23</li>
+<li><strong>F64.</strong> "The Critical Importance of Retrieval for Learning", Science (AAAS), <a href="https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf">https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf</a>. Consultata il 2026-10-18</li>
+<li><strong>F65.</strong> "The Effect of Testing Versus Restudy on Retention: A Meta-Analytic Review of the Testing Effect", Psychological Bulletin (copia EPFL), <a href="https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf">https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf</a>. Consultata il 2026-10-23</li>
+<li><strong>F66.</strong> "Which Study Strategies Make the Grade?", Association for Psychological Science, <a href="https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html">https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html</a>. Consultata il 2026-10-18</li>
+<li><strong>F67.</strong> "Similarity matters: A meta-analysis of interleaved learning and its moderators", Psychological Bulletin (manuscrito, Universidade de Wurzburg), <a href="https://www.psychologie.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf">https://www.psychologie.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf</a>. Consultata il 2026-10-23</li>
+<li><strong>F71.</strong> "Formulaic sequences: Are they processed more quickly than nonformulaic language by native and nonnative speakers?", Applied Linguistics (repositorio da Universidade de Nottingham), <a href="https://nottingham-repository.worktribe.com/output/3208445/formulaic-sequences-are-they-processed-more-quickly-than-nonformulaic-language-by-native-and-nonnative-speakers">https://nottingham-repository.worktribe.com/output/3208445/formulaic-sequences-are-they-processed-more-quickly-than-nonformulaic-language-by-native-and-nonnative-speakers</a>. Consultata il 2026-10-18</li>
+<li><strong>F72.</strong> "Chapter 15. Foreign language vocabulary learning", John Benjamins (via De Gruyter Brill), <a href="https://www.degruyterbrill.com/document/doi/10.1075/lald.52.19gro/html">https://www.degruyterbrill.com/document/doi/10.1075/lald.52.19gro/html</a>. Consultata il 2026-10-18</li>
+<li><strong>F77.</strong> "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis", Psychological Bulletin, <a href="https://www.evullab.org/pdf/CepedaPashlerVulWixtedRohrer-PB-2006.pdf">https://www.evullab.org/pdf/CepedaPashlerVulWixtedRohrer-PB-2006.pdf</a>. Consultata il 2026-10-18</li>
+<li><strong>F83.</strong> Barbosa, Plínio A.; Albano, Eleonora C. "Brazilian Portuguese", Journal of the International Phonetic Association 34(2), 2004, 227-232, <a href="https://doi.org/10.1017/S0025100304001756">https://doi.org/10.1017/S0025100304001756</a>. Consultato il 2026-10-23</li>
+<li><strong>F84.</strong> Silva, Thaïs Cristófaro. Fonética e fonologia do português: roteiro de estudos e guia de exercícios. São Paulo: Contexto, 1999. 254 p.; Borges, Mônica Veloso. Recensione, D.E.L.T.A., <a href="https://www.scielo.br/j/delta/a/PWFpMjDBTNC4mJTgSwxH9CG/">https://www.scielo.br/j/delta/a/PWFpMjDBTNC4mJTgSwxH9CG/</a>. Consultati il 2026-10-23</li>
+<li><strong>F85.</strong> Castilho, Ataliba Teixeira de. Nova gramática do português brasileiro. São Paulo: Contexto, 2010. 768 p. ISBN 978-85-7244-462-0; Wink, Caroline Ozório; Finkenauer, Letícia; Othero, Gabriel de Ávila. "Quadro pronominal e colocação dos pronomes à luz de cinco gramáticas do português brasileiro", Domínios de Lingu@gem 6(1), 2012, 434-448, <a href="https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/14795/9612/0">https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/14795/9612/0</a>. Consultati il 2026-10-23</li>
+<li><strong>F86.</strong> Scherre, Maria Marta Pereira; Andrade, Carolina Queiroz; Catão, Rafael de Castro. "Por onde transitam o tu e o você no Nordeste?", Revista de Letras 40(1), 2021, 164-188, <a href="https://doi.org/10.36517/2525-3468.rdl.v1i40.2021.71460">https://doi.org/10.36517/2525-3468.rdl.v1i40.2021.71460</a>. Consultato il 2026-10-23</li>
+<li><strong>F87.</strong> Dicionário Caldas Aulete, Dicio e Priberam, voci lessicali verificate per i capitoli 2 e 7 e per questo Allegato. URL e accezioni sono registrate in research.md. <a href="https://aulete.com.br/">https://aulete.com.br/</a>, <a href="https://www.dicio.com.br/">https://www.dicio.com.br/</a>, <a href="https://www.priberam.pt/">https://www.priberam.pt/</a>. Consultate il 2026-10-23</li>
+</ul>
+</section><h2>G. Dopo le dodici settimane</h2>
+<p>Le flashcard delle ultime settimane scadono dopo il giorno 21, quindi dopo la fine del piano. Dieci minuti, quando ne hai, solo quelle in scadenza. Una flashcard è una scheda con la domanda davanti e la risposta dietro. Due volte la settimana, quattro frasi senza riaprire il libro: una domanda, un fatto di ieri, un piano, una richiesta o un no. Non è un livello in più. Il dettaglio sta nel capitolo 16.</p>
+<h2>H. Audio complementare</h2>
+<p>Le tracce stanno su <a href="https://corgly.app">corgly.app</a>. Sentirle non misura la pronuncia e non sostituisce un riscontro esterno.</p>
+<table class="table-base">
+<thead>
+<tr>
+<th>Traccia</th>
+<th>Che cosa senti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>▶ 03-01</td>
+<td>Primo testo del capitolo 3</td>
+</tr>
+<tr>
+<td>▶ 03-02</td>
+<td>Secondo testo del capitolo 3</td>
+</tr>
+<tr>
+<td>▶ 03-03</td>
+<td>Tabella lettere e suoni</td>
+</tr>
+<tr>
+<td>▶ 03-04</td>
+<td>Esempi della legenda</td>
+</tr>
+<tr>
+<td>▶ 04-01</td>
+<td><em>lã</em> / <em>lá</em> e <em>mão</em> / <em>mau</em></td>
+</tr>
+<tr>
+<td>▶ 04-02</td>
+<td>Tabella delle nasali</td>
+</tr>
+<tr>
+<td>▶ 05-01</td>
+<td><em>tia</em>, <em>dia</em>, <em>onde</em>, <em>leite</em></td>
+</tr>
+<tr>
+<td>▶ 05-02</td>
+<td><em>casa</em>, <em>carro</em> e l'accento: <em>café</em>, <em>fácil</em>, <em>música</em>, <em>Brasil</em></td>
+</tr>
+<tr>
+<td>▶ 05-03</td>
+<td><em>avô</em> e <em>avó</em></td>
+</tr>
+<tr>
+<td>▶ 06-01</td>
+<td><em>festa</em> e <em>mesmo</em></td>
+</tr>
+<tr>
+<td>▶ 06-02</td>
+<td><em>caro</em>, <em>carro</em>, <em>falar</em>, <em>comer</em>, <em>bar</em>, <em>mar</em>, <em>senhor</em>, <em>favor</em></td>
+</tr>
+<tr>
+<td>▶ 06-03</td>
+<td><em>Brasil</em>, <em>mal</em>, <em>sul</em>, <em>papel</em></td>
+</tr>
+<tr>
+<td>▶ 07-01</td>
+<td>Prosciutto e bicchiere</td>
+</tr>
+<tr>
+<td>▶ 07-02</td>
+<td>I pantaloni nel cassetto</td>
+</tr>
+<tr>
+<td>▶ 07-03</td>
+<td>Mini-dialogo del caffè</td>
+</tr>
+<tr>
+<td>▶ 07-04</td>
+<td>Parole delle tabelle di falsi amici</td>
+</tr>
+<tr>
+<td>▶ 08-01</td>
+<td><em>pedir</em> e <em>perguntar</em></td>
+</tr>
+<tr>
+<td>▶ 08-02</td>
+<td>Ana e Bruno: <em>Pode trazer o livro?</em>, <em>Vou levar o livro para a sua casa</em>, <em>Traz o livro!</em>, <em>Você vem aqui em casa?</em>, <em>Vou, sim</em>, <em>Você vem ao escritório?</em>, <em>Vou</em>, <em>Você vem?</em>, <em>Vou!</em></td>
+</tr>
+<tr>
+<td>▶ 09-01</td>
+<td>Luogo: <em>Onde fica o banheiro?</em>, <em>O Cristo Redentor fica no Rio</em>; cambiamento: <em>Ele ficou nervoso</em>, <em>Fiquei feliz com o resultado</em>, <em>Ficou nervoso</em>; permanenza: <em>Fiquei em casa</em>, <em>Vou ficar aqui</em>, <em>Fiquei em casa ontem</em>, <em>Ela vai ficar no hotel</em></td>
+</tr>
+<tr>
+<td>▶ 09-02</td>
+<td>Testo di lettura del capitolo 9</td>
+</tr>
+<tr>
+<td>▶ 10-01</td>
+<td>Testo breve del capitolo 10</td>
+</tr>
+<tr>
+<td>▶ 11-01</td>
+<td><em>Quando você vier</em> e <em>Antes de sairmos</em></td>
+</tr>
+<tr>
+<td>▶ 11-02</td>
+<td><em>puder</em>, <em>chegar</em>, <em>chover</em></td>
+</tr>
+<tr>
+<td>▶ 12-01</td>
+<td><em>Você tem caneta?</em></td>
+</tr>
+<tr>
+<td>▶ 12-02</td>
+<td>Testo di lettura del capitolo 12</td>
+</tr>
+<tr>
+<td>▶ 13-01</td>
+<td>Dialogo in strada</td>
+</tr>
+<tr>
+<td>▶ 14-01</td>
+<td>Dialogo del capitolo 14</td>
+</tr>
+<tr>
+<td>▶ 14-02</td>
+<td>Oggetto che sparisce e pronome prima del verbo</td>
+</tr>
+<tr>
+<td>▶ 14-03</td>
+<td>Frasi da tenere intere</td>
+</tr>
+<tr>
+<td>▶ 15-01</td>
+<td>Dialogo del bar</td>
+</tr>
+<tr>
+<td>▶ 15-02</td>
+<td>Le tre scene del capitolo 15</td>
+</tr>
+<tr>
+<td>▶ 15-03</td>
+<td>I rifiuti</td>
+</tr>
+<tr>
+<td>▶ F-01</td>
+<td>Presentazione dei Fondamenti</td>
+</tr>
+<tr>
+<td>▶ F-02</td>
+<td>Frasi dei verbi frequenti</td>
+</tr>
+<tr>
+<td>▶ F-03</td>
+<td>Le domande</td>
+</tr>
+<tr>
+<td>▶ D-01</td>
+<td>Frasi pronte dell'Allegato D</td>
+</tr>
+</tbody>
+</table>
+<section class="comp-nota"><h2>Note e fonti</h2>
+<p>F20, F22, F23, F24, F25, F26, F27, F28, F32, F34, F42, F45, F62, F87. Il segno † segnala le scelte editoriali di questo libro, le stesse dei capitoli 2 e 7. Gli equivalenti senza † sono stati controllati nelle voci di dizionario [F87]; restano marcate le definizioni, i giudizi di registro o frequenza, la cella contestuale di <em>bravo</em> e l'esempio <em>Pode me trazer o livro?</em>. La riga <em>fui</em> / <em>foi</em> rimanda al capitolo 10 ed è una scelta di questo libro. La scheda F, più sopra, elenca le opere. Non è una seconda spiegazione.</p></section>
+</section>
+</div>
+</div>
+</body>
+</html>

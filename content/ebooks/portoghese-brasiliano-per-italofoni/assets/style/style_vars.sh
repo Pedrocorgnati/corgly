@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+STYLE_SCENE="Warm editorial gouache illustration for an adult language-learning book, matching the style of the reference cover: soft painterly brush texture, gentle natural light, calm friendly mood, clean composition with negative space. Palette: deep forest green #1F3A33, teal green #126B55, petrol blue #285E78, terracotta #B07050, warm cream #F4EFE6, soft gold #E5B45C, natural skin tones. Contemporary Brazil, realistic everyday details, no clichés. Do NOT reuse the cover background (no window curtains, no striped awning seen through a window). No text, no letters, no numbers, no readable signage, no logos, no watermark. Correct hands with five fingers."
+STYLE_OBJECT="Soft 3D clay-style render of a single everyday object, centered, three-quarter view, matte materials, rounded friendly forms, soft studio light from the upper left, gentle contact shadow, square composition with a 12% margin, on a flat solid chroma-key green background (to be removed). No people, no hands, no characters, no text, no logos. Same style as the reference vocabulary images (butter dish, donkey, soup bowl)."
+ANA="Ana: Brazilian woman, early 30s, warm light-brown skin, dark brown wavy hair in a low bun, small gold hoop earrings, cream short-sleeved blouse, olive trousers."
+LUCA="Luca: Italian man, late 30s, light olive skin, short dark brown hair, clean-shaven, light blue polo shirt, grey trousers."
+BRUNO="Bruno: Brazilian man, mid 30s, dark brown skin, short black curly hair, short neat beard, white shirt with rolled sleeves."
+LUCIA="Dona Lúcia: Brazilian grandmother, mid 70s, tan skin, short silver hair, floral blouse, warm smile."
+RAFAEL="Rafael: young Brazilian waiter, early 20s, medium brown skin, short curly black hair, dark green apron over a white shirt."
+ANTONIO="Sr. Antônio: Brazilian man, mid 60s, fair skin, grey hair and grey mustache, red checked short-sleeved shirt."

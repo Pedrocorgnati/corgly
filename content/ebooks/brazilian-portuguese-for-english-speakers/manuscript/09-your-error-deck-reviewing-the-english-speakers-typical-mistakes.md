@@ -1,158 +1,185 @@
 # Chapter 9: Your Error Deck: Reviewing the English Speaker's Typical Mistakes
 
-A book can show you a trap once. It cannot make you stop falling into it. That second job belongs to practice, and practice goes wrong in a predictable way: the learner rereads the chapters, feels familiar with them, and mistakes the feeling for skill. A week later the same mistakes come out of the same mouth.
+**After this chapter you can:** build a card for a meaning, a grammar choice, a sound, a register, or a reply; decide when a card is finished; and repair a short mixed set on paper, covering a false friend, a verb, a tense, a spoken form, and a refusal.
 
-The objective of this chapter is to turn the traps of the earlier chapters into a small review deck, with a rule for ordering the cards and a routine for getting corrected. The English-speaker difficulty is double. The first part is persistent errors, the kind that can settle in an adult learner's interlanguage and stay [F50]. The second part is a review habit built on rereading instead of recall.
+A book can show you a trap once. It cannot make you stop falling into it. The usual review habit makes this worse. You reread the chapter, you feel familiar with it, and you mistake the feeling for skill. A week later the same mistake comes out of the same mouth.
 
-This chapter keeps the theory short on purpose. It states the rules the deck follows, names the evidence for each rule in one sentence, and spends the rest of its length on what goes in the deck and how to use it. Every card example below is the author's illustration, and every practical suggestion is the author's suggestion unless a source is cited.
+<p class="chapter-audio">Chapter 9 audio · A9.01–A9.23 · corgly.app</p>
 
-## The deck rules, without the theory
+This chapter turns the traps into a small deck. You test yourself. You mix only the pairs you confuse. You get another person to correct the errors you cannot hear.
 
-Three rules shape the deck. Each one has a source, and each one is applied here in the narrowest way the source allows.
+Persistent errors can harden into a habit an adult stops noticing. The technical name is fossilization, in the in-between system a learner builds [71](#src-71). A long deck of everything you might get wrong lets the real habits survive. A short deck of the errors you actually make, repeated, is the attack.
 
-The first rule is to test yourself and then check, instead of rereading. Research comparing self-testing with restudy favors testing, and it favors testing with feedback most [F94]. A card is therefore a question with an answer on the back, and you answer from memory before you turn it over.
+## The deck, and how you get corrected
 
-The second rule is to space the reviews. Spacing helps retention [F90]. The calendar at the end of each chapter in this book is the author's adaptation of that idea, and the deck uses the same days as its default rhythm: return to a card after one day, then three, then eight, then twenty-seven, and move it further out only when you answer it correctly without hesitation.
+### Three rules
 
-The third rule is the one most learners get wrong, and it needs care. Interleaving, which means mixing different kinds of items in one session, helps in similar categories but hurts in plain word lists [F97]. The practical consequence is a restriction: this deck interleaves only the pairs that an English speaker confuses with each other. Do not shuffle your whole vocabulary into one pile. Shuffle a card about the open and closed vowels in avô and avó with a card about a nearby vowel contrast, because the point is to practice telling similar things apart.
+Test yourself, then check. Do not reread the card first. Research that compares testing with rereading favors testing, and it favors testing with feedback most [7](#src-7). The front of the card is a question. The back is the answer. You answer, then you turn it over.
 
-### Why the deck stays small
+Space the reviews. Spacing helps retention [2](#src-2). Use the rhythm in How to use this book: day 1, day 3, day 8 and day 27, with day 0 as the day you first study the item. If you answer instantly and correctly, the card moves to the next date. If you hesitate or miss, it goes back to day 1. After a correct answer on day 27, retire the card. If the mistake shows up again in real use, make a new card. That study varied the gap between two study sessions and found that the best gap grows with how long you need to remember: a few days for a test a week away, a few weeks for a test months away [2](#src-2). The day 1, 3, 8, 27 rhythm is this book's adaptation of that idea; the study did not test this schedule.
 
-There is a reason the deck is small and repeated. Persistent errors can fossilize in the interlanguage of an adult learner [F50]. A long deck full of everything you might get wrong spreads your attention thin and lets the real habits survive. A short deck of the errors you actually make, reviewed again and again, attacks the habits directly. As the author's suggestion, cap the deck at a number you can review in ten minutes, and remove a card only after several correct answers on spaced days.
+Mix only pairs you confuse with each other. Mixing similar items helps. Mixing a plain list of unrelated words hurts [72](#src-72). Shuffle avô with avó. Do not shuffle your whole vocabulary into one pile.
 
-## What goes into the deck, and nothing else
+Keep the deck small enough to review in about ten minutes a day.
 
-The deck has four families of cards. Nothing else goes in. If an item is not one of these four, it belongs in your notes or your reading, not in the deck.
+### What goes on a card
 
-### Family 1: the transferred present perfect
+Any difficulty this book trained, if it is a difficulty you actually have. Pronunciation, stress, nasality, a false friend, ser and estar and ficar, a tense, the future subjunctive, gender, a preposition, a pronoun, register, an informal expression, a reply you did not know how to make. Nothing here is banned.
 
-The first family is the present perfect. Research on English native speakers learning Portuguese documents transfer of the present perfect at all levels [F71]. The error is to build a Portuguese sentence on the English pattern of "have" plus a past participle, when Portuguese wants a different tense for the same idea.
+The deck stays small. Add a card when you confuse it, forget it, or produce it wrong. Do not copy the book onto cards. A false friend that has never cost you a sentence stays in the appendix until it does.
 
-Author's illustrations of cards:
+The examples below are models, not a required set. Keep a card only while it still fails.
 
-- Front: "I've seen this movie." Back: Já vi esse filme. (zhah VEE ES-see FEEL-mee)
-- Front: "I've lived here for years." Back: Moro aqui há anos. (MAW-roo ah-KEE ah AH-nooz)
+**A meaning you keep missing.**
 
-Write the card in both directions only if you make the error in both. Most readers need the English-to-Portuguese direction, since that is where the transfer happens.
+- Front: **Atualmente, eu moro em Recife.** <span class="track" role="img" aria-label="Audio track">▶ A9.01</span> Back: At the moment, I live in Recife. Currently, not "actually" [14](#src-14).
+- Front: **parentes.** <span class="track" role="img" aria-label="Audio track">▶ A9.02</span> Back: relatives. Parents are pais [17](#src-17).
 
-### Family 2: voice onset time and mid-vowel pairs
+**A grammar correction.**
 
-The second family is sound. It has two parts, and the sources differ in how directly they apply to you.
+- Front: I've seen this movie. Back: **Já vi esse filme.** <span class="track" role="img" aria-label="Audio track">▶ A9.03</span> Not tenho visto. Native English speakers transfer this present perfect at every level [47](#src-47).
+- Front: the airport is far. Back: **O aeroporto é longe,** or **O aeroporto fica longe.** <span class="track" role="img" aria-label="Audio track">▶ A9.04</span> For a fixed distance, not estar. You will hear Ainda está longe? ("Are we nearly there?") when the distance is measured from where you are now.
 
-The mid-vowel part is well matched. A study of native speakers of American English documents difficulty in the perception and production of Portuguese mid vowels, together with overcorrection [F18]. Cards for this part pair a word with the closed vowel against a word with the open one, in the style of avô and avó, or pôde and pode, and ask you to say which is which before you turn the card.
+**A contextual translation.** One English sentence, the Portuguese that matches the meaning you intend, and the near-miss you refuse.
 
-The voice onset time part needs a warning. The study behind it measured the stop sounds of Brazilians learning English, a study of Brazilians learning English, the reverse direction from this audience [F24]. For that reason the voice onset time cards are an inference for you and not a finding about you: the author's inference is that the contrast English speakers rely on, aspiration, may show up in the other direction as well. Treat the cards as practice material, not as a diagnosis.
+- Front: I've lived here for years. Back: **Moro aqui há anos.** <span class="track" role="img" aria-label="Audio track">▶ A9.05</span> Present, plus há. Not a perfect.
+- Front: I've been studying this week. Back: **Tenho estudado.** <span class="track" role="img" aria-label="Audio track">▶ A9.06</span> If you mean right now, the card is **Estou estudando.** Say which meaning the front specifies.
 
-Author's illustrations of cards for this family:
+**A choice between two constructions.**
 
-- pato against bato: say which has the voiced stop (PAH-too against BAH-too)
-- tom against dom: say which has the voiced stop (TOHM against DOHM)
-- avô against avó: say which has the closed vowel (ah-VOH against ah-VAW)
+- Front: When I get home (this future time), I'll call. Back: **Quando eu chegar em casa, eu te ligo.** <span class="track" role="img" aria-label="Audio track">▶ A9.07</span> Not Quando eu chego, which is the habit.
+- Front: where is the clinic? Back: **Onde fica a clínica?** <span class="track" role="img" aria-label="Audio track">▶ A9.08</span> For a person right now: Onde você está?
 
-Remember what the cards are for. You are training your ear and mouth on pairs where an English speaker is likely to blur the difference. They are not a promise that any particular pair is hard for you.
+**A sound, including stress.** Listen before you say it: the track code is on the card's back. Then record yourself and compare.
 
-### Family 3: the core false friends
+- Front: **avô or avó?** <span class="track" role="img" aria-label="Audio track">▶ A9.09</span> Which is the grandmother? Back: **avó,** ah-VÓ, open o [30](#src-30). <span class="track" role="img" aria-label="Audio track">▶ A9.10</span>
+- Front: **sábia, sabia, sabiá.** <span class="track" role="img" aria-label="Audio track">▶ A9.11</span> Mark the stress. Back: SAH-bee-ah, wise; sah-BEE-ah, knew; sah-bee-AH, the bird. <span class="track" role="img" aria-label="Audio track">▶ A9.12</span>
+- Front: **pato or bato?** <span class="track" role="img" aria-label="Audio track">▶ A9.13</span> Which starts with a voiced stop? Back: **bato.** <span class="track" role="img" aria-label="Audio track">▶ A9.14</span> The puff measurements behind this pair come from Brazilians learning English [1](#src-1). The card is practice.
 
-The third family is the small core of false friends. The cards carry the Portuguese word on the front and ask for the meaning, then the English word that tempts you on the back. The core items are atualmente, pretender and parentes.
+**Register.**
 
-- atualmente means at the present moment, not "actually" [F43]
-- pretender means to intend, not "to pretend" [F39]
-- parentes means relatives, and "parents" is pais [F46]
+- Front: a message to a friend, "I'm at home." Back: **Tô em casa.** A formal email: **Estou em casa.** <span class="track" role="img" aria-label="Audio track">▶ A9.15</span>
+- Front: where is the key, in speech? Back: **Cadê a chave?** <span class="track" role="img" aria-label="Audio track">▶ A9.16</span> You cannot build cadê by shortening onde está.
 
-Author's illustration of a card: Front: "Atualmente, eu moro em Recife." Back: "At the moment, I live in Recife." The point of the card is the first word. Keep the extended list from the appendix out of the deck until you have made a mistake with a particular item. A false friend that has never tripped you does not earn a card.
+**A reply.**
 
-### Family 4: copied regência
+- Front: **Você vem no sábado?** <span class="track" role="img" aria-label="Audio track">▶ A9.17</span> You need a clear no. Back: **Gostaria muito, mas no sábado não vai dar.** I'd love to, but I can't make it on Saturday. If the invitation is for today, you will also hear: **Bem que eu queria, mas hoje não vai dar.** <span class="track" role="img" aria-label="Audio track">▶ A9.18</span>
+- Front: You heard Vou ver e te aviso and you need to know. Back: **Só pra eu me organizar: vai dar ou não vai dar?** <span class="track" role="img" aria-label="Audio track">▶ A9.19</span>
 
-The fourth family is the preposition that belongs to a verb. The preposition that goes with a verb in Portuguese is a source of interference from English, although the literature mostly studies the reverse direction and there is a lack of studies on English speakers [F73]. Say that plainly to yourself when you build these cards: they come from the book's contrast with English and from your own mistakes, and the cited source supports only the existence of the interference.
+**A preposition, only after you have produced the wrong one.** These mismatches are a known interference point between English and Portuguese. Most of the studies look at Brazilians learning English, and studies of English speakers learning Portuguese are scarce [58](#src-58). The cards come from your own mistakes, not from a measured profile.
 
-Author's illustrations of cards:
+- Front: to depend on. Back: **depender de.** <span class="track" role="img" aria-label="Audio track">▶ A9.20</span>
+- Front: to wait for. Back: **esperar o ônibus.** <span class="track" role="img" aria-label="Audio track">▶ A9.21</span> The object follows the verb. You will also hear esperar por. Do not translate "for" as para.
+- Front: to dream about. Back: **sonhar com.** <span class="track" role="img" aria-label="Audio track">▶ A9.22</span>
 
-- Front: "to depend on". Back: depender de
-- Front: "to wait for". Back: esperar, with no preposition
-- Front: "to dream about". Back: sonhar com
+Write a card in both directions only if you make the error in both. For the present perfect, most people need English to Portuguese. That is where the transfer happens [47](#src-47). On Já vi esse filme, stress VEE, keep the ê of esse still, and let the l of filme be the w of Chapter 4. Há in Moro aqui há anos is the verb, with an h. Do not write a anos.
 
-The author's suggestion is to add a regência card only after you have written or said the wrong preposition at least once. The deck is a record of your errors, not a list of everything the language has.
+<div class="vflashwrap" role="img" aria-label="Three model flashcards. Front: I have seen this movie. Back: Já vi esse filme, not tenho visto esse filme. Front: avô or avó, which is the grandmother? Back: avó, ah-VÓ, with track A9.10. Front: to dream about. Back: sonhar com, the preposition travels with the verb.">
+<div class="vflash"><p class="vflash-side">Front</p><div class="vflash-front"><p>I&#8217;ve seen this movie.</p></div><div class="vflash-sep"></div><p class="vflash-side">Back</p><div class="vflash-back"><span class="pt" lang="pt-BR">J&#225; vi esse filme.</span><span class="vbad">Tenho visto esse filme.</span><span class="en">Not the English present perfect.</span></div></div>
+<div class="vflash"><p class="vflash-side">Front</p><div class="vflash-front"><p><span class="pt" lang="pt-BR">av&#244;</span> or <span class="pt" lang="pt-BR">av&#243;</span>? Which is the grandmother?</p></div><div class="vflash-sep"></div><p class="vflash-side">Back</p><div class="vflash-back"><span class="pt" lang="pt-BR">av&#243;,</span> ah-V&#211; <span class="track" role="img" aria-label="Audio track">▶ A9.10</span><span class="en">open &#243;, the grandmother.</span></div></div>
+<div class="vflash"><p class="vflash-side">Front</p><div class="vflash-front"><p>to dream about</p></div><div class="vflash-sep"></div><p class="vflash-side">Back</p><div class="vflash-back"><span class="pt" lang="pt-BR">sonhar com</span><span class="en">the preposition travels with the verb</span></div></div>
+</div>
 
-## The correction routine
+### How you score a card, and when it leaves
 
-A deck of cards fixes errors you can notice. Many errors you cannot notice, because they sound right to you. That is why the routine has a second half, and the second half needs another person.
+Answer, then look. A right answer with no hesitation moves the card to the next date in How to use this book. A wrong answer, or a slow one, goes back to day 1. After a correct answer on day 27, retire the card. If it fails later in real use, make a new card. Keep the deck small enough to review in about ten minutes a day.
 
-Ask a tutor or a conversation partner to correct the same errors that are in your deck. Corrective oral feedback has significant and lasting effects, according to a meta-analysis of classroom studies [F102]. A second meta-analysis reports an average effect of corrective feedback and finds that the implicit kind lasts longer [F104]. The practical reading, as the author's suggestion, is to prefer the gentle correction that a partner does by saying the sentence back correctly, and to ask your partner to do that for your listed errors specifically.
+Paper is enough: the front on one side, the back on the other. A free notes app works if the back stays hidden until you answer. This method does not need a paid app.
 
-One more finding helps with the awkward part. According to the abstract of a study of oral corrective feedback in second language classrooms, learners tend to want more correction than teachers think they should give [F103]. Only the abstract was used for this book, so read it as a prompt and not as a measurement. The conclusion is simple: you may have to ask for correction more directly than feels comfortable. Say it in words your partner can act on, and in Portuguese when you can.
+### A mixed review when you finish the book
 
-Author's illustration of a request: "Pode me corrigir quando eu errar o 'ter' e o 'haver'?" ("Can you correct me when I get 'ter' and 'haver' wrong?"). Keep the request short and name the errors. A vague request gets a vague correction.
+Cover the answers. Then check.
 
-### A weekly shape for the deck
+1. A colleague says: "Poderia me dar uma mão com esse relatório quando der?" You are busy, and they need to know. What do you say?
+2. Which stress is the bird: sábia, sabia, or sabiá?
+3. Não starts with a consonant. What is nasal in that word, and what do you pronounce in cama?
+4. I've seen this movie. Write the Portuguese. Then write the Portuguese for "I'm studying right now."
+5. É uma escola particular. What does particular mean here? What do you say if you only need "specific"?
+6. Cadê a chave? Answer as a friend, in speech. Then write the same fact for a formal email.
+7. You heard Vou ver se dá. What do you ask if you need a decision?
 
-Put the pieces together in one routine, again as the author's suggestion.
+Answers.
 
-- Daily: ten minutes with the cards due today, answering from memory before looking.
-- Twice a week: one conversation session where your partner knows your four families and corrects those errors.
-- Weekly: add any new error from the session as a card, remove cards you have answered correctly on several spaced days, and check that the interleaved pairs are still mixing only similar items.
-- Monthly: look at the whole deck once and ask whether it is still small.
+1. Gostaria muito, mas hoje não vai dar. Bem que eu queria, mas hoje não vai dar also counts. A clear no. The indirect formula would leave them waiting.
+2. Sabiá, sah-bee-AH.
+3. The ão is the nasal diphthong. Do not add an n at the end. In cama, pronounce the m.
+4. Já vi esse filme. Estou estudando.
+5. Private. If you need "specific" and you are unsure, específico.
+6. Tá na mesa. Or: A chave tá na mesa. Formal: A chave está na mesa.
+7. Só pra eu me organizar: vai dar ou não vai dar?
 
-The routine asks for little time and a lot of honesty. The cards reflect your mistakes, not the mistakes of an imaginary learner.
+If a line fails, the chapter to reread is the one that taught it: 2 for the false friend, 3 for the nasal, 4 for the stress, 5 for the perfect and for ser, 6 for cadê and the email, 7 for the refusal. Put only the failed line on a card.
+
+### The other person
+
+A deck fixes errors you can notice. Many errors sound right to you. Ask a tutor or a partner to correct the same errors that are on the cards.
+
+Corrective feedback in speaking has significant, lasting effects in a meta-analysis of classroom studies [73](#src-73). A second meta-analysis finds an overall effect of corrective feedback, and finds that the implicit kind lasts longer [74](#src-74). Implicit here means the partner says the sentence back correctly, without a lecture. Ask for that, and ask for it on the errors in the deck, not on everything you say.
+
+Learners tend to want more correction than teachers think they should give. That finding is from the abstract of a review, so read it as a prompt, not as a measurement [75](#src-75). You may have to ask more directly than feels comfortable. Say it so the partner can act on it.
+
+- **Quando eu errar a preposição, pode repetir a frase do jeito certo?** <span class="track" role="img" aria-label="Audio track">▶ A9.23</span> When I get the preposition wrong, can you say the sentence back the right way?
+
+Name the error. A vague request gets a vague correction.
+
+<figure class="vscene"><img src="../../illustrations/scenes/ch09-tutor-feedback.jpg" alt="Daniel speaks while Marina repeats his sentence back with an encouraging open-hand gesture at a café table." /><figcaption>Ask a partner to say the sentence back correctly, without a lecture.</figcaption></figure>
+
+### The week
+
+- Every day: ten minutes on the cards that are due. Answer, then look.
+- Twice a week: one conversation in which your partner knows the cards and corrects those errors, not everything you say.
+- Once a week: add a card for any new error from the conversation. Remove cards you have answered correctly on several spaced days. Check that you are mixing only similar pairs.
+- Once a month: look at the whole deck and ask whether it is still small.
+
+<div class="vplanner" role="img" aria-label="The study week. Every day: ten minutes on the cards that are due. Twice a week: one conversation corrected on the card errors. Once a week: add a card for a new error, remove cards answered correctly on several spaced days, and check the pairs. Once a month: ask whether the deck is still small.">
+<div class="vplanner-row"><span class="vplanner-when">Every day</span><p>Ten minutes on the cards that are due. Answer, then look.</p></div>
+<div class="vplanner-row"><span class="vplanner-when">Twice a week</span><p>One conversation: your partner corrects the errors on the cards, not everything you say.</p></div>
+<div class="vplanner-row"><span class="vplanner-when">Once a week</span><p>Add a card for any new error. Remove cards answered correctly on several spaced days. Check that you are mixing only similar pairs.</p></div>
+<div class="vplanner-row"><span class="vplanner-when">Once a month</span><p>Look at the whole deck and ask whether it is still small.</p></div>
+</div>
 
 ## Where to spend your time
 
-Spend most of your time on the cards you answer wrongly, not on the ones you answer easily. A correct answer on a spaced day moves the card further out, and a wrong answer brings it back. Next, spend time on getting corrected by a person, because the deck cannot catch what you cannot hear in yourself. Last, resist the urge to grow the deck. The persistent errors fossilize when they are left alone [F50], and a small deck repeated often is how you stop leaving them alone.
+Spend the minutes on the cards you miss. A correct answer on a spaced day moves the card out. A wrong answer brings it back. Then spend time with a person, because the deck cannot catch what you cannot hear. Resist a bigger deck. The habits that harden are the ones you leave alone [71](#src-71).
 
 ## If you speak Spanish
 
-Spanish is both support and trap, and error review is where the trap hides, because Spanish-shaped mistakes feel correct. English-Spanish bilinguals depend on Spanish when learning Portuguese, whatever the order in which they acquired their languages [F62]. That dependence means your deck should carry errors that an English-only learner would not make.
+Three traps in this chapter:
 
-The three traps most relevant to this chapter are the author's suggestions, not sourced claims.
-
-- Do not build the deck only from the English side. Add the cards where your Spanish answers first, and mark them so you can see which family they came from.
-- Do not let a correct-looking Spanish answer count as a correct answer. When a card has a Spanish twin, check the Brazilian form before you turn it over.
-- Do not stop reviewing the sound cards because the sounds feel familiar. Familiarity is exactly how the approximant habit survives.
-
-Now the sound drill, because the deck needs a card for it. English-Spanish bilinguals produce voiced stops as Spanish-style approximants [F36], so b, d and g can come out soft and continuous instead of closed. In Portuguese, produce them as real stops, with a complete closure and a clean release. Say these author's illustrations slowly and keep the consonant hard:
-
-- cada = KAH-dah
-- lado = LAH-doo
-- fogo = FOH-goo
-
-Put each word into a short phrase of your own, then say it again at conversational speed without letting the consonant soften. The dependence described above [F62] is the reason this drill is not optional polish.
+1. Do not build the deck only from the English side. Add the card where Spanish answered first, and mark it so you can see the family.
+2. Do not count a Spanish twin as a correct answer. Check the Brazilian form before you turn the card over.
+3. Do not retire the sound cards because the sounds feel familiar. If b, d or g between vowels is still soft, give cada, lado and fogo their own card. The drill itself is in Chapters 3, 4 and 8.
 
 ## Self-test
 
-Retrieving what you just read is what makes it stick: research comparing self-testing with rereading favors testing [F94]. Answer from memory first, then check the key.
+Cover the key. Answer from memory. Testing yourself beats rereading [7](#src-7). The last questions are one mixed check. Write the Portuguese.
 
-1. Why is a card a question with an answer on the back instead of a page to reread?
-2. What does the chapter say about interleaving, and which items does the deck interleave?
-3. Why does the deck stay small, and what is the documented risk behind that choice?
-4. What does the present perfect card family target, and what does the research document?
-5. Which research is the mid-vowel card family based on, and what does it document?
-6. Why are the voice onset time cards an inference for this audience?
-7. Which three false friends form the core of the deck, and what does each one mean?
-8. What does the source say about prepositions of regência, and what limits that source?
-9. What two findings about corrective feedback support the correction routine, and what does the abstract of a third study add?
-10. What does the author suggest as a rule for adding a regência card?
+1. Write the front and the back of one card for a pair you actually mix. When do you look at the back?
+2. Which items do you mix in one session, and which pile do you refuse to shuffle?
+3. Write a polite café order for a coffee, the everyday form. Then write the clear no for Você vem no sábado?
+4. Read: Atualmente eu trabalho em casa, mas pretendo voltar para o escritório. What does the speaker mean? What English reading of atualmente is wrong?
+5. Write the Portuguese for "I've seen this movie" and for "I am at the airport now."
+6. A friend texts: Tô em casa. Vamo esperar? What does it say? What do you write in a first email instead of tô and vamo?
+7. You hear: Vou ver se dá e te aviso. What might it be, and what do you ask once if you need to know?
+8. Repair both: Eu gosto música. A problema é difícil.
+9. In O carro é caro, which word is the car, and which r is the tap?
+10. Your partner corrects the cards, not every sentence. What do you ask them to do, and why name the error?
 
 ## Answer key
 
-Checking against the text is part of the work, not a failure [F94].
+1. The front is a question, or the English sentence, or the two words you mix. The back is the answer, the respelling if the sound is the point, and the chapter number. You answer from memory, then you turn it over. Testing with feedback beats rereading [7](#src-7). Add a card only for a trap you actually confuse, forget, or produce wrong. Do not copy the whole book.
+2. Pairs you confuse, such as avô and avó. Not a list of unrelated words. Mixing similar items helps. Mixing plain word lists hurts [72](#src-72).
+3. Eu queria um café, por favor. For Saturday: Gostaria muito, mas no sábado não vai dar — I'd love to, but I can't make it on Saturday. Bem que eu queria, mas hoje não vai dar counts when the invitation is for today.
+4. At the moment I work from home, but I intend to go back to the office. Atualmente is "currently", not "actually" (na verdade). Pretender is "to intend"; "to pretend" is fingir.
+5. Já vi esse filme. Estou no aeroporto agora. Tenho plus a participle is for a recent stretch, Tenho estudado, not for a finished movie and not for right now.
+6. I'm home. Should we wait? The full forms, for a first email, are Estou em casa and Vamos esperar. Leave tô and vamo in the friend's chat. Vamo is VÃ-moo, still nasal.
+7. It may be a refusal, or it may be a real delay. Ask once: Só pra eu me organizar: vai dar ou não vai dar? Then stop. If they need a decision from you, the clear line is Gostaria muito, mas hoje não vai dar, or Bem que eu queria, mas hoje não vai dar.
+8. Eu gosto de música. O problema é difícil. Add a preposition card only after you have produced the wrong preposition. Problema is masculine.
+9. Carro is the car, the strong r, KAH-hoo. Caro is expensive, the tap, KAH-roo.
+10. Ask them to say the right sentence back, without a lecture, and name the error. A vague request gets a vague correction. The partner corrects the cards you cannot hear, not everything you say. That is the week's conversation, twice, not a full exam.
 
-1. Because self-testing with feedback beats restudy [F94]. You answer from memory first, then turn the card.
-2. Interleaving helps in similar categories but hurts in plain word lists [F97]. The deck interleaves only pairs that an English speaker confuses.
-3. Persistent errors can fossilize in adult interlanguage [F50]. A small deck repeated often attacks the habits directly.
-4. It targets the habit of building the Portuguese sentence on the English present perfect. The research documents transfer of the present perfect at all levels [F71].
-5. A study of native speakers of American English, which documents difficulty in perception and production of Portuguese mid vowels and overcorrection [F18].
-6. Because the voice onset time study measured Brazilians learning English, the reverse direction from this audience [F24], so applying it to you is the author's inference.
-7. Atualmente means at the present moment [F43], pretender means to intend [F39], and parentes means relatives [F46].
-8. Prepositions of regência are a source of interference between English and Portuguese, but the literature mostly studies the reverse direction and lacks studies on English speakers [F73].
-9. Corrective oral feedback has significant and lasting effects [F102], and the average effect of corrective feedback is reported with the implicit kind lasting longer [F104]. The abstract of a third study says learners tend to want more correction than teachers think they should give [F103].
-10. Add the card only after you have written or said the wrong preposition at least once. This is the author's suggestion.
+## Come back to this chapter
 
-## Spaced review plan
+Come back on the rhythm in How to use this book. Answer from memory before you reread.
 
-As the author's suggestion, here is a simple calendar for this chapter. Read it once today, then come back on these days:
-
-- D+1 after reading
-- D+3 after reading
-- D+8 after reading
-- D+27 after reading
-
-On each return, run the self-test from memory before you reread anything, then reread only the parts you missed. These review points are the author's adaptation of the interval idea in a spacing study [F90], which measured a single gap between two study sessions. That source did not test this calendar, and the points above are a suggestion, not a result reported by that study. Adjust the timing to your own week if you need to; the habit of returning and retrieving matters more than the exact day.
+On the way back, run the ten minutes, including one card from a chapter other than the present perfect. The cards, not the chapter, are your practice.

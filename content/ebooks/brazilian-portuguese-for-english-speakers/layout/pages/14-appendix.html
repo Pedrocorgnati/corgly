@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Appendix: False Friends, Minimal Pairs and Free Resources</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="A strategy guide to Brazilian Portuguese for English speakers who studied before: cognates and false friends, the sounds that change meaning, the grammar traps English sets, and how Brazilians really talk." />
+<meta name="keywords" content="Brazilian Portuguese, Portuguese for English speakers, false beginners, cognates, false friends, pronunciation, self-study" />
+<meta name="dcterms.created" content="2026-10-23" />
+<meta name="dcterms.modified" content="2026-10-23" />
+</head>
+<body>
+<style>
+/*
+ * ebook.css - page furniture for the ebook
+ * "Brazilian Portuguese for English Speakers: A Strategy Guide for False Beginners".
+ *
+ * Inlined into every page by layout/compose_pages.py and applied on top of the
+ * generator's book.css: the body typography (EB Garamond, 10pt, justify,
+ * hyphens) is inherited from there and is not redefined here.
+ * No @import and no other external resource.
+ *
+ * The @font-face rules below repeat the ones in book.css on purpose: the
+ * generator loads book.css without a WeasyPrint FontConfiguration, so its
+ * @font-face rules are ignored and the PDF falls back to a system serif.
+ * Rules inside the page's own <style> are honored. The urls resolve against
+ * the composed pages directory (layout/pages/) and point at the font files
+ * shipped with the generator; they are read, never copied.
+ */
+
+/* --- Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Functional face: tables, captions, navigation, kickers.
+   Liberation Sans is OFL and covers the Latin and IPA this book sets in type. */
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Phonetic symbols. Charis is SIL OFL and places the combining tilde. */
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+/* --- Page --------------------------------------------------------------- */
+/* 14×21 cm stays. The generator's book.css already sets that size. Type and
+   spacing grow instead of the page, so a longer book is expected. */
+
+@page {
+  background: #faf8f3;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+@page chapter-page {
+  background: #faf8f3;
+  @top-left {
+    content: "Brazilian Portuguese";
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #174b66;
+  }
+  @top-right {
+    content: string(chapter);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #3e5160;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+/* Cover page: no page number, no running head. The generator's
+   @page cover already sets margin 0, so the painting can reach the edge. */
+@page cover {
+  background: #174b66;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* --- Cover ---------------------------------------------------------------- */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 10mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-size: 32pt;
+  font-weight: bold;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  margin: 0;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-foot {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  margin: 3mm 4mm 0 4mm;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-art {
+  margin: 5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 108mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 4mm 0 0 0;
+}
+
+/* --- Reading -------------------------------------------------------------- */
+
+.ebook-page {
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #202b35;
+}
+
+.ebook-chapter {
+  page: chapter-page;
+}
+
+.ebook-page p {
+  text-indent: 0;
+  margin: 0 0 2.6mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+/* --- Headings ------------------------------------------------------------- */
+
+/* Chapter headings start a new page. The credits heading does not:
+   the cover already ended the previous page, and a second break would
+   leave a blank sheet. */
+.ebook-page h1 {
+  break-before: page;
+  page-break-before: always;
+  hyphens: none;
+  font-size: 18pt;
+  line-height: 1.15;
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  margin: 1mm 0 5mm 0;
+  color: #174b66;
+}
+
+/* The kicker and the name are separate blocks, so the default bookmark
+   concatenates them. The label lives on the element, not in the text. */
+h1.chapter-title {
+  bookmark-level: 1;
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page a {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #174b66;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
+.ebook-credits h1,
+.ebook-front h1,
+.ebook-contents h1 {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+}
+
+.ebook-front {
+  break-after: page;
+  page-break-after: always;
+}
+
+.ebook-contents {
+  break-after: page;
+  page-break-after: always;
+}
+
+.title-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 18mm 0 8mm 0;
+}
+
+.title-sub {
+  font-size: 13pt;
+  color: #174b66;
+  margin-top: 4mm;
+}
+
+.title-author {
+  margin-top: 18mm;
+  font-size: 14pt;
+}
+
+.audio-line {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #174b66;
+  margin-top: 6mm;
+}
+
+.review-hold {
+  font-size: 9pt;
+  color: #3e5160;
+}
+
+.resp {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  color: #174b66;
+}
+
+.en {
+  font-family: 'EB Garamond', serif;
+  color: #3b3f42;
+}
+
+.ipa {
+  font-family: 'Charis SIL', 'EB Garamond', serif;
+  font-style: normal;
+  font-size: 0.9em;
+  color: #6f777b;
+  white-space: nowrap;
+}
+
+.chapter-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1.2mm 3mm;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.track {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+}
+
+.ch-kicker {
+  display: block;
+  string-set: chapter content();
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.ch-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8mm;
+  height: 2pt;
+  background: #e8b84c;
+  margin-right: 2.4mm;
+  vertical-align: middle;
+}
+
+.ch-name {
+  display: block;
+  font-size: 18pt;
+  line-height: 1.15;
+  color: #174b66;
+}
+
+.ebook-page h2 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 13pt;
+  line-height: 1.25;
+  hyphens: none;
+  color: #174b66;
+  margin: 6mm 0 2.4mm 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2::after {
+  content: "";
+  display: block;
+  width: 14mm;
+  height: 1.5pt;
+  background: #e8b84c;
+  margin-top: 1.3mm;
+}
+
+.chapter-opener {
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: page;
+  page-break-after: always;
+}
+
+/* The chapter title h1 lives inside the opener, right under the painting:
+   it must not inherit the global h1 page break, or the opener splits into
+   an image page and a title page. */
+.chapter-opener h1 {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.opener-sign {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.opener-sign .en {
+  display: inline;
+  margin-left: 2mm;
+  font-size: 10pt;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.chapter-opener img {
+  width: 100%;
+  max-height: 105mm;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0 0 4mm 0;
+}
+
+.comic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+  margin: 4mm 0;
+}
+
+.comic figure {
+  flex: 1 1 45%;
+  margin: 0;
+}
+
+.comic img {
+  width: 100%;
+  max-height: 55mm;
+  object-fit: cover;
+}
+
+.ebook-page h3 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 11.5pt;
+  hyphens: none;
+  color: #202b35;
+  margin: 4mm 0 1.6mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* --- Figures -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.5mm;
+  padding: 2mm 2mm 1.6mm 2mm;
+  margin: 4mm 0;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 12.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.vsplit {
+  display: flex;
+  gap: 3mm;
+}
+
+.vsplit-3 .vcol {
+  flex: 1;
+}
+
+.vcol {
+  flex: 1;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 2mm;
+}
+
+.vcol-help {
+  border-top: 2.4pt solid #258a77;
+}
+
+.vcol-far {
+  border-top: 2.4pt solid #dc705e;
+}
+
+.vlabel {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+
+.vsub,
+.vnote,
+.vcard .en,
+.vcol .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+}
+
+.vgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.vcard {
+  flex: 1 1 42%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2mm;
+}
+
+.vobj {
+  width: 28mm;
+  height: 22mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.vcard .pt,
+.vcol .pt,
+.vmachine .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+.vmachine {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 1.2mm 0;
+  font-size: 11pt;
+}
+
+.varrow {
+  color: #e3b341;
+  font-weight: 700;
+}
+
+.vbad {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #9a3b32;
+  text-decoration: line-through;
+}
+
+.vtag {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #174b66;
+}
+
+.vtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+}
+
+.vtable th,
+.vtable td {
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  border-bottom: 0.4pt solid #d5e0e6;
+  vertical-align: top;
+}
+
+.vtable th {
+  color: #faf8f3;
+  font-size: 8.5pt;
+}
+
+.vpath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+
+.vstep {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1mm 2.4mm;
+}
+
+.vfan .vcard {
+  flex: 1 1 100%;
+  margin-bottom: 1.5mm;
+}
+
+figcaption {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e5160;
+  margin-top: 1.8mm;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.25pt;
+  line-height: 1.35;
+  margin: 3.5mm 0;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 0;
+  border-bottom: 0.4pt solid #d5e0e6;
+  padding: 1.8mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+
+th {
+  font-weight: 700;
+  background: #174b66;
+  color: #faf8f3;
+  border-bottom: 0;
+}
+
+tr:nth-child(even) td {
+  background: #e8f1f5;
+}
+
+/* --- Lists ---------------------------------------------------------------- */
+
+ul,
+ol {
+  padding-left: 5.5mm;
+}
+
+li {
+  margin: 1.2mm 0;
+  text-align: left;
+}
+
+/* --- Inline code: body face, no ugly monospace ---------------------------- */
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+/* --- Links ---------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Table of contents ---------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+
+.ebook-contents li {
+  margin: 0;
+  padding: 2.6mm 0;
+  text-align: left;
+  hyphens: none;
+  border-bottom: 0.4pt solid #d5e0e6;
+}
+
+.ebook-contents li,
+.ebook-contents a {
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: #202b35;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  color: #174b66;
+}
+
+/* --- Callouts: the places a reader should be able to find by color ------ */
+
+.section-spanish-block,
+.section-variety-block,
+.section-test-block,
+.section-priority-block,
+.section-review-block,
+.section-key-block {
+  margin: 5mm 0;
+  padding: 2.5mm 3.5mm 3mm 3.5mm;
+}
+
+.section-priority-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Optional track. Gold bar plus a warm ground. The h2 still names it. */
+.section-spanish-block {
+  background: #fbf3dc;
+  border-left: 0;
+  border-top: 2.4pt solid #e8b84c;
+  border-radius: 0 0 1.5mm 1.5mm;
+}
+
+/* A different English. Blue rule, no fill competing with the Spanish box. */
+.section-variety-block {
+  background: transparent;
+  border: 0.7pt solid #174b66;
+  border-radius: 1.5mm;
+}
+
+/* Practice. Green ground. The list is the exercise. */
+.section-test-block {
+  background: #e6f3ed;
+  border-left: 2.4pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-test-block li {
+  margin: 1.8mm 0;
+}
+
+/* Where the hours go. Coral mark, dark text, not a red page. */
+.section-priority-block {
+  background: #f8e8e4;
+  border-left: 0;
+  border-bottom: 2.4pt solid #d96f5d;
+  border-radius: 1.5mm 1.5mm 0 0;
+}
+
+/* Return later. Open, with a rule, not another filled box. */
+.section-review-block {
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  padding: 1mm 0 0 0;
+  margin-top: 6mm;
+}
+
+.section-review-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Answers start on the next page, so the questions are not in the same view. */
+.section-key-block {
+  break-before: page;
+  page-break-before: always;
+  background: #fffdf8;
+  border: 0.7pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-spanish-block h2,
+.section-variety-block h2,
+.section-test-block h2,
+.section-priority-block h2,
+.section-review-block h2,
+.section-key-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  background: transparent;
+}
+
+.section-spanish-block h2::after,
+.section-variety-block h2::after,
+.section-test-block h2::after,
+.section-priority-block h2::after,
+.section-review-block h2::after,
+.section-key-block h2::after {
+  content: none;
+}
+
+/* --- Visual program components (spec §7.4/§7.7) --------------------------- */
+
+/* Audio chip: pill + inline headphone icon (§7.4.2).
+   The chip sits after punctuation: no right margin, small left margin. */
+.track {
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 0.2mm 1.8mm 0.3mm 1.4mm;
+  margin-left: 0.25em;
+  margin-right: 0;
+}
+.track svg.ticon {
+  width: 2.7mm;
+  height: 2.7mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* Section icons at box titles (§7.4.3). */
+h2 svg.secicon,
+h3.listening-check svg.secicon {
+  width: 4.4mm;
+  height: 4.4mm;
+  vertical-align: -0.9mm;
+  margin-right: 1.7mm;
+}
+
+/* Minimal-pair cards (V-20). Fixed two columns, no empty trailing row. */
+.vpairgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+}
+.vpair {
+  flex: 0 0 40%;
+  min-width: 0;
+  display: flex;
+  gap: 1.6mm;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vpair-flat {
+  flex: 0 1 auto;
+  background: transparent;
+  padding: 0;
+  gap: 2mm;
+}
+.vtile {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.vtile .vobj {
+  width: 11mm;
+  height: 9mm;
+}
+.vobj-vowel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11mm;
+  height: 11mm;
+  border: 1.4pt solid #dc705e;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #dc705e;
+  margin-bottom: 1mm;
+}
+.vtile .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vmeta {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  white-space: nowrap;
+}
+.vtile .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+.vcontrast {
+  align-self: center;
+  flex: 0 0 auto;
+  background: #fffdf8;
+  border: 0.8pt solid #e3b341;
+  border-radius: 999px;
+  padding: 0.3mm 1.6mm 0.5mm 1.6mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 1;
+}
+
+/* False-friend cards (V-16). */
+.vcard-ff .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vcard-ff .vobj {
+  width: 19mm;
+  height: 9.5mm;
+}
+.vtrue {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #258a77;
+  margin: 0.3mm 0;
+}
+.vsay {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+
+/* Paper-test panels (V-19). */
+.vpaper {
+  display: flex;
+  gap: 2.5mm;
+}
+.vpanel {
+  flex: 1;
+  min-width: 0;
+}
+.vpanel svg {
+  width: 100%;
+  display: block;
+}
+.vcap {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  text-align: center;
+  color: #3b3f42;
+  margin: 1mm 0 0 0;
+}
+
+/* Verb-color tags (V-28). */
+.vgrid-3 .vcard {
+  flex: 1 1 29%;
+}
+.vcard-verb .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+}
+.vcard-verb .vobj {
+  width: 24mm;
+  height: 12mm;
+}
+.vverb {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.2mm 2.2mm 0.4mm 2.2mm;
+  margin: 0.6mm 0;
+  color: #faf8f3;
+}
+.vverb-ser { background: #174b66; }
+.vverb-estar { background: #258a77; }
+.vverb-ficar { background: #e3b341; color: #174b66; }
+.vcard-verb .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+}
+
+/* Chat x email mockup (V-35). */
+.vmock-chat,
+.vmock-mail {
+  background: #fffdf8;
+}
+.vchat-a,
+.vchat-b {
+  border-radius: 3mm;
+  padding: 1.4mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vchat-a {
+  background: #ffffff;
+  border: 0.6pt solid #d5e0e6;
+  margin-right: 8mm;
+  border-bottom-left-radius: 0.8mm;
+}
+.vchat-b {
+  background: #e8f1f5;
+  margin-left: 8mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vchat-a .pt,
+.vchat-b .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vchat-a .en,
+.vchat-b .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vmail-head {
+  border-bottom: 0.6pt solid #d5e0e6;
+  margin-bottom: 1.6mm;
+}
+.vmail-head span {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  padding: 0.5mm 0;
+}
+.vmail-head span:first-child {
+  border-bottom: 0.4pt solid #e8e1d3;
+}
+.vmail-line .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmail-line .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin-bottom: 1.6mm;
+}
+
+/* Speech balloons (V-40). */
+.vbal {
+  background: #e8f1f5;
+  border-radius: 3mm;
+  border-bottom-left-radius: 0.8mm;
+  padding: 1.6mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vbal-alt {
+  background: #fbf3dc;
+  border-bottom-left-radius: 3mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vbal-warn {
+  background: #f8e8e4;
+}
+.vbal .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vbal .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vtagline {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin: 0.6mm 0 0 0;
+}
+.vtagline-warn {
+  color: #9a3b32;
+}
+
+/* Ear-training poster (V-48). */
+.vcol-poster .vposter-line {
+  margin: 0 0 1.1mm 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vposter-line .pt {
+  font-weight: 600;
+  margin-right: 1mm;
+}
+.vcol-poster .vposter-hint {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0 0 1.6mm 0;
+}
+
+/* Chapter-opener checklist ("After this chapter you can", §7.4.1). */
+.after-can {
+  background: #fffdf8;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm 2.6mm 3mm;
+  margin: 3mm 0 2mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.after-label {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 1.2mm 0;
+}
+.after-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.after-list li {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-start;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: #202b35;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.after-list svg {
+  flex: 0 0 3.4mm;
+  width: 3.4mm;
+  height: 3.4mm;
+  margin-top: 0.9mm;
+}
+
+/* Priority ladder ("Where to spend your time", §7.4.4). */
+.vladder {
+  list-style: none;
+  padding-left: 0;
+  margin: 2mm 0 0 0;
+}
+.vladder li {
+  display: flex;
+  gap: 2.6mm;
+  align-items: flex-start;
+  margin: 0 0 1.6mm 0;
+}
+.vladder-n {
+  position: relative;
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  background: #e8f1f5;
+  color: #174b66;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  margin-top: 0.5mm;
+}
+.vladder li:not(:last-child) .vladder-n::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4.8mm;
+  bottom: -2.1mm;
+  width: 0.6pt;
+  background: #b9cbd6;
+}
+.vladder p {
+  margin: 0;
+}
+
+/* Write-in lines for the listening checks (§7.4.10). */
+.writelines {
+  margin: 1.6mm 0 1mm 0;
+}
+.writelines i {
+  display: block;
+  height: 5.6mm;
+  border-bottom: 0.5pt solid #9aa4a9;
+  margin-bottom: 0.8mm;
+}
+
+/* In-manuscript components (R3). */
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vthermo,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket {
+  margin: 3.5mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vanatomy {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 3mm 3.5mm;
+}
+.vanatomy-word {
+  font-family: 'EB Garamond', serif;
+  font-size: 17pt;
+  letter-spacing: 0.04em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+  text-align: center;
+}
+.vanatomy-word .vsyl-p {
+  display: inline-block;
+  border: 0.8pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 0 1.6mm;
+  margin: 0 0.4mm;
+}
+.vanatomy-word .vsyl-on {
+  border: 1.4pt solid #dc705e;
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 19pt;
+}
+.vanatomy-calls {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.vanatomy-calls li {
+  display: flex;
+  gap: 2mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.vanatomy-calls .vcallmark {
+  flex: 0 0 2.4mm;
+  width: 2.4mm;
+  height: 2.4mm;
+  border-radius: 50%;
+  border: 1.2pt solid #dc705e;
+  margin-top: 0.6mm;
+}
+.vanatomy-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.4mm;
+}
+.vanatomy-note .pt {
+  font-weight: 600;
+}
+
+/* V-14: the two labels. */
+.vband {
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.6mm;
+  margin: 0 0 1.8mm 0;
+}
+.vband-coral {
+  background: #f8e8e4;
+  border-left: 2.4pt solid #dc705e;
+}
+.vband-blue {
+  background: #e8f1f5;
+  border-left: 2.4pt solid #174b66;
+}
+.vband-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 0.6mm 0;
+}
+.vband-coral .vband-title { color: #9a3b32; }
+.vband-words {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+  margin: 0;
+}
+.vband-words .pt { font-weight: 600; }
+.vband-order {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 1.2mm 0 0 0;
+}
+
+/* V-17: the PUXE/EMPURRE door. */
+.vdoorwrap svg {
+  width: 100%;
+  display: block;
+}
+
+/* V-18: extended-list minicards (inline-block: robust in WeasyPrint). */
+.vextlist {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vmini {
+  display: inline-block;
+  vertical-align: top;
+  width: 30.5%;
+  margin: 0 1% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.4mm 1.8mm;
+  text-align: center;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vmini .vobj {
+  width: 15mm;
+  height: 9mm;
+  margin-bottom: 0.6mm;
+}
+.vmini-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9mm;
+  height: 9mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9pt;
+  color: #174b66;
+  margin-bottom: 0.6mm;
+}
+.vmini .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmini .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-26: stress blocks. */
+.vstress-row {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.2mm;
+  margin: 0 0 1.6mm 0;
+}
+.vsyls {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vsyl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.6mm;
+  height: 7.6mm;
+  padding: 0 1mm;
+  border: 1.2pt solid #174b66;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #174b66;
+  white-space: nowrap;
+}
+.vsyl-stress {
+  min-width: 9.4mm;
+  height: 9.4mm;
+  border: 1.6pt solid #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+  font-size: 11.5pt;
+}
+.vstress-word {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+}
+.vstress-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+.vstress-row .vobj {
+  width: 10mm;
+  height: 8mm;
+  margin: 0;
+}
+
+/* V-27/V-47: step ladders. */
+.vstepline {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vstepline-n {
+  flex: 0 0 5.2mm;
+  width: 5.2mm;
+  height: 5.2mm;
+  border-radius: 50%;
+  background: #174b66;
+  color: #faf8f3;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 5.2mm;
+}
+.vstepline.listen .vstepline-n { background: #258a77; }
+.vstepline p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #202b35;
+}
+.vstepline .pt { font-weight: 600; font-size: 10.5pt; }
+.vpath .vstep svg {
+  width: 2.8mm;
+  height: 2.8mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* V-30: quando/se timeline. */
+.vtl {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vtl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vtl-tag {
+  flex: 0 0 20mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6b73;
+  hyphens: none;
+}
+.vtl-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+}
+.vtl-line .pt { font-weight: 600; color: #174b66; }
+.vtl-verb {
+  background: #fbf3dc;
+  border-bottom: 1.4pt solid #e3b341;
+  padding: 0 0.8mm;
+}
+.vtl-arrow {
+  margin: 0.6mm 0 1.4mm 22.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #258a77;
+}
+.vtl-habit {
+  border-top: 0.4pt solid #e8e1d3;
+  margin-top: 1.4mm;
+  padding-top: 1.6mm;
+}
+.vtl-habit .vtl-tag { color: #258a77; }
+.vtl-habit .vtl-line { font-size: 10pt; color: #3b3f42; }
+.vtl-habit svg {
+  width: 3mm;
+  height: 3mm;
+  vertical-align: -0.5mm;
+  margin-right: 1mm;
+}
+
+/* V-31: preposition puzzle + contractions. */
+.vpieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin-bottom: 2.2mm;
+}
+.vpiece {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  padding: 1mm 2mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  background: #fffdf8;
+}
+.vpiece .pv { font-weight: 600; color: #174b66; }
+.vpiece .pp { color: #dc705e; font-weight: 700; }
+.vcontractions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+.vcontraction {
+  flex: 1 1 28%;
+  background: #e8f1f5;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.2mm 1mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vcontraction .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+/* V-32: gender cards. */
+.vgenderwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vgender {
+  flex: 1 1 29%;
+  min-width: 26mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  overflow: hidden;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vgender-art {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #faf8f3;
+  padding: 0.8mm 0 1mm 0;
+}
+.vgender-art .vgender-g {
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 1.2mm;
+}
+.vgender-o .vgender-art { background: #174b66; }
+.vgender-a .vgender-art { background: #dc705e; }
+.vgender .vobj {
+  width: 15mm;
+  height: 10mm;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10mm;
+  height: 10mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  padding-bottom: 1.4mm;
+}
+
+/* V-34: shrinking forms. */
+.vshrink {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vshrink-full {
+  flex: 0 0 22mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vshrink-arrow {
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.vshrink-short {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #174b66;
+}
+.vshrink-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vshrink-cade {
+  border: 1.2pt dashed #e3b341;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.4mm;
+  margin-top: 2mm;
+}
+.vshrink-cade .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+  margin-right: 2mm;
+}
+.vshrink-cade span {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+
+/* V-36: you-map. */
+.vyoumap {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vyoumap-q {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vyoumap-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.4mm 0;
+}
+.vyoumap-when {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vyoumap-row svg {
+  flex: 0 0 3mm;
+  width: 3mm;
+  height: 3mm;
+}
+.vyoumap-pick {
+  flex: 1;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+.vyoumap-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.2mm;
+}
+
+/* V-37: politeness thermometer. */
+.vthermo-step {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vthermo-n {
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  color: #faf8f3;
+  background: #dc705e;
+}
+.vthermo-step:nth-child(2) .vthermo-n { background: #e39a5e; }
+.vthermo-step:nth-child(3) .vthermo-n { background: #8db5a0; }
+.vthermo-step:nth-child(4) .vthermo-n { background: #258a77; }
+.vthermo-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vthermo-line .pt { font-weight: 600; }
+.vthermo-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vthermo-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.4mm 0 0 0;
+  padding-top: 1.2mm;
+}
+.vthermo-note .pt { font-weight: 600; }
+
+/* V-38: "Vou ver e te aviso" decoder. */
+.vdecoder {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vnode {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  background: #fffdf8;
+  padding: 1.2mm 2.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vnode .pt { font-weight: 600; color: #174b66; }
+.vnode-decision {
+  border-color: #e3b341;
+  background: #fbf3dc;
+  font-weight: 700;
+  color: #174b66;
+}
+.vnode-end {
+  border-color: #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+}
+.varrow-down {
+  width: 0.6pt;
+  height: 3.4mm;
+  background: #b9cbd6;
+  margin: 0.8mm auto;
+}
+.vdecoder-split {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+.vdecoder-branch {
+  flex: 1;
+  text-align: center;
+}
+.vbranch-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #258a77;
+  margin-bottom: 0.8mm;
+}
+.vbranch-tag.no { color: #dc705e; }
+
+/* V-41: diminutives strip (inline-block). */
+.vdimin {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vdimin-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 22.5%;
+  margin: 0 1.4% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.6mm 1.6mm 1.8mm 1.6mm;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vdimin-card .vobj {
+  width: 14mm;
+  height: 10mm;
+  margin-bottom: 0.6mm;
+}
+.vdimin-card .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+  hyphens: none;
+}
+.vdimin-card .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-43: Spanish false friends. */
+.vffwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vff {
+  flex: 1 1 45%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vff .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vff-sense {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 1mm;
+}
+.vff-sense .vobj {
+  width: 9mm;
+  height: 7mm;
+  margin: 0;
+  flex: 0 0 9mm;
+}
+.vff-sense .vobj-vowel {
+  width: 7mm;
+  height: 7mm;
+  font-size: 8pt;
+  margin: 0;
+  flex: 0 0 7mm;
+}
+.vff-sense p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  line-height: 1.3;
+}
+.vff-sense .vff-lang {
+  font-weight: 700;
+  color: #174b66;
+}
+.vff-sense.es .vff-lang { color: #9a3b32; }
+
+/* V-45: model flashcards. */
+.vflashwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4mm;
+}
+.vflash {
+  flex: 1 1 29%;
+  min-width: 27mm;
+  background: #fff;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vflash-side {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa4a9;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-front p {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #202b35;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-sep {
+  border-top: 0.7pt dashed #d5e0e6;
+  margin: 1.4mm 0;
+}
+.vflash-back .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vflash-back .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+
+/* V-46: week planner. */
+.vplanner {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm;
+}
+.vplanner-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 1.4mm 0;
+}
+.vplanner-when {
+  flex: 0 0 24mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+}
+.vplanner-row p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+}
+
+/* V-49: survival pocket card. */
+.vpocket {
+  position: relative;
+  border: 1.2pt dashed #174b66;
+  border-radius: 2mm;
+  padding: 4mm 3.5mm 3mm 3.5mm;
+  background: #fffdf8;
+}
+.vpocket-cut {
+  position: absolute;
+  top: 1.2mm;
+  left: 3mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  color: #5c6b73;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vpocket-cut svg {
+  width: 3.2mm;
+  height: 3.2mm;
+}
+.vpocket-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vpocket-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.1mm 0;
+}
+.vpocket-icon {
+  flex: 0 0 3.6mm;
+  width: 3.6mm;
+  height: 3.6mm;
+}
+.vpocket-pt {
+  flex: 1.4;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9.5pt;
+  color: #174b66;
+  text-align: left;
+}
+.vpocket-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  text-align: left;
+}
+
+
+/* --- Final polish round (spec §5/§6/§7, 2026-10-23) ------------------------ */
+
+/* No hyphenation or word-breaking inside figures, cards, balloons, tables. */
+figure,
+.vcard,
+.vbal,
+.vchat-a,
+.vchat-b,
+.vmail-mini,
+.vpair,
+.vtile,
+.vcol,
+.vnode,
+.vmini,
+.vgender,
+.vdimin-card,
+.vflash,
+.vpocket-row,
+.vthermo-step,
+.vyoumap-row,
+.vplanner-row,
+.vfull-block,
+.vpaper,
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket,
+.comic,
+figcaption {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Citations are raised numbers, still linked (spec §5.6). */
+sup.cite {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+sup.cite a {
+  font-size: inherit;
+}
+
+/* Chapter opener: the audio chip lives inside the goal box (spec §6), and
+   a tall goal box (4+ items) caps the painting at 52% of the usable height. */
+.after-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+  margin: 1.2mm 0 0 0;
+  padding: 1mm 3mm;
+}
+.chapter-opener-tall img {
+  max-height: 90mm;
+}
+
+/* The word PUXE is set in type over the blank sign in the ch02 painting. */
+.opener-fig {
+  position: relative;
+  margin: 0 0 4mm 0;
+}
+.opener-fig img {
+  width: 100%;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0;
+}
+.opener-puxe {
+  position: absolute;
+  left: 52%;
+  top: 27%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fig UI', sans-serif;
+  font-weight: 700;
+  font-size: 12pt;
+  letter-spacing: 0.12em;
+  color: #174b66;
+}
+
+/* In-chapter scene figures (spec §9.3): 70% of the column, rounded. */
+figure.vscene {
+  width: 70%;
+  margin: 4mm auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.vscene img {
+  width: 100%;
+  border-radius: 1.5mm;
+}
+
+/* Chat x full text (spec §5.1). The full form is a plain block with a side
+   rule, not an email; the mini email below is a real two-line example. */
+.vmock-full {
+  background: #fffdf8;
+}
+.vfull-block {
+  border-left: 2pt solid #e3b341;
+  padding-left: 2.6mm;
+}
+.vmail-mini {
+  margin-top: 2.4mm;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.4mm;
+}
+.vmail-mini-sub {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line {
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line .pt {
+  font-weight: 600;
+  color: #174b66;
+}
+.vmail-mini .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0;
+}
+
+/* Bank icons (R2) and generated icons sit on the same tiles as the objects. */
+.vobj-icon {
+  object-fit: contain;
+}
+
+/* Audio chips inside diminutive cards. */
+.vdimin-card .track {
+  display: inline-block;
+  margin-top: 0.6mm;
+}
+
+/* The Sources list is set tighter so it closes on the previous page
+   (spec §6). */
+#sources ~ ul li {
+  line-height: 1.18;
+  margin: 0.35mm 0;
+  font-size: 9.6pt;
+}
+
+/* "Come back to this chapter" may rise to the previous page: no forced
+   break, just keep the block together (spec §6). */
+.section-review-block {
+  margin-top: 3mm;
+}
+
+/* "(continued)" label between the two halves of the false-friends grid. */
+.vgrid-continued {
+  margin: 1.6mm 0 1.2mm 0;
+  color: #5c6b73;
+  font-weight: 400;
+}
+</style>
+<div lang="en" class="ebook-page ebook-chapter">
+<section class="chapter-opener"><img src="../../illustrations/openers/appendix.jpg" alt="At a street market, Daniel checks a pocket card while a vendor points to mangoes." /><h1 id="appendix" class="chapter-title" data-bookmark="Appendix — False Friends, Minimal Pairs and Free Resources"><span class="ch-kicker">Appendix</span><span class="ch-name">False Friends, Minimal Pairs and Free Resources</span></h1><p class="chapter-audio">Appendix audio · <span lang="pt-BR">AX</span>.01–<span lang="pt-BR">AX</span>.31 · corgly.app</p></section>
+<p>Three things to keep next to the chapters: the false friends, the pairs to train by ear, and where to go next. There is no self-test.</p>
+<p>The bracketed codes are the source list at the end. Portuguese examples are illustrations unless a code is attached to the meaning. Chapter 1 explains how to read a respelling. Capital letters mark stress. <span lang="pt-BR">ê</span>, <span lang="pt-BR">é</span>, <span lang="pt-BR">ô</span>, <span lang="pt-BR">ó</span> and the tilde follow that key. A tilde is nasal: do not add m, n or g.</p>
+
+
+<h2 class="section-teach">False friends and minimal pairs</h2>
+<h3>Ten to know cold</h3>
+<p>Each meaning below has a source. Each row is a place where English suggests the wrong word.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Not this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pretender</td>
+<td>to intend <sup class="cite"><a href="#src-10">10</a></sup></td>
+<td>to pretend is fingir</td>
+</tr>
+<tr>
+<td>puxar</td>
+<td>to pull <sup class="cite"><a href="#src-11">11</a></sup></td>
+<td>to push is empurrar</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">assistir</span></td>
+<td>to watch. Careful writing: <span lang="pt-BR">assistir a um filme</span>. In everyday speech most Brazilians say <span lang="pt-BR">assistir o filme</span>, without a. Both are understood <sup class="cite"><a href="#src-12">12</a></sup></td>
+<td>to assist is <span lang="pt-BR">ajudar</span></td>
+</tr>
+<tr>
+<td>livraria</td>
+<td>a bookstore <sup class="cite"><a href="#src-13">13</a></sup></td>
+<td>a library is biblioteca</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">atualmente</span></td>
+<td>currently <sup class="cite"><a href="#src-14">14</a></sup></td>
+<td>actually is <span lang="pt-BR">na verdade</span></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">eventualmente</span></td>
+<td>occasionally <sup class="cite"><a href="#src-15">15</a></sup>. In everyday speech, de vez em quando is more common for &quot;now and then&quot;</td>
+<td>&quot;in the end&quot; is por fim</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">realizar</span></td>
+<td>to carry out. Noticing is perceber or dar-se conta <sup class="cite"><a href="#src-16">16</a></sup></td>
+<td>&quot;to notice&quot; is perceber or dar-se conta</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">parentes</span></td>
+<td>relatives. Parents are pais <sup class="cite"><a href="#src-17">17</a></sup></td>
+<td>parents are pais</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">oficina</span></td>
+<td>a workshop or a garage</td>
+<td>an office is <span lang="pt-BR">escritório</span></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">particular</span></td>
+<td>usually private: <span lang="pt-BR">escola particular</span>. In careful writing, <span lang="pt-BR">um caso particular</span> can mean &quot;<span lang="pt-BR">a particular</span> case&quot;</td>
+<td>if you need &quot;specific&quot; and you are unsure, say <span lang="pt-BR">específico</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>Pretendo viajar em dezembro.</strong></span> I intend to travel in December. To pretend: <strong><span lang="pt-BR">Não finja que não viu</span>.</strong></li>
+<li><span class="pt" lang="pt-BR"><strong>A porta diz &quot;Puxe&quot;.</strong></span> The other side says &quot;Empurre&quot;.</li>
+<li><span class="pt" lang="pt-BR"><strong>Atualmente, eu trabalho em casa.</strong></span> At the moment I work from home. <strong><span lang="pt-BR">Na verdade</span>, <span lang="pt-BR">eu gosto disso</span>.</strong> Actually, I like it.</li>
+<li><span class="pt" lang="pt-BR"><strong>Meus parentes moram em Minas.</strong></span> My relatives live in Minas. <strong><span lang="pt-BR">Meus</span> pais <span lang="pt-BR">moram em Recife</span>.</strong> My parents live in <span lang="pt-BR">Recife</span>.</li>
+<li><span class="pt" lang="pt-BR"><strong>É uma escola particular.</strong></span> It is a private school. <strong><span lang="pt-BR">Esse é um caso específico</span>.</strong> This is a specific case.</li>
+</ul>
+<h3>Eight more from the published list, and six usual traps</h3>
+<p>One article collects 22 Portuguese–English false cognates <sup class="cite"><a href="#src-18">18</a></sup>. That source supports the list, not a separate proof of each gloss below. These are the usual mismatches to memorize. Confirm any word you will use in writing.</p>
+<table>
+<thead>
+<tr>
+<th>Portuguese</th>
+<th>Usual meaning</th>
+<th>The trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jornal</td>
+<td>a newspaper</td>
+<td>an academic journal</td>
+</tr>
+<tr>
+<td>data</td>
+<td>a calendar date</td>
+<td>data, which is dados</td>
+</tr>
+<tr>
+<td>taxa</td>
+<td>a fee or a rate</td>
+<td>a tax, which is imposto</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">êxito</span></td>
+<td>success</td>
+<td>an exit, which is <span lang="pt-BR">saída</span></td>
+</tr>
+<tr>
+<td>resumir</td>
+<td>to summarize</td>
+<td>to resume, which is retomar</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">sensível</span></td>
+<td>sensitive</td>
+<td>sensible, which is sensato</td>
+</tr>
+<tr>
+<td>aluno</td>
+<td>a student</td>
+<td>an alumnus</td>
+</tr>
+<tr>
+<td>recordar</td>
+<td>to remember</td>
+<td>to record, which is gravar</td>
+</tr>
+</tbody>
+</table>
+<p>Six more, on the same terms. Usual mismatch, confirm before you rely on it.</p>
+<table>
+<thead>
+<tr>
+<th>Portuguese</th>
+<th>Usual meaning</th>
+<th>The trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>esquisito</td>
+<td>strange, odd</td>
+<td>exquisite</td>
+</tr>
+<tr>
+<td>educado</td>
+<td>polite</td>
+<td>educated, in the sense of schooling, which is <span lang="pt-BR">instruído</span></td>
+</tr>
+<tr>
+<td>costume</td>
+<td>a custom or a habit</td>
+<td>a costume, which is fantasia</td>
+</tr>
+<tr>
+<td>compromisso</td>
+<td>a commitment or an appointment</td>
+<td>a compromise</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">fábrica</span></td>
+<td>a factory</td>
+<td>fabric, which is tecido</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">colégio</span></td>
+<td>a school, often a secondary school</td>
+<td>a college or university, which is faculdade</td>
+</tr>
+</tbody>
+</table>
+<p>Put one of these on a card only after it has tripped you. One informal word that Spanish speakers misread stays in the Spanish sections of the chapters and is not listed here <sup class="cite"><a href="#src-26">26</a></sup>.</p>
+<h3>Pairs for the ear</h3>
+<p>Say the pair slowly, then put each word in a short sentence. Listen to a Brazilian speaker before you trust your mouth. These transcriptions are broad, and they match Chapters 3 and 4. They are not a dictionary&#x27;s phonetic entry.</p>
+<p>The puff measurements behind p/b, t/d and k/g come from Brazilians learning English, the reverse of your direction <sup class="cite"><a href="#src-1">1</a></sup>. Use the pairs as practice. The open and closed vowels are a direct finding about American English speakers, including the tendency to overcorrect <sup class="cite"><a href="#src-30">30</a></sup>.</p>
+<p><strong>P against b, t against d, k against g.</strong> The first word is voiceless. The second is voiced. Do not add a puff to the first.</p>
+<ul>
+<li>pato, duck, <span class="ipa" lang="und-fonipa">[ˈpatu]</span>, <span class="resp">PAH-too</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.01</span> against bato, I hit, <span class="ipa" lang="und-fonipa">[ˈbatu]</span>, <span class="resp">BAH-too</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.02</span></li>
+<li>tom, tone, <span class="ipa" lang="und-fonipa">[tõ]</span>, <span lang="pt-BR">TÕ</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.03</span> against dom, gift, <span class="ipa" lang="und-fonipa">[dõ]</span>, <span lang="pt-BR">DÕ</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.04</span> Both vowels are nasal. There is no m, n or g.</li>
+<li>cola, glue, <span class="ipa" lang="und-fonipa">[ˈkɔlɐ]</span>, <span class="resp">KÓ-lah</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.05</span> against gola, collar, <span class="ipa" lang="und-fonipa">[ˈgɔlɐ]</span>, <span class="resp">GÓ-lah</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.06</span> <span lang="pt-BR">The ó</span> is the open o, held still. Chapter 3 is the test.</li>
+</ul>
+<p><strong>Closed against open.</strong></p>
+<ul>
+<li><span lang="pt-BR">avô</span>, grandfather, <span class="ipa" lang="und-fonipa">[aˈvo]</span>, <span class="resp">ah-VÔ</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.07</span> against <span lang="pt-BR">avó</span>, grandmother, <span class="ipa" lang="und-fonipa">[aˈvɔ]</span>, <span class="resp">ah-VÓ</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.08</span></li>
+<li><span lang="pt-BR">pôde</span>, managed to, <span class="ipa" lang="und-fonipa">[ˈpodʒi]</span>, <span class="resp">PÔ-jee</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.09</span> against <span lang="pt-BR">pode</span>, can, <span class="ipa" lang="und-fonipa">[ˈpɔdʒi]</span>, <span class="resp">PÓ-jee</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.10</span></li>
+<li>sede, thirst, <span class="ipa" lang="und-fonipa">[ˈsedʒi]</span>, <span class="resp">SÊ-jee</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.11</span> against sede, headquarters, <span class="ipa" lang="und-fonipa">[ˈsɛdʒi]</span>, <span class="resp">SÉ-jee</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.12</span></li>
+</ul>
+<p>The &quot;ch&quot; and &quot;j&quot; appear before an ee sound. Final -e is that sound in most of Brazil, so the d of <span lang="pt-BR">pôde</span> and <span lang="pt-BR">pode</span> is the &quot;j&quot; of &quot;job&quot;. Final -o does not do this. <span lang="pt-BR">Tudo</span> stays <span class="resp">TOO-doo</span>.</p>
+<p><strong>Nasal against oral.</strong> In these pairs the nasality is in the vowel. Do not add a consonant after it.</p>
+<ul>
+<li><span lang="pt-BR">mão</span>, hand, <span class="ipa" lang="und-fonipa">[mɐ̃w̃]</span>, <span lang="pt-BR">MÃW</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.13</span> against mau, bad, [maw], MAW. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.14</span> <span lang="pt-BR">MÃW</span> is nasal. MAW is the vowel of &quot;cow&quot;, oral, one syllable.</li>
+<li><span lang="pt-BR">lã</span>, wool, <span class="ipa" lang="und-fonipa">[lɐ̃]</span>, <span lang="pt-BR">LÃ</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.15</span> against <span lang="pt-BR">lá</span>, there, [la], LAH. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.16</span> <span lang="pt-BR">LÃ</span> has no n after it.</li>
+<li><span lang="pt-BR">não</span>, no, <span class="ipa" lang="und-fonipa">[nɐ̃w̃]</span>, <span lang="pt-BR">NÃW</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.17</span> Pronounce the opening n. <span lang="pt-BR">The ão</span> is nasal. There is no second n.</li>
+<li>cama, bed, and menina, girl, pronounce their m and n. Those letters are consonants there. <span lang="pt-BR">Bom</span> and <span lang="pt-BR">bem</span> use m to mark a nasal vowel, not a consonant at the end. Chapter 3 is the full distinction.</li>
+</ul>
+<p><strong>Stress.</strong> <span lang="pt-BR">Sábia</span>, <span class="resp">SAH-bee-ah</span>, a wise woman. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.18</span> <span lang="pt-BR">Sabia</span>, <span class="resp">sah-BEE-ah</span>, &quot;knew&quot;. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.19</span> <span lang="pt-BR">Sabiá</span>, <span class="resp">sah-bee-AH</span>, a bird. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.20</span> Chapter 4.</p>
+<figure class="ebook-figure ebook-diagram" id="img14"><div class="vsplit vsplit-3" role="img" aria-label="Poster of pairs for the ear. The puff: pato, bato, tom, dom, cola, gola. Mid vowels: avô, avó, pôde, pode, sede, sede. Nasal and oral: mão, mau, lã, lá, and não, whose ão is nasal."><div class="vcol vcol-poster"><p class="vlabel">The puff</p><p class="vposter-hint">voiceless first, voiced second</p><p class="vposter-line"><span class="pt" lang="pt-BR">pato</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.01</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">bato</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.02</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">tom</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.03</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">dom</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.04</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">cola</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.05</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">gola</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.06</span></p></div><div class="vcol vcol-poster"><p class="vlabel">Mid vowels</p><p class="vposter-hint">closed against open</p><p class="vposter-line"><span class="pt" lang="pt-BR">avô</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.07</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">avó</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.08</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">pôde</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.09</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">pode</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.10</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">sede</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.11</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">sede</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.12</span></p></div><div class="vcol vcol-poster"><p class="vlabel">Nasal and oral</p><p class="vposter-hint">the vowel, not a consonant</p><p class="vposter-line"><span class="pt" lang="pt-BR">mão</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.13</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">mau</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.14</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">lã</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.15</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">lá</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.16</span></p><p class="vposter-line"><span class="pt" lang="pt-BR">não</span><span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.17</span></p></div></div><figcaption>Practice pairs for the puff, the mid vowels, and nasal against oral</figcaption></figure><h2 class="section-teach">Free resources</h2>
+<h3>Speech you can actually hear</h3>
+<p>Start with the open Brazilian Portuguese materials from COERLL, at the University of Texas at Austin. They are under a Creative Commons license <sup class="cite"><a href="#src-63">63</a></sup>. This book points you to four of them: <span lang="pt-BR">Língua da Gente</span>, Conversa Brasileira, Portuguese Communication Exercises, and ClicaBrasil. The source supports the open materials and the license. It does not itemize those four titles. Confirm that each one is still available before you build a week around it.</p>
+<p>Do not build the week around Brazilpod. The same source records that it is retired <sup class="cite"><a href="#src-63">63</a></sup>.</p>
+<p>The weekly routine in Chapter 6 is built for a short dialogue that has a transcript. That is the use of these materials. The book&#x27;s own audio is at corgly.app. These open materials add longer conversations.</p>
+<h3>A grammar to dip into</h3>
+<p>When a chapter points at a rule and you want the full statement, use Whitlam and Silveira, Modern Brazilian Portuguese Grammar: A Practical Guide, 3rd edition, Routledge, 2022 <sup class="cite"><a href="#src-76">76</a></sup>. It is a reference in English, focused on Brazilian Portuguese. Read the section you need.</p>
+<h3>How to use the companion audio</h3>
+<ol>
+<li>Open the companion audio on corgly.app. Each chapter has its own page, and the track numbers match the chips in this book.</li>
+<li>Play the track, read the line, and mark the stress and any nasal vowel.</li>
+<li>Repeat, record yourself, and compare. One sound per pass: the tap, the nasal, or the stress. Chapter 4&#x27;s three steps are the shape.</li>
+<li>For a longer conversation, use the open materials above, after you have confirmed the page is still available <sup class="cite"><a href="#src-63">63</a></sup>.</li>
+<li>If you cannot hear a difference, replay the pair in another voice before you ask a speaker. Then use <span lang="pt-BR">Pode repetir</span>? and O que significa isso? from the list below.</li>
+</ol>
+<h2 class="section-teach">Survival phrases</h2>
+<p>The same lines are in How to use this book. They are here so you can find them without rereading the front matter.</p>
+<table>
+<thead>
+<tr>
+<th>You say</th>
+<th>It means</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span lang="pt-BR">Pode repetir</span>, <span lang="pt-BR">por favor</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.21</span></td>
+<td>Can you repeat that, please?</td>
+<td>You missed the words</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Pode falar mais devagar</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.22</span></td>
+<td>Can you speak more slowly?</td>
+<td>The speed, not the grammar, was the problem</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Não entendi</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.23</span></td>
+<td>I didn&#x27;t understand.</td>
+<td>You need another try, not a definition yet</td>
+</tr>
+<tr>
+<td>O que significa isso? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.24</span></td>
+<td>What does that mean?</td>
+<td>You heard the words and not the meaning</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Como se diz isso em português</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.25</span></td>
+<td>How do you say that in Portuguese?</td>
+<td>You have the English and not the Portuguese</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Estou aprendendo português</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.26</span></td>
+<td>I&#x27;m learning Portuguese.</td>
+<td>You want the other person to adjust</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Você pode explicar de outro jeito</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.27</span></td>
+<td>Can you explain it another way?</td>
+<td>The first explanation used a word you do not have</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Você pode me mostrar</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.28</span></td>
+<td>Can you show me?</td>
+<td>A gesture will do more than a definition</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Só um momento</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.29</span></td>
+<td>Just a moment.</td>
+<td>You need time to find the word</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">Só pra eu me organizar</span>: <span lang="pt-BR">vai dar ou não vai dar</span>? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.30</span></td>
+<td>Just so I can plan: can you make it or not?</td>
+<td>Chapter 7. An indirect answer, and you need a decision.</td>
+</tr>
+<tr>
+<td>Obrigado / Obrigada <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.31</span></td>
+<td>Thank you, said by a man / by a woman</td>
+<td>The word matches the speaker, not the person you thank</td>
+</tr>
+</tbody>
+</table>
+<div class="vpocket" role="img" aria-label="Pocket card of the eleven survival phrases. Cut along the dashed line. Portuguese with audio chips AX.21 to AX.31, English meanings, one small icon per phrase.">
+<p class="vpocket-cut"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="2" fill="none" stroke="#174B66" stroke-width="1.4"/><circle cx="4" cy="12" r="2" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M6 5 L14 12 M6 11 L14 4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>cut along the dashed line</p>
+<p class="vpocket-title">Survival phrases · <span lang="pt-BR">frases de sobrevivência</span></p>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8 a5 5 0 1 1 -1.6 -3.7" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M13.4 2.6 V5.6 H10.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Pode repetir, por favor? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.21</span></span><span class="vpocket-en">Can you repeat that, please?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M8 4.8 V8 L10.6 9.8" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Pode falar mais devagar? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.22</span></span><span class="vpocket-en">Can you speak more slowly?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 6 a2.4 2.4 0 1 1 3.4 2.2 c-0.8 0.4 -1.4 0.9 -1.4 1.8" fill="none" stroke="#174B66" stroke-width="1.4"/><circle cx="8" cy="13" r="0.9" fill="#174B66" stroke="none"/></svg><span class="vpocket-pt" lang="pt-BR">Não entendi. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.23</span></span><span class="vpocket-en">I didn’t understand.</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.4" y="3" width="11.2" height="7" rx="2" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M5 10 L5 12.6 L7.4 10" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M5.4 5.8 H10.6 M5.4 7.8 H9" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">O que significa isso? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.24</span></span><span class="vpocket-en">What does that mean?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.4" y="3" width="11.2" height="7" rx="2" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M11 10 L11 12.6 L8.6 10" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Como se diz isso em português? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.25</span></span><span class="vpocket-en">How do you say that in Portuguese?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="5.4" r="2.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M3.4 13 a4.6 4.6 0 0 1 9.2 0" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Estou aprendendo português. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.26</span></span><span class="vpocket-en">I’m learning Portuguese.</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8 H8 M8 8 L12.6 4.4 M8 8 L12.6 11.6" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Você pode explicar de outro jeito? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.27</span></span><span class="vpocket-en">Can you explain it another way?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="10" height="7" rx="1" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M6.4 12.6 L8 10.4 L9.6 12.6 M8 10.4 V6.4" fill="none" stroke="#174B66" stroke-width="1.4"/><circle cx="8" cy="5.2" r="0.9" fill="#174B66" stroke="none"/></svg><span class="vpocket-pt" lang="pt-BR">Você pode me mostrar? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.28</span></span><span class="vpocket-en">Can you show me?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.8" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M6.2 5.6 V10.4 M9.8 5.6 V10.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Só um momento. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.29</span></span><span class="vpocket-en">Just a moment.</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2.6" width="10" height="10.8" rx="1.2" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M5.4 6 l1.4 1.4 2.4 -2.6 M5.4 10.4 l1.4 1.4 2.4 -2.6" fill="none" stroke="#174B66" stroke-width="1.2"/><path d="M10.6 6 H11.8 M10.6 10.4 H11.8" fill="none" stroke="#174B66" stroke-width="1.2"/></svg><span class="vpocket-pt" lang="pt-BR">Vai dar ou não vai dar? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.30</span></span><span class="vpocket-en">Can you make it or not?</span></div>
+<div class="vpocket-row"><svg class="vpocket-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13 C4.4 10.4 2.8 8.6 2.8 6.4 C2.8 4.6 4.2 3.4 5.8 3.4 C6.8 3.4 7.6 3.9 8 4.7 C8.4 3.9 9.2 3.4 10.2 3.4 C11.8 3.4 13.2 4.6 13.2 6.4 C13.2 8.6 11.6 10.4 8 13 Z" fill="none" stroke="#174B66" stroke-width="1.4"/></svg><span class="vpocket-pt" lang="pt-BR">Obrigado / Obrigada <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> AX.31</span></span><span class="vpocket-en">Thank you, by a man / by a woman</span></div>
+</div>
+
+<h2 class="section-teach">Verb patterns this book uses</h2>
+<p>The teaching copy is in How to use this book and in Chapter 5. This is the lookup.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td><span lang="pt-BR">Eu sou médico</span>. <span lang="pt-BR">Você é médica</span>.</td>
+</tr>
+<tr>
+<td>State, or where a person is</td>
+<td><span lang="pt-BR">Estou cansado</span>. <span lang="pt-BR">Onde você está</span>?</td>
+</tr>
+<tr>
+<td>Where a place is, or a change</td>
+<td><span lang="pt-BR">Onde fica a clínica</span>? <span lang="pt-BR">Fiquei cansado</span>.</td>
+</tr>
+<tr>
+<td>Finished past</td>
+<td><span lang="pt-BR">Eu vi o filme</span>. <span lang="pt-BR">Já vi esse filme</span>.</td>
+</tr>
+<tr>
+<td>Habit now</td>
+<td><span lang="pt-BR">Eu moro aqui</span>.</td>
+</tr>
+<tr>
+<td>In progress now</td>
+<td><span lang="pt-BR">Estou estudando</span>.</td>
+</tr>
+<tr>
+<td>Recent stretch</td>
+<td><span lang="pt-BR">Tenho estudado</span>.</td>
+</tr>
+<tr>
+<td>Habit in the past, recognition only</td>
+<td><span lang="pt-BR">Eu morava aqui</span>.</td>
+</tr>
+<tr>
+<td>Ordinary future</td>
+<td><span lang="pt-BR">Vou estudar amanhã</span>.</td>
+</tr>
+<tr>
+<td>Future after quando or se</td>
+<td><span lang="pt-BR">Quando eu chegar</span>, <span lang="pt-BR">eu te ligo</span>. <span lang="pt-BR">Se eu tiver tempo</span>.</td>
+</tr>
+<tr>
+<td>Habit after quando</td>
+<td><span lang="pt-BR">Quando eu chego cedo</span>, <span lang="pt-BR">a gente toma café</span>.</td>
+</tr>
+<tr>
+<td>&quot;Would&quot;, for a polite request</td>
+<td><span lang="pt-BR">Poderia me ajudar</span>?</td>
+</tr>
+<tr>
+<td>Everyday polite order</td>
+<td><span lang="pt-BR">Eu queria um café</span>, <span lang="pt-BR">por favor</span>. The past form is politeness</td>
+</tr>
+<tr>
+<td>We, in speech</td>
+<td><span lang="pt-BR">A gente vai</span>. The verb matches <span lang="pt-BR">ele</span>.</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-teach">A card you can copy</h2>
+<p>Front: the question, or the English sentence, or the two words you mix. Back: the answer, the respelling if the sound is the point, and the chapter number. Review on the rhythm in How to use this book. Paper or a free notes app. Chapter 9 says when a card is allowed to leave.</p>
+<h2 id="what-next" class="section-teach">What to do next</h2>
+<div class="vpath"><span class="vstep"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="2.6" width="9" height="6.4" rx="1" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="4.6" y="5.4" width="9" height="6.4" rx="1" fill="#E8F1F5" stroke="#174B66" stroke-width="1.4"/></svg>1 Daily cards</span><span class="vstep"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.4" y="2.4" width="8.6" height="5.4" rx="1.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M3.4 7.8 L3.4 10 L5.4 7.8" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>2 Weekly dialogue</span><span class="vstep"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.4" y="2" width="6.2" height="4.6" rx="1.2" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="8.4" y="8" width="6.2" height="4.6" rx="1.2" fill="#E8F1F5" stroke="#174B66" stroke-width="1.4"/></svg>3 Twice a week, a conversation</span><span class="vstep"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 3.2 H12.8 V13 H3.2 Z M3.2 6 H12.8 M6.4 3.2 V13" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>4 A grammar when you need the rule</span><span class="vstep"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 13 V8.4 a5.5 5.5 0 0 1 11 0 V13" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="1.2" y="8" width="2.6" height="4" rx="1" fill="#174B66"/><rect x="12.2" y="8" width="2.6" height="4" rx="1" fill="#174B66"/></svg>5 Longer listening</span></div>
+
+<p>Ten minutes a day on the cards that are due, using the rhythm in How to use this book. Once a week, rewrite one short dialogue both ways, the routine in Chapter 6. Twice a week, a short conversation in which your partner corrects the errors on the cards, not every sentence. When you want the full statement of a rule, use the grammar named below <sup class="cite"><a href="#src-76">76</a></sup>. When you want longer speech, use the open materials and the companion audio at corgly.app. Choose what to practice next by what you got wrong.</p>
+<h2 id="sources" class="section-teach">Sources</h2>
+<p>The codes in the chapters point here. Titles are shortened to what you need in order to recognize the work. The address after each title is the location recorded for this book. Open it and confirm the page is still there. Where a study looked at Brazilians learning English, the chapter says so next to the claim.</p>
+<ul>
+<li><span id="src-1">[1]</span> Kupske, F. F., &amp; de Oliveira, M. S. (2020). O desenvolvimento <span lang="pt-BR">do padrão de Voice Onset Time das</span> oclusivas surdas iniciais <span lang="pt-BR">do inglês por</span> aprendizes soteropolitanos: efeitos <span lang="pt-BR">da instrução explícita</span>. Ilha do Desterro, 73(3), 185–204. Brazilians learning English. <a href="https://periodicos.ufsc.br/index.php/desterro/article/download/72596/44513">https://periodicos.ufsc.br/index.php/desterro/article/download/72596/44513</a></li>
+<li><span id="src-2">[2]</span> Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., &amp; Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102. <a href="https://www.evullab.org/pdf/CepedaVulRohrerWixtedPashler-PS-2008.pdf">https://www.evullab.org/pdf/CepedaVulRohrerWixtedPashler-PS-2008.pdf</a></li>
+<li><span id="src-3">[3]</span> <span lang="pt-BR">Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira</span> (INEP) (2026). Edital nº 8, de 20 de fevereiro de 2026 (Celpe-Bras 2026/1). <a href="https://abmes.org.br/arquivos/legislacoes/Edital-inep-008-2026-02-20.pdf">https://abmes.org.br/arquivos/legislacoes/Edital-inep-008-2026-02-20.pdf</a></li>
+<li><span id="src-4">[4]</span> Finkenstaedt, Thomas, and Dieter Wolff. Ordered Profusion: Studies in Dictionaries and the English Lexicon. Heidelberg: C. Winter, 1973. With contributions by H. Joachim Neuhaus and Winfried Herget. Annales Universitatis Saraviensis, <span lang="pt-BR">Reihe Philosophische Fakultät</span>, vol. 13. ISBN 3-533-02253-6.</li>
+<li><span id="src-5">[5]</span> Carvalho, A. M., &amp; da Silva, A. J. B. (2006). Cross-linguistic influence in third language acquisition: The case of Spanish-English bilinguals&#x27; acquisition of Portuguese. Foreign Language Annals, 39(2), 185–202. <a href="https://experts.arizona.edu/en/publications/cross-linguistic-influence-in-third-language-acquisition-the-case/">https://experts.arizona.edu/en/publications/cross-linguistic-influence-in-third-language-acquisition-the-case/</a></li>
+<li><span id="src-6">[6]</span> Cabrelli, J., &amp; Pichan, C. (2021). Initial phonological transfer in L3 Brazilian Portuguese and Italian. Linguistic Approaches to Bilingualism, 11(2), 131–167. <a href="https://indigo.uic.edu/articles/journal_contribution/Initial_phonological_transfer_in_L3_Brazilian_Portuguese_and_Italian/16746178">https://indigo.uic.edu/articles/journal_contribution/Initial_phonological_transfer_in_L3_Brazilian_Portuguese_and_Italian/16746178</a></li>
+<li><span id="src-7">[7]</span> Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. Psychological Bulletin, 140(6), 1432–1463. <a href="https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf">https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf</a></li>
+<li><span id="src-8">[8]</span> Cognate Patterns with English. Elon.io. <a href="https://elon.io/grammar/portuguese-brazil/word-formation/cognate-patterns">https://elon.io/grammar/portuguese-brazil/word-formation/cognate-patterns</a></li>
+<li><span id="src-9">[9]</span> Portuguese–English Cognates. Practice Portuguese. <a href="https://www.practiceportuguese.com/learning-notes/portuguese-english-cognates/">https://www.practiceportuguese.com/learning-notes/portuguese-english-cognates/</a></li>
+<li><span id="src-10">[10]</span> Pretender. Dicio (accessed 2026-10-23). <a href="https://www.dicio.com.br/pretender/">https://www.dicio.com.br/pretender/</a></li>
+<li><span id="src-11">[11]</span> Puxar. Dicio (accessed 2026-10-23). <a href="https://www.dicio.com.br/puxar/">https://www.dicio.com.br/puxar/</a></li>
+<li><span id="src-12">[12]</span> <span lang="pt-BR">Assistir</span>. Dicio (accessed 2026-10-23). <a href="https://www.dicio.com.br/assistir/">https://www.dicio.com.br/assistir/</a></li>
+<li><span id="src-13">[13]</span> Livraria. Dicio (accessed 2026-10-23). <a href="https://www.dicio.com.br/livraria/">https://www.dicio.com.br/livraria/</a></li>
+<li><span id="src-14">[14]</span> <span lang="pt-BR">Atualmente</span>. Priberam (accessed 2026-10-23). <a href="https://dicionario.priberam.org/atualmente">https://dicionario.priberam.org/atualmente</a></li>
+<li><span id="src-15">[15]</span> <span lang="pt-BR">Eventualmente</span>. Priberam (accessed 2026-10-23). <a href="https://dicionario.priberam.org/eventualmente">https://dicionario.priberam.org/eventualmente</a></li>
+<li><span id="src-16">[16]</span> <span lang="pt-BR">Realizar</span>. Priberam (accessed 2026-10-23). <a href="https://dicionario.priberam.org/realizar">https://dicionario.priberam.org/realizar</a></li>
+<li><span id="src-17">[17]</span> Parente. Priberam (accessed 2026-10-23). <a href="https://dicionario.priberam.org/parente">https://dicionario.priberam.org/parente</a></li>
+<li><span id="src-18">[18]</span> Portuguese–English false cognates, a list of 22. AJE. <a href="https://www.aje.com/arc/editing-tip-portuguese-english-false-cognates/">https://www.aje.com/arc/editing-tip-portuguese-english-false-cognates/</a></li>
+<li><span id="src-19">[19]</span> Schmitt, N., Jiang, X., &amp; Grabe, W. (2011). The percentage of words known in a text and reading comprehension. The Modern Language Journal, 95(1), 26–43. <a href="https://www.lextutor.ca/cover/papers/schmitt_etal_2011.pdf">https://www.lextutor.ca/cover/papers/schmitt_etal_2011.pdf</a></li>
+<li><span id="src-20">[20]</span> Miranda Filho, M. P. (2025). The translation process of Brazilian Portuguese-English false cognates. Master&#x27;s dissertation, Federal University of <span lang="pt-BR">Ceará</span>. Brazilians translating into English. <a href="https://bdtd.ibict.br/vufind/Record/UFC-7_4997d7eb0298b68020042893bff6d819">https://bdtd.ibict.br/vufind/Record/UFC-7_4997d7eb0298b68020042893bff6d819</a></li>
+<li><span id="src-21">[21]</span> Toassi, P. F. P., &amp; de Albuquerque Pereira, S. H. (2020). Understanding cognate words in a first contact with English. Caderno de Letras, (35), 27–44. Brazilians meeting English. <a href="https://periodicos.ufpel.edu.br/index.php/cadernodeletras/article/view/17604">https://periodicos.ufpel.edu.br/index.php/cadernodeletras/article/view/17604</a></li>
+<li><span id="src-22">[22]</span> de Groot, A. M. B., &amp; van den Brink, R. C. L. (2010). Foreign language vocabulary learning: Word-type effects during the labeling stage. In M. Kail &amp; M. Hickmann (Eds.), Language acquisition across linguistic and cognitive systems (pp. 285–297). John Benjamins. <a href="https://www.degruyterbrill.com/document/doi/10.1075/lald.52.19gro/html">https://www.degruyterbrill.com/document/doi/10.1075/lald.52.19gro/html</a></li>
+<li><span id="src-23">[23]</span> Conklin, K., &amp; Schmitt, N. (2008). Formulaic sequences: Are they processed more quickly than nonformulaic language by native and nonnative speakers? Applied Linguistics, 29(1), 72–89. <a href="https://nottingham-repository.worktribe.com/output/3208445/formulaic-sequences-are-they-processed-more-quickly-than-nonformulaic-language-by-native-and-nonnative-speakers">https://nottingham-repository.worktribe.com/output/3208445/formulaic-sequences-are-they-processed-more-quickly-than-nonformulaic-language-by-native-and-nonnative-speakers</a></li>
+<li><span id="src-24">[24]</span> Webb, S., Uchihara, T., &amp; Yanagisawa, A. (2023). How effective is second language incidental vocabulary learning? A meta-analysis. Language Teaching, 56(2), 161–180. <a href="https://todoele.net/bibliografia/how-effective-second-language-incidental-vocabulary-learning-meta-analysis">https://todoele.net/bibliografia/how-effective-second-language-incidental-vocabulary-learning-meta-analysis</a></li>
+<li><span id="src-25">[25]</span> Tsubaki, M. (2007). The involvement load hypothesis: An inquiry into vocabulary learning. Eibungaku, Bunkyo Gakuin University, 175–184. <a href="https://www.bgu.ac.jp/library/wp-content/uploads/sites/11/2022/08/EIBUN175_184.pdf">https://www.bgu.ac.jp/library/wp-content/uploads/sites/11/2022/08/EIBUN175_184.pdf</a></li>
+<li><span id="src-26">[26]</span> Propina. Priberam (accessed 2026-10-23). <a href="https://dicionario.priberam.org/propina">https://dicionario.priberam.org/propina</a></li>
+<li><span id="src-27">[27]</span> Uchihara, T., Karas, M., &amp; Thomson, R. I. (2025). High variability phonetic training (HVPT): A meta-analysis of L2 perceptual training studies. Studies in Second Language Acquisition, 47, 794–827. <a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/6ABB8C1F32D88D53EA8D05A4565E76F6/S0272263125100879a.pdf/high-variability-phonetic-training-hvpt-a-meta-analysis-of-l2-perceptual-training-studies.pdf">https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/6ABB8C1F32D88D53EA8D05A4565E76F6/S0272263125100879a.pdf/high-variability-phonetic-training-hvpt-a-meta-analysis-of-l2-perceptual-training-studies.pdf</a></li>
+<li><span id="src-28">[28]</span> Uchihara, T., Karas, M., &amp; Thomson, R. I. (2024). Does perceptual high variability phonetic training improve L2 speech production? A meta-analysis of perception-production connection. Applied Psycholinguistics, 45(4), 591–623. <a href="https://www.cambridge.org/core/product/E38D8F5CE65DC708137B0E95F97C6BC7">https://www.cambridge.org/core/product/E38D8F5CE65DC708137B0E95F97C6BC7</a></li>
+<li><span id="src-29">[29]</span> Schwartzhaupt, B., Alves, U. K., &amp; Fontes, A. B. A. L. (2015). The role of L1 knowledge on L2 speech perception: Investigating how native speakers and Brazilian learners categorize different VOT patterns in English. Revista de Estudos da Linguagem, 23(2), 311–334. <a href="https://periodicos.ufmg.br/index.php/relin/article/view/28478">https://periodicos.ufmg.br/index.php/relin/article/view/28478</a></li>
+<li><span id="src-30">[30]</span> Kendall, R. R. (2004). The perception and production of Portuguese mid-vowels by native speakers of American English. MA thesis, Brigham Young University. <a href="https://scholarsarchive.byu.edu/etd/5">https://scholarsarchive.byu.edu/etd/5</a></li>
+<li><span id="src-31">[31]</span> Demasi, R., Demolin, D., Amelot, A., &amp; Crevier-Buchman, L. (2019). A nasofiberscopic study of nasalized diphthongs in Brazilian Portuguese. Proceedings of the 19th International Congress of Phonetic Sciences (ICPhS 2019), Melbourne. One speaker. <a href="https://assta.org/proceedings/ICPhS2019Microsite/pdf/full-paper_807.pdf">https://assta.org/proceedings/ICPhS2019Microsite/pdf/full-paper_807.pdf</a></li>
+<li><span id="src-32">[32]</span> Shea, C., &amp; Lira, C. (2020). L2 production of Brazilian nasal vowels in online dyads: Does a native speaker model make a difference? In O. Kang, S. Staples, K. Yaw &amp; K. Hirschi (Eds.), Proceedings of the 11th Pronunciation in Second Language Learning and Teaching Conference, Northern Arizona University, September 2019. Ames, IA: Iowa State University. <a href="https://www.iastatedigitalpress.com/psllt/article/id/15423/">https://www.iastatedigitalpress.com/psllt/article/id/15423/</a></li>
+<li><span id="src-33">[33]</span> Munro, M. J., &amp; Derwing, T. M. (2022). Foreign accent, comprehensibility and intelligibility, redux. In J. M. Levis, T. M. Derwing &amp; M. J. Munro (Eds.), Second language pronunciation: Bridging the gap between research and teaching (Benjamins Current Topics 121, pp. 7–32). John Benjamins. <a href="https://www.benjamins.com/catalog/bct.121.02mun">https://www.benjamins.com/catalog/bct.121.02mun</a></li>
+<li><span id="src-34">[34]</span> Munro, M. J., &amp; Derwing, T. M. (1995). Foreign accent, comprehensibility, and intelligibility in the speech of second language learners. Language Learning, 45(1), 73–97. <a href="https://forrt.org/flora-replication-atlas/doi/10.1111/j.1467-1770.1995.tb00963.x/">https://forrt.org/flora-replication-atlas/doi/10.1111/j.1467-1770.1995.tb00963.x/</a></li>
+<li><span id="src-35">[35]</span> <span lang="pt-BR">Guimarães</span>, M. A. A. (2016). <span lang="pt-BR">Ausência de assimilação de</span> vozeamento <span lang="pt-BR">no português como</span> L2 <span lang="pt-BR">por anglófonos</span>: <span lang="pt-BR">uma análise</span> via Teoria da Otimidade. <span lang="pt-BR">Estudos Linguísticos</span>, 42(1), 72–86. <a href="https://revistas.gel.org.br/estudos-linguisticos/article/download/1087/654">https://revistas.gel.org.br/estudos-linguisticos/article/download/1087/654</a></li>
+<li><span id="src-36">[36]</span> Barbosa, <span lang="pt-BR">Plínio A</span>., and Eleonora C. Albano. &quot;Brazilian Portuguese.&quot; Journal of the International Phonetic Association 34, no. 2 (2004): 227–232. <a href="https://doi.org/10.1017/S0025100304001756">https://doi.org/10.1017/S0025100304001756</a></li>
+<li><span id="src-37">[37]</span> Stein, C. C. (2011). <span lang="pt-BR">Estratégias</span> <span class="resp">acústico-articulatórias</span> empregadas por anglofalantes <span lang="pt-BR">na pronúncia do</span> tap alveolar <span lang="pt-BR">no português</span> brasileiro. <span lang="pt-BR">Domínios de Lingu</span>@gem, 4(2), 124–153. <a href="https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/11542/6824/42927">https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/11542/6824/42927</a></li>
+<li><span id="src-38">[38]</span> Stein, C. C. (2011). <span lang="pt-BR">Estratégias</span> <span class="resp">acústico-articulatórias</span> empregadas por anglofalantes <span lang="pt-BR">na pronúncia da</span> fricativa glotal <span lang="pt-BR">no português</span> brasileiro. (Con)<span lang="pt-BR">Textos Linguísticos</span>, 5(5). <a href="https://periodicos.ufes.br/contextoslinguisticos/article/download/5178/3874/10473">https://periodicos.ufes.br/contextoslinguisticos/article/download/5178/3874/10473</a></li>
+<li><span id="src-39">[39]</span> Barbosa, P. A. (2000). &quot;Syllable-timing in Brazilian Portuguese&quot;: <span lang="pt-BR">uma crítica a Roy Major</span>. DELTA, 16(2), 369–402. <a href="https://revistas.pucsp.br/index.php/delta/article/download/39904/26976/111866">https://revistas.pucsp.br/index.php/delta/article/download/39904/26976/111866</a></li>
+<li><span id="src-40">[40]</span> Saito, K., &amp; Plonsky, L. (2019). Effects of second language pronunciation teaching revisited: A proposed measurement framework and meta-analysis. Language Learning, 69(3), 652–708. <a href="https://experts.nau.edu/en/publications/effects-of-second-language-pronunciation-teaching-revisited-a-pro/">https://experts.nau.edu/en/publications/effects-of-second-language-pronunciation-teaching-revisited-a-pro/</a></li>
+<li><span id="src-41">[41]</span> Hashizaki, R., Sekiyama, H., Xing, Y., &amp; Wakita, K. (2025). Exploring the optimal number of repetitions for shadowing: A focus on listening comprehension, memorization of multiword expressions, bottom-up processing, and repetition speed. JALT Journal, 47(1), 7–34. <a href="https://jalt-publications.org/sites/default/files/pdf-article/jj47.1-art1.pdf">https://jalt-publications.org/sites/default/files/pdf-article/jj47.1-art1.pdf</a></li>
+<li><span id="src-42">[42]</span> Santos, J. M. P., &amp; Figueiredo-Silva, M. C. (2018). <span lang="pt-BR">Ser e estar em sentenças</span> locativas: <span lang="pt-BR">observações</span> voltadas <span lang="pt-BR">à formação de</span> professores de PLE. Revista da ABRALIN, 17(1), 226–261. <a href="https://revista.abralin.org/index.php/abralin/article/download/492/1251/761">https://revista.abralin.org/index.php/abralin/article/download/492/1251/761</a></li>
+<li><span id="src-43">[43]</span> Huback, A. P. (2011). <span lang="pt-BR">A aquisição de ser e estar no</span> ensino <span lang="pt-BR">de português como língua</span> estrangeira. Revista do GEL, 8(1), 91–107. <a href="https://revistadogel.emnuvens.com.br/rg/article/download/49/31/97">https://revistadogel.emnuvens.com.br/rg/article/download/49/31/97</a></li>
+<li><span id="src-44">[44]</span> <span class="resp">Gómez-Soler</span>, I. (2009). The morphosyntax-lexicon interface breakdown: An aspectual account of the L2 acquisition of <span lang="pt-BR">ser</span> and <span lang="pt-BR">estar</span> by L1 English speakers. PhD dissertation, University of North Carolina at Chapel Hill. <a href="https://cdr.lib.unc.edu/concern/dissertations/2r36tx93f">https://cdr.lib.unc.edu/concern/dissertations/2r36tx93f</a></li>
+<li><span id="src-45">[45]</span> Mendes, J. (2025). Indefiniteness in future reference. Semantics and Pragmatics, 18(10), 1–53. <a href="https://semprag.org/index.php/sp/article/download/sp.18.10/3123/14451">https://semprag.org/index.php/sp/article/download/sp.18.10/3123/14451</a></li>
+<li><span id="src-46">[46]</span> Torigoe, S. (2016). The Portuguese subjunctive and its acquisition by L2 learners. Doctoral dissertation, Tokyo University of Foreign Studies. <a href="https://tufs.repo.nii.ac.jp/record/938/files/dt-ko-0205_en.pdf">https://tufs.repo.nii.ac.jp/record/938/files/dt-ko-0205_en.pdf</a></li>
+<li><span id="src-47">[47]</span> <span lang="pt-BR">Rebouças</span>, <span lang="pt-BR">É</span>. S. (2023). <span lang="pt-BR">Aquisição do</span> perfect existencial associado ao presente por falantes nativos <span lang="pt-BR">de inglês</span> L1 adquirindo <span lang="pt-BR">português</span> brasileiro L2. Undergraduate monograph, Faculdade de Letras, Universidade Federal do Rio de Janeiro. <a href="https://pantheon.ufrj.br/bitstream/11422/21877/1/ESRebou%c3%a7as.pdf">https://pantheon.ufrj.br/bitstream/11422/21877/1/ESRebou%c3%a7as.pdf</a></li>
+<li><span id="src-48">[48]</span> Barbosa, M. R. (2011). Null objects in the L2 acquisition of Brazilian Portuguese by English-speaking learners. MA thesis, Purdue University. <a href="https://docs.lib.purdue.edu/dissertations/AAI1501165">https://docs.lib.purdue.edu/dissertations/AAI1501165</a></li>
+<li><span id="src-49">[49]</span> Costa, C. S. (2016). <span lang="pt-BR">Retomadas anafóricas de</span> objeto direto <span lang="pt-BR">em português</span> brasileiro escrito. Undergraduate thesis, Universidade Federal do Rio Grande do Sul. <a href="https://lume.ufrgs.br/handle/10183/157727">https://lume.ufrgs.br/handle/10183/157727</a></li>
+<li><span id="src-50">[50]</span> Freire, G. C. (2025). <span lang="pt-BR">Próclise em</span> contexto inicial: brasileirismo <span lang="pt-BR">sintático ou herança</span> lusitana? Soletras, (51). <a href="https://www.e-publicacoes.uerj.br/soletras/article/download/89387/54573/347811">https://www.e-publicacoes.uerj.br/soletras/article/download/89387/54573/347811</a></li>
+<li><span id="src-51">[51]</span> Othero, G. <span lang="pt-BR">de Á</span>., &amp; Spinelli, A. C. (2019). Um tratamento unificado <span lang="pt-BR">da omissão e da expressão de</span> sujeitos e objetos diretos pronominais de 3ª pessoa <span lang="pt-BR">em português</span> brasileiro. <span lang="pt-BR">Cadernos de Estudos Linguísticos</span>, 61(1), 1–30. <a href="https://periodicos.sbu.unicamp.br/ojs/index.php/cel/article/download/8654211/19178/48575">https://periodicos.sbu.unicamp.br/ojs/index.php/cel/article/download/8654211/19178/48575</a></li>
+<li><span id="src-52">[52]</span> Zilles, A. M. S. (2007). Grammaticalization of <span lang="pt-BR">a gente as a</span> cluster of changes: Evidence from apparent and real time studies. <span lang="pt-BR">Fórum Linguístico</span>, 4(1), 13–46. <a href="https://periodicos.ufsc.br/index.php/forum/article/view/7726">https://periodicos.ufsc.br/index.php/forum/article/view/7726</a></li>
+<li><span id="src-53">[53]</span> Vianna, J. B. S., &amp; Lopes, C. R. dos S. (2012). <span lang="pt-BR">A competição</span> entre «<span lang="pt-BR">nós</span>» e «<span lang="pt-BR">a gente</span>» <span lang="pt-BR">nas funções de</span> complemento e adjunto: desvendando outras portas de entrada para o pronome inovador. Caligrama, 17(2), 137–161. <a href="https://periodicos.ufmg.br/index.php/caligrama/article/view/30038">https://periodicos.ufmg.br/index.php/caligrama/article/view/30038</a></li>
+<li><span id="src-54">[54]</span> Silva, S. O. P., &amp; <span lang="pt-BR">Vitório</span>, E. G. S. L. A. (2019). <span lang="pt-BR">Variação tu e você na posição de</span> sujeito <span lang="pt-BR">em Coité do Nóia/AL</span>. Signum: Estudos da Linguagem, 22(3), 205–226. <a href="https://ojs.uel.br/revistas/uel/index.php/signum/article/download/37683/28172/208005">https://ojs.uel.br/revistas/uel/index.php/signum/article/download/37683/28172/208005</a></li>
+<li><span id="src-55">[55]</span> Ferreira, T. (2021). A morfologia dos desvios <span lang="pt-BR">de género</span> gramatical em PLNM. Diadorim, 23(2), 210–226. <a href="https://revistas.ufrj.br/index.php/diadorim/article/view/40574">https://revistas.ufrj.br/index.php/diadorim/article/view/40574</a></li>
+<li><span id="src-56">[56]</span> Faber, A., &amp; Amaral, L. (2024). What can nonce words tell us about the acquisition of nominal gender agreement in SLA? Hispanic Studies Review, 8(1). <a href="https://hispanicstudiesreview.cofc.edu/article/91394">https://hispanicstudiesreview.cofc.edu/article/91394</a></li>
+<li><span id="src-57">[57]</span> Callou, D., &amp; Avelar, J. O. (2000). <span lang="pt-BR">Sobre ter e</span> haver <span lang="pt-BR">em construções</span> existenciais: <span lang="pt-BR">variação e mudança no português do Brasil</span>. <span lang="pt-BR">Gragoatá</span>, 5(9), 85–100. <a href="https://periodicos.uff.br/gragoata/article/download/49038/28545/167727">https://periodicos.uff.br/gragoata/article/download/49038/28545/167727</a></li>
+<li><span id="src-58">[58]</span> Prepositional government as English–Portuguese interference. <span class="resp">PUC-Rio</span>. The literature surveyed there is mostly the reverse direction. <a href="https://www.maxwell.vrac.puc-rio.br/12976/12976_3.PDF">https://www.maxwell.vrac.puc-rio.br/12976/12976_3.PDF</a></li>
+<li><span id="src-59">[59]</span> Informal register, Brazilian Portuguese. Elon.io. <a href="https://elon.io/grammar/portuguese-brazil/register/informal-register">https://elon.io/grammar/portuguese-brazil/register/informal-register</a></li>
+<li><span id="src-60">[60]</span> Ferrari, L. A. (2013). As formas <span lang="pt-BR">cê</span>(s) <span lang="pt-BR">e você</span>(s) <span lang="pt-BR">na fala espontânea do</span> PB: <span lang="pt-BR">uma análise</span> baseada em corpora. <span lang="pt-BR">Domínios de Lingu</span>@gem, 7(2), 200–237. <a href="https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/23735/13578/95515">https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/23735/13578/95515</a></li>
+<li><span id="src-61">[61]</span> <span lang="pt-BR">Amarante de Mendonça Mendes</span>, E. (2019). <span lang="pt-BR">Você</span>, o senhor, <span lang="pt-BR">ou o quê</span>? Revista Linguagem &amp; Ensino, 1(1), 135–150. <a href="https://periodicos.ufpel.edu.br/index.php/rle/article/download/15478/9659">https://periodicos.ufpel.edu.br/index.php/rle/article/download/15478/9659</a></li>
+<li><span id="src-62">[62]</span> Freitag, R. M. K., da Silva, R. B., &amp; de Santana Evangelista, F. R. (2017). Marcadores discursivos interacionais: diferentes metodologias, diferentes resultados. <span lang="pt-BR">Diacrítica</span>, 31(1), 55–76. <a href="https://revistas.uminho.pt/index.php/diacritica/article/download/4922/5461/24583">https://revistas.uminho.pt/index.php/diacritica/article/download/4922/5461/24583</a></li>
+<li><span id="src-63">[63]</span> Open Portuguese materials. COERLL, University of Texas at Austin. <a href="https://coerll.utexas.edu/coerll/portuguese">https://coerll.utexas.edu/coerll/portuguese</a></li>
+<li><span id="src-64">[64]</span> Macknight, L. (2022, October 14). Teaching Brazilian Portuguese to the world. Life &amp; Letters, University of Texas at Austin. The article profiles Orlando Kelm and the Brazilpod &quot;Brazilians Working with Americans&quot; case studies. <a href="https://lifeandletters.la.utexas.edu/2022/10/teaching-brazilian-portuguese-to-the-world/">https://lifeandletters.la.utexas.edu/2022/10/teaching-brazilian-portuguese-to-the-world/</a></li>
+<li><span id="src-65">[65]</span> Araujo, A. S., &amp; Meister Ko. Freitag, R. (2015). La forma de futuro del <span lang="pt-BR">pretérito</span> en el <span lang="pt-BR">portugués de Brasil</span> y la <span lang="pt-BR">función de cortesía</span>. Forma y <span lang="pt-BR">Función</span>, 28(1), 79–97. <a href="https://revistas.unal.edu.co/index.php/formayfuncion/article/view/51973">https://revistas.unal.edu.co/index.php/formayfuncion/article/view/51973</a></li>
+<li><span id="src-66">[66]</span> Chiquetto Silva, J. V. (2022). &quot;<span lang="pt-BR">Vou ver e te aviso</span>&quot;: polidez <span lang="pt-BR">e estratégias de</span> recusa velada por falantes nativos <span lang="pt-BR">de português</span> brasileiro. Master&#x27;s dissertation, <span lang="pt-BR">Universidade Federal do Paraná</span>. <a href="https://bdtd.ibict.br/vufind/Record/IBICT-1_14f1056c1956454f2dba5257176724ba">https://bdtd.ibict.br/vufind/Record/IBICT-1_14f1056c1956454f2dba5257176724ba</a></li>
+<li><span id="src-67">[67]</span> MuMiS-Projekt, University of Kassel (2011). Case D40: &quot;<span lang="pt-BR">Passe lá em casa mais tarde</span>!&quot; (Ana Paula, Brazil). MuMiS interaction case database. <a href="https://www.uni-kassel.de/mumis/www.mumis-projekt.de/mumis/ci_datenbank/D40_EN.pdf">https://www.uni-kassel.de/mumis/www.mumis-projekt.de/mumis/ci_datenbank/D40_EN.pdf</a></li>
+<li><span id="src-68">[68]</span> Carvalho, A. M. (2009). Teaching Portuguese to Spanish speakers through readings. CERCLL, University of Arizona. Includes a discussion of early fossilization. <a href="https://cercll.arizona.edu/wp-content/uploads/sites/19/2017/07/carvalho_presentation_2009.pdf">https://cercll.arizona.edu/wp-content/uploads/sites/19/2017/07/carvalho_presentation_2009.pdf</a></li>
+<li><span id="src-69">[69]</span> Rothman, J. (2011). L3 syntactic transfer selectivity and typological determinacy: The typological primacy model. Second Language Research, 27(1), 107–127. <a href="https://reading-pure-test.eprints-hosting.org/33063/">https://reading-pure-test.eprints-hosting.org/33063/</a></li>
+<li><span id="src-70">[70]</span> Cabrelli Amaro, J., Amaro, J. F., &amp; Rothman, J. (2015). The relationship between L3 transfer and structural similarity across development: Raising across an experiencer in Brazilian Portuguese. In H. Peukert (Ed.), Transfer effects in multilingual language development (Hamburg Studies on Linguistic Diversity 4, pp. 21–52). John Benjamins. <a href="https://reading-pure-test.eprints-hosting.org/43686/">https://reading-pure-test.eprints-hosting.org/43686/</a></li>
+<li><span id="src-71">[71]</span> Selinker, Larry. &quot;Interlanguage.&quot; International Review of Applied Linguistics in Language Teaching 10, no. 3 (1972): 209–231. <a href="https://eric.ed.gov/?id=EJ068534">https://eric.ed.gov/?id=EJ068534</a></li>
+<li><span id="src-72">[72]</span> Brunmair, M., &amp; Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029–1052. <a href="https://www.psychologie.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf">https://www.psychologie.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf</a></li>
+<li><span id="src-73">[73]</span> Lyster, R., &amp; Saito, K. (2010). Oral feedback in classroom SLA: A meta-analysis. Studies in Second Language Acquisition, 32(2), 265–302. <a href="https://www.cambridge.org/core/product/4999EE1C8379B2BF026B148EAF373CA1">https://www.cambridge.org/core/product/4999EE1C8379B2BF026B148EAF373CA1</a></li>
+<li><span id="src-74">[74]</span> Li, S. (2010). The effectiveness of corrective feedback in SLA: A meta-analysis. Language Learning, 60(2), 309–365. <a href="https://doi.org/10.1111/j.1467-9922.2010.00561.x">https://doi.org/10.1111/j.1467-9922.2010.00561.x</a></li>
+<li><span id="src-75">[75]</span> Lyster, R., Saito, K., &amp; Sato, M. (2013). Oral corrective feedback in second language classrooms. Language Teaching, 46(1), 1–40. Used here from the abstract. <a href="https://www.cambridge.org/core/journals/language-teaching/article/abs/oral-corrective-feedback-in-second-language-classrooms/B33FC71C12A1317DCA0CE704B7B0BC00">https://www.cambridge.org/core/journals/language-teaching/article/abs/oral-corrective-feedback-in-second-language-classrooms/B33FC71C12A1317DCA0CE704B7B0BC00</a></li>
+<li><span id="src-76">[76]</span> Whitlam, John, and Agripino S. Silveira. Modern Brazilian Portuguese Grammar: A Practical Guide, 3rd edition, Routledge, 2022. <a href="https://www.routledge.com/Modern-Brazilian-Portuguese-Grammar-A-Practical-Guide/Whitlam-Silveira/p/book/9781032244334">https://www.routledge.com/Modern-Brazilian-Portuguese-Grammar-A-Practical-Guide/Whitlam-Silveira/p/book/9781032244334</a></li>
+</ul>
+</div>
+</body>
+</html>

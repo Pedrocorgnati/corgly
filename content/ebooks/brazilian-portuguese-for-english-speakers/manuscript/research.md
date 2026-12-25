@@ -137,7 +137,7 @@ Only sources classified `adotar` (adopt) or `adaptar` (adapt) in the research st
 ### F25
 - Title: Estrategias acustico-articulatorias empregadas por anglofalantes na pronuncia da fricativa glotal, Contextos Linguisticos (UFES)
 - URL: https://periodicos.ufes.br/contextoslinguisticos/article/download/5178/3874/10473
-- Supports: estrategias de anglofonos para o r forte e apagamento em 93% nas informantes inglesas
+- Supports: estrategias de anglofonos para o r forte. O 93% nao foi reaberto; o livro diz apenas que os aprendizes daquele estudo muitas vezes apagaram o r forte.
 - Classification: adopt
 
 ### F26
@@ -426,13 +426,13 @@ Only sources classified `adotar` (adopt) or `adaptar` (adapt) in the research st
 ### F78
 - Title: Voce, o senhor, ou o que?, Linguagem & Ensino (UFPel)
 - URL: https://periodicos.ufpel.edu.br/index.php/rle/article/download/15478/9659
-- Supports: "você(s)" em 78,1% dos pronomes de tratamento, observacao qualitativa de excesso de "o senhor" em estrangeiros, 11 casos de realizacao zero e ausencia de "tu" no corpus mineiro
+- Supports: corpus mineiro; excesso de "o senhor" em estrangeiros. Os 78,1% nao foram reabertos nesta passagem, entao o livro nao os cita.
 - Classification: adopt
 
 ### F79
 - Title: As formas ce(s) e voce(s) na fala espontanea do PB, Dominios de Lingu@gem (UFU)
 - URL: https://seer.ufu.br/index.php/dominiosdelinguagem/article/download/23735/13578/95515
-- Supports: "cê(s)" em 77% das ocorrencias de cê, ocê e você e em 85% das preverbais, em corpus mineiro
+- Supports: corpus mineiro; cê comum na fala, sobretudo antes do verbo. Os 77% e 85% nao foram reabertos nesta passagem, entao o livro nao os cita.
 - Classification: adopt
 
 ### F80
@@ -480,7 +480,7 @@ Only sources classified `adotar` (adopt) or `adaptar` (adapt) in the research st
 ### F90
 - Title: Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention, Psychological Science
 - URL: https://www.evullab.org/pdf/CepedaVulRohrerWixtedPashler-PS-2008.pdf
-- Supports: intervalos de 3, 8, 12 e 27 dias para provas a 7, 35, 70 e 350 dias
+- Supports: o intervalo entre duas sessoes muda com o prazo de retencao. O ritmo dia 1, 3, 8, 27 e adaptacao do livro. Os intervalos exatos do PDF nao foram reabertos nesta passagem.
 - Classification: adopt
 
 ### F94
@@ -528,8 +528,8 @@ Only sources classified `adotar` (adopt) or `adaptar` (adapt) in the research st
 ### F107
 - Title: Advanced-Beginning Portuguese for Spanish Speakers, Middlebury College
 - URL: https://courses.middlebury.edu/group/8478
-- Supports: hispanofalantes avancam muito rapido em cursos de portugues
-- Classification: adapt
+- Supports: REMOVIDO do livro. A pagina de curso nao sustenta "very fast progress".
+- Classification: drop
 
 ### F108
 - Title: Teaching Portuguese to Spanish Speakers through readings, CERCLL (University of Arizona)
@@ -540,14 +540,14 @@ Only sources classified `adotar` (adopt) or `adaptar` (adapt) in the research st
 ### F109
 - Title: Modern Brazilian Portuguese Grammar: A Practical Guide (3rd ed.), Page 158 Books (listagem da Routledge)
 - URL: https://page158books.com/book/9781032244334
-- Supports: gramatica de referencia em ingles focada no Brasil, 3a edicao de 2022
+- Supports: gramatica de referencia em ingles focada no Brasil. Autores confirmados na pagina da Routledge em 2026-10-23: John Whitlam e Agripino S. Silveira. 3a edicao, primeira publicacao 2022. URL da editora substitui a listagem de livraria.
 - Classification: adapt
 
 ### F110
 - Title: Pimsleur Portuguese (Brazilian) Level 1 Lessons 1-5, OverDrive
 - URL: https://www.overdrive.com/media/1552901/pimsleur-portuguese-brazilian-level-1-lessons-1-5
-- Supports: licoes de audio de 30 minutos com enfase em pronuncia e compreensao
-- Classification: adapt
+- Supports: REMOVIDO. A secao so existia para contrastar com um livro sem audio.
+- Classification: drop
 
 ## Pending native-speaker review
 
@@ -555,35 +555,35 @@ Every example below is the author's own illustration (no source), to be confirme
 
 | Chapter | Example | Transcription or note |
 | --- | --- | --- |
-| 1 | Respelling key examples and the b, d, g stop drill: cada, lado, fogo | KAH-dah, LAH-doo, FOH-goo (repeated in every chapter) |
+| 1 | Respelling key examples and the b, d, g stop drill: cada, lado, fogo | KAH-dah, LAH-doo, FÔ-goo. The drill is in Chapters 3, 4 and 8 only. Key uses ê é ô ó and a tilde. No "ng", no "ay" glide. |
 | 2 | Cognate and false-friend table rows; extended list (jornal, data, taxa, êxito, resumir, sensível, aluno, recordar); candidates esquisito, educado, costume, compromisso, fábrica, colégio; pretender and assistir phrases | pending dictionary review; no source claim |
-| 2 | Greeting and discourse chunks: Tudo bem?, Pois é, Tanto faz, Dar uma olhada | TOO-doo beng; poyz-EH; TAHN-too fahz; dahr OO-mah oh-LYAH-dah (author's respelling and glosses) |
-| 3 | pato/bato, tom/dom, cola/gola | aspiration and voicing pairs, respelling only |
+| 2 | Greeting and discourse chunks: Tudo bem?, Pois é, Tanto faz, Dar uma olhada | TOO-doo BẼY; poys É; TÃ-too FAHS (final z is [s]); DAH OO-mah ô-LYAH-dah |
+| 3 | pato/bato, tom/dom, cola/gola | PAH-too/BAH-too; TÕ/DÕ, nasal, no consonant after; cola is ó, KÓ-lah [ˈkɔlɐ], not KÔ-lah |
 | 3 | avô/avó, pôde/pode, sede/sede | mid-vowel pairs; sede "thirst" [ˈsedʒi] has the closed e and sede "headquarters" [ˈsɛdʒi] the open e (meanings were swapped before item 012) |
 | 3 | mão/mau, lã/lá, não/bem/bom | nasal vowel pairs |
-| 3 | respelling table, including final -e (pode = PAW-djee) | author's respelling |
+| 3 | respelling table, including final -e (pode = PÓ-jee) | author's respelling |
 | 4 | caro [ˈkaɾu] / carro [ˈkahu]; para, três | KAH-roo / KAH-hoo |
-| 4 | os dois [uz ˈdojs], desde [ˈdezdʒi], mesmo [ˈmezmʊ] | ooz DOYS roughly, DEZ-djee, MEZ-moo |
-| 4 | Brasil [bɾaˈziw], sol, mal (vocalized l) | bra-ZEE-oo, SOH-oo, MAH-oo |
-| 4 | cidade [siˈdadʒi], tarde [ˈtaɾdʒi], noite (palatalization); tudo [ˈtudu] as the contrast with final -o, no palatalization | see-DAH-djee, TAR-djee, NOY-tchee; tudo = TOO-doo |
+| 4 | os dois [uz ˈdojs], desde [ˈdezdʒi], mesmo [ˈmezmu] | ooz DÔYS, DÊZ-jee, MÊZ-moo |
+| 4 | Brasil [bɾaˈziw], sol, mal (vocalized l) | bra-ZEEW, SÓW (open o), MAW (vowel of "cow", not ó) |
+| 4 | cidade [siˈdadʒi], tarde [ˈtahdʒi] or [ˈtaɾdʒi] in the city of São Paulo, noite; tudo [ˈtudu] | see-DAH-jee, TAH-jee, NÔY-chee; tudo = TOO-doo. Pending phonetic review. |
 | 4 | caminhada (pretonic vowel); regional note on coda s in Rio | author's observation |
-| 5 | O aeroporto é longe do centro / Estou no aeroporto agora | ser vs estar illustration |
+| 5 | O aeroporto é longe do centro / Estou no aeroporto agora; also A reunião é na sala 3, Ela é médica, Estou cansado | ser vs estar illustrations. The extra three are shapes to copy, not a complete rule. |
 | 5 | Quando eu chegar em casa, eu te ligo / Se der tempo, a gente se vê | subjunctive future |
-| 5 | I've seen this movie / Já vi esse filme | present perfect contrast |
+| 5 | I've seen this movie / Já vi esse filme; I've lived here for years / Moro aqui há anos; I've been studying / Tenho estudado | three English "haves". Only the first is the [F71] transfer. |
 | 5 | Me ajuda aqui? | initial proclisis |
 | 5 | A gente vai amanhã / Nós vamos amanhã | a gente vs nós |
 | 5 | o dia, a noite, o problema | noun with article |
 | 5 | Tem uma farmácia aqui perto / Havia uma fila grande ontem | existential ter and haver |
 | 5 | gostar de música, precisar de ajuda, morar em São Paulo | regência |
-| 5 | no banco, da escola; o meu carro, a minha casa; Não vi nada, Não sei não; Onde você fica?, A clínica fica perto da praça | author's suggestions (contractions, possessive, double negation, ficar) |
+| 5 | no banco, da escola; o meu carro, a minha casa; Não vi nada, Não sei não; Onde fica a clínica? A clínica fica perto da praça. For a person right now: Onde você está? | contractions, possessive, double negation, ficar for places |
 | 6 | tô, tá, pra, né, cadê, vamo, a gente, e aí, então, tipo, sei lá, olha (respellings and glosses) and the sample sentences (Eu tô em casa hoje; Cadê a chave?; Vamo embora?) | author's respelling and glosses; the sources support the phenomena, not the sentences |
 | 6 | Me empresta dez reais?; Eu vi ele.; É caro, né?; Foi tipo uma surpresa; map of "you" and weekly routine | author's illustrations and suggestions |
 | 7 | Poderia me ajudar?, Gostaria de um café., Pode me ajudar?, Consegue me responder hoje? | author's illustrations of request forms |
-| 7 | Two refusal dialogues, Sem problema se não der, Passo sim mais tarde | refusal formulas follow the cited source; the dialogue wording is the author's |
-| 7 | cafezinho, rapidinho, minutinho, Fica à vontade; scenarios A, B and C | author's illustrations; the respelling "djee oong" is the author's |
+| 7 | Two refusal dialogues, Sem problema se não der, Depois a gente combina | refusal formulas follow the cited source; the dialogue wording is the author's. A real yes is a time or a place. |
+| 7 | cafezinho, rapidinho, minutinho, Fica à vontade; scenarios A, B and C | rapidinho is é hah-pee-JĨ-nyoo, stress on nasal JĨ; gostaria de um often dũ; scenarios separate "recognize" from "produce" |
 | 8 | Sound drill, mid-vowel pairs and the check routine for suspicious words | author's illustrations; propina meaning supported by [F48] only for the meaning |
-| 9 | Cards: Já vi esse filme, Moro aqui há anos; pato/bato, tom/dom, avô/avó; Atualmente, eu moro em Recife. | author's illustrations of cards |
-| 9 | depender de, esperar, sonhar com; Pode me corrigir quando eu errar o 'ter' e o 'haver'? | author's illustrations of regência cards and of a correction request |
+| 9 | Cards: Já vi esse filme, Moro aqui há anos, Tenho estudado português; pato/bato, tom/dom, avô/avó; Atualmente, eu moro em Recife. | author's illustrations of cards. Filme is FEEW-mee. |
+| 9 | depender de, esperar o ônibus (esperar por also heard; not para), sonhar com; Quando eu errar a preposição, pode repetir a frase do jeito certo? | author's illustrations of regência cards and of a correction request |
 | Appendix | Core false-friend examples (Pretendo viajar em dezembro; Atualmente, eu trabalho em casa; Meus parentes moram em Minas) | author's illustrations; meanings from [F39] to [F46] and [F12] |
 | Appendix | Extended list (jornal, data, taxa, êxito, resumir, sensível, aluno, recordar) and candidates (esquisito, educado, costume, compromisso, fábrica, colégio) | pending dictionary review; no per-item source claim |
-| Appendix | Minimal pairs with broad transcription: pato/bato, tom/dom, cola/gola, avô/avó, pôde/pode, sede/sede, mão/mau, lã/lá | author's illustrations; transcriptions unconfirmed |
+| Appendix | Minimal pairs aligned with chapters 3 and 4: pato [ˈpatu], cola [ˈkɔlɐ], mão [mɐ̃w̃], lã [lɐ̃]. Realizar means to carry out; noticing is perceber or dar-se conta [F45]. | transcriptions are broad illustrations, unconfirmed by a separate native-speaker review |

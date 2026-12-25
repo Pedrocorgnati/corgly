@@ -1,0 +1,20 @@
+[
+  {
+    "old": "illustrations/scenes/sc-07a.png",
+    "new": "illustrations/scenes/sc-07a.jpg",
+    "references": [
+      "manuscript/07-falsi-amici-per-scene-di-vita.md:63",
+      "layout/pages/11.html (generated; do not edit directly)"
+    ],
+    "target": "1536x1024 JPEG quality 85"
+  },
+  {
+    "old": "illustrations/scenes/sc-07b.png",
+    "new": "illustrations/scenes/sc-07b.jpg",
+    "references": [
+      "manuscript/07-falsi-amici-per-scene-di-vita.md:107",
+      "layout/pages/11.html (generated; do not edit directly)"
+    ],
+    "target": "1536x1024 JPEG quality 85"
+  }
+]

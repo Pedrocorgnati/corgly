@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>11. Il congiuntivo futuro e l'infinito personale</title>
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identità visiva di «Portoghese brasiliano per italofoni».
+ *
+ * Direzione: editoriale educativo premium, infografica piana, oggetti soft 3D
+ * solo nelle figure. Il corpo resta EB Garamond. Source Sans 3 (OFL, Adobe)
+ * entra in etichette, tabelle, didascalie e numeri: è in layout/fonts/.
+ *
+ * Questo foglio è incassato nel <body> di ogni pagina (autore). book.css del
+ * generatore arriva come foglio utente e, a parità di proprietà, vince.
+ * Le dichiarazioni che devono correggere corpo, colore e interlinea usano
+ * !important per questo motivo, e solo quelle.
+ *
+ * Paleta (funzione fissa, non decorazione):
+ *   verde #126B55   portoghese, regola, istituzionale
+ *   blu   #285E78   italiano, lettura, campione di lingua
+ *   ocra  #E5B45C   attività
+ *   corallo #D67A65 attenzione al falso amico
+ *   carta #FAF9F6   fondo pagina
+ *   crema #F4EFE6   fondo di quadro
+ *   grafite #252B2A testo
+ *   linea #D9DDD8   divisori
+ * Il colore non è mai l'unico segno: ogni quadro ha anche un'etichetta.
+ */
+
+/* --- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina -------------------------------------------------------------- */
+
+@page {
+  background: #faf9f6;
+  @top-center {
+    content: string(chapter-running);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #5e6864;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8.5pt;
+    color: #126b55;
+  }
+}
+
+@page cover {
+  background: #243530;
+  @top-center {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+body {
+  font-size: 10.5pt !important;
+  line-height: 1.30 !important;
+  color: #252b2a !important;
+}
+
+/* --- Copertina ----------------------------------------------------------- */
+/* Stessa struttura della copertina inglese: campo pieno, titolo chiaro,
+   scena a tutta larghezza fino al bordo. Il nome di pagina "cover" azzera
+   il margine nel foglio del generatore. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 11mm 12mm 0 12mm;
+  background: #243530;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf9f6;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e5b45c;
+  margin: 0 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-family: "EB Garamond", serif;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 0.98;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 0 0 3.2mm 0;
+}
+
+.ebook-cover .cover-author {
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 3.4mm 0 0 0;
+}
+
+.ebook-cover .cover-dek {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #d7e6df;
+  margin: 0 6mm;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  border: 0;
+  border-top: 1.8pt solid #e5b45c;
+  background: transparent;
+  margin: 4mm auto 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ebook-cover .cover-art {
+  margin: 4.5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 114mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+  margin: 0;
+}
+
+/* --- Corpo e titoli ------------------------------------------------------ */
+
+.ebook-page p {
+  margin: 0 0 1.7mm 0;
+  text-indent: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.ebook-page > h1 {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter > .opener + h1.chapter-title {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.ebook-page h1 {
+  bookmark-level: 1;
+  font-family: "EB Garamond", serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #252b2a;
+  text-align: left;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-page h1.chapter-title {
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page h1 .chapter-kicker {
+  display: block;
+  string-set: chapter-running content(text);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  color: #126b55;
+}
+
+.tema-pronuncia h1 .chapter-kicker {
+  color: #285e78;
+}
+
+.tema-lessico h1 .chapter-kicker {
+  color: #9a5346;
+}
+
+.tema-parlato h1 .chapter-kicker {
+  color: #8a6424;
+}
+
+.tema-piano h1 .chapter-kicker,
+.tema-grammatica h1 .chapter-kicker,
+.tema-scelta h1 .chapter-kicker {
+  color: #126b55;
+}
+
+.ebook-page h1 .chapter-name {
+  display: block;
+}
+
+.ebook-page h1 .chapter-name::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 1.5pt;
+  background: #e5b45c;
+  margin-top: 2.4mm;
+}
+
+.ebook-page h2 {
+  bookmark-level: 2;
+  font-family: "EB Garamond", serif;
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.4mm 0 1.4mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h3 {
+  bookmark-level: 3;
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.2mm 0 1.3mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2 + p,
+.ebook-page h3 + p,
+.ebook-page h1 + p {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+.ebook-credits h1 {
+  font-size: 18pt;
+}
+
+.ebook-credits {
+  font-size: 10pt;
+}
+
+/* --- Figure -------------------------------------------------------------- */
+
+figure.scene {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure.scene img {
+  width: 100%;
+  height: 69.333mm;
+  max-height: 69.333mm;
+  object-fit: cover;
+  display: block;
+}
+
+.chapter > figure.opener {
+  width: 140mm;
+  max-width: none;
+  margin: 0 -18mm 6mm;
+  height: 70mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chapter > .opener img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+figure,
+.ebook-figure {
+  max-width: 100%;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-figure {
+  background: #f4efe6;
+  padding: 2.5mm 2.5mm 1.5mm 2.5mm;
+}
+
+.ebook-figure.diagramma-vetorial {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.diagramma-vetorial figcaption {
+  margin-left: 2.5mm;
+  margin-right: 2.5mm;
+}
+
+.diagramma-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img,
+.ebook-figure img {
+  max-width: 100%;
+  max-height: 7.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  color: #3d4744;
+  margin-top: 1.8mm;
+}
+
+/* --- Tabelle ------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  line-height: 1.24;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page .keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: none;
+  border-bottom: 0.35pt solid #d9ddd8;
+  padding: 1mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+  font-weight: 400;
+}
+
+.ebook-page th {
+  background: #126b55;
+  color: #faf9f6;
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.01em;
+  border-bottom: none;
+  hyphens: none;
+}
+
+.ebook-page tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+/* Falso amico: corallo + etichetta già nel titolo di colonna. Testo scuro. */
+.ebook-page table.table-falso th {
+  background: #f8ebe7;
+  color: #6e3a30;
+  border-bottom: 1.3pt solid #d67a65;
+}
+
+/* Suono e lettura: blu petrolio. */
+.ebook-page table.table-suono th {
+  background: #285e78;
+  color: #faf9f6;
+}
+
+/* Confronto fra costruzioni: verde, come la regola. */
+.ebook-page table.table-confronto th {
+  background: #126b55;
+  color: #faf9f6;
+}
+
+/* Piano a cinque colonne: il testo resta leggibile, senza scendere sotto 8pt. */
+.ebook-page table.table-piano {
+  font-size: 8.5pt;
+  line-height: 1.22;
+}
+
+.ebook-page table.table-piano th,
+.ebook-page table.table-piano td {
+  padding: 1.15mm 1.15mm;
+}
+
+.ebook-page table.table-piano th {
+  background: #126b55;
+  color: #faf9f6;
+  font-size: 8pt;
+}
+
+.comp-nota a {
+  color: #285e78;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* --- Liste --------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.1mm 0 1.8mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-page li {
+  margin: 0.45mm 0;
+  text-align: left;
+}
+
+.ebook-page li::marker {
+  color: #126b55;
+}
+
+/* --- Lingua in linea ----------------------------------------------------- */
+
+.ebook-page code {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  color: #285e78;
+}
+
+/* --- Collegamenti -------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #285e78;
+  text-decoration: underline;
+}
+
+table.errore {
+  width: 100%;
+  margin: 2.4mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.errore td {
+  width: 50%;
+  border: none;
+  padding: 2.4mm 3mm;
+  font-size: 10.5pt;
+}
+
+table.errore td.diresti {
+  background: #f8ebe7;
+  color: #6e3a30;
+}
+
+table.errore td.pt {
+  background: #dcede8;
+  color: #126b55;
+}
+
+table.errore s {
+  text-decoration: line-through;
+}
+
+table.diagramma td {
+  border: none;
+  text-align: center;
+  background: #faf9f6;
+  padding: 2.2mm 1.6mm;
+  font-size: 9.5pt;
+}
+
+table.diagramma td.giusto { background: #dcede8; color: #126b55; }
+table.diagramma td.suono { background: #e4eef3; color: #285e78; }
+table.diagramma td.sbagliato { background: #f8ebe7; color: #6e3a30; }
+table.diagramma td.neutro { background: #f4efe6; }
+table.diagramma.barre td { font-family: "Source Sans 3", sans-serif; }
+table.diagramma.settimane td {
+  font-weight: 700;
+  background: #1f3a33;
+  color: #faf9f6;
+}
+
+blockquote.tr,
+span.tr {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: italic;
+  color: #285e78;
+}
+
+blockquote.tr {
+  margin: 1.2mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 1.4pt solid #285e78;
+}
+
+/* --- Indice -------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1mm 0 2mm 0;
+}
+
+.ebook-contents li {
+  margin: 1.6mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #5e6864;
+}
+
+.ebook-contents .contents-extra {
+  margin: 3mm 0 1.5mm 0;
+  hyphens: none;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #126b55;
+}
+
+.ebook-contents .contents-extra a {
+  font-family: "EB Garamond", serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #252b2a;
+}
+
+/* --- A. Regola ------------------------------------------------------------ */
+
+.tieni {
+  border-left: 2.4pt solid #126b55;
+  background: #f4efe6;
+  padding: 2.4mm 3.4mm 2.4mm 3.6mm;
+  margin: 3mm 0 4mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tieni::before {
+  content: "Obiettivo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 0 0 1mm 0;
+}
+
+.tieni p {
+  margin: 0;
+  text-align: left;
+}
+
+/* --- H. Da ricordare ------------------------------------------------------ */
+
+.comp-ricordare {
+  background: #f3f7f5;
+  border-left: 2.4pt solid #126b55;
+  padding: 1.3mm 3.4mm 1.6mm 3.6mm;
+  margin: 1.8mm 0;
+}
+
+.comp-ricordare h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 1.5mm 0 1.5mm 0;
+}
+
+.comp-ricordare li::marker {
+  color: #126b55;
+}
+
+/* --- F. Esercizio --------------------------------------------------------- */
+
+.comp-esercizio {
+  background: #fbf6ea;
+  border-top: 1.6pt solid #e5b45c;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.8mm 0;
+}
+
+.comp-esercizio h2::before {
+  content: "Attività";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 0.6mm;
+}
+
+.comp-esercizio h2 {
+  color: #252b2a;
+  margin-top: 2mm;
+}
+
+.comp-esercizio li::marker {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* --- G. Gabarito ---------------------------------------------------------- */
+
+.comp-chiave {
+  background: #f3f7f5;
+  border-top: 1.6pt solid #126b55;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.6mm 0 1.2mm 0;
+}
+
+.comp-chiave h2::before {
+  content: "Risposte";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.6mm;
+}
+
+.comp-chiave h2 {
+  margin-top: 2mm;
+}
+
+.comp-chiave li::marker {
+  color: #126b55;
+}
+
+/* O capítulo 9 fechava com uma nota de uma linha sozinha. As listas
+   deste capítulo ficam um pouco mais juntas para a nota caber na página
+   da chave. Os outros capítulos não mudam. */
+.cap-09 .comp-esercizio li,
+.cap-09 .comp-chiave li {
+  margin: 0.15mm 0;
+  line-height: 1.28;
+}
+
+.cap-09 .comp-esercizio,
+.cap-09 .comp-chiave {
+  margin-top: 1.6mm;
+  margin-bottom: 1mm;
+}
+
+.cap-09 .comp-esercizio h2,
+.cap-09 .comp-chiave h2 {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
+}
+
+/* --- E. Dialogo e campione ------------------------------------------------ */
+
+.comp-dialogo {
+  margin: 2mm 0;
+}
+
+.ebook-page blockquote {
+  margin: 2mm 0 2.2mm 0;
+  padding: 2mm 3.4mm 2mm 3.6mm;
+  background: #f3f7f5;
+  border-left: 2pt solid #126b55;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page blockquote p {
+  margin: 0.5mm 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.comp-dialogo blockquote::before {
+  content: "Dialogo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.8mm;
+}
+
+/* --- J. Note e fonti ------------------------------------------------------ */
+
+.comp-nota {
+  border-top: 0.5pt solid #d9ddd8;
+  margin-top: 2.2mm;
+  padding-top: 1.1mm;
+  font-size: 8pt;
+  line-height: 1.24;
+  color: #3a4240;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.comp-nota h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #285e78;
+  margin-top: 2mm;
+}
+
+.comp-nota li {
+  margin: 0.45mm 0;
+}
+
+/* --- Vocabolario illustrato ---------------------------------------------- */
+
+table.vocab {
+  border-collapse: separate;
+  border-spacing: 1.8mm;
+  margin: 2mm 0 3.5mm 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  background: transparent;
+  font-family: "EB Garamond", serif;
+}
+
+table.vocab tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.vocab td {
+  width: 33.33%;
+  border: none;
+  border-bottom: none;
+  background: #f4efe6;
+  text-align: center;
+  vertical-align: top;
+  padding: 2.4mm 1.6mm 2.6mm 1.6mm;
+  hyphens: none;
+}
+
+table.vocab td.vocab-pad {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+table.vocab tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+table.vocab tbody tr:nth-child(even) td.vocab-pad {
+  background: transparent;
+}
+
+table.vocab img {
+  display: block;
+  width: 32mm;
+  height: 32mm;
+  margin: 0 auto 1.4mm auto;
+  object-fit: contain;
+}
+
+table.vocab .pt,
+table.vocab .it {
+  display: block;
+  text-align: center;
+  hyphens: none;
+}
+
+table.vocab .pt {
+  font-family: "EB Garamond", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 12pt;
+  color: #126b55;
+  line-height: 1.15;
+}
+
+table.vocab .pt::before {
+  content: "PT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #126b55;
+}
+
+table.vocab .it {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #285e78;
+  margin-top: 0.7mm;
+}
+
+table.vocab .it::before {
+  content: "IT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #285e78;
+}
+</style>
+<div lang="it">
+<div class="ebook-page ebook-chapter tema-grammatica cap-11">
+<section class="chapter">
+<figure class="opener" data-opener="11"><img src="../../illustrations/openers/op-11.jpg" alt="Se piove, non vado." /></figure><h1 id="cap11" class="chapter-title" data-bookmark="11. Il congiuntivo futuro e l'infinito personale"><span class="chapter-kicker">Capitolo 11 · Grammatica </span><span class="chapter-name">Il congiuntivo futuro e l'infinito personale</span></h1>
+<p>Questo capitolo è un approfondimento. Uno studio sull'insegnamento del portoghese in Italia cita il futuro del congiuntivo tra le difficoltà di chi parte da questa lingua [F46]. Nessuna delle due forme esiste in italiano [F33][F35]. Se il presente dei Fondamenti è ancora instabile, leggi solo il contrasto di <em>se</em> e di <em>quando</em>. Le tabelle di formazione possono aspettare.</p>
+<p>La legenda di lettura è nel capitolo 3.</p>
+<div class="tieni">
+<p><strong>Alla fine del capitolo</strong> distingui una condizione abituale da una possibilità futura, e una domanda diretta da una temporale che parla di un fatto ancora eventuale. Nei verbi irregolari, distingui il futuro del congiuntivo dall'infinito personale.</p>
+</div><table class="errore"><tr><td class="diresti"><strong>Diresti</strong><br /><s>Quando você vem, me avisa</s></td><td class="pt"><strong>In portoghese</strong><br />Quando você vier, me avisa</td></tr></table>
+
+<h2>Quando e se, secondo il contesto</h2>
+<p>Il futuro del congiuntivo compare quando <em>se</em> o <em>quando</em> introducono un fatto futuro ed eventuale [F36]. Il congiuntivo italiano ha quattro tempi: presente, imperfetto, passato e trapassato. Il futuro non c'è [F33]. L'errore tipico è mettere il presente in quel punto. Non ogni presente dopo <em>se</em> o <em>quando</em> è un errore.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Contesto</th>
+<th>Frase</th>
+<th>Perché</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abitudine, o fatto già vero</td>
+<td><em>Se eu posso ajudar, eu ajudo.</em></td>
+<td>«Se posso aiutare, aiuto.» Il presente sta bene</td>
+</tr>
+<tr>
+<td>possibilità futura</td>
+<td><em>Se eu puder, vou ajudar.</em></td>
+<td>il fatto non c'è ancora</td>
+</tr>
+<tr>
+<td>domanda diretta</td>
+<td><em>Quando você vem?</em></td>
+<td>«Quando vieni?» È una domanda, non una temporale</td>
+</tr>
+<tr>
+<td>temporale futura</td>
+<td><em>Quando você vier, me avise.</em></td>
+<td>«Quando vieni, avvisami.» Il fatto è eventuale</td>
+</tr>
+</tbody>
+</table>
+<p><em>Se eu posso</em> non è sbagliato in qualsiasi frase. È sbagliato se vuoi dire una possibilità che ancora non c'è. <em>Quando você vem?</em> non è sbagliato. È la domanda. <em>Quando você vem, me avisa</em>, con il presente dentro la temporale futura, è il calco da evitare.</p>
+<figure class="ebook-figure diagramma" data-diagram="cap-11"><div role="img" aria-label="Quando você vem, domanda diretta. Se eu puder, vou, possibilità futura."><table class="diagramma"><tr><td class="neutro"><strong>Domanda diretta</strong><br /><em>Quando você vem?</em><br />presente</td><td class="giusto"><strong>Fatto ancora eventuale</strong><br /><em>Se eu puder, vou.</em><br />forma nuova</td></tr></table></div><figcaption>La domanda diretta resta al presente. La possibilità futura cambia forma.</figcaption></figure><h2>Le forme</h2>
+<p>Per un verbo regolare, la forma di <em>eu</em> e di <em>você</em> è identica all'infinito. <em>Eles</em> e <em>elas</em> prendono la stessa desinenza di <em>vocês</em>.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Persona</th>
+<th><em>falar</em></th>
+<th><em>ir</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eu</td>
+<td>fal<strong>ar</strong></td>
+<td>f<strong>or</strong></td>
+</tr>
+<tr>
+<td>você / a gente / ele / ela</td>
+<td>fal<strong>ar</strong></td>
+<td>f<strong>or</strong></td>
+</tr>
+<tr>
+<td>nós</td>
+<td>fal<strong>armos</strong></td>
+<td>f<strong>ormos</strong></td>
+</tr>
+<tr>
+<td>vocês / eles / elas</td>
+<td>fal<strong>arem</strong></td>
+<td>f<strong>orem</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Ser</em> ha le stesse forme di <em>ir</em> al futuro del congiuntivo: <em>se eu for</em>. Molti verbi frequenti sono irregolari. Imparali dentro la frase: <em>vier</em> da <em>vir</em>, <em>puder</em> da <em>poder</em>, <em>tiver</em> da <em>ter</em>, <em>quiser</em> da <em>querer</em>, <em>souber</em> da <em>saber</em>, <em>fizer</em> da <em>fazer</em>.</p>
+<p>Nei regolari, futuro del congiuntivo e infinito personale si scrivono uguali. Negli irregolari no. <em>Se eu for</em> è il futuro del congiuntivo di <em>ir</em> o di <em>ser</em>. <em>Para eu ir</em> è l'infinito personale di <em>ir</em>: l'infinito resta <em>ir</em>, e la persona, se serve, si vede nel pronome o nella desinenza (<em>irmos</em>). Non scambiare <em>for</em> con <em>ir</em>.</p>
+<blockquote class="tr"><p>Quando você vier, me avisa. – <span class="tr" lang="it-x-trascr">quà'du vosê vièh, mi avìza.</span></p></blockquote>
+<p>«Quando vieni, avvisami.» <em>Vier</em>, non <em>vem</em>. La <em>e</em> di <em>vier</em> è aperta, come in <em>quer</em>, e la <em>r</em> finale è un soffio: vièh. <em>Me avisa</em> è il parlato; <em>me avise</em> è più sorvegliato. Tutte e due sono corrette. La domanda diretta resta <em>Quando você vem?</em> Traccia ▶ 11-01.</p>
+<blockquote class="tr"><p>Se eu puder, vou. – <span class="tr" lang="it-x-trascr">si èu pudê, vòu.</span></p></blockquote>
+<p>«Se posso, ci vado.» L'italiano si accontenta del presente; il portoghese, per un fatto futuro ed eventuale, vuole <em>puder</em>. Per l'abitudine, <em>Se eu posso, eu vou</em> resta al presente. Traccia ▶ 11-02.</p>
+<blockquote class="tr"><p>Quando eu chegar, te ligo. – <span class="tr" lang="it-x-trascr">quà'du èu scegà, ci lìgu.</span></p></blockquote>
+<p>«Quando arrivo, ti chiamo.» <em>Chegar</em> è regolare: coincide con l'infinito. La <em>r</em> finale quasi non si sente.</p>
+<blockquote class="tr"><p>Se chover, não vou. – <span class="tr" lang="it-x-trascr">si sciovê, nàu' vòu.</span></p></blockquote>
+<p>«Se piove, non vado.» Qui il fatto è futuro. La difficoltà non è la desinenza. È ricordarsi di usarla [F46].</p>
+<h2>L'infinito personale</h2>
+<p>In portoghese l'infinito può coniugarsi per mostrare il soggetto. È l'infinito personale [F37]. In italiano l'infinito non si coniuga [F35][F43]. Non è una legge «soggetti diversi = desinenza, stesso soggetto = senza». La desinenza serve quando il soggetto va detto. A volte c'è una sola frase.</p>
+<p>Per i verbi regolari le desinenze sono le stesse del futuro del congiuntivo. Conviene vederle insieme, se fai le tabelle. Se il presente è ancora incerto, salta le tabelle e tieni solo gli esempi.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Persona</th>
+<th><em>falar</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eu / você / a gente / ele / ela</td>
+<td>falar</td>
+</tr>
+<tr>
+<td>nós</td>
+<td>falarmos</td>
+</tr>
+<tr>
+<td>vocês / eles / elas</td>
+<td>falarem</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="tr"><p>É melhor irmos cedo. – <span class="tr" lang="it-x-trascr">è megliòh ìrmus sèdu.</span></p></blockquote>
+<p>«È meglio andare presto», con il soggetto <em>nós</em> dentro <em>-mos</em>. Non ci sono due frasi e due soggetti. <em>Megliò</em> è <em>melhor</em>: <em>lh</em> come <em>figlio</em>, e la <em>r</em> finale quasi non si sente.</p>
+<p>Traccia ▶ 11-01.</p>
+<blockquote class="tr"><p>Antes de sairmos, você fecha a porta. – <span class="tr" lang="it-x-trascr">à'cis gi saìrmus, vosê fèscia a pòrta.</span></p></blockquote>
+<p>«Prima che usciamo, chiudi la porta.» Qui i soggetti sono due: <em>nós</em> esce, <em>você</em> chiude. L'italiano ha bisogno di «prima che» con il congiuntivo; il portoghese usa l'infinito personale. È un caso frequente, non l'unico. Se il soggetto è già chiaro, l'infinito può restare senza desinenza: <em>É melhor falar agora</em> vale «è meglio parlare adesso». <em>É melhor falarmos agora</em> dice che a parlare siamo noi. Nel parlato senti anche <em>para mim ir</em>: è comune, ma non è la forma da usare per scritto.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Portoghese</th>
+<th>Italiano</th>
+<th>Perché</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>É melhor falar agora.</em></td>
+<td>È meglio parlare adesso.</td>
+<td>il soggetto è generico, o già chiaro</td>
+</tr>
+<tr>
+<td><em>É melhor falarmos agora.</em></td>
+<td>È meglio che parliamo adesso.</td>
+<td>il soggetto è <em>nós</em>, e va detto</td>
+</tr>
+<tr>
+<td><em>Para eu ir, preciso de tempo.</em></td>
+<td>Per andare, mi serve tempo.</td>
+<td><em>ir</em> è l'infinito. <em>For</em> qui sarebbe un altro tempo</td>
+</tr>
+</tbody>
+</table>
+<p>Lo incontri spesso dopo <em>antes de</em>, dopo <em>sem</em>, dopo <em>para</em> e dopo <em>é melhor</em>. Non in tutte queste costruzioni la desinenza è obbligatoria. Se il soggetto è chiaro dal contesto, tutte e due le forme possono essere accettabili. La forma con la desinenza è quella che toglie il dubbio.</p>
+<section class="keep-together comp-ricordare"><h2>Da ricordare</h2>
+<ul>
+<li><em>Quando você vem?</em> è una domanda. <em>Quando você vier</em> è la temporale futura [F36].</li>
+<li><em>Se eu posso, eu ajudo</em> è un'abitudine. <em>Se eu puder, vou ajudar</em> è una possibilità futura.</li>
+<li>Per i regolari, <em>eu</em> e <em>você</em> hanno la forma dell'infinito. Per <em>ir</em> e <em>ser</em>, il futuro del congiuntivo è <em>for</em>, non <em>ir</em> e non <em>ser</em>.</li>
+<li><em>Irmos</em> dice che il soggetto è <em>nós</em>. Non esige, da solo, una seconda frase [F37].</li>
+</ul>
+</section><section class="keep-together comp-esercizio"><h2>Esercizi di recupero</h2>
+<ol>
+<li><em>Se eu posso ajudar, eu ajudo.</em> È sbagliato?</li>
+<li>Vuoi dire «se potrò, ti aiuto»: un fatto che ancora non c'è. Quale frase?</li>
+<li>Qual è la domanda diretta, e qual è la temporale: <em>Quando você vem?</em> e <em>Quando você vier, me avise.</em></li>
+<li>Completa la temporale: <em>Quando eu ___ (chegar), te aviso.</em></li>
+<li><em>Para eu ir</em> o <em>Para eu for</em>?</li>
+<li>In <em>É melhor irmos cedo</em>, quanti soggetti ci sono, e chi è?</li>
+</ol>
+</section><section class="keep-together comp-chiave"><h2>Chiave</h2>
+<ol>
+<li>No. È una condizione abituale o già vera. Il presente sta bene.</li>
+<li><em>Se eu puder, vou ajudar.</em> <em>Se eu posso</em> direbbe un'altra cosa: che la possibilità c'è già, come abitudine.</li>
+<li><em>Quando você vem?</em> è la domanda. <em>Quando você vier, me avise</em> è la temporale futura.</li>
+<li><em>Quando eu chegar, te aviso.</em> <em>Chegar</em> è regolare e coincide con l'infinito.</li>
+<li><em>Para eu ir.</em> <em>For</em> è il futuro del congiuntivo di <em>ir</em> o di <em>ser</em>, non l'infinito.</li>
+<li>Uno: <em>nós</em>, dentro <em>-mos</em>. Non serve una seconda frase perché la desinenza sia legittima.</li>
+</ol>
+</section><section class="comp-nota"><h2>Note e fonti</h2>
+<p>F33, F35, F36, F37, F43, F46. Le frasi e le trascrizioni sono di questo libro. Le trascrizioni seguono la legenda del capitolo 3. Il contrasto tra condizione abituale e possibilità futura è una precisazione di questo libro: [F36] sostiene l'uso dopo <em>se</em> e <em>quando</em>, non la liceità di ogni presente.</p></section>
+</section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>3. Leggere il portoghese senza leggerlo all'italiana</title>
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identità visiva di «Portoghese brasiliano per italofoni».
+ *
+ * Direzione: editoriale educativo premium, infografica piana, oggetti soft 3D
+ * solo nelle figure. Il corpo resta EB Garamond. Source Sans 3 (OFL, Adobe)
+ * entra in etichette, tabelle, didascalie e numeri: è in layout/fonts/.
+ *
+ * Questo foglio è incassato nel <body> di ogni pagina (autore). book.css del
+ * generatore arriva come foglio utente e, a parità di proprietà, vince.
+ * Le dichiarazioni che devono correggere corpo, colore e interlinea usano
+ * !important per questo motivo, e solo quelle.
+ *
+ * Paleta (funzione fissa, non decorazione):
+ *   verde #126B55   portoghese, regola, istituzionale
+ *   blu   #285E78   italiano, lettura, campione di lingua
+ *   ocra  #E5B45C   attività
+ *   corallo #D67A65 attenzione al falso amico
+ *   carta #FAF9F6   fondo pagina
+ *   crema #F4EFE6   fondo di quadro
+ *   grafite #252B2A testo
+ *   linea #D9DDD8   divisori
+ * Il colore non è mai l'unico segno: ogni quadro ha anche un'etichetta.
+ */
+
+/* --- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina -------------------------------------------------------------- */
+
+@page {
+  background: #faf9f6;
+  @top-center {
+    content: string(chapter-running);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #5e6864;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8.5pt;
+    color: #126b55;
+  }
+}
+
+@page cover {
+  background: #243530;
+  @top-center {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+body {
+  font-size: 10.5pt !important;
+  line-height: 1.30 !important;
+  color: #252b2a !important;
+}
+
+/* --- Copertina ----------------------------------------------------------- */
+/* Stessa struttura della copertina inglese: campo pieno, titolo chiaro,
+   scena a tutta larghezza fino al bordo. Il nome di pagina "cover" azzera
+   il margine nel foglio del generatore. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 11mm 12mm 0 12mm;
+  background: #243530;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf9f6;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e5b45c;
+  margin: 0 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-family: "EB Garamond", serif;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 0.98;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 0 0 3.2mm 0;
+}
+
+.ebook-cover .cover-author {
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 3.4mm 0 0 0;
+}
+
+.ebook-cover .cover-dek {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #d7e6df;
+  margin: 0 6mm;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  border: 0;
+  border-top: 1.8pt solid #e5b45c;
+  background: transparent;
+  margin: 4mm auto 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ebook-cover .cover-art {
+  margin: 4.5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 114mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+  margin: 0;
+}
+
+/* --- Corpo e titoli ------------------------------------------------------ */
+
+.ebook-page p {
+  margin: 0 0 1.7mm 0;
+  text-indent: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.ebook-page > h1 {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter > .opener + h1.chapter-title {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.ebook-page h1 {
+  bookmark-level: 1;
+  font-family: "EB Garamond", serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #252b2a;
+  text-align: left;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-page h1.chapter-title {
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page h1 .chapter-kicker {
+  display: block;
+  string-set: chapter-running content(text);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  color: #126b55;
+}
+
+.tema-pronuncia h1 .chapter-kicker {
+  color: #285e78;
+}
+
+.tema-lessico h1 .chapter-kicker {
+  color: #9a5346;
+}
+
+.tema-parlato h1 .chapter-kicker {
+  color: #8a6424;
+}
+
+.tema-piano h1 .chapter-kicker,
+.tema-grammatica h1 .chapter-kicker,
+.tema-scelta h1 .chapter-kicker {
+  color: #126b55;
+}
+
+.ebook-page h1 .chapter-name {
+  display: block;
+}
+
+.ebook-page h1 .chapter-name::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 1.5pt;
+  background: #e5b45c;
+  margin-top: 2.4mm;
+}
+
+.ebook-page h2 {
+  bookmark-level: 2;
+  font-family: "EB Garamond", serif;
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.4mm 0 1.4mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h3 {
+  bookmark-level: 3;
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.2mm 0 1.3mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2 + p,
+.ebook-page h3 + p,
+.ebook-page h1 + p {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+.ebook-credits h1 {
+  font-size: 18pt;
+}
+
+.ebook-credits {
+  font-size: 10pt;
+}
+
+/* --- Figure -------------------------------------------------------------- */
+
+figure.scene {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure.scene img {
+  width: 100%;
+  height: 69.333mm;
+  max-height: 69.333mm;
+  object-fit: cover;
+  display: block;
+}
+
+.chapter > figure.opener {
+  width: 140mm;
+  max-width: none;
+  margin: 0 -18mm 6mm;
+  height: 70mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chapter > .opener img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+figure,
+.ebook-figure {
+  max-width: 100%;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-figure {
+  background: #f4efe6;
+  padding: 2.5mm 2.5mm 1.5mm 2.5mm;
+}
+
+.ebook-figure.diagramma-vetorial {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.diagramma-vetorial figcaption {
+  margin-left: 2.5mm;
+  margin-right: 2.5mm;
+}
+
+.diagramma-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img,
+.ebook-figure img {
+  max-width: 100%;
+  max-height: 7.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  color: #3d4744;
+  margin-top: 1.8mm;
+}
+
+/* --- Tabelle ------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  line-height: 1.24;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page .keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: none;
+  border-bottom: 0.35pt solid #d9ddd8;
+  padding: 1mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+  font-weight: 400;
+}
+
+.ebook-page th {
+  background: #126b55;
+  color: #faf9f6;
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.01em;
+  border-bottom: none;
+  hyphens: none;
+}
+
+.ebook-page tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+/* Falso amico: corallo + etichetta già nel titolo di colonna. Testo scuro. */
+.ebook-page table.table-falso th {
+  background: #f8ebe7;
+  color: #6e3a30;
+  border-bottom: 1.3pt solid #d67a65;
+}
+
+/* Suono e lettura: blu petrolio. */
+.ebook-page table.table-suono th {
+  background: #285e78;
+  color: #faf9f6;
+}
+
+/* Confronto fra costruzioni: verde, come la regola. */
+.ebook-page table.table-confronto th {
+  background: #126b55;
+  color: #faf9f6;
+}
+
+/* Piano a cinque colonne: il testo resta leggibile, senza scendere sotto 8pt. */
+.ebook-page table.table-piano {
+  font-size: 8.5pt;
+  line-height: 1.22;
+}
+
+.ebook-page table.table-piano th,
+.ebook-page table.table-piano td {
+  padding: 1.15mm 1.15mm;
+}
+
+.ebook-page table.table-piano th {
+  background: #126b55;
+  color: #faf9f6;
+  font-size: 8pt;
+}
+
+.comp-nota a {
+  color: #285e78;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* --- Liste --------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.1mm 0 1.8mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-page li {
+  margin: 0.45mm 0;
+  text-align: left;
+}
+
+.ebook-page li::marker {
+  color: #126b55;
+}
+
+/* --- Lingua in linea ----------------------------------------------------- */
+
+.ebook-page code {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  color: #285e78;
+}
+
+/* --- Collegamenti -------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #285e78;
+  text-decoration: underline;
+}
+
+table.errore {
+  width: 100%;
+  margin: 2.4mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.errore td {
+  width: 50%;
+  border: none;
+  padding: 2.4mm 3mm;
+  font-size: 10.5pt;
+}
+
+table.errore td.diresti {
+  background: #f8ebe7;
+  color: #6e3a30;
+}
+
+table.errore td.pt {
+  background: #dcede8;
+  color: #126b55;
+}
+
+table.errore s {
+  text-decoration: line-through;
+}
+
+table.diagramma td {
+  border: none;
+  text-align: center;
+  background: #faf9f6;
+  padding: 2.2mm 1.6mm;
+  font-size: 9.5pt;
+}
+
+table.diagramma td.giusto { background: #dcede8; color: #126b55; }
+table.diagramma td.suono { background: #e4eef3; color: #285e78; }
+table.diagramma td.sbagliato { background: #f8ebe7; color: #6e3a30; }
+table.diagramma td.neutro { background: #f4efe6; }
+table.diagramma.barre td { font-family: "Source Sans 3", sans-serif; }
+table.diagramma.settimane td {
+  font-weight: 700;
+  background: #1f3a33;
+  color: #faf9f6;
+}
+
+blockquote.tr,
+span.tr {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: italic;
+  color: #285e78;
+}
+
+blockquote.tr {
+  margin: 1.2mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 1.4pt solid #285e78;
+}
+
+/* --- Indice -------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1mm 0 2mm 0;
+}
+
+.ebook-contents li {
+  margin: 1.6mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #5e6864;
+}
+
+.ebook-contents .contents-extra {
+  margin: 3mm 0 1.5mm 0;
+  hyphens: none;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #126b55;
+}
+
+.ebook-contents .contents-extra a {
+  font-family: "EB Garamond", serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #252b2a;
+}
+
+/* --- A. Regola ------------------------------------------------------------ */
+
+.tieni {
+  border-left: 2.4pt solid #126b55;
+  background: #f4efe6;
+  padding: 2.4mm 3.4mm 2.4mm 3.6mm;
+  margin: 3mm 0 4mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tieni::before {
+  content: "Obiettivo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 0 0 1mm 0;
+}
+
+.tieni p {
+  margin: 0;
+  text-align: left;
+}
+
+/* --- H. Da ricordare ------------------------------------------------------ */
+
+.comp-ricordare {
+  background: #f3f7f5;
+  border-left: 2.4pt solid #126b55;
+  padding: 1.3mm 3.4mm 1.6mm 3.6mm;
+  margin: 1.8mm 0;
+}
+
+.comp-ricordare h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 1.5mm 0 1.5mm 0;
+}
+
+.comp-ricordare li::marker {
+  color: #126b55;
+}
+
+/* --- F. Esercizio --------------------------------------------------------- */
+
+.comp-esercizio {
+  background: #fbf6ea;
+  border-top: 1.6pt solid #e5b45c;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.8mm 0;
+}
+
+.comp-esercizio h2::before {
+  content: "Attività";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 0.6mm;
+}
+
+.comp-esercizio h2 {
+  color: #252b2a;
+  margin-top: 2mm;
+}
+
+.comp-esercizio li::marker {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* --- G. Gabarito ---------------------------------------------------------- */
+
+.comp-chiave {
+  background: #f3f7f5;
+  border-top: 1.6pt solid #126b55;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.6mm 0 1.2mm 0;
+}
+
+.comp-chiave h2::before {
+  content: "Risposte";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.6mm;
+}
+
+.comp-chiave h2 {
+  margin-top: 2mm;
+}
+
+.comp-chiave li::marker {
+  color: #126b55;
+}
+
+/* O capítulo 9 fechava com uma nota de uma linha sozinha. As listas
+   deste capítulo ficam um pouco mais juntas para a nota caber na página
+   da chave. Os outros capítulos não mudam. */
+.cap-09 .comp-esercizio li,
+.cap-09 .comp-chiave li {
+  margin: 0.15mm 0;
+  line-height: 1.28;
+}
+
+.cap-09 .comp-esercizio,
+.cap-09 .comp-chiave {
+  margin-top: 1.6mm;
+  margin-bottom: 1mm;
+}
+
+.cap-09 .comp-esercizio h2,
+.cap-09 .comp-chiave h2 {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
+}
+
+/* --- E. Dialogo e campione ------------------------------------------------ */
+
+.comp-dialogo {
+  margin: 2mm 0;
+}
+
+.ebook-page blockquote {
+  margin: 2mm 0 2.2mm 0;
+  padding: 2mm 3.4mm 2mm 3.6mm;
+  background: #f3f7f5;
+  border-left: 2pt solid #126b55;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page blockquote p {
+  margin: 0.5mm 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.comp-dialogo blockquote::before {
+  content: "Dialogo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.8mm;
+}
+
+/* --- J. Note e fonti ------------------------------------------------------ */
+
+.comp-nota {
+  border-top: 0.5pt solid #d9ddd8;
+  margin-top: 2.2mm;
+  padding-top: 1.1mm;
+  font-size: 8pt;
+  line-height: 1.24;
+  color: #3a4240;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.comp-nota h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #285e78;
+  margin-top: 2mm;
+}
+
+.comp-nota li {
+  margin: 0.45mm 0;
+}
+
+/* --- Vocabolario illustrato ---------------------------------------------- */
+
+table.vocab {
+  border-collapse: separate;
+  border-spacing: 1.8mm;
+  margin: 2mm 0 3.5mm 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  background: transparent;
+  font-family: "EB Garamond", serif;
+}
+
+table.vocab tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.vocab td {
+  width: 33.33%;
+  border: none;
+  border-bottom: none;
+  background: #f4efe6;
+  text-align: center;
+  vertical-align: top;
+  padding: 2.4mm 1.6mm 2.6mm 1.6mm;
+  hyphens: none;
+}
+
+table.vocab td.vocab-pad {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+table.vocab tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+table.vocab tbody tr:nth-child(even) td.vocab-pad {
+  background: transparent;
+}
+
+table.vocab img {
+  display: block;
+  width: 32mm;
+  height: 32mm;
+  margin: 0 auto 1.4mm auto;
+  object-fit: contain;
+}
+
+table.vocab .pt,
+table.vocab .it {
+  display: block;
+  text-align: center;
+  hyphens: none;
+}
+
+table.vocab .pt {
+  font-family: "EB Garamond", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 12pt;
+  color: #126b55;
+  line-height: 1.15;
+}
+
+table.vocab .pt::before {
+  content: "PT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #126b55;
+}
+
+table.vocab .it {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #285e78;
+  margin-top: 0.7mm;
+}
+
+table.vocab .it::before {
+  content: "IT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #285e78;
+}
+</style>
+<div lang="it">
+<div class="ebook-page ebook-chapter tema-pronuncia cap-03">
+<section class="chapter">
+<figure class="opener" data-opener="03"><img src="../../illustrations/openers/op-03.jpg" alt="Luca legge ad alta voce, Ana ascolta." /></figure><h1 id="cap03" class="chapter-title" data-bookmark="3. Leggere il portoghese senza leggerlo all'italiana"><span class="chapter-kicker">Capitolo 03 · Pronuncia </span><span class="chapter-name">Leggere il portoghese senza leggerlo all'italiana</span></h1>
+<p>Qui impari a leggere ad alta voce senza trascinare le regole dell'italiano. La trascrizione ti avvicina al suono. Non lo sostituisce [F4].</p>
+<div class="tieni">
+<p><strong>Tre regole, prima del resto.</strong> L'accento grave segna solo la sillaba forte. L'apostrofo, da solo, è la nasalità: la vocale prima dell'apostrofo è nasale, e non si scrive una <em>n</em> prima dell'apostrofo. In <em>não</em> la <em>n</em> iniziale si pronuncia, nàu'. Le vocali finali sono già deboli (<em>tenho</em> si legge tègnu). <em>T</em> e <em>d</em> davanti a <em>i</em>, anche alla <em>i</em> che viene da una <em>e</em> finale, suonano <em>ci</em> e <em>gi</em>: <em>gente</em> si legge jè'ci e <em>leite</em> si legge lèici. La regola completa è nel capitolo 5.</p>
+</div><table class="errore"><tr><td class="diresti"><strong>Diresti</strong><br /><s>filho letto «filo»</s></td><td class="pt"><strong>In portoghese</strong><br />fìgliu</td></tr></table>
+
+<p>Il titolo è letterale: leggi il portoghese, non lo leggi come se fosse italiano. Se leggi <em>filho</em> come «filo», il contesto può bastare a farti capire, e il suono sbagliato resta. Quando il messaggio passa lo stesso, l'errore rischia di diventare un'abitudine [F48]. Per questo ogni testo si legge due volte.</p>
+<h2>Come si legge la trascrizione</h2>
+<p>La trascrizione usa lettere italiane. È un avvicinamento, non un alfabeto fonetico. Vale per tutto il libro, e i segni non cambiano capitolo per capitolo. Quattro di questi segni, in italiano, fanno un altro lavoro. Leggili come dice la tabella, non come li leggeresti in una parola italiana.</p>
+<table class="table-suono keep-together">
+<thead>
+<tr>
+<th>Segno</th>
+<th>Come lo leggi</th>
+<th>Esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accento grave</td>
+<td>solo la sillaba forte. Non dice se la vocale è aperta o chiusa. Non è l'accento dell'italiano</td>
+<td><em>casa</em> → càza</td>
+</tr>
+<tr>
+<td>accento circonflesso</td>
+<td>vocale tonica chiusa, quando la chiusura conta o tenderesti ad aprirla: <em>você</em> → vosê, <em>comer</em> → comê. <em>Vier</em> e <em>quer</em> hanno la <em>e</em> aperta: niente circonflesso</td>
+<td><em>você</em> → vosê</td>
+</tr>
+<tr>
+<td>apostrofo</td>
+<td>la vocale, o il dittongo, prima dell'apostrofo è nasale: l'aria esce anche dal naso. Non è una <em>n</em> da pronunciare: <em>sim</em> → sì', non «sin». Se una <em>n</em> o una <em>m</em> aprono la sillaba, si pronunciano</td>
+<td><em>não</em> → nàu'</td>
+</tr>
+<tr>
+<td><em>h</em></td>
+<td>nella trascrizione non è muta: è l'aria in gola della <em>r</em> forte</td>
+<td><em>rua</em> → hùa</td>
+</tr>
+</tbody>
+</table>
+<p>Un solo accento grave per parola: è la sillaba forte. <em>Nàu'</em> e <em>chèi'</em> sono una sillaba. L'apostrofo non aggiunge un colpo di <em>n</em>, e non cancella la <em>n</em> o la <em>m</em> che aprono la sillaba.</p>
+<p>A inizio di sillaba, <em>m</em> e <em>n</em> sono consonanti: <em>não</em>, <em>mão</em>, <em>nada</em>, <em>nome</em>. In <em>não</em> senti la <em>n</em>, poi il dittongo nasale. Quello che non devi fare è chiudere come <em>anno</em>. In coda, la lettera fa un altro lavoro: in <em>sim</em>, <em>campo</em>, <em>tinta</em> e <em>ontem</em> segna la nasalità della vocale precedente. Non è una consonante in più, e non è la <em>n</em> di <em>não</em>.</p>
+<p>La <em>h</em> del portoghese scritto è un'altra lettera. Non si pronuncia: <em>hoje</em> → òji. La <em>h</em> della trascrizione, invece, è sempre la <em>r</em> in gola. Quando vedi <em>h</em> in una lettura, non è la <em>h</em> di <em>hoje</em>.</p>
+<p>Poi i suoni che l'italiano già ha, scritti con un'altra lettera.</p>
+<table class="table-suono keep-together">
+<thead>
+<tr>
+<th>Segno</th>
+<th>Come lo leggi</th>
+<th>Esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>gn</em></td>
+<td><em>nh</em>, come <em>gnocco</em>. In italiano <em>gn</em> tra vocali è lungo; in portoghese no: tienilo breve</td>
+<td><em>sonho</em> → sògnu</td>
+</tr>
+<tr>
+<td><em>gli</em></td>
+<td><em>lh</em>, come <em>figlio</em>. In italiano <em>gli</em> tra vocali è lungo; in portoghese no: tienilo breve</td>
+<td><em>filho</em> → fìgliu</td>
+</tr>
+<tr>
+<td><em>sci</em>, <em>sce</em></td>
+<td><em>ch</em> portoghese, come <em>sciabola</em> e <em>scena</em></td>
+<td><em>chave</em> → sciàvi</td>
+</tr>
+<tr>
+<td><em>j</em></td>
+<td>la <em>j</em> francese di <em>jour</em>, non la <em>gi</em> di <em>giorno</em></td>
+<td><em>já</em> → jà</td>
+</tr>
+</tbody>
+</table>
+<p>Due trappole di grafia, perché le stesse lettere in italiano suonano diverso.</p>
+<p>Nella trascrizione, <em>ch</em> prima di <em>e</em> o <em>i</em> è il suono di «che» e «chi», cioè <em>k</em>: <em>quem</em> → chèi'. Il <em>ch</em> portoghese non lo scrivo mai così. Lo scrivo <em>sci</em>, come in <em>sciàvi</em>.</p>
+<p><em>Sc</em> prima di <em>a</em>, <em>o</em>, <em>u</em> in italiano suona «sk», come in <em>scala</em>. Per il <em>ch</em> di <em>chave</em> scrivo <em>sciàvi</em>, mai <em>scàvi</em>. Prima di una consonante, o in fondo alla parola, il suono di <em>scena</em> lo scrivo <em>sh</em>, come nell'inglese <em>show</em>, perché <em>sc</em> più consonante in italiano si legge «sk»: a Rio, <em>festa</em> → fèshta. Lo rivedi nel capitolo 6.</p>
+<p><em>Qu</em> e <em>gu</em> davanti a <em>e</em> e a <em>i</em> di solito perdono la <em>u</em>: <em>quem</em> → chèi', <em>queijo</em> → chèiju, <em>guerra</em> → ghèha. <em>Gh</em>, perché <em>gè</em> in italiano si leggerebbe come in <em>gelato</em>. Non è una legge senza eccezioni. In <em>aguentar</em>, <em>linguiça</em> e <em>tranquilo</em> la <em>u</em> si sente, e l'ortografia non te lo segna: ague'tà, li'guìsa, tra'quìlu. Davanti ad <em>a</em> o a <em>o</em> la <em>u</em> si sente: <em>quando</em>, <em>pergunto</em>. Queste letture sono avvicinamenti di questo libro.</p>
+<p>La <em>r</em> in fondo a un infinito quasi non si sente: <em>falar</em> si legge falà. La lettera nella parola scritta resta, il suono no. Il capitolo 6 ci torna.</p>
+<p><em>T</em> e <em>d</em> davanti a <em>i</em> (anche alla <em>i</em> che viene da una <em>e</em> finale) suonano <em>ci</em> di <em>cinema</em> e <em>gi</em> di <em>giro</em>. Non <em>ci</em> di <em>cielo</em> e non <em>cia</em> di <em>ciao</em>: in quelle parole la <em>i</em> italiana non si sente, e qui la <em>i</em> si sente. La regola intera è nel capitolo 5. Nella tabella, <em>gente</em> è già jè'ci.</p>
+<p>In fondo alla parola, <em>e</em> va verso <em>i</em> e <em>o</em> verso <em>u</em>. La regola è nel capitolo 5. Le letture di questo capitolo già la applicano, così non impari una <em>o</em> piena che poi devi togliere: <em>tenho</em> è tègnu, non tègnio.</p>
+<p>Traccia ▶ 03-04.</p>
+<figure class="ebook-figure diagramma" data-diagram="cap-03"><div role="img" aria-label="Tre parole scritte e la lettura: não nàu', filho fìgliu, chave sciàvi. La n iniziale di não si pronuncia."><table class="diagramma"><tr><td class="suono"><strong>à</strong><br />Sillaba forte<br /><em>càza</em></td><td class="suono"><strong>'</strong><br />Naso<br /><em>nàu'</em></td><td class="suono"><strong>h</strong><br />R in gola<br /><em>hùa</em></td><td class="suono"><strong>z</strong><br />S sonora<br /><em>càza</em></td></tr></table></div><figcaption>La lettura è di questo libro. In não la n iniziale si pronuncia: non chiudere come anno.</figcaption></figure><h2>Tabella lettere e suoni</h2>
+<p>Prima di ogni testo, la tabella. Gli esempi sono di questo libro.</p>
+<p>Traccia ▶ 03-03.</p>
+<table class="table-suono">
+<thead>
+<tr>
+<th>Lettere</th>
+<th>Suono</th>
+<th>Esempio</th>
+<th>Si legge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lh</td>
+<td><em>gli</em> di <em>figlio</em>, breve</td>
+<td><em>filho</em></td>
+<td><span class="tr" lang="it-x-trascr">fìgliu</span></td>
+</tr>
+<tr>
+<td>nh</td>
+<td><em>gn</em> di <em>gnocco</em>, breve</td>
+<td><em>sonho</em></td>
+<td><span class="tr" lang="it-x-trascr">sògnu</span></td>
+</tr>
+<tr>
+<td>ss, ç, e <em>c</em> davanti a <em>e</em>/<em>i</em></td>
+<td><em>s</em> sorda e breve, non una doppia italiana. <em>S</em> in questa lettura è sempre sorda, anche tra vocali</td>
+<td><em>passo</em>, <em>coração</em>, <em>cedo</em></td>
+<td><span class="tr" lang="it-x-trascr">pàsu, corasàu', sèdu</span></td>
+</tr>
+<tr>
+<td>ch</td>
+<td><em>sci</em> di <em>sciabola</em></td>
+<td><em>chave</em></td>
+<td><span class="tr" lang="it-x-trascr">sciàvi</span></td>
+</tr>
+<tr>
+<td>j, g davanti a e/i</td>
+<td><em>j</em> francese, più morbida di <em>giorno</em></td>
+<td><em>já</em>, <em>gente</em></td>
+<td><span class="tr" lang="it-x-trascr">jà, jè'ci</span></td>
+</tr>
+<tr>
+<td>r iniziale, rr</td>
+<td>aria in gola, la <em>h</em> della legenda</td>
+<td><em>rua</em>, <em>carro</em></td>
+<td><span class="tr" lang="it-x-trascr">hùa, càhu</span></td>
+</tr>
+<tr>
+<td>s tra vocali, e <em>z</em></td>
+<td><em>z</em>: la <em>s</em> sonora di <em>rosa</em> come la dice il Nord Italia. Mai la <em>z</em> di <em>zio</em> o di <em>pizza</em></td>
+<td><em>casa</em></td>
+<td><span class="tr" lang="it-x-trascr">càza</span></td>
+</tr>
+<tr>
+<td><em>sh</em></td>
+<td>il suono di <em>scena</em> prima di consonante o in fondo alla parola, nel modello di Rio</td>
+<td><em>festa</em></td>
+<td><span class="tr" lang="it-x-trascr">fèshta</span></td>
+</tr>
+<tr>
+<td>qu, gu</td>
+<td>di solito la <em>u</em> cade davanti a <em>e</em>/<em>i</em>; non sempre</td>
+<td><em>quem</em>, <em>aguentar</em></td>
+<td><span class="tr" lang="it-x-trascr">chèi', ague'tà</span></td>
+</tr>
+<tr>
+<td>x</td>
+<td>cambia; impara la parola intera</td>
+<td><em>caixa</em>, <em>próximo</em>, <em>exame</em></td>
+<td><span class="tr" lang="it-x-trascr">càiscia, pròsimu, ezàmi</span></td>
+</tr>
+</tbody>
+</table>
+<p>Davanti a <em>nh</em> la vocale si nasalizza da sola: non la segno (<em>tenho</em> → tègnu). <em>R</em> e <em>l</em> in fondo alla sillaba sono un caso a parte: capitolo 6.</p>
+<h2>Primo testo</h2>
+<p>Leggi ad alta voce due volte. La prima guardando la trascrizione, la seconda senza. Nella seconda, controlla tre punti: <em>lh</em> di <em>trabalho</em>, la <em>u</em> finale di <em>moro</em> e di <em>trabalho</em>, la nasale di <em>São</em>.</p>
+<figure class="scene"><img src="../../illustrations/scenes/sc-03a.jpg" alt="Ana si presenta davanti al palazzo, con la borsa del lavoro." /></figure>
+
+<p>Traccia ▶ 03-01.</p>
+<blockquote class="tr"><p>Meu nome é Ana. Eu moro em São Paulo e trabalho perto de casa.</p>
+<p><span class="tr" lang="it-x-trascr">mèu nòmi è àna. èu mòru ei' sàu' pàulu i trabàgliu pèrtu gi càza.</span></p></blockquote>
+<p>Significato: «Mi chiamo Ana. Abito a San Paolo e lavoro vicino a casa.»</p>
+<p><em>Trabalho</em> ha la <em>lh</em> di <em>figlio</em>: trabàgliu. La vocale finale di <em>moro</em> e di <em>trabalho</em> si indebolisce verso una <em>u</em>. Lo rivedi nel capitolo 5 [F2]. <em>São</em> è nasale: sàu', non «sa-un». L'accento di càza dice solo che la sillaba forte è la prima. Non ti dice se la <em>a</em> è aperta.</p>
+<h2>Secondo testo</h2>
+<p>Stessi due passaggi. Nella seconda lettura controlla <em>nh</em>, le nasali e la <em>o</em> finale di <em>tenho</em>.</p>
+<figure class="scene"><img src="../../illustrations/scenes/sc-03b.jpg" alt="Ana e sua madre, insegnante, al tavolo della cucina." /></figure>
+
+<p>Traccia ▶ 03-02.</p>
+<blockquote class="tr"><p>Eu não tenho irmãos. Minha mãe é professora.</p>
+<p><span class="tr" lang="it-x-trascr">èu nàu' tègnu irmàu's. mìgna mài' è profesòra.</span></p></blockquote>
+<p>Significato: «Non ho fratelli. Mia madre è insegnante.»</p>
+<p><em>Tenho</em> e <em>minha</em> hanno <em>nh</em>, quindi <em>gn</em>: tègnu, mìgna. La <em>o</em> di <em>tenho</em> va verso <em>u</em>. <em>Não</em>, <em>mãe</em> e <em>irmãos</em> sono nasali: nàu', mài', irmàu'. La <em>s</em> finale di <em>irmãos</em> è il plurale, ed è un'altra lettera: irmàu's.</p>
+<h2>Come studiare questo capitolo</h2>
+<p>Tieni la legenda accanto al testo. Leggi piano. Poi chiudi la trascrizione e leggi solo il portoghese. Se una parola ti esce «all'italiana», torna alla riga della tabella invece di accelerare.</p>
+<p>Il modello di questo libro è una pronuncia brasiliana diffusa, didattica, non l'unica pronuncia corretta. Dove una zona parla diversamente, il capitolo lo dice.</p>
+<p>Le frasi di questo capitolo si leggono. Non devi ancora costruirle: il presente minimo sta nei Fondamenti, subito dopo questo capitolo.</p>
+<h2>L'audio e le altre voci</h2>
+<p>Traccia ▶ 03-01, il primo testo. Traccia ▶ 03-02, il secondo. Stanno su <a href="https://corgly.app">corgly.app</a>. Non ci sono codici da inquadrare. L'audio ti fa sentire il suono; non misura la tua pronuncia. Capire la legenda, riconoscere il suono, produrlo e farti capire restano quattro capacità diverse.</p>
+<ol>
+<li>Ascolta la traccia su <a href="https://corgly.app">corgly.app</a>. Poi cerca la stessa parola detta da altre persone del Brasile (un dizionario con audio, un video): più voci allenano l'orecchio meglio di una sola [F16].</li>
+<li>Leggi la trascrizione, poi riascolta. Se non coincidono, vince la persona che senti, non la lettera del libro. La lettera è un avvicinamento.</li>
+<li>Registrati. Riascoltati il giorno dopo, non nello stesso minuto.</li>
+<li>La tua impressione non è un esame. Senza un riscontro esterno non dire di aver «sistemato» il suono.</li>
+</ol>
+<section class="keep-together comp-ricordare"><h2>Da ricordare</h2>
+<ul>
+<li>L'accento grave segna la sillaba forte. Non ti dice se la vocale è aperta o chiusa.</li>
+<li><em>Lh</em> = <em>gli</em>, <em>nh</em> = <em>gn</em>, <em>ch</em> portoghese = <em>sci</em>. Non <em>sc</em> prima di <em>a</em>.</li>
+<li>La <em>h</em> della trascrizione è la <em>r</em> in gola. La <em>h</em> di <em>hoje</em> non si pronuncia.</li>
+<li>L'apostrofo è la nasalità. In <em>não</em> la <em>n</em> iniziale si pronuncia. Non chiudere come <em>anno</em>.</li>
+<li>Due letture: con la trascrizione, poi senza. Capire non basta a correggere il suono [F48].</li>
+</ul>
+</section><section class="keep-together comp-esercizio"><h2>Esercizi di recupero</h2>
+<ol>
+<li>Che suono ha <em>lh</em> in <em>filho</em>? Scrivi la trascrizione.</li>
+<li>Come si legge <em>nh</em> in <em>sonho</em>?</li>
+<li>Perché <em>chave</em> non si trascrive <em>scàvi</em>?</li>
+<li>Che cos'è la <em>h</em> in <em>hùa</em>, la lettura di <em>rua</em>? E la <em>h</em> di <em>hoje</em>?</li>
+<li>In <em>não</em>, la <em>n</em> dell'inizio si pronuncia? Che cosa non devi aggiungere in fondo?</li>
+<li>In <em>càza</em>, l'accento grave ti dice che la <em>a</em> è aperta?</li>
+</ol>
+</section><section class="keep-together comp-chiave"><h2>Chiave</h2>
+<ol>
+<li>Come <em>gli</em> in <em>figlio</em>: fìgliu.</li>
+<li>Come <em>gn</em> in <em>gnocco</em>: sògnu.</li>
+<li>Perché <em>sc</em> prima di <em>a</em> in italiano suona «sk». Il suono giusto è <em>sciàvi</em>.</li>
+<li>In <em>hùa</em> è la <em>r</em> forte, nel fondo della gola. Non è una <em>h</em> muta. La <em>h</em> di <em>hoje</em> è l'altra: nello scritto portoghese non si pronuncia, e <em>hoje</em> si legge òji.</li>
+<li>Sì, la <em>n</em> iniziale si pronuncia. Non aggiungere una <em>n</em> finale: si legge nàu', dittongo nasale, una sillaba.</li>
+<li>No. Segna solo la sillaba forte. Aperta o chiusa, l'accento grave non lo dice.</li>
+</ol>
+</section><section class="comp-nota"><h2>Note e fonti</h2>
+<p>F2, F4, F16, F48. Le trascrizioni sono avvicinamenti con lettere italiane, secondo la legenda di questo capitolo. L'esempio di <em>filho</em> letto come «filo» illustra il rischio descritto da [F48]: è una scelta di questo libro, non un caso citato dalla fonte. <em>Queijo</em>, <em>guerra</em>, <em>aguentar</em>, <em>linguiça</em> e <em>tranquilo</em> sono esempi di questo libro, in attesa di revisione di un madrelingua.</p></section>
+</section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>How to use this book</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="A strategy guide to Brazilian Portuguese for English speakers who studied before: cognates and false friends, the sounds that change meaning, the grammar traps English sets, and how Brazilians really talk." />
+<meta name="keywords" content="Brazilian Portuguese, Portuguese for English speakers, false beginners, cognates, false friends, pronunciation, self-study" />
+<meta name="dcterms.created" content="2026-10-23" />
+<meta name="dcterms.modified" content="2026-10-23" />
+</head>
+<body>
+<style>
+/*
+ * ebook.css - page furniture for the ebook
+ * "Brazilian Portuguese for English Speakers: A Strategy Guide for False Beginners".
+ *
+ * Inlined into every page by layout/compose_pages.py and applied on top of the
+ * generator's book.css: the body typography (EB Garamond, 10pt, justify,
+ * hyphens) is inherited from there and is not redefined here.
+ * No @import and no other external resource.
+ *
+ * The @font-face rules below repeat the ones in book.css on purpose: the
+ * generator loads book.css without a WeasyPrint FontConfiguration, so its
+ * @font-face rules are ignored and the PDF falls back to a system serif.
+ * Rules inside the page's own <style> are honored. The urls resolve against
+ * the composed pages directory (layout/pages/) and point at the font files
+ * shipped with the generator; they are read, never copied.
+ */
+
+/* --- Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Functional face: tables, captions, navigation, kickers.
+   Liberation Sans is OFL and covers the Latin and IPA this book sets in type. */
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Phonetic symbols. Charis is SIL OFL and places the combining tilde. */
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+/* --- Page --------------------------------------------------------------- */
+/* 14×21 cm stays. The generator's book.css already sets that size. Type and
+   spacing grow instead of the page, so a longer book is expected. */
+
+@page {
+  background: #faf8f3;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+@page chapter-page {
+  background: #faf8f3;
+  @top-left {
+    content: "Brazilian Portuguese";
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #174b66;
+  }
+  @top-right {
+    content: string(chapter);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #3e5160;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+/* Cover page: no page number, no running head. The generator's
+   @page cover already sets margin 0, so the painting can reach the edge. */
+@page cover {
+  background: #174b66;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* --- Cover ---------------------------------------------------------------- */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 10mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-size: 32pt;
+  font-weight: bold;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  margin: 0;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-foot {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  margin: 3mm 4mm 0 4mm;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-art {
+  margin: 5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 108mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 4mm 0 0 0;
+}
+
+/* --- Reading -------------------------------------------------------------- */
+
+.ebook-page {
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #202b35;
+}
+
+.ebook-chapter {
+  page: chapter-page;
+}
+
+.ebook-page p {
+  text-indent: 0;
+  margin: 0 0 2.6mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+/* --- Headings ------------------------------------------------------------- */
+
+/* Chapter headings start a new page. The credits heading does not:
+   the cover already ended the previous page, and a second break would
+   leave a blank sheet. */
+.ebook-page h1 {
+  break-before: page;
+  page-break-before: always;
+  hyphens: none;
+  font-size: 18pt;
+  line-height: 1.15;
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  margin: 1mm 0 5mm 0;
+  color: #174b66;
+}
+
+/* The kicker and the name are separate blocks, so the default bookmark
+   concatenates them. The label lives on the element, not in the text. */
+h1.chapter-title {
+  bookmark-level: 1;
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page a {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #174b66;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
+.ebook-credits h1,
+.ebook-front h1,
+.ebook-contents h1 {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+}
+
+.ebook-front {
+  break-after: page;
+  page-break-after: always;
+}
+
+.ebook-contents {
+  break-after: page;
+  page-break-after: always;
+}
+
+.title-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 18mm 0 8mm 0;
+}
+
+.title-sub {
+  font-size: 13pt;
+  color: #174b66;
+  margin-top: 4mm;
+}
+
+.title-author {
+  margin-top: 18mm;
+  font-size: 14pt;
+}
+
+.audio-line {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #174b66;
+  margin-top: 6mm;
+}
+
+.review-hold {
+  font-size: 9pt;
+  color: #3e5160;
+}
+
+.resp {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  color: #174b66;
+}
+
+.en {
+  font-family: 'EB Garamond', serif;
+  color: #3b3f42;
+}
+
+.ipa {
+  font-family: 'Charis SIL', 'EB Garamond', serif;
+  font-style: normal;
+  font-size: 0.9em;
+  color: #6f777b;
+  white-space: nowrap;
+}
+
+.chapter-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1.2mm 3mm;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.track {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+}
+
+.ch-kicker {
+  display: block;
+  string-set: chapter content();
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.ch-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8mm;
+  height: 2pt;
+  background: #e8b84c;
+  margin-right: 2.4mm;
+  vertical-align: middle;
+}
+
+.ch-name {
+  display: block;
+  font-size: 18pt;
+  line-height: 1.15;
+  color: #174b66;
+}
+
+.ebook-page h2 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 13pt;
+  line-height: 1.25;
+  hyphens: none;
+  color: #174b66;
+  margin: 6mm 0 2.4mm 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2::after {
+  content: "";
+  display: block;
+  width: 14mm;
+  height: 1.5pt;
+  background: #e8b84c;
+  margin-top: 1.3mm;
+}
+
+.chapter-opener {
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: page;
+  page-break-after: always;
+}
+
+/* The chapter title h1 lives inside the opener, right under the painting:
+   it must not inherit the global h1 page break, or the opener splits into
+   an image page and a title page. */
+.chapter-opener h1 {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.opener-sign {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.opener-sign .en {
+  display: inline;
+  margin-left: 2mm;
+  font-size: 10pt;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.chapter-opener img {
+  width: 100%;
+  max-height: 105mm;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0 0 4mm 0;
+}
+
+.comic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+  margin: 4mm 0;
+}
+
+.comic figure {
+  flex: 1 1 45%;
+  margin: 0;
+}
+
+.comic img {
+  width: 100%;
+  max-height: 55mm;
+  object-fit: cover;
+}
+
+.ebook-page h3 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 11.5pt;
+  hyphens: none;
+  color: #202b35;
+  margin: 4mm 0 1.6mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* --- Figures -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.5mm;
+  padding: 2mm 2mm 1.6mm 2mm;
+  margin: 4mm 0;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 12.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.vsplit {
+  display: flex;
+  gap: 3mm;
+}
+
+.vsplit-3 .vcol {
+  flex: 1;
+}
+
+.vcol {
+  flex: 1;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 2mm;
+}
+
+.vcol-help {
+  border-top: 2.4pt solid #258a77;
+}
+
+.vcol-far {
+  border-top: 2.4pt solid #dc705e;
+}
+
+.vlabel {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+
+.vsub,
+.vnote,
+.vcard .en,
+.vcol .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+}
+
+.vgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.vcard {
+  flex: 1 1 42%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2mm;
+}
+
+.vobj {
+  width: 28mm;
+  height: 22mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.vcard .pt,
+.vcol .pt,
+.vmachine .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+.vmachine {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 1.2mm 0;
+  font-size: 11pt;
+}
+
+.varrow {
+  color: #e3b341;
+  font-weight: 700;
+}
+
+.vbad {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #9a3b32;
+  text-decoration: line-through;
+}
+
+.vtag {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #174b66;
+}
+
+.vtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+}
+
+.vtable th,
+.vtable td {
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  border-bottom: 0.4pt solid #d5e0e6;
+  vertical-align: top;
+}
+
+.vtable th {
+  color: #faf8f3;
+  font-size: 8.5pt;
+}
+
+.vpath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+
+.vstep {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1mm 2.4mm;
+}
+
+.vfan .vcard {
+  flex: 1 1 100%;
+  margin-bottom: 1.5mm;
+}
+
+figcaption {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e5160;
+  margin-top: 1.8mm;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.25pt;
+  line-height: 1.35;
+  margin: 3.5mm 0;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 0;
+  border-bottom: 0.4pt solid #d5e0e6;
+  padding: 1.8mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+
+th {
+  font-weight: 700;
+  background: #174b66;
+  color: #faf8f3;
+  border-bottom: 0;
+}
+
+tr:nth-child(even) td {
+  background: #e8f1f5;
+}
+
+/* --- Lists ---------------------------------------------------------------- */
+
+ul,
+ol {
+  padding-left: 5.5mm;
+}
+
+li {
+  margin: 1.2mm 0;
+  text-align: left;
+}
+
+/* --- Inline code: body face, no ugly monospace ---------------------------- */
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+/* --- Links ---------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Table of contents ---------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+
+.ebook-contents li {
+  margin: 0;
+  padding: 2.6mm 0;
+  text-align: left;
+  hyphens: none;
+  border-bottom: 0.4pt solid #d5e0e6;
+}
+
+.ebook-contents li,
+.ebook-contents a {
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: #202b35;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  color: #174b66;
+}
+
+/* --- Callouts: the places a reader should be able to find by color ------ */
+
+.section-spanish-block,
+.section-variety-block,
+.section-test-block,
+.section-priority-block,
+.section-review-block,
+.section-key-block {
+  margin: 5mm 0;
+  padding: 2.5mm 3.5mm 3mm 3.5mm;
+}
+
+.section-priority-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Optional track. Gold bar plus a warm ground. The h2 still names it. */
+.section-spanish-block {
+  background: #fbf3dc;
+  border-left: 0;
+  border-top: 2.4pt solid #e8b84c;
+  border-radius: 0 0 1.5mm 1.5mm;
+}
+
+/* A different English. Blue rule, no fill competing with the Spanish box. */
+.section-variety-block {
+  background: transparent;
+  border: 0.7pt solid #174b66;
+  border-radius: 1.5mm;
+}
+
+/* Practice. Green ground. The list is the exercise. */
+.section-test-block {
+  background: #e6f3ed;
+  border-left: 2.4pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-test-block li {
+  margin: 1.8mm 0;
+}
+
+/* Where the hours go. Coral mark, dark text, not a red page. */
+.section-priority-block {
+  background: #f8e8e4;
+  border-left: 0;
+  border-bottom: 2.4pt solid #d96f5d;
+  border-radius: 1.5mm 1.5mm 0 0;
+}
+
+/* Return later. Open, with a rule, not another filled box. */
+.section-review-block {
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  padding: 1mm 0 0 0;
+  margin-top: 6mm;
+}
+
+.section-review-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Answers start on the next page, so the questions are not in the same view. */
+.section-key-block {
+  break-before: page;
+  page-break-before: always;
+  background: #fffdf8;
+  border: 0.7pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-spanish-block h2,
+.section-variety-block h2,
+.section-test-block h2,
+.section-priority-block h2,
+.section-review-block h2,
+.section-key-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  background: transparent;
+}
+
+.section-spanish-block h2::after,
+.section-variety-block h2::after,
+.section-test-block h2::after,
+.section-priority-block h2::after,
+.section-review-block h2::after,
+.section-key-block h2::after {
+  content: none;
+}
+
+/* --- Visual program components (spec §7.4/§7.7) --------------------------- */
+
+/* Audio chip: pill + inline headphone icon (§7.4.2).
+   The chip sits after punctuation: no right margin, small left margin. */
+.track {
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 0.2mm 1.8mm 0.3mm 1.4mm;
+  margin-left: 0.25em;
+  margin-right: 0;
+}
+.track svg.ticon {
+  width: 2.7mm;
+  height: 2.7mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* Section icons at box titles (§7.4.3). */
+h2 svg.secicon,
+h3.listening-check svg.secicon {
+  width: 4.4mm;
+  height: 4.4mm;
+  vertical-align: -0.9mm;
+  margin-right: 1.7mm;
+}
+
+/* Minimal-pair cards (V-20). Fixed two columns, no empty trailing row. */
+.vpairgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+}
+.vpair {
+  flex: 0 0 40%;
+  min-width: 0;
+  display: flex;
+  gap: 1.6mm;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vpair-flat {
+  flex: 0 1 auto;
+  background: transparent;
+  padding: 0;
+  gap: 2mm;
+}
+.vtile {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.vtile .vobj {
+  width: 11mm;
+  height: 9mm;
+}
+.vobj-vowel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11mm;
+  height: 11mm;
+  border: 1.4pt solid #dc705e;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #dc705e;
+  margin-bottom: 1mm;
+}
+.vtile .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vmeta {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  white-space: nowrap;
+}
+.vtile .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+.vcontrast {
+  align-self: center;
+  flex: 0 0 auto;
+  background: #fffdf8;
+  border: 0.8pt solid #e3b341;
+  border-radius: 999px;
+  padding: 0.3mm 1.6mm 0.5mm 1.6mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 1;
+}
+
+/* False-friend cards (V-16). */
+.vcard-ff .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vcard-ff .vobj {
+  width: 19mm;
+  height: 9.5mm;
+}
+.vtrue {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #258a77;
+  margin: 0.3mm 0;
+}
+.vsay {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+
+/* Paper-test panels (V-19). */
+.vpaper {
+  display: flex;
+  gap: 2.5mm;
+}
+.vpanel {
+  flex: 1;
+  min-width: 0;
+}
+.vpanel svg {
+  width: 100%;
+  display: block;
+}
+.vcap {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  text-align: center;
+  color: #3b3f42;
+  margin: 1mm 0 0 0;
+}
+
+/* Verb-color tags (V-28). */
+.vgrid-3 .vcard {
+  flex: 1 1 29%;
+}
+.vcard-verb .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+}
+.vcard-verb .vobj {
+  width: 24mm;
+  height: 12mm;
+}
+.vverb {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.2mm 2.2mm 0.4mm 2.2mm;
+  margin: 0.6mm 0;
+  color: #faf8f3;
+}
+.vverb-ser { background: #174b66; }
+.vverb-estar { background: #258a77; }
+.vverb-ficar { background: #e3b341; color: #174b66; }
+.vcard-verb .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+}
+
+/* Chat x email mockup (V-35). */
+.vmock-chat,
+.vmock-mail {
+  background: #fffdf8;
+}
+.vchat-a,
+.vchat-b {
+  border-radius: 3mm;
+  padding: 1.4mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vchat-a {
+  background: #ffffff;
+  border: 0.6pt solid #d5e0e6;
+  margin-right: 8mm;
+  border-bottom-left-radius: 0.8mm;
+}
+.vchat-b {
+  background: #e8f1f5;
+  margin-left: 8mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vchat-a .pt,
+.vchat-b .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vchat-a .en,
+.vchat-b .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vmail-head {
+  border-bottom: 0.6pt solid #d5e0e6;
+  margin-bottom: 1.6mm;
+}
+.vmail-head span {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  padding: 0.5mm 0;
+}
+.vmail-head span:first-child {
+  border-bottom: 0.4pt solid #e8e1d3;
+}
+.vmail-line .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmail-line .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin-bottom: 1.6mm;
+}
+
+/* Speech balloons (V-40). */
+.vbal {
+  background: #e8f1f5;
+  border-radius: 3mm;
+  border-bottom-left-radius: 0.8mm;
+  padding: 1.6mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vbal-alt {
+  background: #fbf3dc;
+  border-bottom-left-radius: 3mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vbal-warn {
+  background: #f8e8e4;
+}
+.vbal .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vbal .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vtagline {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin: 0.6mm 0 0 0;
+}
+.vtagline-warn {
+  color: #9a3b32;
+}
+
+/* Ear-training poster (V-48). */
+.vcol-poster .vposter-line {
+  margin: 0 0 1.1mm 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vposter-line .pt {
+  font-weight: 600;
+  margin-right: 1mm;
+}
+.vcol-poster .vposter-hint {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0 0 1.6mm 0;
+}
+
+/* Chapter-opener checklist ("After this chapter you can", §7.4.1). */
+.after-can {
+  background: #fffdf8;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm 2.6mm 3mm;
+  margin: 3mm 0 2mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.after-label {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 1.2mm 0;
+}
+.after-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.after-list li {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-start;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: #202b35;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.after-list svg {
+  flex: 0 0 3.4mm;
+  width: 3.4mm;
+  height: 3.4mm;
+  margin-top: 0.9mm;
+}
+
+/* Priority ladder ("Where to spend your time", §7.4.4). */
+.vladder {
+  list-style: none;
+  padding-left: 0;
+  margin: 2mm 0 0 0;
+}
+.vladder li {
+  display: flex;
+  gap: 2.6mm;
+  align-items: flex-start;
+  margin: 0 0 1.6mm 0;
+}
+.vladder-n {
+  position: relative;
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  background: #e8f1f5;
+  color: #174b66;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  margin-top: 0.5mm;
+}
+.vladder li:not(:last-child) .vladder-n::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4.8mm;
+  bottom: -2.1mm;
+  width: 0.6pt;
+  background: #b9cbd6;
+}
+.vladder p {
+  margin: 0;
+}
+
+/* Write-in lines for the listening checks (§7.4.10). */
+.writelines {
+  margin: 1.6mm 0 1mm 0;
+}
+.writelines i {
+  display: block;
+  height: 5.6mm;
+  border-bottom: 0.5pt solid #9aa4a9;
+  margin-bottom: 0.8mm;
+}
+
+/* In-manuscript components (R3). */
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vthermo,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket {
+  margin: 3.5mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vanatomy {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 3mm 3.5mm;
+}
+.vanatomy-word {
+  font-family: 'EB Garamond', serif;
+  font-size: 17pt;
+  letter-spacing: 0.04em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+  text-align: center;
+}
+.vanatomy-word .vsyl-p {
+  display: inline-block;
+  border: 0.8pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 0 1.6mm;
+  margin: 0 0.4mm;
+}
+.vanatomy-word .vsyl-on {
+  border: 1.4pt solid #dc705e;
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 19pt;
+}
+.vanatomy-calls {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.vanatomy-calls li {
+  display: flex;
+  gap: 2mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.vanatomy-calls .vcallmark {
+  flex: 0 0 2.4mm;
+  width: 2.4mm;
+  height: 2.4mm;
+  border-radius: 50%;
+  border: 1.2pt solid #dc705e;
+  margin-top: 0.6mm;
+}
+.vanatomy-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.4mm;
+}
+.vanatomy-note .pt {
+  font-weight: 600;
+}
+
+/* V-14: the two labels. */
+.vband {
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.6mm;
+  margin: 0 0 1.8mm 0;
+}
+.vband-coral {
+  background: #f8e8e4;
+  border-left: 2.4pt solid #dc705e;
+}
+.vband-blue {
+  background: #e8f1f5;
+  border-left: 2.4pt solid #174b66;
+}
+.vband-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 0.6mm 0;
+}
+.vband-coral .vband-title { color: #9a3b32; }
+.vband-words {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+  margin: 0;
+}
+.vband-words .pt { font-weight: 600; }
+.vband-order {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 1.2mm 0 0 0;
+}
+
+/* V-17: the PUXE/EMPURRE door. */
+.vdoorwrap svg {
+  width: 100%;
+  display: block;
+}
+
+/* V-18: extended-list minicards (inline-block: robust in WeasyPrint). */
+.vextlist {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vmini {
+  display: inline-block;
+  vertical-align: top;
+  width: 30.5%;
+  margin: 0 1% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.4mm 1.8mm;
+  text-align: center;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vmini .vobj {
+  width: 15mm;
+  height: 9mm;
+  margin-bottom: 0.6mm;
+}
+.vmini-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9mm;
+  height: 9mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9pt;
+  color: #174b66;
+  margin-bottom: 0.6mm;
+}
+.vmini .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmini .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-26: stress blocks. */
+.vstress-row {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.2mm;
+  margin: 0 0 1.6mm 0;
+}
+.vsyls {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vsyl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.6mm;
+  height: 7.6mm;
+  padding: 0 1mm;
+  border: 1.2pt solid #174b66;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #174b66;
+  white-space: nowrap;
+}
+.vsyl-stress {
+  min-width: 9.4mm;
+  height: 9.4mm;
+  border: 1.6pt solid #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+  font-size: 11.5pt;
+}
+.vstress-word {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+}
+.vstress-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+.vstress-row .vobj {
+  width: 10mm;
+  height: 8mm;
+  margin: 0;
+}
+
+/* V-27/V-47: step ladders. */
+.vstepline {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vstepline-n {
+  flex: 0 0 5.2mm;
+  width: 5.2mm;
+  height: 5.2mm;
+  border-radius: 50%;
+  background: #174b66;
+  color: #faf8f3;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 5.2mm;
+}
+.vstepline.listen .vstepline-n { background: #258a77; }
+.vstepline p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #202b35;
+}
+.vstepline .pt { font-weight: 600; font-size: 10.5pt; }
+.vpath .vstep svg {
+  width: 2.8mm;
+  height: 2.8mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* V-30: quando/se timeline. */
+.vtl {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vtl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vtl-tag {
+  flex: 0 0 20mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6b73;
+  hyphens: none;
+}
+.vtl-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+}
+.vtl-line .pt { font-weight: 600; color: #174b66; }
+.vtl-verb {
+  background: #fbf3dc;
+  border-bottom: 1.4pt solid #e3b341;
+  padding: 0 0.8mm;
+}
+.vtl-arrow {
+  margin: 0.6mm 0 1.4mm 22.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #258a77;
+}
+.vtl-habit {
+  border-top: 0.4pt solid #e8e1d3;
+  margin-top: 1.4mm;
+  padding-top: 1.6mm;
+}
+.vtl-habit .vtl-tag { color: #258a77; }
+.vtl-habit .vtl-line { font-size: 10pt; color: #3b3f42; }
+.vtl-habit svg {
+  width: 3mm;
+  height: 3mm;
+  vertical-align: -0.5mm;
+  margin-right: 1mm;
+}
+
+/* V-31: preposition puzzle + contractions. */
+.vpieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin-bottom: 2.2mm;
+}
+.vpiece {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  padding: 1mm 2mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  background: #fffdf8;
+}
+.vpiece .pv { font-weight: 600; color: #174b66; }
+.vpiece .pp { color: #dc705e; font-weight: 700; }
+.vcontractions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+.vcontraction {
+  flex: 1 1 28%;
+  background: #e8f1f5;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.2mm 1mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vcontraction .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+/* V-32: gender cards. */
+.vgenderwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vgender {
+  flex: 1 1 29%;
+  min-width: 26mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  overflow: hidden;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vgender-art {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #faf8f3;
+  padding: 0.8mm 0 1mm 0;
+}
+.vgender-art .vgender-g {
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 1.2mm;
+}
+.vgender-o .vgender-art { background: #174b66; }
+.vgender-a .vgender-art { background: #dc705e; }
+.vgender .vobj {
+  width: 15mm;
+  height: 10mm;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10mm;
+  height: 10mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  padding-bottom: 1.4mm;
+}
+
+/* V-34: shrinking forms. */
+.vshrink {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vshrink-full {
+  flex: 0 0 22mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vshrink-arrow {
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.vshrink-short {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #174b66;
+}
+.vshrink-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vshrink-cade {
+  border: 1.2pt dashed #e3b341;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.4mm;
+  margin-top: 2mm;
+}
+.vshrink-cade .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+  margin-right: 2mm;
+}
+.vshrink-cade span {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+
+/* V-36: you-map. */
+.vyoumap {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vyoumap-q {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vyoumap-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.4mm 0;
+}
+.vyoumap-when {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vyoumap-row svg {
+  flex: 0 0 3mm;
+  width: 3mm;
+  height: 3mm;
+}
+.vyoumap-pick {
+  flex: 1;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+.vyoumap-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.2mm;
+}
+
+/* V-37: politeness thermometer. */
+.vthermo-step {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vthermo-n {
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  color: #faf8f3;
+  background: #dc705e;
+}
+.vthermo-step:nth-child(2) .vthermo-n { background: #e39a5e; }
+.vthermo-step:nth-child(3) .vthermo-n { background: #8db5a0; }
+.vthermo-step:nth-child(4) .vthermo-n { background: #258a77; }
+.vthermo-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vthermo-line .pt { font-weight: 600; }
+.vthermo-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vthermo-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.4mm 0 0 0;
+  padding-top: 1.2mm;
+}
+.vthermo-note .pt { font-weight: 600; }
+
+/* V-38: "Vou ver e te aviso" decoder. */
+.vdecoder {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vnode {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  background: #fffdf8;
+  padding: 1.2mm 2.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vnode .pt { font-weight: 600; color: #174b66; }
+.vnode-decision {
+  border-color: #e3b341;
+  background: #fbf3dc;
+  font-weight: 700;
+  color: #174b66;
+}
+.vnode-end {
+  border-color: #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+}
+.varrow-down {
+  width: 0.6pt;
+  height: 3.4mm;
+  background: #b9cbd6;
+  margin: 0.8mm auto;
+}
+.vdecoder-split {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+.vdecoder-branch {
+  flex: 1;
+  text-align: center;
+}
+.vbranch-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #258a77;
+  margin-bottom: 0.8mm;
+}
+.vbranch-tag.no { color: #dc705e; }
+
+/* V-41: diminutives strip (inline-block). */
+.vdimin {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vdimin-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 22.5%;
+  margin: 0 1.4% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.6mm 1.6mm 1.8mm 1.6mm;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vdimin-card .vobj {
+  width: 14mm;
+  height: 10mm;
+  margin-bottom: 0.6mm;
+}
+.vdimin-card .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+  hyphens: none;
+}
+.vdimin-card .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-43: Spanish false friends. */
+.vffwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vff {
+  flex: 1 1 45%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vff .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vff-sense {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 1mm;
+}
+.vff-sense .vobj {
+  width: 9mm;
+  height: 7mm;
+  margin: 0;
+  flex: 0 0 9mm;
+}
+.vff-sense .vobj-vowel {
+  width: 7mm;
+  height: 7mm;
+  font-size: 8pt;
+  margin: 0;
+  flex: 0 0 7mm;
+}
+.vff-sense p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  line-height: 1.3;
+}
+.vff-sense .vff-lang {
+  font-weight: 700;
+  color: #174b66;
+}
+.vff-sense.es .vff-lang { color: #9a3b32; }
+
+/* V-45: model flashcards. */
+.vflashwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4mm;
+}
+.vflash {
+  flex: 1 1 29%;
+  min-width: 27mm;
+  background: #fff;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vflash-side {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa4a9;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-front p {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #202b35;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-sep {
+  border-top: 0.7pt dashed #d5e0e6;
+  margin: 1.4mm 0;
+}
+.vflash-back .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vflash-back .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+
+/* V-46: week planner. */
+.vplanner {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm;
+}
+.vplanner-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 1.4mm 0;
+}
+.vplanner-when {
+  flex: 0 0 24mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+}
+.vplanner-row p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+}
+
+/* V-49: survival pocket card. */
+.vpocket {
+  position: relative;
+  border: 1.2pt dashed #174b66;
+  border-radius: 2mm;
+  padding: 4mm 3.5mm 3mm 3.5mm;
+  background: #fffdf8;
+}
+.vpocket-cut {
+  position: absolute;
+  top: 1.2mm;
+  left: 3mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  color: #5c6b73;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vpocket-cut svg {
+  width: 3.2mm;
+  height: 3.2mm;
+}
+.vpocket-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vpocket-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.1mm 0;
+}
+.vpocket-icon {
+  flex: 0 0 3.6mm;
+  width: 3.6mm;
+  height: 3.6mm;
+}
+.vpocket-pt {
+  flex: 1.4;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9.5pt;
+  color: #174b66;
+  text-align: left;
+}
+.vpocket-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  text-align: left;
+}
+
+
+/* --- Final polish round (spec §5/§6/§7, 2026-10-23) ------------------------ */
+
+/* No hyphenation or word-breaking inside figures, cards, balloons, tables. */
+figure,
+.vcard,
+.vbal,
+.vchat-a,
+.vchat-b,
+.vmail-mini,
+.vpair,
+.vtile,
+.vcol,
+.vnode,
+.vmini,
+.vgender,
+.vdimin-card,
+.vflash,
+.vpocket-row,
+.vthermo-step,
+.vyoumap-row,
+.vplanner-row,
+.vfull-block,
+.vpaper,
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket,
+.comic,
+figcaption {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Citations are raised numbers, still linked (spec §5.6). */
+sup.cite {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+sup.cite a {
+  font-size: inherit;
+}
+
+/* Chapter opener: the audio chip lives inside the goal box (spec §6), and
+   a tall goal box (4+ items) caps the painting at 52% of the usable height. */
+.after-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+  margin: 1.2mm 0 0 0;
+  padding: 1mm 3mm;
+}
+.chapter-opener-tall img {
+  max-height: 90mm;
+}
+
+/* The word PUXE is set in type over the blank sign in the ch02 painting. */
+.opener-fig {
+  position: relative;
+  margin: 0 0 4mm 0;
+}
+.opener-fig img {
+  width: 100%;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0;
+}
+.opener-puxe {
+  position: absolute;
+  left: 52%;
+  top: 27%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fig UI', sans-serif;
+  font-weight: 700;
+  font-size: 12pt;
+  letter-spacing: 0.12em;
+  color: #174b66;
+}
+
+/* In-chapter scene figures (spec §9.3): 70% of the column, rounded. */
+figure.vscene {
+  width: 70%;
+  margin: 4mm auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.vscene img {
+  width: 100%;
+  border-radius: 1.5mm;
+}
+
+/* Chat x full text (spec §5.1). The full form is a plain block with a side
+   rule, not an email; the mini email below is a real two-line example. */
+.vmock-full {
+  background: #fffdf8;
+}
+.vfull-block {
+  border-left: 2pt solid #e3b341;
+  padding-left: 2.6mm;
+}
+.vmail-mini {
+  margin-top: 2.4mm;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.4mm;
+}
+.vmail-mini-sub {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line {
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line .pt {
+  font-weight: 600;
+  color: #174b66;
+}
+.vmail-mini .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0;
+}
+
+/* Bank icons (R2) and generated icons sit on the same tiles as the objects. */
+.vobj-icon {
+  object-fit: contain;
+}
+
+/* Audio chips inside diminutive cards. */
+.vdimin-card .track {
+  display: inline-block;
+  margin-top: 0.6mm;
+}
+
+/* The Sources list is set tighter so it closes on the previous page
+   (spec §6). */
+#sources ~ ul li {
+  line-height: 1.18;
+  margin: 0.35mm 0;
+  font-size: 9.6pt;
+}
+
+/* "Come back to this chapter" may rise to the previous page: no forced
+   break, just keep the block together (spec §6). */
+.section-review-block {
+  margin-top: 3mm;
+}
+
+/* "(continued)" label between the two halves of the false-friends grid. */
+.vgrid-continued {
+  margin: 1.6mm 0 1.2mm 0;
+  color: #5c6b73;
+  font-weight: 400;
+}
+</style>
+<div lang="en" class="ebook-page ebook-credits">
+<h1 id="howto" class="chapter-title" data-bookmark="How to use this book">How to use this book</h1>
+<p>This book is for false beginners: you have met Portuguese before — through an app, a class or a trip — and you can read a few phrases, but you cannot yet hold a conversation. It shows you what is worth practicing. A complete grammar, and exam preparation, are outside its job.</p>
+<p>You do not need Spanish. Chapter 8, and the short &quot;If you speak Spanish&quot; box at the end of each chapter, are an optional track. Skip them if Spanish is not yours. Nothing in the main path depends on them.</p>
+<p>American, British, Australian and Canadian English are all in view. When a pronunciation bridge works in one variety and not in another, the chapter says so. An English word used as a vowel model is a hint, not a universal pronunciation.</p>
+<p>The illustrations follow Daniel, an English-speaking learner, and his Brazilian friend Marina.</p>
+<p class="chapter-audio">Audio for this section · A0.01–A0.11 · corgly.app</p>
+
+<h2 class="section-teach">What you can already do, and what this book adds</h2>
+<p>Recommended before you start: you can read simple Portuguese aloud, you know that verbs change, and you have met <span lang="pt-BR">ser</span> and <span lang="pt-BR">estar</span> at least once. You do not need to conjugate a verb from memory, and you do not need phonetic terminology.</p>
+<p>If two or more of these fail, read &quot;Before you start&quot; below and then begin Chapter 1. This is a check of prerequisites, not a level on any exam scale.</p>
+<ol>
+<li><span lang="pt-BR">Não estou em casa</span>. You can say that this means &quot;I&#x27;m not at home.&quot;</li>
+<li>You know that <span lang="pt-BR">o problema</span> is masculine, even though it ends in -a.</li>
+<li>Asked &quot;how do you say I saw the movie?&quot;, you reach for <span lang="pt-BR">Eu vi o filme</span>, not for a present-tense form.</li>
+<li><span lang="pt-BR">Você fala inglês</span>? You can answer Sim, <span lang="pt-BR">falo</span>.</li>
+<li>In obrigado you can hear that the stress is on GAH: <span class="resp">o-bree-GAH-doo</span>. A man says obrigado. A woman says obrigada (<span class="resp">o-bree-GAH-dah</span>). The word matches the speaker, not the person you thank. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.01</span></li>
+</ol>
+<p>What the book does teach:</p>
+<ul>
+<li>Where English vocabulary helps you read, and where a look-alike word means something else.</li>
+<li>The sound contrasts that can make a listener hear a different word, and the ones that mostly mark an accent.</li>
+<li>The grammar decisions English makes for you: <span lang="pt-BR">ser</span>, <span lang="pt-BR">estar</span> and <span lang="pt-BR">ficar</span>, the verb after quando and se, the English present perfect, objects, gender, and the preposition that belongs to the verb.</li>
+<li>Everyday spoken Brazilian Portuguese, and how to ask someone to repeat, slow down, or explain.</li>
+<li>How to make a polite request, how to read a possible indirect refusal, and how to say a clear no without being rude.</li>
+<li>A small personal deck of the errors you actually make.</li>
+</ul>
+<p>What it does not teach: a full verb paradigm, a tourist phrasebook that replaces a conversation, European Portuguese, or fluency by a date. After each chapter you should recognize one trap, avoid it in a short sentence, and know which earlier trap to keep on a card.</p>
+<p>How the chapters fit. Chapter 1 is the map and the respelling key. Chapter 2 is the vocabulary advantage and its brake. Chapters 3 and 4 are the sounds. Chapter 5 is the grammar the sounds and the words sit in. Chapter 6 is what those forms sound like in real speech. Chapter 7 is what to do with them when the social meaning matters. Chapter 9 turns your own mistakes into the review. Chapter 8 sits beside that path, only if you also speak Spanish.</p>
+<h2 class="section-teach">What to read, and what you can skip</h2>
+<p>Read each section for one thing you can use: a Portuguese phrase to say, an English habit to avoid, or a pair of sounds to listen for. The sentence you can say out loud is the lesson. The rest is there so you can trust it.</p>
+<p>A small raised number, such as ¹, points to the source list at the end of the book. You can ignore the codes while you practice. Use them when a sentence gives a number or reports what a study found. That code is the source of the claim.</p>
+<p>Some studies followed Brazilians learning English, the reverse of your direction. When a number comes from one of those studies, the chapter says so in the same breath. Read that limit as &quot;this is not your personal score.&quot; You do not need to memorize the limit.</p>
+<p>Practice steps are the method of this book. Day 0 is the day you first study an item. Review it on day 1, day 3, day 8 and day 27. If you answer instantly and correctly, the card moves to the next date. If you hesitate or miss, it goes back to day 1. After a correct answer on day 27, retire the card; if the mistake shows up again in real use, make a new card. Keep the deck small enough to review in about ten minutes a day. That study varied the gap between two study sessions and found that the best gap grows with how long you need to remember: a few days for a test a week away, a few weeks for a test months away <sup class="cite"><a href="#src-2">2</a></sup>. The day 1, 3, 8, 27 rhythm is this book&#x27;s adaptation of that idea; the study did not test this schedule. Later chapters point back here.</p>
+<p>The full-stop drill cada, lado, fogo belongs where Spanish softens b, d and g: Chapters 3, 4 and 8. Other chapters review an earlier idea in a new sentence instead of repeating those three words.</p>
+<p>One vocabulary warning, propina, stays inside the Spanish sections and is not in the main false-friend list.</p>
+<h2 class="section-teach">Before you start: the Portuguese this book assumes</h2>
+<p>This is a bridge, not a mini-course. Copy the shapes. Chapter 5 explains the choices that go wrong.</p>
+<p><strong>People.</strong> <span lang="pt-BR">Eu</span> (I), <span lang="pt-BR">você</span> (you, one person), <span lang="pt-BR">ele</span>, <span lang="pt-BR">ela</span> (he, she), <span lang="pt-BR">a gente</span> (we, in speech), <span lang="pt-BR">vocês</span> (you, more than one), <span lang="pt-BR">eles</span>, <span lang="pt-BR">elas</span> (they). <span lang="pt-BR">Você</span> and <span lang="pt-BR">vocês</span> use the same verb shape <span lang="pt-BR">as ele</span> and <span lang="pt-BR">eles</span>. <span lang="pt-BR">Nós</span> also means we. You will hear it, and you will say <span lang="pt-BR">a gente</span> more often. The verb after <span lang="pt-BR">a gente</span> matches <span lang="pt-BR">ele</span>: <span lang="pt-BR">a gente vai</span>, we go.</p>
+<p><strong>A few present forms.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span lang="pt-BR">ser</span>, to be (identity)</th>
+<th><span lang="pt-BR">estar</span>, to be (state, location of a person)</th>
+<th><span lang="pt-BR">ter</span>, to have</th>
+<th><span lang="pt-BR">ir</span>, to go</th>
+<th><span lang="pt-BR">falar</span>, to speak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span lang="pt-BR">eu</span></td>
+<td><span lang="pt-BR">sou</span></td>
+<td><span lang="pt-BR">estou</span></td>
+<td><span lang="pt-BR">tenho</span></td>
+<td><span lang="pt-BR">vou</span></td>
+<td><span lang="pt-BR">falo</span></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">você</span> / <span lang="pt-BR">ele</span> / <span lang="pt-BR">ela</span> / <span lang="pt-BR">a gente</span></td>
+<td><span lang="pt-BR">é</span></td>
+<td><span lang="pt-BR">está</span></td>
+<td><span lang="pt-BR">tem</span></td>
+<td><span lang="pt-BR">vai</span></td>
+<td><span lang="pt-BR">fala</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yes, no, and a question.</strong> <span lang="pt-BR">Não</span> stands before the verb: <span lang="pt-BR">Não sou médico</span>. <span lang="pt-BR">Não estou cansado</span>. A question often keeps the same order as a statement: <span lang="pt-BR">Você é médica</span>? <span lang="pt-BR">Onde você está</span>? A yes can be the verb alone: <span lang="pt-BR">Falo</span>.</p>
+<p><strong>Articles.</strong> O, a, os, as. Learn the noun with the article: <span lang="pt-BR">o carro</span>, <span lang="pt-BR">a casa</span>. Gender is part of the word. Chapter 5 is the trap. For now, do not guess from the English word.</p>
+<p><strong>Past, present, and a future you can say today.</strong></p>
+<ul>
+<li>Finished past: <strong><span lang="pt-BR">Eu vi o filme</span>.</strong> I saw the movie. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.02</span></li>
+<li>A state now: <strong><span lang="pt-BR">Eu moro aqui</span>.</strong> I live here.</li>
+<li>In progress now: <strong><span lang="pt-BR">Estou estudando</span>.</strong> I am studying.</li>
+<li>A habit in the past, for recognition: <strong><span lang="pt-BR">Eu morava aqui</span>.</strong> I used to live here.</li>
+<li>An ordinary future: <strong><span lang="pt-BR">Vou estudar amanhã</span>.</strong> I&#x27;m going to study tomorrow. <span lang="pt-BR">Eu</span> estudo <span lang="pt-BR">amanhã</span> can also point forward.</li>
+</ul>
+<p><strong>When you do not understand.</strong> Learn these before Chapter 6, and use them as soon as you need them. The appendix lists them again.</p>
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>Pode repetir, por favor?</strong></span> Can you repeat that, please? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.03</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Pode falar mais devagar?</strong></span> Can you speak more slowly? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.04</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Não entendi.</strong></span> I didn&#x27;t understand. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.05</span></li>
+<li><span class="pt" lang="pt-BR"><strong>O que significa isso?</strong></span> What does that mean? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.06</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Como se diz isso em português?</strong></span> How do you say that in Portuguese? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.07</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Estou aprendendo português.</strong></span> I&#x27;m learning Portuguese. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.08</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Você pode explicar de outro jeito?</strong></span> Can you explain it another way? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.09</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Você pode me mostrar?</strong></span> Can you show me? <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.10</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Só um momento.</strong></span> Just a moment. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A0.11</span></li>
+</ul>
+<h2 class="section-teach">Examples, respelling and audio</h2>
+<p>Portuguese sentences in this book were written as illustrations for an English-speaking learner. If a sentence will go into an email, a talk or a document, check it in a Brazilian dictionary or with a Brazilian speaker. Meanings attached to a source code follow that source.</p>
+<p>Words are respelled so you can approximate them. Capital letters mark the stressed syllable. A marked vowel in the respelling (<span lang="pt-BR">ê</span>, <span lang="pt-BR">é</span>, <span lang="pt-BR">ô</span>, <span lang="pt-BR">ó</span>, or a tilde) follows the key in Chapter 1. The same key is collected again in the appendix. The respelling is a first sketch for the mouth, and it follows the key rather than one English accent. Chapters 3 and 4, and the minimal-pair list in the appendix, also give a broad phonetic transcription in square brackets. Brackets, respelling, and ordinary spelling are three different things. The chapter that introduces a word says which one you are looking at.</p>
+<p>Companion audio, recorded by native speakers of Brazilian Portuguese, is on corgly.app. A headphone chip, such as A0.03, next to an example is its track number. Open the chapter page, listen first, then read the respelling, then say the word. The appendix lists more free listening materials. Confirm that a named site is still up before you plan a week around it.</p>
+<h2 class="section-teach">Which Portuguese</h2>
+<p>The Portuguese in this book is Brazilian. Celpe-Bras is a proficiency exam in that variety <sup class="cite"><a href="#src-3">3</a></sup>. Naming the exam does not mean an exam makes a variety legitimate, and this book does not prepare you for Celpe-Bras or for any other test.</p>
+<p>Where a regional habit changes what you will hear, the book says so. Otherwise one broad Brazilian reference is enough. A form that is normal in speech can be the wrong form in a formal document. The book separates those registers. It does not call ordinary speech a mistake.</p>
+<h2 class="section-teach">How this book was made</h2>
+<p>The text was drafted with the help of artificial intelligence. The author is responsible for the examples, the respellings, and the choices about what to teach. The figures are typeset teaching diagrams: the Portuguese, the respellings and the phonetic symbols are set in type, so they match the chapters. They do not depict real people, places or events. The cover is a generated illustration. The only word painted into that scene is the bakery awning.</p>
+<p>No linguist, phonetician, teacher or editor has reviewed the book. That review is still pending, and the Portuguese examples have not been checked by a native speaker.</p>
+<p>The examples are illustrations for an English-speaking learner. Before a sentence goes into an email, a talk or a document, check it in a Brazilian dictionary or with a Brazilian speaker.</p>
+<h2 class="section-teach">Six words this book uses</h2>
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>Stress.</strong></span> The syllable you say louder and clearer. In the respelling it is the one in CAPITALS.</li>
+<li><span class="pt" lang="pt-BR"><strong>Nasal vowel.</strong></span> A vowel said through the nose. The tilde, or a final m or n in the same syllable, marks it. You do not add an extra n.</li>
+<li><span class="pt" lang="pt-BR"><strong>Tap.</strong></span> The Portuguese r of <span lang="pt-BR">caro</span>: the tongue tip strikes once. The flap of American &quot;butter&quot; is a different sound, used only as a bridge when you already have it.</li>
+<li><span class="pt" lang="pt-BR"><strong>Strong r.</strong></span> The h-like r of <span lang="pt-BR">carro</span> and rua. Chapter 4 says how the region changes it.</li>
+<li><span class="pt" lang="pt-BR"><strong>Respelling.</strong></span> The book&#x27;s own spelling for the mouth, with capitals for stress. It is a sketch, not a dictionary transcription.</li>
+<li><span class="pt" lang="pt-BR"><strong>Broad transcription.</strong></span> The symbols in square brackets, such as <span class="ipa" lang="und-fonipa">[ˈkaɾu]</span>. They are tighter than the respelling and still not a recording.</li>
+</ul>
+<p><strong>Symbols in brackets.</strong> ɐ is the short central a, and ɐ̃ is nasal <span lang="pt-BR">ã</span>. ɾ is the tap. h is the strong r. ʒ is the middle sound of &quot;measure&quot;. dʒ and tʃ are the &quot;j&quot; and &quot;ch&quot; before ee. ɛ and e are open and closed e. ɔ and o are open and closed o. ˈ marks the stressed syllable. w̃ and j̃ are nasal glides, as in <span lang="pt-BR">mão</span> and <span lang="pt-BR">bem</span>.</p>
+</div>
+</body>
+</html>

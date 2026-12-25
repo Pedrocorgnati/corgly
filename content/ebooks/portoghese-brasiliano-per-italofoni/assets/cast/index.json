@@ -1,0 +1,86 @@
+[
+ {
+  "id": "ref-ana",
+  "file": "assets/cast/ref-ana.png",
+  "source": "_originals/pre-m-final/illustrations/openers/op-08.jpg",
+  "crop": [
+   135,
+   90,
+   390,
+   390
+  ],
+  "width": 255,
+  "height": 300,
+  "sha256": "2a346e83833371b659da3cc83c41cef5baba4adacce39c9ea52ddff1c608ed5f"
+ },
+ {
+  "id": "ref-luca",
+  "file": "assets/cast/ref-luca.png",
+  "source": "_originals/pre-m-final/illustrations/openers/op-01.jpg",
+  "crop": [
+   810,
+   40,
+   1130,
+   430
+  ],
+  "width": 320,
+  "height": 390,
+  "sha256": "4f4322410bcae7c5abd82159305ec25f13804c7d5bd56de9fe5c76df9d1c30c6"
+ },
+ {
+  "id": "ref-bruno",
+  "file": "assets/cast/ref-bruno.png",
+  "source": "_originals/pre-m-final/illustrations/openers/op-08.jpg",
+  "crop": [
+   850,
+   70,
+   1160,
+   400
+  ],
+  "width": 310,
+  "height": 330,
+  "sha256": "e495ef7b34271f028a50f8946800a2f9e8fb2640bd358a813c032ac26faf4ee0"
+ },
+ {
+  "id": "ref-lucia",
+  "file": "assets/cast/ref-lucia.png",
+  "source": "_originals/pre-m-final/illustrations/openers/op-07.jpg",
+  "crop": [
+   690,
+   25,
+   900,
+   320
+  ],
+  "width": 210,
+  "height": 295,
+  "sha256": "8ca1c3fd1b3eb0f58a9731670e2e59bb3c7902240189c500cf73dc9775c5b7d7"
+ },
+ {
+  "id": "ref-antonio",
+  "file": "assets/cast/ref-antonio.png",
+  "source": "illustrations/scenes/sc-13.jpg",
+  "crop": [
+   560,
+   140,
+   820,
+   460
+  ],
+  "width": 260,
+  "height": 320,
+  "sha256": "a9a086b1460adb1f78f52d4e6177193576713bf19b015952b9b935bc5e5fa65c"
+ },
+ {
+  "id": "ref-rafael",
+  "file": "assets/cast/ref-rafael.png",
+  "source": "illustrations/scenes/sc-15a.jpg",
+  "crop": [
+   990,
+   20,
+   1210,
+   310
+  ],
+  "width": 220,
+  "height": 290,
+  "sha256": "541301d8e894a7731395141020977c5f11ac4ba12134c1aa483db9796b353be0"
+ }
+]

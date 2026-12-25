@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>14. Parlare come un brasiliano</title>
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identità visiva di «Portoghese brasiliano per italofoni».
+ *
+ * Direzione: editoriale educativo premium, infografica piana, oggetti soft 3D
+ * solo nelle figure. Il corpo resta EB Garamond. Source Sans 3 (OFL, Adobe)
+ * entra in etichette, tabelle, didascalie e numeri: è in layout/fonts/.
+ *
+ * Questo foglio è incassato nel <body> di ogni pagina (autore). book.css del
+ * generatore arriva come foglio utente e, a parità di proprietà, vince.
+ * Le dichiarazioni che devono correggere corpo, colore e interlinea usano
+ * !important per questo motivo, e solo quelle.
+ *
+ * Paleta (funzione fissa, non decorazione):
+ *   verde #126B55   portoghese, regola, istituzionale
+ *   blu   #285E78   italiano, lettura, campione di lingua
+ *   ocra  #E5B45C   attività
+ *   corallo #D67A65 attenzione al falso amico
+ *   carta #FAF9F6   fondo pagina
+ *   crema #F4EFE6   fondo di quadro
+ *   grafite #252B2A testo
+ *   linea #D9DDD8   divisori
+ * Il colore non è mai l'unico segno: ogni quadro ha anche un'etichetta.
+ */
+
+/* --- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina -------------------------------------------------------------- */
+
+@page {
+  background: #faf9f6;
+  @top-center {
+    content: string(chapter-running);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #5e6864;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 8.5pt;
+    color: #126b55;
+  }
+}
+
+@page cover {
+  background: #243530;
+  @top-center {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+body {
+  font-size: 10.5pt !important;
+  line-height: 1.30 !important;
+  color: #252b2a !important;
+}
+
+/* --- Copertina ----------------------------------------------------------- */
+/* Stessa struttura della copertina inglese: campo pieno, titolo chiaro,
+   scena a tutta larghezza fino al bordo. Il nome di pagina "cover" azzera
+   il margine nel foglio del generatore. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 11mm 12mm 0 12mm;
+  background: #243530;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf9f6;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e5b45c;
+  margin: 0 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-family: "EB Garamond", serif;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 0.98;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 0 0 3.2mm 0;
+}
+
+.ebook-cover .cover-author {
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  hyphens: none;
+  color: #faf9f6;
+  margin: 3.4mm 0 0 0;
+}
+
+.ebook-cover .cover-dek {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #d7e6df;
+  margin: 0 6mm;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  border: 0;
+  border-top: 1.8pt solid #e5b45c;
+  background: transparent;
+  margin: 4mm auto 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ebook-cover .cover-art {
+  margin: 4.5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 114mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+  margin: 0;
+}
+
+/* --- Corpo e titoli ------------------------------------------------------ */
+
+.ebook-page p {
+  margin: 0 0 1.7mm 0;
+  text-indent: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.ebook-page > h1 {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter > .opener + h1.chapter-title {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.ebook-page h1 {
+  bookmark-level: 1;
+  font-family: "EB Garamond", serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #252b2a;
+  text-align: left;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-page h1.chapter-title {
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page h1 .chapter-kicker {
+  display: block;
+  string-set: chapter-running content(text);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1.6mm 0;
+  color: #126b55;
+}
+
+.tema-pronuncia h1 .chapter-kicker {
+  color: #285e78;
+}
+
+.tema-lessico h1 .chapter-kicker {
+  color: #9a5346;
+}
+
+.tema-parlato h1 .chapter-kicker {
+  color: #8a6424;
+}
+
+.tema-piano h1 .chapter-kicker,
+.tema-grammatica h1 .chapter-kicker,
+.tema-scelta h1 .chapter-kicker {
+  color: #126b55;
+}
+
+.ebook-page h1 .chapter-name {
+  display: block;
+}
+
+.ebook-page h1 .chapter-name::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 1.5pt;
+  background: #e5b45c;
+  margin-top: 2.4mm;
+}
+
+.ebook-page h2 {
+  bookmark-level: 2;
+  font-family: "EB Garamond", serif;
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.4mm 0 1.4mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h3 {
+  bookmark-level: 3;
+  font-family: "EB Garamond", serif;
+  font-size: 12pt;
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  hyphens: none;
+  color: #252b2a;
+  margin: 3.2mm 0 1.3mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2 + p,
+.ebook-page h3 + p,
+.ebook-page h1 + p {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+.ebook-credits h1 {
+  font-size: 18pt;
+}
+
+.ebook-credits {
+  font-size: 10pt;
+}
+
+/* --- Figure -------------------------------------------------------------- */
+
+figure.scene {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure.scene img {
+  width: 100%;
+  height: 69.333mm;
+  max-height: 69.333mm;
+  object-fit: cover;
+  display: block;
+}
+
+.chapter > figure.opener {
+  width: 140mm;
+  max-width: none;
+  margin: 0 -18mm 6mm;
+  height: 70mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.chapter > .opener img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+figure,
+.ebook-figure {
+  max-width: 100%;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-figure {
+  background: #f4efe6;
+  padding: 2.5mm 2.5mm 1.5mm 2.5mm;
+}
+
+.ebook-figure.diagramma-vetorial {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.diagramma-vetorial figcaption {
+  margin-left: 2.5mm;
+  margin-right: 2.5mm;
+}
+
+.diagramma-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img,
+.ebook-figure img {
+  max-width: 100%;
+  max-height: 7.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  color: #3d4744;
+  margin-top: 1.8mm;
+}
+
+/* --- Tabelle ------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 9pt;
+  line-height: 1.24;
+  margin: 1.6mm 0 1.8mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page .keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: none;
+  border-bottom: 0.35pt solid #d9ddd8;
+  padding: 1mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+  font-weight: 400;
+}
+
+.ebook-page th {
+  background: #126b55;
+  color: #faf9f6;
+  font-weight: 700;
+  font-size: 8pt;
+  letter-spacing: 0.01em;
+  border-bottom: none;
+  hyphens: none;
+}
+
+.ebook-page tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+/* Falso amico: corallo + etichetta già nel titolo di colonna. Testo scuro. */
+.ebook-page table.table-falso th {
+  background: #f8ebe7;
+  color: #6e3a30;
+  border-bottom: 1.3pt solid #d67a65;
+}
+
+/* Suono e lettura: blu petrolio. */
+.ebook-page table.table-suono th {
+  background: #285e78;
+  color: #faf9f6;
+}
+
+/* Confronto fra costruzioni: verde, come la regola. */
+.ebook-page table.table-confronto th {
+  background: #126b55;
+  color: #faf9f6;
+}
+
+/* Piano a cinque colonne: il testo resta leggibile, senza scendere sotto 8pt. */
+.ebook-page table.table-piano {
+  font-size: 8.5pt;
+  line-height: 1.22;
+}
+
+.ebook-page table.table-piano th,
+.ebook-page table.table-piano td {
+  padding: 1.15mm 1.15mm;
+}
+
+.ebook-page table.table-piano th {
+  background: #126b55;
+  color: #faf9f6;
+  font-size: 8pt;
+}
+
+.comp-nota a {
+  color: #285e78;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* --- Liste --------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.1mm 0 1.8mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-page li {
+  margin: 0.45mm 0;
+  text-align: left;
+}
+
+.ebook-page li::marker {
+  color: #126b55;
+}
+
+/* --- Lingua in linea ----------------------------------------------------- */
+
+.ebook-page code {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  color: #285e78;
+}
+
+/* --- Collegamenti -------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #285e78;
+  text-decoration: underline;
+}
+
+table.errore {
+  width: 100%;
+  margin: 2.4mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.errore td {
+  width: 50%;
+  border: none;
+  padding: 2.4mm 3mm;
+  font-size: 10.5pt;
+}
+
+table.errore td.diresti {
+  background: #f8ebe7;
+  color: #6e3a30;
+}
+
+table.errore td.pt {
+  background: #dcede8;
+  color: #126b55;
+}
+
+table.errore s {
+  text-decoration: line-through;
+}
+
+table.diagramma td {
+  border: none;
+  text-align: center;
+  background: #faf9f6;
+  padding: 2.2mm 1.6mm;
+  font-size: 9.5pt;
+}
+
+table.diagramma td.giusto { background: #dcede8; color: #126b55; }
+table.diagramma td.suono { background: #e4eef3; color: #285e78; }
+table.diagramma td.sbagliato { background: #f8ebe7; color: #6e3a30; }
+table.diagramma td.neutro { background: #f4efe6; }
+table.diagramma.barre td { font-family: "Source Sans 3", sans-serif; }
+table.diagramma.settimane td {
+  font-weight: 700;
+  background: #1f3a33;
+  color: #faf9f6;
+}
+
+blockquote.tr,
+span.tr {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: italic;
+  color: #285e78;
+}
+
+blockquote.tr {
+  margin: 1.2mm 0 2mm 0;
+  padding-left: 3mm;
+  border-left: 1.4pt solid #285e78;
+}
+
+/* --- Indice -------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1mm 0 2mm 0;
+}
+
+.ebook-contents li {
+  margin: 1.6mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #5e6864;
+}
+
+.ebook-contents .contents-extra {
+  margin: 3mm 0 1.5mm 0;
+  hyphens: none;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #126b55;
+}
+
+.ebook-contents .contents-extra a {
+  font-family: "EB Garamond", serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #252b2a;
+}
+
+/* --- A. Regola ------------------------------------------------------------ */
+
+.tieni {
+  border-left: 2.4pt solid #126b55;
+  background: #f4efe6;
+  padding: 2.4mm 3.4mm 2.4mm 3.6mm;
+  margin: 3mm 0 4mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tieni::before {
+  content: "Obiettivo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 0 0 1mm 0;
+}
+
+.tieni p {
+  margin: 0;
+  text-align: left;
+}
+
+/* --- H. Da ricordare ------------------------------------------------------ */
+
+.comp-ricordare {
+  background: #f3f7f5;
+  border-left: 2.4pt solid #126b55;
+  padding: 1.3mm 3.4mm 1.6mm 3.6mm;
+  margin: 1.8mm 0;
+}
+
+.comp-ricordare h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin: 1.5mm 0 1.5mm 0;
+}
+
+.comp-ricordare li::marker {
+  color: #126b55;
+}
+
+/* --- F. Esercizio --------------------------------------------------------- */
+
+.comp-esercizio {
+  background: #fbf6ea;
+  border-top: 1.6pt solid #e5b45c;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.8mm 0;
+}
+
+.comp-esercizio h2::before {
+  content: "Attività";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6424;
+  margin-bottom: 0.6mm;
+}
+
+.comp-esercizio h2 {
+  color: #252b2a;
+  margin-top: 2mm;
+}
+
+.comp-esercizio li::marker {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* --- G. Gabarito ---------------------------------------------------------- */
+
+.comp-chiave {
+  background: #f3f7f5;
+  border-top: 1.6pt solid #126b55;
+  padding: 0.8mm 3.2mm 1.2mm 3.2mm;
+  margin: 1.6mm 0 1.2mm 0;
+}
+
+.comp-chiave h2::before {
+  content: "Risposte";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.6mm;
+}
+
+.comp-chiave h2 {
+  margin-top: 2mm;
+}
+
+.comp-chiave li::marker {
+  color: #126b55;
+}
+
+/* O capítulo 9 fechava com uma nota de uma linha sozinha. As listas
+   deste capítulo ficam um pouco mais juntas para a nota caber na página
+   da chave. Os outros capítulos não mudam. */
+.cap-09 .comp-esercizio li,
+.cap-09 .comp-chiave li {
+  margin: 0.15mm 0;
+  line-height: 1.28;
+}
+
+.cap-09 .comp-esercizio,
+.cap-09 .comp-chiave {
+  margin-top: 1.6mm;
+  margin-bottom: 1mm;
+}
+
+.cap-09 .comp-esercizio h2,
+.cap-09 .comp-chiave h2 {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
+}
+
+/* --- E. Dialogo e campione ------------------------------------------------ */
+
+.comp-dialogo {
+  margin: 2mm 0;
+}
+
+.ebook-page blockquote {
+  margin: 2mm 0 2.2mm 0;
+  padding: 2mm 3.4mm 2mm 3.6mm;
+  background: #f3f7f5;
+  border-left: 2pt solid #126b55;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page blockquote p {
+  margin: 0.5mm 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.comp-dialogo blockquote::before {
+  content: "Dialogo";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #126b55;
+  margin-bottom: 0.8mm;
+}
+
+/* --- J. Note e fonti ------------------------------------------------------ */
+
+.comp-nota {
+  border-top: 0.5pt solid #d9ddd8;
+  margin-top: 2.2mm;
+  padding-top: 1.1mm;
+  font-size: 8pt;
+  line-height: 1.24;
+  color: #3a4240;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.comp-nota h2 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #285e78;
+  margin-top: 2mm;
+}
+
+.comp-nota li {
+  margin: 0.45mm 0;
+}
+
+/* --- Vocabolario illustrato ---------------------------------------------- */
+
+table.vocab {
+  border-collapse: separate;
+  border-spacing: 1.8mm;
+  margin: 2mm 0 3.5mm 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  background: transparent;
+  font-family: "EB Garamond", serif;
+}
+
+table.vocab tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.vocab td {
+  width: 33.33%;
+  border: none;
+  border-bottom: none;
+  background: #f4efe6;
+  text-align: center;
+  vertical-align: top;
+  padding: 2.4mm 1.6mm 2.6mm 1.6mm;
+  hyphens: none;
+}
+
+table.vocab td.vocab-pad {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+table.vocab tbody tr:nth-child(even) td {
+  background: #f4efe6;
+}
+
+table.vocab tbody tr:nth-child(even) td.vocab-pad {
+  background: transparent;
+}
+
+table.vocab img {
+  display: block;
+  width: 32mm;
+  height: 32mm;
+  margin: 0 auto 1.4mm auto;
+  object-fit: contain;
+}
+
+table.vocab .pt,
+table.vocab .it {
+  display: block;
+  text-align: center;
+  hyphens: none;
+}
+
+table.vocab .pt {
+  font-family: "EB Garamond", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 12pt;
+  color: #126b55;
+  line-height: 1.15;
+}
+
+table.vocab .pt::before {
+  content: "PT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #126b55;
+}
+
+table.vocab .it {
+  font-family: "Source Sans 3", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #285e78;
+  margin-top: 0.7mm;
+}
+
+table.vocab .it::before {
+  content: "IT  ";
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #285e78;
+}
+</style>
+<div lang="it">
+<div class="ebook-page ebook-chapter tema-parlato cap-14">
+<section class="chapter">
+<figure class="opener" data-opener="14"><img src="../../illustrations/openers/op-14.jpg" alt="Parlare tra amici." /></figure><h1 id="cap14" class="chapter-title" data-bookmark="14. Parlare come un brasiliano"><span class="chapter-kicker">Capitolo 14 · Parlato </span><span class="chapter-name">Parlare come un brasiliano</span></h1>
+<p>Non esiste un solo modo di «parlare come un brasiliano». Cambiano la regione, il rapporto e la situazione. Qui vedi tre usi, non un personaggio unico.</p>
+<ul>
+<li>Conversazione informale, tra persone vicine.</li>
+<li>Comunicazione quotidiana neutra: un negozio, un collega che non è un amico intimo.</li>
+<li>Scrittura sorvegliata: una mail, un avviso. Non è la chat con un amico.</li>
+</ul>
+<p>La meta resta farti capire, non imitare una pronuncia [F17]. Le cinque mosse del parlato informale sono queste: l'oggetto che a volte non si dice, il pronome prima del verbo, <em>a gente</em>, le forme accorciate, i segnali della conversazione. Non trasportarle tutte nella mail.</p>
+<p>Un calco, in questo capitolo, è una frase italiana travestita da portoghese. Si capisce. Non è quello che senti.</p>
+<p>La legenda di lettura è nel capitolo 3.</p>
+<div class="tieni">
+<p><strong>Alla fine del capitolo</strong> scegli, per la stessa idea, una frase da dire a un amico e una da scrivere in modo sorvegliato.</p>
+</div><table class="errore"><tr><td class="diresti"><strong>Diresti</strong><br /><s>Diz-me</s></td><td class="pt"><strong>In portoghese</strong><br />Me diz</td></tr></table>
+
+<h2>L'oggetto che sparisce</h2>
+<p>Nel parlato il complemento oggetto spesso non si dice. Quando si dice, è <em>ele</em> o <em>ela</em>, non un pronome debole come <em>lo</em> e <em>la</em> [F4].</p>
+<ul>
+<li><em>Eu vi ele ontem.</em> → èu vì èli ò'tei'. «L'ho visto ieri.»</li>
+<li><em>Eu vi.</em> → èu vì. «L'ho visto.» L'oggetto non c'è, e la frase è completa.</li>
+<li><em>Vi eles no mercado.</em> → vì èlis nu mercàdu. «Li ho visti al mercato.» [F41]</li>
+</ul>
+<p>In italiano «ho visto lui» mette l'accento sulla persona. In Brasile <em>eu vi ele</em> è la frase normale del parlato [F4].</p>
+<figure class="ebook-figure diagramma" data-diagram="cap-14"><div role="img" aria-label="Tre registri della stessa domanda: Cê tá onde, Você está onde, Onde você está. Il terzo è lo scritto sorvegliato."><table class="diagramma"><tr><td class="neutro"><strong>Amico</strong><br /><em>Cê tá onde?</em></td><td class="suono"><strong>Quotidiano</strong><br /><em>Você está onde?</em></td><td class="giusto"><strong>Scritto</strong><br /><em>Onde você está?</em></td></tr></table></div><figcaption>Stessa domanda, tre registri: amico, quotidiano, scritto sorvegliato.</figcaption></figure><h2>Il pronome sta prima del verbo</h2>
+<p>In italiano il pronome sta prima del verbo finito (<em>mi dicono</em>) e dopo l'imperativo, l'infinito e il gerundio: <em>dimmi</em>, <em>chiamami</em>, <em>devo dirti</em> [F42]. Nel portoghese brasiliano il pronome sta prima quasi sempre [F42].</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Italiano</th>
+<th>Portoghese brasiliano, nel parlato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>dimmi</em></td>
+<td><em>me diz</em></td>
+</tr>
+<tr>
+<td><em>chiamami</em></td>
+<td><em>me liga</em></td>
+</tr>
+<tr>
+<td><em>devo dirti</em></td>
+<td><em>preciso te dizer</em></td>
+</tr>
+<tr>
+<td><em>mi dicono</em></td>
+<td><em>me dizem</em></td>
+</tr>
+</tbody>
+</table>
+<p>Il calco è <em>diz-me</em>, <em>chama-me</em>, <em>devo dizer-te</em>. Si capisce. Nel parlato brasiliano non lo senti quasi mai.</p>
+<p>Traccia ▶ 14-02.</p>
+<h2>A gente, di nuovo</h2>
+<p>Per dire «noi» nel parlato dici <em>a gente</em>, con il verbo al singolare [F41].</p>
+<ul>
+<li><em>A gente vai amanhã.</em> → a jè'ci vài amagnà'. «Andiamo domani.»</li>
+<li><em>A gente sempre chega tarde.</em> → a jè'ci sè'pri scèga tàrgi. «Arriviamo sempre tardi.»</li>
+</ul>
+<p><em>A gente vamos</em> si sente in parlate popolari, ma è stigmatizzato: evitalo. Il verbo resta al singolare: <em>a gente vai</em> [F41].</p>
+<h2>Tre registri, non due</h2>
+<p>Tra parlato informale e scrittura sorvegliata la distanza è netta [F4]. In mezzo c'è una forma quotidiana che non è né lo slang né la mail.</p>
+<table class="table-base keep-together">
+<thead>
+<tr>
+<th>Informale</th>
+<th>Quotidiano neutro</th>
+<th>Sorvegliato</th>
+<th>Italiano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>cê tá onde?</em></td>
+<td><em>você está onde?</em></td>
+<td><em>Onde você está?</em></td>
+<td>dove sei?</td>
+</tr>
+<tr>
+<td><em>me diz</em></td>
+<td><em>me diz</em></td>
+<td><em>me diga</em>; <em>diga-me</em> è ancora più sorvegliato</td>
+<td>dimmi</td>
+</tr>
+<tr>
+<td><em>tem gente aqui</em></td>
+<td><em>tem gente aqui</em></td>
+<td><em>há pessoas aqui</em></td>
+<td>c'è gente qui</td>
+</tr>
+<tr>
+<td><em>pra casa</em></td>
+<td><em>pra casa</em></td>
+<td><em>para casa</em></td>
+<td>verso casa</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cê tá onde?</em> è naturale tra amici. A uno sportello, <em>Você está onde?</em> o <em>Onde você está?</em> si fanno capire senza il taglio della chiacchierata. <em>Há pessoas aqui</em> sta in un avviso. Non è «la stessa frase, più lunga»: il registro cambia anche il nome, <em>gente</em> o <em>pessoas</em>.</p>
+<p><em>Me diz</em> è il parlato. <em>Me diga</em> alza un poco il tono, senza diventare un documento. <em>Diga-me</em> si vede nello scritto sorvegliato. Nel brasiliano di tutti i giorni il pronome sta prima [F42]. Non correggere un amico che dice <em>me diz</em>.</p>
+<p><em>Tem</em>, <em>tá</em>, <em>pra</em>, <em>cê</em> li senti nel parlato. Nei testi sorvegliati tornano <em>há</em>, <em>está</em>, <em>para</em>, <em>você</em> [F4]. L'oggetto si omette quando il discorso lo ha già detto. <em>Você viu a Ana? Vi.</em> Se l'altro non sa di chi parli, <em>Vi a Ana</em> o <em>Vi ela</em> rimettono la persona. Omettere non è sempre possibile.</p>
+<h2>I segnali del parlato</h2>
+<ul>
+<li><em>Né?</em> chiude la frase e chiede conferma. <em>É bom, né?</em> è «è buono, no?» [F4].</li>
+<li>Si risponde ripetendo il verbo. <em>Sim</em> esiste e vuol dire «sì». La risposta più comune non lo usa: <em>Você gosta? Gosto.</em> «Ti piace? — Sì.»</li>
+<li>La negazione può chiudersi con un secondo <em>não</em>. <em>Não sei, não.</em> «Non lo so.» Il secondo <em>não</em> non nega due volte. Rafforza.</li>
+</ul>
+<h2>Frasi da tenere intere</h2>
+<p>Le sequenze fatte si riconoscono più in fretta delle frasi costruite sul momento [F71]. Imparale intere, non parola per parola.</p>
+<ol>
+<li><em>Tudo bem?</em> «Tutto bene?» Si risponde <em>Tudo bem</em>, oppure <em>Tudo</em>.</li>
+<li><em>Muito obrigado!</em> / <em>Muito obrigada!</em> «Grazie mille.» <em>Obrigado</em> se parli al maschile, <em>obrigada</em> se parli al femminile. Si accorda con chi ringrazia.</li>
+<li><em>Com licença.</em> «Permesso.» Apre un passaggio, o una domanda a uno sconosciuto.</li>
+<li><em>Desculpa.</em> «Scusa.»</li>
+<li><em>Pode ser?</em> «Può andare?», «ti sta bene?»</li>
+<li><em>Agora não dá.</em> «Adesso non si può.»</li>
+<li><em>Não tem problema.</em> «Non c'è problema.»</li>
+<li><em>Até mais!</em> «A dopo.»</li>
+</ol>
+<p>Traccia ▶ 14-03.</p>
+<section class="comp-dialogo"><h2>Tre battute, tre rapporti</h2>
+<p>Tra amici: <em>Cê tá onde? A gente se vê mais tarde?</em></p>
+<p>Allo sportello: <em>Com licença, você sabe onde fica o banheiro?</em></p>
+<p>Nello scritto sorvegliato: <em>Será que você tem como me enviar o relatório até sexta?</em></p>
+<p>I falsi amici non si ripetono qui. Stanno nei capitoli 2 e 7 e nella tabella degli allegati.</p>
+</section><section class="comp-dialogo"><h2>Mini-dialogo</h2>
+<figure class="scene"><img src="../../illustrations/scenes/sc-14.jpg" alt="Ana è al bar all'angolo." /></figure>
+
+<p>Traccia ▶ 14-01.</p>
+<blockquote class="tr"><p>– Oi, tudo bem? Você viu a Ana hoje?
+– Vi. Ela tá no café da esquina.
+– Ah, tá! Eu não sabia, não. Vamos lá?
+– Vamos. Você gosta de café, né?
+– Gosto.</p>
+<p><span class="tr" lang="it-x-trascr">– òi, tùdu bèi'? vosê vìu a àna òji?
+– vì. èla tà nu cafè da eschìna.
+– à, tà! èu nàu' sabìa, nàu'. vàmus là?
+– vàmus. vosê gòsta gi cafè, nè?
+– gòstu.</span></p></blockquote>
+<p>Significato: «Ciao, tutto bene? Hai visto Ana oggi? — Sì, l'ho vista. È al bar all'angolo. — Ah, ecco. Non lo sapevo. Andiamo? — Andiamo. Ti piace il caffè, vero? — Sì.»</p>
+<p><em>Vi</em> non ha l'oggetto: è la prima mossa del capitolo. <em>Né</em> chiede conferma. Si legge nè: la vocale non è nasale, anche se la parola viene da <em>não é</em>. Il secondo <em>não</em> rafforza. <em>Gosto</em> risponde senza <em>sim</em>. <em>Hoje</em> si legge òji: la <em>h</em> scritta non si pronuncia, e la <em>j</em> è quella francese, non l'italiano «oggi».</p>
+</section><section class="keep-together comp-ricordare"><h2>Da ricordare</h2>
+<ul>
+<li><em>Eu vi ele</em> è normale. <em>Eu vi</em>, da solo, anche [F4].</li>
+<li><em>Me diz</em>, non <em>diz-me</em> [F42].</li>
+<li><em>A gente vai</em>, non <em>a gente vamos</em> [F41].</li>
+<li><em>Cê tá</em>, <em>pra</em>, <em>tem</em> sono parlato. Nello scritto sorvegliato tornano le forme intere [F4].</li>
+<li>A <em>Você gosta?</em> si risponde <em>Gosto.</em></li>
+</ul>
+</section><section class="keep-together comp-esercizio"><h2>Esercizi di recupero</h2>
+<ol>
+<li>Come si dice «noi» nel parlato, e a quale persona va il verbo?</li>
+<li>Trasforma <em>diz-me</em> nella forma del parlato.</li>
+<li>In <em>Eu vi ele ontem</em>, che ruolo ha <em>ele</em>?</li>
+<li>Scrivi la forma parlata di <em>você está aí</em>.</li>
+<li>Come rispondi a <em>Você gosta?</em> senza <em>sim</em>?</li>
+<li>A che cosa serve <em>né?</em></li>
+<li>Riscrivi <em>Cê tá onde?</em> per uno scritto sorvegliato.</li>
+<li>L'altro non ha capito di chi parli. <em>Vi</em>, da solo, basta?</li>
+</ol>
+</section><section class="keep-together comp-chiave"><h2>Chiave</h2>
+<ol>
+<li><em>A gente</em>, con il verbo alla terza persona singolare: <em>a gente vai</em>.</li>
+<li><em>Me diz</em>.</li>
+<li>È il complemento oggetto. Nel parlato è la forma normale, non un'enfasi [F4].</li>
+<li><em>Cê tá aí.</em></li>
+<li>Ripetendo il verbo: <em>Gosto.</em></li>
+<li>Chiede conferma, come «no?» o «vero?» [F4].</li>
+<li><em>Onde você está?</em> <em>Você está onde?</em> è ancora parlato, più intero di <em>cê tá</em>. Nello scritto sorvegliato l'ordine è <em>Onde você está?</em></li>
+<li>No. Rimetti la persona: <em>Vi a Ana</em> o <em>Vi ela</em>. <em>Vi</em> da solo funziona quando Ana è già nel discorso.</li>
+</ol>
+</section><section class="comp-nota"><h2>Note e fonti</h2>
+<p>F4, F17, F22, F41, F42, F71, F85. Le frasi, le otto formule e le trascrizioni sono di questo libro. Le trascrizioni seguono la legenda del capitolo 3. [F85] documenta, nei passi di Castilho discussi dalla recensione, la sostituzione di <em>nós</em> con <em>a gente</em> e la preponderanza della proclisi nel PB.</p></section>
+</section>
+</div>
+</div>
+</body>
+</html>

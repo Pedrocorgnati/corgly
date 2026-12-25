@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Capítulo 3. Falsos amigos</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="Manual contrastivo de portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia." />
+<meta name="keywords" content="portugués de Brasil, español, pronunciación, falsos amigos" />
+<meta name="dcterms.language" content="es" />
+<meta name="dcterms.rights" content="© 2026 Pedro Corgnati. Edición 1.1, octubre de 2026. El aviso legal completo está pendiente de confirmación del autor." />
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identidad visual del ebook
+ * "Portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia".
+ *
+ * Se inserta en cada pagina mediante layout/compose_pages.py y se aplica sobre
+ * el book.css del generador. Las reglas de aqui usan .ebook-page para ganar
+ * en especificidad. Sin @import.
+ *
+ * Paleta (funcion, no decoracion):
+ *   fondo        #FAF8F3
+ *   texto        #20272D
+ *   portugues    #17645D   palabras y ejemplos en portugues
+ *   espanol      #994938   solo cuando el bloque es espanol
+ *   atencion     #886218   notas del libro, ejercicios, cuidado
+ *   secundario   #5C6169
+ *   fondos suaves #DCEDE9  #F3DFD7  #FAECCE  #F6F3ED
+ * El verde no significa "respuesta correcta". El terracota no significa "error".
+ *
+ * Tipografia: EB Garamond para el texto (acentos, ñ y fonetica).
+ * Liberation Sans para etiquetas, indice, pies y numeros de pagina.
+ * Esas reglas @font-face del cuerpo repiten las del generador a proposito:
+ * book.css se carga sin FontConfiguration y sus @font-face se ignoran.
+ * Las url de EB Garamond se resuelven desde layout/pages/.
+ */
+
+/* --- Fuentes -------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina --------------------------------------------------------------- */
+
+@page {
+  size: 14cm 21cm;
+  margin: 18mm 16mm 16mm 16mm;
+
+  @bottom-center { content: none; }
+
+  @bottom-left { content: none; }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: right;
+  }
+
+  @top-left {
+    content: string(capitulo, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #17645d;
+    letter-spacing: 0.02em;
+  }
+
+  @top-center {
+    content: string(running, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    letter-spacing: 0.02em;
+  }
+}
+
+@page :right {
+  @right-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page :left {
+  @bottom-right { content: none; }
+
+  @bottom-left {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: left;
+  }
+
+  @left-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones {
+  background: #f6f3ed;
+}
+
+@page soluciones:right {
+  @right-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones:left {
+  @left-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+/* Pestaña por capítulo: la posición vertical rota con el capítulo.
+   cap0 arriba, cap1 al medio, cap2 abajo, cap3 arriba, y así sucesivamente.
+   El medio es la regla base de arriba; en los capítulos recolocados se
+   anula el centro y se pinta la pestaña en la caja de arriba o de abajo,
+   con el mismo aspecto (fuente, tamaño, color). Cada capítulo ya viaja con
+   su clase cap-NN (compose_pages.py), que aquí se nombra como página capN. */
+.ebook-chapter.cap-00 { page: cap0; }
+.ebook-chapter.cap-01 { page: cap1; }
+.ebook-chapter.cap-02 { page: cap2; }
+.ebook-chapter.cap-03 { page: cap3; }
+.ebook-chapter.cap-04 { page: cap4; }
+.ebook-chapter.cap-05 { page: cap5; }
+.ebook-chapter.cap-06 { page: cap6; }
+.ebook-chapter.cap-07 { page: cap7; }
+.ebook-chapter.cap-08 { page: cap8; }
+.ebook-chapter.cap-09 { page: cap9; }
+
+@page cap0:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap0:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page cover {
+  size: 14cm 21cm;
+  margin: 0;
+  background: #192d34;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @left-middle { content: none; }
+  @right-middle { content: none; }
+}
+
+/* --- Cuerpo --------------------------------------------------------------- */
+
+.ebook-page {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #20272d;
+  text-align: left;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+.ebook-page p {
+  margin: 0 0 3.1mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page em {
+  color: #17645d;
+  font-style: italic;
+  hyphens: manual;
+}
+
+.ebook-page strong {
+  font-weight: 700;
+  color: #20272d;
+}
+
+/* --- Portada -------------------------------------------------------------- */
+/* Misma estructura que la edición en inglés: franja de título y escena a sangre. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  background: #192d34;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 9mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: none;
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  color: #d5e4e2;
+  margin: 0;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-pair {
+  font-family: 'EB Garamond', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: none;
+  margin: 3.5mm 0 0 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-pair .es {
+  color: #d7cfc4;
+}
+
+.ebook-cover .cover-pair .pt {
+  color: #7ecfc6;
+}
+
+.ebook-cover .cover-pair .mark {
+  border-bottom: 1.6pt solid currentColor;
+  padding-bottom: 0.4mm;
+}
+
+.ebook-cover .cover-pair .arrow {
+  color: #e8b84c;
+  padding: 0 1.5mm;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 3.5mm 0 0 0;
+}
+
+.ebook-cover .cover-art {
+  margin: 4mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 124mm;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+/* --- Apertura de capitulo ------------------------------------------------- */
+
+.ebook-page h1.chapter-title {
+  break-before: page;
+  page-break-before: always;
+  string-set: running attr(data-running), capitulo "";
+  text-align: left;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22pt;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #20272d;
+  margin: 0 0 6mm 0;
+  hyphens: none;
+}
+
+.ebook-page h1.chapter-title:not([data-running-number]) {
+  string-set: running attr(data-running), capitulo "", pestana "";
+}
+
+/* WeasyPrint 69 no aplica :first al inicio de cada grupo de página nombrada.
+   El primer valor vacío queda en la apertura; el siguiente fija el cabecero
+   para las páginas posteriores, leído con string(..., first). */
+.ebook-page h1.chapter-title[data-running-number] {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: running "", capitulo "";
+}
+
+.chapter-running {
+  string-set: running attr(data-running), capitulo attr(data-running-number);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-sep {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.6mm 0;
+  line-height: 1.2;
+}
+
+.chapter-name {
+  display: block;
+}
+
+.chapter-rule {
+  display: block;
+  width: 16mm;
+  height: 1.15mm;
+  margin-top: 3.2mm;
+  background: #994938;
+}
+
+.ebook-page h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.2;
+  color: #20272d;
+  margin: 7.5mm 0 2.8mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ebook-page h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.25;
+  color: #20272d;
+  margin: 5.5mm 0 2.2mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.en-una-frase {
+  margin: 0 0 5mm 0;
+  padding: 3.2mm 4.2mm 3.4mm 4.4mm;
+  background: #f6f3ed;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  line-height: 1.38;
+  hyphens: none;
+  text-align: left;
+}
+
+.en-una-frase strong {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.2mm 0;
+}
+
+.consejo {
+  background: #f6f3ed;
+  border-left: 2.2pt solid #17645d;
+  border-radius: 1.2mm;
+  padding: 2.4mm 3.4mm 2.6mm 3.6mm;
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.nota-regional {
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.nota-regional strong {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3e4450;
+}
+
+.incorrecto {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.incorrecto em {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.audio-pendiente {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6a4e12;
+  hyphens: none;
+}
+
+.dia {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.6pt solid #e2dcd2;
+  border-radius: 1.4mm;
+  padding: 3mm 3.5mm 1.5mm 3.5mm;
+  margin: 0 0 4mm 0;
+  background: #fffdfb;
+}
+
+.dia p {
+  margin: 0 0 1.2mm 0;
+}
+
+.dia-check {
+  font-size: 14pt;
+  line-height: 1;
+  color: #17645d;
+}
+
+.dia .icono.semana {
+  color: #17645d;
+  vertical-align: -1mm;
+  margin-left: 2mm;
+}
+
+.nav-ejercicio {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  margin: -1mm 0 3mm 0;
+}
+
+.nav-ejercicio a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.ebook-page h2.exercise,
+.ebook-page h3.exercise {
+  background: #faecce;
+  border-left: 2.6pt solid #886218;
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+  color: #20272d;
+}
+
+.ebook-page h2.routine {
+  border-top: 0.8pt solid #dcede9;
+  padding-top: 4mm;
+}
+
+.ebook-page h3.know,
+.ebook-page h3.changes,
+.ebook-page h3.review {
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+}
+
+.ebook-page h3.know {
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+}
+
+.ebook-page h3.changes {
+  background: #f3dfd7;
+  border-left: 2.6pt solid #994938;
+}
+
+.ebook-page h3.review {
+  background: #f6f3ed;
+  border-left: 2.6pt solid #886218;
+}
+
+.soluciones {
+  page: soluciones;
+  break-before: page;
+  page-break-before: always;
+  string-set: soluciones-top "", soluciones-middle attr(data-pestana), soluciones-bottom "";
+}
+
+.soluciones-cap-0,
+.soluciones-cap-3,
+.soluciones-cap-6,
+.soluciones-cap-9 {
+  string-set: soluciones-top attr(data-pestana), soluciones-middle "", soluciones-bottom "";
+}
+
+.soluciones-cap-2,
+.soluciones-cap-5,
+.soluciones-cap-8 {
+  string-set: soluciones-top "", soluciones-middle "", soluciones-bottom attr(data-pestana);
+}
+
+.ebook-page h2.solutions {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+  background: #faecce;
+  border-left: 3pt solid #886218;
+  border-radius: 1.4mm;
+  padding: 3.5mm 4mm;
+  margin: 0 0 2.2mm 0;
+}
+
+.solutions .icono {
+  width: 5mm;
+  height: 5mm;
+  vertical-align: -0.6mm;
+  margin-right: 2mm;
+  color: #886218;
+}
+
+.soluciones-aviso {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #886218;
+  margin: 0 0 1mm 0;
+}
+
+.soluciones-aviso strong {
+  color: #886218;
+}
+
+blockquote {
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  border-left: 2pt solid #886218;
+  background: #f6f3ed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Figuras -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure.ebook-figure {
+  margin: 4mm 0 3.5mm 0;
+  padding: 2mm 2mm 1.5mm 2mm;
+  background: #f6f3ed;
+  border-radius: 1.8mm;
+  max-height: 105mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 88mm;
+  width: auto;
+  height: auto;
+}
+
+figcaption {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e4450;
+  margin-top: 2.2mm;
+}
+
+/* --- Tablas --------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  margin: 3.5mm 0 4mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: 0.4pt solid #e2dcd2;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+
+.ebook-page th {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  hyphens: none;
+  background: #f6f3ed;
+  color: #20272d;
+}
+
+.ebook-page table.lang-pair th {
+  background: #f3eee6;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Listas ---------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.5mm 0 3.2mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-chapter h3.exercise + ol,
+.ebook-chapter h3.exercise + ul,
+.ebook-chapter h3.exercise + p + ol,
+.ebook-chapter h3.exercise + p + ul {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page li {
+  margin: 1.1mm 0;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page li p {
+  margin: 0;
+}
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.blank {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #20272d;
+}
+
+/* --- Enlaces --------------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #17645d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* --- Indice ---------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ebook-contents a {
+  color: #20272d;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  color: #5c6169;
+}
+
+.ebook-contents .indice-capitulo {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.indice-escena,
+.indice-detalle {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.indice-escena {
+  position: relative;
+  width: 33mm;
+  height: 20mm;
+  padding-right: 3mm;
+}
+
+.indice-escena img {
+  display: block;
+  width: 30mm;
+  height: 20mm;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1.2mm;
+}
+
+.indice-numero {
+  position: absolute;
+  right: 0;
+  top: 7.5mm;
+  width: 6mm;
+  height: 5mm;
+  border: 0.4pt solid #17645d;
+  border-radius: 0.8mm;
+  background: #f6f3ed;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 4.6mm;
+  text-align: center;
+}
+
+.indice-cap-0 .indice-numero,
+.indice-cap-3 .indice-numero,
+.indice-cap-6 .indice-numero,
+.indice-cap-9 .indice-numero {
+  top: 0;
+}
+
+.indice-cap-2 .indice-numero,
+.indice-cap-5 .indice-numero,
+.indice-cap-8 .indice-numero {
+  top: auto;
+  bottom: 0;
+}
+
+.indice-titulo {
+  display: block;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.indice-resumen {
+  margin: 1mm 0 0.4mm 0;
+  color: #3e4450;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.indice-soluciones {
+  margin: 0;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.indice-soluciones a {
+  color: #17645d;
+}
+
+.ebook-contents .indice-anexos {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #d8d2c6;
+}
+
+.indice-anexos > li {
+  font-size: 12pt;
+}
+
+.indice-anexos-titulo {
+  font-weight: 700;
+}
+
+.ebook-contents ol ol {
+  margin: 1mm 0 0 4mm;
+  padding-left: 0;
+}
+
+.ebook-contents ol ol li {
+  margin: 0.4mm 0;
+  font-size: 9.5pt;
+}
+
+.ebook-contents ol ol a {
+  color: #5c6169;
+}
+
+.ebook-page h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.abertura {
+  margin: 0 0 4mm 0;
+}
+
+.abertura img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 96mm;
+  margin: 0 auto;
+  border-radius: 1.6mm;
+}
+
+.audio-marca {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #17645d;
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.audio-marca .icono {
+  vertical-align: -1.5pt;
+  margin-right: 0.6mm;
+}
+
+.audio-marca a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.objeto-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin: 3mm 0 4mm 0;
+}
+
+.objeto-grade figure {
+  width: 46%;
+  margin: 0;
+  padding: 2mm;
+  background: #f6f3ed;
+  border-radius: 1.4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.objeto-grade img {
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+
+.objeto-grade figcaption {
+  color: #20272d;
+  font-size: 9pt;
+}
+
+.ficha-imprimir {
+  border: 0.6pt dashed #17645d;
+  border-radius: 1.2mm;
+  padding: 3mm;
+  margin: 0 0 4mm 0;
+  break-inside: avoid;
+}
+
+.recorte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.recorte .carta {
+  width: 46%;
+  border: 0.4pt solid #17645d;
+  border-radius: 1mm;
+  padding: 2mm;
+  break-inside: avoid;
+}
+
+.pestaña {
+  string-set: pestana content();
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+}
+
+.icono.marca {
+  color: #17645d;
+  vertical-align: -2pt;
+  margin-right: 0.4mm;
+}
+
+.incorrecto .icono.marca {
+  color: #994938;
+}
+
+.diagrama {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+}
+
+.objeto-grade.densa figure {
+  width: 31%;
+}
+
+.objeto-grade.densa img,
+.objeto-grade.densa .senal {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.objeto-grade .senal {
+  display: block;
+  margin: 0 auto;
+}
+
+.tira {
+  display: flex;
+  gap: 1.6mm;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.tira .quadro {
+  flex: 1 1 0;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira .cuadro-img {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.tira .fala {
+  margin: 0;
+}
+
+.tira .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+}
+
+.indice-palabras {
+  columns: 2;
+  column-gap: 4mm;
+  font-size: 9pt;
+}
+
+.indice-palabras p {
+  margin: 0 0 0.8mm 0;
+  break-inside: avoid;
+}
+
+/* Componentes de la pasada 1.2: percurso (V0-05), gavetas (V4-02), montes (V9-04), miniaturas del Anexo A (VA-01). */
+
+.percurso {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.2mm 0;
+  margin: 4mm -1.2mm;
+  break-inside: avoid;
+}
+
+.percurso .paso {
+  display: table-cell;
+  border-radius: 2.4mm;
+  padding: 2.6mm 1mm 2.2mm;
+  text-align: center;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  color: #20272d;
+}
+
+.percurso .paso strong {
+  font-size: 9pt;
+}
+
+.percurso .p-sonidos strong { color: #17645d; }
+.percurso .p-palabras strong { color: #994938; }
+.percurso .p-gramatica strong { color: #17645d; }
+.percurso .p-habla strong { color: #994938; }
+.percurso .p-plan strong { color: #20272d; }
+
+.percurso .flecha {
+  display: table-cell;
+  width: 5mm;
+  vertical-align: middle;
+  text-align: center;
+  color: #17645d;
+  font-size: 12pt;
+}
+
+.gavetas {
+  display: flex;
+  gap: 2.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.gavetas .gaveta {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  border-top: 1.1mm solid #17645d;
+  padding: 2.4mm 2mm;
+  text-align: center;
+}
+
+.gavetas .gaveta-n {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #17645d;
+}
+
+.gavetas .gaveta-t {
+  margin: 1mm 0;
+  font-size: 8.4pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e {
+  margin: 0;
+  font-size: 8.2pt;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e em {
+  color: #17645d;
+}
+
+.montes {
+  display: flex;
+  gap: 4mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.montes .monte {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  padding: 2.6mm;
+  text-align: center;
+}
+
+.montes .monte-t {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.montes .monte-s {
+  margin: 0.6mm 0 1.6mm;
+  font-size: 8pt;
+  color: #994938;
+}
+
+.montes .monte img {
+  width: 14mm;
+  margin: 0 1mm;
+  vertical-align: middle;
+}
+
+.montes .mezclado {
+  background: #dcede9;
+  border-color: #17645d;
+}
+
+.montes .mezclado .monte-s {
+  color: #17645d;
+}
+
+.montes .tarjeta-g {
+  display: inline-block;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  border: 0.3mm solid #17645d;
+  color: #20272d;
+  font-size: 8.4pt;
+  padding: 1.2mm 2mm;
+  margin: 0.8mm;
+}
+
+.montes .mezclado .tarjeta-g:nth-of-type(2) { transform: rotate(-4deg); }
+.montes .mezclado .tarjeta-g:nth-of-type(3) { transform: rotate(3deg); }
+
+.anexo-a-img {
+  width: 9mm;
+  vertical-align: middle;
+  margin-right: 1.2mm;
+}
+
+.anexo-a-tres .anexo-a-img {
+  width: 6.5mm;
+  margin-right: 0.6mm;
+}
+
+.percurso { width: 100%; }
+
+/* --- Cómo leer este libro --------------------------------------------------- */
+
+.ebook-guide h1.chapter-title,
+.ebook-closing h1.chapter-title {
+  font-size: 21pt;
+  margin-bottom: 3.5mm;
+}
+
+.guia-intro {
+  margin: 0 0 3mm 0;
+  color: #3e4450;
+  font-size: 10pt;
+}
+
+.guia-visual {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guia-linea {
+  display: table-row;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.guia-miniatura,
+.guia-descripcion {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid #e2dcd2;
+  padding: 1.5mm 0;
+}
+
+.guia-miniatura {
+  width: 46mm;
+  padding-right: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.2;
+}
+
+.guia-descripcion {
+  padding-left: 2.5mm;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.guia-miniatura .guia-es {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  color: #994938;
+}
+
+.guia-etiqueta {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5mm 2mm;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.guia-etiqueta .icono {
+  width: 4mm;
+  height: 4mm;
+  margin-right: 1.2mm;
+  vertical-align: -0.8mm;
+}
+
+.guia-consejo .guia-etiqueta {
+  background: #f6f3ed;
+  border-left: 2pt solid #17645d;
+  color: #17645d;
+}
+
+.guia-regional .guia-etiqueta {
+  padding-left: 0;
+  color: #3e4450;
+}
+
+.guia-ejercicio .guia-etiqueta,
+.guia-soluciones .guia-etiqueta {
+  background: #faecce;
+  border-left: 2pt solid #886218;
+  color: #20272d;
+}
+
+.guia-rutina .guia-etiqueta {
+  border-top: 0.7pt solid #17645d;
+  color: #17645d;
+}
+
+/* --- Cierre ---------------------------------------------------------------- */
+
+.cierre-destacado {
+  margin: 3mm 0 5mm 0;
+  padding: 4mm;
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.ebook-closing a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.tarjeta-audio {
+  margin-top: 7mm;
+  padding: 4mm;
+  background: #f6f3ed;
+  border: 0.6pt solid #17645d;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tarjeta-audio h2 {
+  margin: 0 0 2.5mm 0;
+  color: #17645d;
+  font-size: 15pt;
+}
+
+.tarjeta-audio h2 .icono {
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2mm;
+  vertical-align: -0.6mm;
+}
+
+.tarjeta-audio p {
+  margin: 0;
+}
+
+/* --- Créditos en ficha ------------------------------------------------------ */
+
+.ebook-credits {
+  font-size: 7.5pt;
+  line-height: 1.22;
+}
+
+.ebook-credits h1.chapter-title {
+  font-size: 19pt;
+  margin-bottom: 3mm;
+}
+
+.ebook-credits .chapter-rule {
+  margin-top: 2mm;
+}
+
+.ficha-tecnica {
+  width: 100%;
+}
+
+.ficha-linea {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: 0.4pt solid #d8d2c6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ficha-rotulo,
+.ficha-valor {
+  display: table-cell;
+  vertical-align: top;
+  padding: 1mm 0;
+}
+
+.ficha-rotulo {
+  width: 23mm;
+  padding-right: 2.5mm;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: none;
+}
+
+.ficha-valor p {
+  margin: 0 0 0.8mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+.ficha-valor p:last-child {
+  margin-bottom: 0;
+}
+
+.ficha-valor .audio-marca {
+  font-size: 7pt;
+}
+
+/* Tiras R1 y cartones asociados: diálogo siempre en HTML, sin flexbox. */
+.tira-r1 {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.6mm 0;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tira-r1 .quadro {
+  display: table-cell;
+  vertical-align: top;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 .cuadro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56mm;
+  object-fit: contain;
+  border-radius: 0.8mm;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .objeto-img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  object-fit: contain;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .fala {
+  margin: 0 0 0.7mm 0;
+}
+
+.tira-r1 .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira-r1 .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 figcaption {
+  text-align: center;
+  margin-top: 1mm;
+}
+
+.tira-r1 .quadro > :last-child {
+  margin-bottom: 0;
+}
+</style>
+<div lang="es">
+<div class="ebook-page ebook-chapter cap-03">
+<p class="pestaña" aria-hidden="true">3</p><h1 id="cap03" class="chapter-title" data-running="Falsos amigos" data-running-number="Capítulo 3"><span class="chapter-kicker">Capítulo 3</span><span class="chapter-sep"> — </span><span class="chapter-name">Falsos amigos</span><span class="chapter-rule"></span></h1><span class="chapter-running" aria-hidden="true" data-running="Falsos amigos" data-running-number="Capítulo 3"></span>
+<p class="en-una-frase"><strong>En una frase.</strong> Antes de usar una palabra que te suena conocida, pruébala en una frase. Si la traducción te obliga a decir otra cosa, es un falso amigo.</p>
+
+<figure class="ebook-figure abertura"><img src="../../illustrations/v3-01.jpg" alt="Apertura. Pedido en el mostrador de una lanchonete." /><figcaption>Apertura. Pedido en el mostrador de una lanchonete.</figcaption></figure>
+<p><strong>Pilar.</strong> Antivirus de falsos amigos.</p>
+<p>Al terminar podrás: completar frases con <em lang="pt-BR">cachorro</em>, <em lang="pt-BR">borracha</em>, <em lang="pt-BR">apelido</em> y <em lang="pt-BR">presunto</em> sin el sentido español (ejercicio 1); pedir en la <em lang="pt-BR">lanchonete</em> con <em lang="pt-BR">presunto</em> y <em lang="pt-BR">copo</em> (ejercicio 5); escribir el artículo de <em lang="pt-BR">ponte</em> y de <em lang="pt-BR">leite</em> (ejercicio 3).</p>
+<p>En los capítulos anteriores aprovechaste lo que el español ya te da: palabras que se parecen, sonidos que reconoces y estructuras que adivinas. Ahora toca mirar ese mismo terreno con desconfianza. El parecido entre las dos lenguas es enorme, y por eso mismo puede ser tu peor trampa: cuando dos palabras se escriben igual o casi igual, tu español contesta antes de que tú pienses, y esa respuesta automática puede ser la equivocada. La transferencia negativa nace justamente del parecido <a class="fuente" href="#fuente-F15">[F15]</a>. Este capítulo entrena un antivirus muy concreto: aprender a detectar la palabra sospechosa, comprobarla con una frase de prueba y guardarla en una lista personal que irá creciendo contigo.</p>
+<h2>Por qué el parecido engaña</h2>
+<p>Cuando lees portugués, entiendes mucho más de lo que esperabas. Esa ventaja es real: la comprensión es mayor en la escritura que en el habla <a class="fuente" href="#fuente-F18">[F18]</a>. Pero cada palabra que reconoces es también una invitación a dar por seguro su significado. El problema no es que sepas poco: es que crees saber algo que no sabes.</p>
+<p>Un falso amigo no es un error de principiante ni una rareza marginal. Es un caso normal de parecido formal con significado distinto, y aparece desde los primeros niveles, como muestra el estudio que veremos enseguida <a class="fuente" href="#fuente-F16">[F16]</a>. Por eso conviene convertir la sospecha en hábito: antes de usar una palabra que te suena conocida, compruébala. No es desconfianza exagerada: es aprovechar bien la transferencia positiva y frenar la negativa <a class="fuente" href="#fuente-F15">[F15]</a>.</p>
+<h2>El mapa: 109 palabras que no son lo que parecen</h2>
+<p>Un estudio identificó 109 palabras que se escriben igual o casi igual en las dos lenguas y no cubren el mismo significado. De esas 109, 52 aparecen ya en los niveles A1 y A2: las vas a encontrar muy pronto <a class="fuente" href="#fuente-F16">[F16]</a>. El mismo estudio las agrupa en cinco tipos <a class="fuente" href="#fuente-F16">[F16]</a>. El nombre técnico es heterosemánticos. No lo necesitas para usar la lista.</p>
+<p>No hace falta memorizar ninguna etiqueta. Para nuestro recorrido alcanza con distinguir dos ideas generales, que son nuestra forma de simplificar el panorama: los falsos amigos parciales, donde las dos palabras comparten parte de su territorio de significado pero no todo, y los falsos amigos totales, donde lo que significan no se solapa. En la práctica, el parcial es más peligroso, porque a veces aciertas y a veces no, y eso te da confianza falsa.</p>
+<p>El mejor ejemplo de falso amigo parcial es la red de los recipientes. En español repartes esa red entre taza, copa y vaso; en portugués la misma red se reparte entre <em lang="pt-BR">xícara</em> (taza), <em lang="pt-BR">taça</em> (copa de vino) y <em lang="pt-BR">copo</em> (vaso), y las fronteras no coinciden <a class="fuente" href="#fuente-F16">[F16]</a>. Por eso no basta con traducir palabra por palabra: cada una cubre su zona, y hay que elegir según lo que hay dentro <a class="fuente" href="#fuente-F16">[F16]</a>.</p>
+<div class="objeto-grade densa">
+<figure><img src="../../illustrations/objetos/xicara.png" alt="Una taza de café: xícara." /><figcaption><em lang="pt-BR">xícara</em><br>taza</figcaption></figure>
+<figure><img src="../../illustrations/objetos/taca.png" alt="Una copa de vino: taça." /><figcaption><em lang="pt-BR">taça</em><br>copa de vino</figcaption></figure>
+<figure><img src="../../illustrations/objetos/copo.png" alt="Un vaso: copo." /><figcaption><em lang="pt-BR">copo</em><br>vaso</figcaption></figure>
+</div>
+
+<h2>El antivirus: la frase de prueba</h2>
+<p>Esta rutina de tres pasos es una sugerencia didáctica: no es una regla de la lengua, es una herramienta de estudio.</p>
+<p><strong>Paso 1. Detectar el parecido.</strong> Cada vez que una palabra portuguesa te suene a español, párate un segundo. Ni la descartes ni la des por buena: márcala como sospechosa.</p>
+<p><strong>Paso 2. Comprobar con la frase de prueba.</strong> Escribe una mini frase en la que el significado quede sin duda. Si al traducirla te obliga a decir algo distinto de lo que esperabas, has detectado el falso amigo.</p>
+<p><strong>Paso 3. Guardar en tu lista personal.</strong> Anota la pareja completa: la palabra en portugués, lo que tú creías que significaba, lo que realmente significa y tu frase de prueba. Revisar tu propia lista vale más que releer la lista de otra persona.</p>
+<p>Veamos el paso 2 con un caso real. <em lang="pt-BR">Esquisito</em> te llama porque en español existe «exquisito», delicioso o refinado. En portugués significa raro o extraño, y también puede significar exigente <a class="fuente" href="#fuente-F17">[F17]</a><a class="fuente" href="#fuente-F99">[F99]</a>. El sentido que vas a oír al hablar de una comida o de una persona es el de raro. Tu frase de prueba podría ser: <em lang="pt-BR">Esse café tá esquisito, muito doce.</em> (Este café está raro, muy dulce.) Si tu traducción suena a «delicioso», el antivirus ha hecho su trabajo.</p>
+<h2>La lista comentada</h2>
+<p>Las siguientes palabras son de las más traicioneras para un hispanohablante. Cada entrada lleva su frase de prueba en portugués (en cursiva) y la traducción al español entre paréntesis. En el cartón, la imagen es el sentido portugués.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/polvo.png" alt="Un pulpo: polvo." /><figcaption><em lang="pt-BR">polvo</em><br>pulpo</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/presunto.png" alt="Jamón cocido en lonchas: presunto." /><figcaption><em lang="pt-BR">presunto</em><br>jamón cocido</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/cachorro.png" alt="Un perro adulto sentado: cachorro." /><figcaption><em lang="pt-BR">cachorro</em><br>perro adulto</figcaption></figure>
+</div>
+<div class="tira-r1">
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/borracha.png" alt="Una goma de borrar: borracha." /><figcaption><em lang="pt-BR">borracha</em><br>goma de borrar</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/rato.png" alt="Un ratón, el animal: rato." /><figcaption><em lang="pt-BR">rato</em><br>ratón</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/oficina.png" alt="Un taller mecánico con un carro en el elevador: oficina." /><figcaption><em lang="pt-BR">oficina</em><br>taller</figcaption></figure>
+</div>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-04-gravida.jpg" alt="Una mujer embarazada: grávida." /><figcaption><em lang="pt-BR">grávida</em><br>embarazada</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-04-ruivo.jpg" alt="Un hombre pelirrojo: ruivo." /><figcaption><em lang="pt-BR">ruivo</em><br>pelirrojo</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/rua.png" alt="Una calle: largo es ancha." /><figcaption><em lang="pt-BR">largo</em><br>ancha</figcaption></figure>
+</div>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-04-pegar-escola.jpg" alt="Un padre recoge a su hija en la escuela: pegar." /><figcaption><em lang="pt-BR">pegar</em><br>agarrar</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-04-acordar.jpg" alt="Una persona se despierta: acordar." /><figcaption><em lang="pt-BR">acordar</em><br>despertarse</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-04-brincar.jpg" alt="Dos niños juegan: brincar." /><figcaption><em lang="pt-BR">brincar</em><br>jugar</figcaption></figure>
+</div>
+
+<h3>Comida, animales y objetos</h3>
+<ul>
+<li><em lang="pt-BR">polvo</em> = pulpo <a class="fuente" href="#fuente-F18">[F18]</a>. Frase de prueba: <em lang="pt-BR">Comi polvo na praia.</em> (Comí pulpo en la playa.) En español, «polvo» no es el animal: el polvo de la casa es <em lang="pt-BR">poeira</em>.</li>
+<li><em lang="pt-BR">presunto</em> = jamón <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Quero presunto no sanduíche.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span> (Quiero jamón en el sándwich.) En Brasil, <em lang="pt-BR">presunto</em> a secas es el jamón cocido del sándwich. El jamón curado suele aparecer en la carta como <em lang="pt-BR">presunto cru</em>.</li>
+<li><em lang="pt-BR">cachorro</em> = perro <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Meu cachorro late de noite.</em> (Mi perro ladra de noche.) En español, «cachorro» es la cría.</li>
+<li><em lang="pt-BR">borracha</em> = goma de borrar <a class="fuente" href="#fuente-F19">[F19]</a>: <em lang="pt-BR">Preciso de uma borracha para apagar isso.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span> (Necesito una goma para borrar esto.) En español, «borracha» es quien ha bebido de más <a class="fuente" href="#fuente-F19">[F19]</a>.</li>
+</ul>
+<figure class="ebook-figure"><img src="../../illustrations/img06-antivirus-falsos-amigos.png" alt="A la izquierda, la palabra portuguesa. A la derecha, lo que significa en español. presunto a secas es jamón cocido; el curado suele ser presunto cru." /><figcaption>A la izquierda, la palabra portuguesa. A la derecha, lo que significa en español. presunto a secas es jamón cocido; el curado suele ser presunto cru.</figcaption></figure>
+<p>El dibujo pone la palabra portuguesa a la izquierda y el sentido español a la derecha. El objeto, cuando aparece, es ese sentido. <em lang="pt-BR">Cachorro</em> va sin dibujo a propósito: la imagen de una cría enseñaría el sentido español, y aquí la palabra significa perro.</p>
+<ul>
+<li><em lang="pt-BR">rato</em> = ratón (el animal) <a class="fuente" href="#fuente-F19">[F19]</a>: <em lang="pt-BR">Vi um rato na cozinha.</em> (Vi un ratón en la cocina.) Nota regional (Portugal): en Portugal, <em lang="pt-BR">rato</em> también sirve para el ratón de computadora; en Brasil se dice <em lang="pt-BR">mouse</em> <a class="fuente" href="#fuente-F19">[F19]</a>.</li>
+<li><em lang="pt-BR">oficina</em> = taller <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Levei o carro na oficina.</em> (Llevé el carro al taller.) <strong>Nota regional · España.</strong> En España es más habitual «coche»; en América Latina, «carro» o «auto».</li>
+</ul>
+<h3>Personas y apariencia</h3>
+<ul>
+<li><em lang="pt-BR">grávida</em> = embarazada, frente a <em lang="pt-BR">embaraçada</em> = avergonzada <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Ela está grávida.</em> (Ella está embarazada.) y <em lang="pt-BR">Fiquei embaraçada com o que eu disse.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span> (Me quedé avergonzada por lo que dije.) En la conversación es más frecuente <em lang="pt-BR">fiquei com vergonha</em>.</li>
+<li><em lang="pt-BR">ruivo</em> = pelirrojo, frente a «rubio» = <em lang="pt-BR">loiro</em> <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Ele é ruivo.</em> (Él es pelirrojo.) y <em lang="pt-BR">Ela é loira.</em> (Ella es rubia.)</li>
+<li><em lang="pt-BR">apelido</em> = apodo y <em lang="pt-BR">sobrenome</em> = apellido <a class="fuente" href="#fuente-F20">[F20]</a>: <em lang="pt-BR">Qual é o seu apelido?</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span> (¿Cuál es tu apodo?) y <em lang="pt-BR">Meu sobrenome é Silva.</em> (Mi apellido es Silva.) Nota regional (Portugal): en Portugal, <em lang="pt-BR">apelido</em> es el apellido <a class="fuente" href="#fuente-F20">[F20]</a>.</li>
+</ul>
+<h3>Casa, trabajo y tiempo</h3>
+<ul>
+<li><em lang="pt-BR">pegar</em> = agarrar, tomar o sacar, y también ir a buscar a alguien <a class="fuente" href="#fuente-F24">[F24]</a>: <em lang="pt-BR">Pega aí o sal pra mim.</em> (Pásame la sal.) y <em lang="pt-BR">Vou pegar meu filho na escola.</em> (Voy a buscar a mi hijo a la escuela.) En español, «pegar» es golpear.</li>
+<li><em lang="pt-BR">acordar</em> = despertar(se) <a class="fuente" href="#fuente-F24">[F24]</a>: <em lang="pt-BR">Acordo cedo todo dia.</em> (Me despierto temprano todos los días.) En español, «acordar» es pactar, y «acordarse» es recordar. En portugués <em lang="pt-BR">acordar</em> también puede significar ponerse de acuerdo (<em lang="pt-BR">Acordamos o horário</em>: quedamos en la hora). El sentido que te traiciona es el de despertarse.</li>
+<li><em lang="pt-BR">brincar</em> = jugar <a class="fuente" href="#fuente-F24">[F24]</a>: <em lang="pt-BR">As crianças estão brincando no quintal.</em> (Los niños están jugando en el patio.)</li>
+<li><em lang="pt-BR">largo</em> = ancho <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">A rua é larga.</em> (La calle es ancha.) En español, «largo» es <em lang="pt-BR">longo</em>.</li>
+<li><em lang="pt-BR">todavia</em> = sin embargo <a class="fuente" href="#fuente-F18">[F18]</a>: <em lang="pt-BR">Estava cansada; todavia, saí para caminhar.</em> (Estaba cansada; sin embargo, salí a caminar.) <em lang="pt-BR">todavia</em> es más de texto escrito; al hablar se dice <em lang="pt-BR">mas</em> o <em lang="pt-BR">só que</em>.</li>
+<li><em lang="pt-BR">cena</em> = escena y <em lang="pt-BR">jantar</em> = cenar <a class="fuente" href="#fuente-F21">[F21]</a>: <em lang="pt-BR">Que tal jantar fora?</em> (¿Qué tal cenar afuera?) y <em lang="pt-BR">A cena final me emocionou.</em> (La escena final me emocionó.) Lo que en español llamas «cena» corresponde en portugués a <em lang="pt-BR">jantar</em> <a class="fuente" href="#fuente-F21">[F21]</a>.</li>
+<li><em lang="pt-BR">ano</em> = año <a class="fuente" href="#fuente-F21">[F21]</a>: <em lang="pt-BR">Mudei de cidade no ano passado.</em> (Me mudé de ciudad el año pasado.) Escribe y di <em lang="pt-BR">ano</em>, con una ene sola. La palabra española «ano», sin eñe, no es el año: en portugués esa otra palabra es <em lang="pt-BR">ânus</em>, con circunflejo <a class="fuente" href="#fuente-F21">[F21]</a><a class="fuente" href="#fuente-F99">[F99]</a><a class="fuente" href="#fuente-F101">[F101]</a>.</li>
+</ul>
+<h2>Cuando cambia el género</h2>
+<p>Hay palabras que no cambian de significado pero sí de género gramatical, y por eso te suenan mal o te salen mal al hablar. El nombre técnico es heterogéneros <a class="fuente" href="#fuente-F18">[F18]</a>. La lista corta que conviene aprender con el artículo pegado: <em lang="pt-BR">a ponte</em> (el puente), <em lang="pt-BR">o leite</em> (la leche), <em lang="pt-BR">a viagem</em> (el viaje), <em lang="pt-BR">a árvore</em> (el árbol) y <em lang="pt-BR">o nariz</em> (la nariz) <a class="fuente" href="#fuente-F18">[F18]</a>.</p>
+<div class="objeto-grade densa">
+<figure><img src="../../illustrations/objetos/ponte.png" alt="Un puente. El artículo portugués es a ponte." /><figcaption><em lang="pt-BR">a ponte</em><br>el puente</figcaption></figure>
+<figure><img src="../../illustrations/objetos/leite.png" alt="Leche. El artículo portugués es o leite." /><figcaption><em lang="pt-BR">o leite</em><br>la leche</figcaption></figure>
+<figure><img src="../../illustrations/objetos/mala.png" alt="Una maleta: a viagem." /><figcaption><em lang="pt-BR">a viagem</em><br>el viaje</figcaption></figure>
+<figure><img src="../../illustrations/objetos/arvore.png" alt="Árboles: a árvore." /><figcaption><em lang="pt-BR">a árvore</em><br>el árbol</figcaption></figure>
+<figure><img src="../../illustrations/objetos/nariz.png" alt="Una nariz: o nariz." /><figcaption><em lang="pt-BR">o nariz</em><br>la nariz</figcaption></figure>
+</div>
+<p>También, con el artículo pegado: <em lang="pt-BR">o sal</em> (la sal), <em lang="pt-BR">a dor</em> (el dolor), <em lang="pt-BR">a cor</em> (el color), <em lang="pt-BR">o sangue</em> (la sangre), <em lang="pt-BR">o mel</em> (la miel) y <em lang="pt-BR">a origem</em> (el origen). Las palabras en <em lang="pt-BR">-agem</em> son femeninas: <em lang="pt-BR">a viagem</em>, <em lang="pt-BR">a mensagem</em>, <em lang="pt-BR">a garagem</em>.</p>
+<p>Ejemplos: <em lang="pt-BR">A ponte está fechada.</em> (El puente está cerrado.) El adjetivo también va en femenino: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">fechada</em>, no <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> fechado</span>. Y <em lang="pt-BR">Todo dia eu tomo café com leite.</em> (Todos los días tomo café con leche.) El español no te da el artículo. Aprende cada palabra con él delante.</p>
+<p>El plural y el adjetivo siguen al mismo género. <strong>Consejo.</strong> No hace falta una lista enorme. Estos tres finales sí conviene reconocer, porque el español no los forma igual.</p>
+<ul>
+<li>La <em lang="pt-BR">-l</em> final suele dar <em lang="pt-BR">-is</em>: <em lang="pt-BR">o animal</em> / <em lang="pt-BR">os animais</em>, <em lang="pt-BR">o papel</em> / <em lang="pt-BR">os papéis</em>.</li>
+<li>La <em lang="pt-BR">-m</em> final se escribe <em lang="pt-BR">-ns</em>: <em lang="pt-BR">a viagem</em> / <em lang="pt-BR">as viagens</em>, <em lang="pt-BR">o homem</em> / <em lang="pt-BR">os homens</em>.</li>
+<li>El final <em lang="pt-BR">-ão</em> no tiene un solo plural. Se aprende con la palabra: <em lang="pt-BR">a mão</em> / <em lang="pt-BR">as mãos</em>, <em lang="pt-BR">o coração</em> / <em lang="pt-BR">os corações</em>, <em lang="pt-BR">o pão</em> / <em lang="pt-BR">os pães</em>. El «-ción» español suele corresponder a <em lang="pt-BR">-ções</em> (<em lang="pt-BR">canção</em> / <em lang="pt-BR">canções</em>), y esa pista no vale para cualquier <em lang="pt-BR">-ão</em>.</li>
+</ul>
+<p><em lang="pt-BR">As viagens são longas.</em> (Los viajes son largos.) <em lang="pt-BR">Longas</em> va en femenino plural porque <em lang="pt-BR">viagens</em> es femenino plural. Con <em lang="pt-BR">a gente</em>, el verbo va en singular: eso se trabaja en los <a href="#cap04">capítulos 4</a> y 6, no aquí.</p>
+<h2>Cuando cambia la sílaba tónica</h2>
+<p>También hay palabras casi iguales en las que la fuerza cae en otra sílaba. El nombre técnico es heterotónicos. La fuente que documenta este contraste mira al revés (del portugués hacia el español) y solo el vocabulario de la salud. Úsalo como contraste para entrenar el oído, no como lista para memorizar <a class="fuente" href="#fuente-F22">[F22]</a>.</p>
+<p>La frase de prueba tiene que obligarte a oír dónde cae la fuerza. Las mayúsculas marcan esa sílaba:</p>
+<ul>
+<li><em lang="pt-BR">sin-TO-ma</em>. En español es <em lang="pt-BR">SÍN-to-ma</em>. <em lang="pt-BR">Ele está com sintomas de gripe.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span> (Tiene síntomas de gripe.)</li>
+<li><em lang="pt-BR">ÁL-cool</em>, con la fuerza en la primera sílaba. En español la fuerza va al final: <em lang="pt-BR">al-co-HOL</em> (en el habla suele sonar <em lang="pt-BR">al-COL</em>). <em lang="pt-BR">O álcool em gel acabou.</em> (El alcohol en gel se acabó.)</li>
+<li><em lang="pt-BR">te-ra-PI-a</em>, con la fuerza en <em lang="pt-BR">pi</em>. En español es <em lang="pt-BR">te-RA-pia</em>. <em lang="pt-BR">Fiz terapia por uns meses.</em> (Hice terapia durante unos meses.)</li>
+</ul>
+<p class="consejo"><strong>Consejo.</strong> Trátalos como falsos amigos de acentuación.</p>
+<h2>Cuando la frase cambia de tono</h2>
+<p>No todo falso amigo vive en el diccionario. Algunas frases cambian de sentido o de tono al cruzar la frontera, y ahí el error se nota más.</p>
+<p>La expresión <em lang="pt-BR">Fiquei sem graça.</em> significa que me dio vergüenza o que me quedé en evidencia, no que «me quedé sin gracia» <a class="fuente" href="#fuente-F68">[F68]</a>. Aplica tu frase de prueba: <em lang="pt-BR">Fiquei sem graça quando todos começaram a rir.</em> (Me dio vergüenza cuando todos empezaron a reír.)</p>
+<p>La forma de pedir también se mueve. En <em lang="pt-BR">Me dá um copo de água?</em> (¿Me das un vaso de agua?) hay dos detalles: el pronombre va delante del verbo, como es frecuente en el habla de Brasil <a class="fuente" href="#fuente-F68">[F68]</a>, y <em lang="pt-BR">copo</em> es el vaso, no la copa <a class="fuente" href="#fuente-F16">[F16]</a>. El error aquí cambia cómo suenas, no solo qué palabra usas <a class="fuente" href="#fuente-F68">[F68]</a>. Cómo suena exactamente un pedido en cada contexto conviene contrastarlo con hablantes nativos.</p>
+<h2>Una escena, para no dejarlo en lista</h2>
+<p>En una <em lang="pt-BR">lanchonete</em> (un local de comidas rápidas), a la hora del almuerzo. Lucía pide. Thiago atiende.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-lanchonete-1.jpg" alt="Lucía pregunta en la barra." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Boa tarde. Tem sanduíche de presunto?</em></p><p class="glosa">Buenas tardes. ¿Hay sándwich de jamón?</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-lanchonete-2.jpg" alt="El dependiente ofrece queso." /><p class="fala"><span class="quien">Thiago.</span> <em lang="pt-BR">Tem. Quer com queijo?</em></p><p class="glosa">Hay. ¿Lo quieres con queso?</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-lanchonete-3.jpg" alt="Le sirven el sándwich y el agua." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Quero. E um copo de água, por favor.</em></p><p class="glosa">Sí. Y un vaso de agua, por favor.</p><p class="fala"><span class="quien">Thiago.</span> <em lang="pt-BR">Já trago.</em></p><p class="glosa">Ya lo traigo.</p></figure>
+</div>
+
+<p><span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.02</a></span></p>
+<p><em lang="pt-BR">Presunto</em> es el jamón cocido del sándwich, no el adjetivo español. El jamón curado suele aparecer en la carta como <em lang="pt-BR">presunto cru</em>. <em lang="pt-BR">Copo</em> es el vaso. Si en esa frase oyeras <em lang="pt-BR">borracha</em>, sería una goma de borrar, no una persona que bebió de más. La escena cabe en cuatro líneas. El antivirus es el mismo: palabra portuguesa, lo que tu español contestaría solo, el sentido que corresponde, y la frase donde se nota.</p>
+<p>En una papelería. Lucía compra. Quien atiende es el vendedor.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-papelaria-1.jpg" alt="Lucía pregunta en la papelería." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Tem borracha?</em></p><p class="glosa">¿Hay goma de borrar?</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-papelaria-2.jpg" alt="La dependienta asiente." /><p class="fala"><span class="quien">Vendedor.</span> <em lang="pt-BR">Tem.</em></p><p class="glosa">Hay.</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-papelaria-3.jpg" alt="Le entrega una goma de borrar." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Queria uma, por favor.</em></p><p class="glosa">Quería una, por favor.</p></figure>
+</div>
+
+<p><em lang="pt-BR">Borracha</em> es la goma de borrar. La lectura automática es una persona que bebió de más.</p>
+<p>Con el carro, en el taller. Lucía pregunta. Seu Jorge contesta el plazo.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-oficina-1.jpg" alt="Lucía llega al taller." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">O carro ficou na oficina.</em></p><p class="glosa">El carro se quedó en el taller.</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-oficina-2.jpg" alt="Lucía pregunta si va a tardar." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Demora?</em></p><p class="glosa">¿Tarda?</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v3-06-oficina-3.jpg" alt="Seu Jorge levanta un dedo: un día." /><p class="fala"><span class="quien">Seu Jorge.</span> <em lang="pt-BR">Um dia.</em></p><p class="glosa">Un día.</p></figure>
+</div>
+
+<p><em lang="pt-BR">Oficina</em> es el taller, no el sitio donde trabajas sentado. Llevar el carro «a la oficina» es el error.</p>
+<h2 class="exercise">Ejercicios</h2><p class="nav-ejercicio"><a href="#sol03">Soluciones</a></p>
+<p>Las respuestas están en Soluciones, al final del capítulo.</p>
+<p><strong>1. Elige la palabra correcta.</strong> Completa cada frase con una de estas formas: <em lang="pt-BR">cachorro, borracha, larga, apelido, presunto, esquisito</em>.</p>
+<ul>
+<li>a. Meu ___ late de noite.</li>
+<li>b. Errei a conta. Preciso de uma ___.</li>
+<li>c. A calçada (la acera) é muito ___.</li>
+<li>d. Meu nome é Roberto, mas meu ___ é Beto. <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">3.01</a></span></li>
+<li>e. Comprei ___ para o almoço.</li>
+<li>f. Esse queijo tá ___.</li>
+</ul>
+<p><strong>2. Traduce al español sin caer en la trampa.</strong> <em lang="pt-BR">Fiquei sem graça.</em> / <em lang="pt-BR">Me dá um copo de água?</em> / <em lang="pt-BR">Ela está grávida.</em> / <em lang="pt-BR">Ele é ruivo.</em></p>
+<p><strong>3. Género y traducción.</strong> Escribe el artículo correcto en portugués y traduce: ponte, leite, viagem, árvore, nariz.</p>
+<p><strong>4. Tu propio antivirus.</strong> Elige tres palabras de este capítulo que te hayan sorprendido y escribe tu frase de prueba para cada una.</p>
+<p><strong>5. La lanchonete.</strong> ¿Qué pedirías mal si tradujeras <em lang="pt-BR">presunto</em> como el adjetivo español y <em lang="pt-BR">copo</em> como «copa»? Escribe el pedido correcto en una frase.</p>
+<p><strong>6. Papelería y taller.</strong> ¿Qué comprarías si <em lang="pt-BR">borracha</em> fuera la persona, y a dónde llevarías el carro si <em lang="pt-BR">oficina</em> fuera el lugar de trabajo? Escribe las dos frases que corresponden.</p>
+<h2 class="routine">Rutina de práctica</h2>
+<h3>Recuperación y autoevaluación</h3>
+<p>Responde sin mirar y comprueba en Soluciones.</p>
+<ul>
+<li>¿Qué es un falso amigo parcial y uno total?</li>
+<li>¿Cuáles son los tres pasos del antivirus?</li>
+<li>¿Cómo se dice «perro», «taller», «goma de borrar» y «pelirrojo»?</li>
+<li>¿Qué significa <em lang="pt-BR">Fiquei sem graça.</em>?</li>
+<li>¿Cuál es el artículo de <em lang="pt-BR">ponte</em> y el de <em lang="pt-BR">leite</em>?</li>
+<li>¿Dónde cae la fuerza de <em lang="pt-BR">sintoma</em>, de <em lang="pt-BR">álcool</em> y de <em lang="pt-BR">terapia</em>?</li>
+</ul>
+<p>Marca lo que falló. Eso es lo que repites la próxima vez.</p>
+<h3 class="review">Repaso espaciado</h3>
+<p>Vuelve en otro momento. En cada vuelta, reescribe tus frases de prueba. No te limites a leerlas.</p>
+<h3 class="know">Lo que ya sabes</h3>
+<p>Tu español ya te da el reconocimiento de forma: entiendes el portugués escrito mejor que el hablado <a class="fuente" href="#fuente-F18">[F18]</a>, detectas el parecido al instante y conoces el significado de origen de cada pareja. También sabes qué género y qué tónica te suenan «naturales», y esa es precisamente la base sobre la que trabajas en este capítulo.</p>
+<h3 class="changes">Lo que cambia</h3>
+<p>Lo que tienes que ajustar es la confianza: el parecido no es prueba de significado <a class="fuente" href="#fuente-F15">[F15]</a>. Sustituye el automatismo de traducir al vuelo por la frase de prueba. Desconfía de tres zonas: las palabras que cambian de significado, las que cambian de género <a class="fuente" href="#fuente-F18">[F18]</a> y las que cambian de sílaba tónica. De estas últimas, el estudio mira al revés y solo el vocabulario de la salud <a class="fuente" href="#fuente-F22">[F22]</a>. Además, algunas frases cambian de peso en la conversación: lo que en español suena neutro puede sonar distinto en Brasil <a class="fuente" href="#fuente-F68">[F68]</a>.</p>
+<section class="soluciones soluciones-cap-3" data-pestana="3">
+<h2 id="sol03" class="solutions"><svg class="icono icono-soluciones" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><span>Soluciones</span></h2>
+<p class="soluciones-aviso"><strong>Intenta antes de mirar.</strong></p>
+<p class="nav-ejercicio"><a href="#cap03">← volver al capítulo</a></p>
+<ol>
+<li>a. <em lang="pt-BR">cachorro</em> (perro); b. <em lang="pt-BR">borracha</em> (goma de borrar: <em lang="pt-BR">Errei a conta. Preciso de uma borracha.</em>); c. <em lang="pt-BR">larga</em> (ancha); d. <em lang="pt-BR">apelido</em> (apodo: <em lang="pt-BR">Meu nome é Roberto, mas meu apelido é Beto.</em>); e. <em lang="pt-BR">presunto</em> (jamón); f. <em lang="pt-BR">esquisito</em> (raro).</li>
+<li><em lang="pt-BR">Fiquei sem graça.</em> (Me dio vergüenza o me quedé en evidencia.); <em lang="pt-BR">Me dá um copo de água?</em> (¿Me das un vaso de agua?); <em lang="pt-BR">Ela está grávida.</em> (Ella está embarazada.); <em lang="pt-BR">Ele é ruivo.</em> (Él es pelirrojo.)</li>
+<li><em lang="pt-BR">a ponte</em> (el puente), <em lang="pt-BR">o leite</em> (la leche), <em lang="pt-BR">a viagem</em> (el viaje), <em lang="pt-BR">a árvore</em> (el árbol), <em lang="pt-BR">o nariz</em> (la nariz) <a class="fuente" href="#fuente-F18">[F18]</a>.</li>
+<li>Modelo, no la única frase válida: <em lang="pt-BR">Quero presunto no sanduíche</em> (jamón, no «supuesto»); <em lang="pt-BR">Vi um rato na cozinha</em> (un ratón, no un momento); <em lang="pt-BR">Levei o carro na oficina</em> (al taller, no a la oficina). Sirve si, al traducirla, te obliga a decir algo distinto de lo que el parecido sugería.</li>
+<li>Pedirías un «supuesto» y una copa de vino. El pedido que corresponde: <em lang="pt-BR">Quero um sanduíche de presunto e um copo de água.</em></li>
+<li>Comprarías a una persona, no una goma, y llevarías el carro al lugar de trabajo. Las frases que corresponden: <em lang="pt-BR">Queria uma borracha.</em> <em lang="pt-BR">O carro ficou na oficina.</em> La primera es la goma de borrar; la segunda es el taller.</li>
+</ol>
+<p><strong>Rutina.</strong> Parcial: las dos palabras comparten parte del significado y por eso a veces aciertas. Total: los significados no se solapan. El parcial engaña más. Pasos: detectar el parecido, probarlo en una frase, guardarlo en tu lista. Perro es <em lang="pt-BR">cachorro</em>, taller es <em lang="pt-BR">oficina</em>, goma de borrar es <em lang="pt-BR">borracha</em>, pelirrojo es <em lang="pt-BR">ruivo</em>. <em lang="pt-BR">Fiquei sem graça</em> es «me dio vergüenza» o «me quedé en evidencia». <em lang="pt-BR">A ponte</em>, <em lang="pt-BR">o leite</em>. La fuerza de <em lang="pt-BR">sintoma</em> cae en <em lang="pt-BR">to</em> (<em lang="pt-BR">sin-TO-ma</em>); la de <em lang="pt-BR">álcool</em>, en la primera sílaba; la de <em lang="pt-BR">terapia</em>, en <em lang="pt-BR">pi</em> (<em lang="pt-BR">te-ra-PI-a</em>).</p>
+</section>
+</div>
+</div>
+</body>
+</html>

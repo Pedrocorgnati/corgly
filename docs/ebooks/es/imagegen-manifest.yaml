@@ -1,0 +1,2356 @@
+# imagegen-manifest.yaml — gerado a partir do prompt mestre v3. Status inicial: pending.
+# R1 = cenas (sem fundo transparente); R2 = objetos (fundo transparente; procurar primeiro no banco Corgly).
+version: 3
+style_refs:
+  R1: [assets/img/img00-portada-original.png, assets/img/generated/cast-lucia-sheet.png, assets/img/generated/cast-thiago-sheet.png]
+  R2: [../corgly-desktop/public/presunto.png, ../corgly-desktop/public/borracha.png, ../corgly-desktop/public/cadeira.png]
+images:
+  - id: CAST-lucia
+    file: assets/img/generated/cast-lucia-sheet.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Hoja de personaje: Lucía."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Character reference
+      sheet of Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in a low bun, small
+      gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm expression. Three
+      full-body views side by side on a plain warm cream background: front view, three-quarter view, side view,
+      neutral standing pose, same outfit in all three. Below them, three small head close-ups: neutral, smiling,
+      puzzled. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: CAST-thiago
+    file: assets/img/generated/cast-thiago-sheet.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [thiago]
+    alt_es: "Hoja de personaje: Thiago."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Character reference
+      sheet of Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue polo
+      shirt, grey trousers, relaxed friendly smile. Three full-body views side by side on a plain warm cream
+      background: front view, three-quarter view, side view, neutral standing pose, same outfit in all three. Below
+      them, three small head close-ups: neutral, smiling, puzzled. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: CAST-dona-cida
+    file: assets/img/generated/cast-dona-cida-sheet.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [cida]
+    alt_es: "Hoja de personaje: Dona Cida."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Character reference
+      sheet of Dona Cida, a Brazilian woman about 65 years old, light-brown skin, short grey hair, glasses on a
+      chain, sage-green apron over a white blouse, kind and practical. Three full-body views side by side on a plain
+      warm cream background: front view, three-quarter view, side view, neutral standing pose, same outfit in all
+      three. Below them, three small head close-ups: neutral, smiling, puzzled. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: CAST-seu-jorge
+    file: assets/img/generated/cast-seu-jorge-sheet.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [jorge]
+    alt_es: "Hoja de personaje: Seu Jorge."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Character reference
+      sheet of Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap, striped
+      short-sleeved button shirt, calm and polite. Three full-body views side by side on a plain warm cream
+      background: front view, three-quarter view, side view, neutral standing pose, same outfit in all three. Below
+      them, three small head close-ups: neutral, smiling, puzzled. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: IMG00
+    file: assets/img/generated/img00-portada.png
+    register: R1
+    size: 1024x1536
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía y Thiago conversan en un café de Brasil; ella señala una palabra en su cuaderno."
+    overlay_html: "Título, subtítulo, par «información → informação», «PADARIA» en el toldo, «avó / avô» en el cuaderno (todo en HTML/SVG)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Book cover illustration, vertical. Inside a small Brazilian
+      café at the end of the afternoon, seen from inside, Lucía and Thiago sit at a small round marble table by a
+      large open window. Lucía, smiling, points with a pencil to a word she has just written in an open notebook
+      (the notebook page is blank, the word will be added later); Thiago leans in, amused, as if he has just said
+      it. Two small coffee cups on saucers, clean, no marks. Through the window, a quiet residential street with low
+      pastel buildings, small balconies, a tree, and a bakery awning with a blank sign. Leave the top 38% of the
+      image as calm, dark petrol-blue wall and window frame so the title can be placed there. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V0-01
+    file: assets/img/generated/v0-01-apertura.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pasea por una calle comercial de Brasil y reconoce los letreros de las tiendas."
+    overlay_html: "informação (información) · farmácia (farmacia) · padaria (panadería) · hoje (?)"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía walks along a small commercial street in a Brazilian neighbourhood in the morning and looks
+      with pleased recognition at the shop fronts: a pharmacy with a green cross, a bakery with bread in the window,
+      a small newsstand. Each shop has a blank sign board above it. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V1-01
+    file: assets/img/generated/v1-01-apertura-avo-avo.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía saluda a una abuela y a un abuelo en un almuerzo familiar."
+    overlay_html: "avó (abuela) sobre la abuela · avô (abuelo) sobre el abuelo"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. A warm family lunch at a simple Brazilian apartment table. Lucía greets an elderly grandmother on
+      the left (about 80, white hair in a short perm, floral blouse) and an elderly grandfather on the right (about
+      82, white moustache, beige cardigan). Plates of rice and beans on the table. Clear empty space above each
+      grandparent's head. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen
+      text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be
+      blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V2-01
+    file: assets/img/generated/v2-01-apertura-padaria.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [cida, lucia]
+    alt_es: "Dona Cida le da una bolsa de pan a Lucía en una panadería."
+    overlay_html: "Bocadillo de Dona Cida: Bom dia! · rótulo: pão (pan)"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Dona Cida, a Brazilian woman about 65 years old, light-brown skin, short grey hair,
+      glasses on a chain, sage-green apron over a white blouse, kind and practical; Lucía, a Latin American woman
+      about 32 years old, light-tan skin, dark brown hair in a low bun, small gold hoop earrings, cream short-
+      sleeved button shirt, olive-green trousers, curious warm expression. Morning in a small neighbourhood bakery
+      (padaria). Dona Cida, behind a glass display counter full of round French bread rolls (pão francês), hands a
+      paper bag of bread to Lucía, who smiles. Warm light, wooden shelves, blank price tags. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-01
+    file: assets/img/generated/v3-01-apertura-lanchonete.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía pide un sándwich en una lanchonete; Thiago sonríe a su lado."
+    overlay_html: "Bocadillo de Lucía: Tem sanduíche de presunto?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Lunchtime at a simple Brazilian snack bar (lanchonete) with
+      a counter and stools. Lucía orders at the counter; Thiago, next to her, smiles amused. On the counter: a ham
+      and cheese sandwich on a plate and a plain glass of water. Blank menu board on the wall. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V4-01
+    file: assets/img/generated/v4-01-apertura-janela.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía mira la calle desde una ventana abierta; a su lado hay una silla."
+    overlay_html: "janela (ventana) · cadeira (silla) · rua (calle)"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Inside a simple apartment: Lucía leans on an open wooden window and looks down at a quiet tree-
+      lined residential street; next to her stands a wooden chair. The window, the chair and the street are clearly
+      visible and separated. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text,
+      screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must
+      be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V5-01
+    file: assets/img/generated/v5-01-apertura-aeroporto.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía llega al aeropuerto con su maleta y habla por teléfono."
+    overlay_html: "Bocadillo (voz de Thiago al teléfono): Quando você chegar, me liga."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Arrivals hall of a medium-size Brazilian airport. Lucía, pulling a suitcase, talks on her mobile
+      phone and smiles, as if promising to call. Blank information boards in the background. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V6-01
+    file: assets/img/generated/v6-01-apertura-cafe.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [thiago, cida]
+    alt_es: "Thiago pide un café en la barra; Dona Cida se lo sirve."
+    overlay_html: "Bocadillo de Thiago: Me dá um café?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair,
+      light-blue polo shirt, grey trousers, relaxed friendly smile; Dona Cida, a Brazilian woman about 65 years old,
+      light-brown skin, short grey hair, glasses on a chain, sage-green apron over a white blouse, kind and
+      practical. Bakery counter in the morning. Thiago, leaning on the counter, asks for a coffee with a friendly
+      gesture; Dona Cida pours a small black coffee (cafezinho) into a small cup on a saucer. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V7-01
+    file: assets/img/generated/v7-01-apertura-trampas.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía duda en la puerta de la panadería antes de hablar."
+    overlay_html: "✗ Vou a comprar pão (terracota) · ✓ Vou comprar pão (teal)"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía stands at the open door of a neighbourhood bakery, one hand on her chin, hesitating as if
+      checking a sentence in her head before speaking. Morning street behind her. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V7-02
+    file: assets/img/generated/v7-02-apertura-verbos.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía consulta un mapa y Thiago le señala dónde queda el banco."
+    overlay_html: "O banco fica perto. · O banco é perto. · Estou perdida!"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Street corner in a Brazilian neighbourhood. Lucía holds a
+      simple folded paper map (blank, no text), thinking; Thiago points to a bank building further down the street.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-01
+    file: assets/img/generated/v8-01-apertura-ponto.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Lucía le pregunta algo con respeto a Seu Jorge en una parada de autobús."
+    overlay_html: "Bocadillo de Lucía: O senhor sabe onde fica a estação?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. A city bus stop with a simple shelter. Seu Jorge sits on
+      the bench; Lucía, standing, asks him something politely, slightly bowing her head. A city bus approaches in
+      the distance with a blank destination sign. Absolutely no text anywhere: no letters, words, numbers, signage
+      text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook,
+      calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated
+      objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba,
+      football, favela, beach clichés), flags.
+    status: pending
+  - id: V9-01
+    file: assets/img/generated/v9-01-apertura-plan.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía estudia en su escritorio con cuaderno, tarjetas y auriculares."
+    overlay_html: "(sin texto; la cuadrícula del calendario puede llevar marcas ✓ en SVG)"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía studies at a small home desk in the evening: an open notebook, a small stack of paper
+      flashcards, headphones, a cup of coffee, a desk lamp; on the wall a calendar with an empty grid of squares.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V0-03
+    file: assets/img/generated/v0-03-noche-ciudad.png
+    register: R1
+    size: 1536x1024
+    background: opaque
+    alt_es: "Una calle de ciudad de noche: la luna entre los edificios y gente comiendo en un restaurante."
+    overlay_html: "Solo en Soluciones: prédios · lua · ruas · comida"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A quiet Brazilian
+      city street at night: the moon appears between apartment buildings, warm street lights, a small restaurant
+      with a few people eating at outdoor tables, nobody looking at the viewer. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V0-04a
+    file: assets/img/generated/v0-04-lucia-nao-entendi.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía no entendió."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, puzzled, eyebrows raised,
+      one hand slightly open. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text,
+      screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must
+      be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V0-04b
+    file: assets/img/generated/v0-04-lucia-repetir.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pide que le repitan."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, politely asking to repeat,
+      one hand cupped behind her ear. Absolutely no text anywhere: no letters, words, numbers, signage text, menu
+      text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label
+      must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick
+      marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach
+      clichés), flags.
+    status: pending
+  - id: V0-04c
+    file: assets/img/generated/v0-04-lucia-devagar.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pide que hablen más despacio."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, asking to speak more
+      slowly, both palms down making a calm-down gesture. Absolutely no text anywhere: no letters, words, numbers,
+      signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V0-04d
+    file: assets/img/generated/v0-04-lucia-banheiro.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía busca el baño."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, looking around for
+      something, slightly urgent but polite. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: V0-04e
+    file: assets/img/generated/v0-04-lucia-ajuda.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pide ayuda."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, asking for help, open
+      hands, hopeful. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V0-04f
+    file: assets/img/generated/v0-04-lucia-obrigada.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía da las gracias."
+    overlay_html: "Frase correspondiente en el bocadillo (HTML)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Head-and-shoulders portrait of Lucía on a plain warm cream background, thanking someone, hand on
+      chest, warm smile. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen
+      text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be
+      blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V1-04a
+    file: assets/img/generated/v1-04-avo.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Una abuela: avó."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Head-and-shoulders
+      portrait of an elderly Brazilian grandmother (about 80, white hair in a short perm, floral blouse), same
+      person as in the chapter 1 opener, plain cream background. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V1-04b
+    file: assets/img/generated/v1-04-avo-circunflejo.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Un abuelo: avô."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Head-and-shoulders
+      portrait of an elderly Brazilian grandfather (about 82, white moustache, beige cardigan), same person as in
+      the chapter 1 opener, plain cream background. Absolutely no text anywhere: no letters, words, numbers, signage
+      text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook,
+      calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated
+      objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba,
+      football, favela, beach clichés), flags.
+    status: pending
+  - id: V1-04c
+    file: assets/img/generated/v1-04-olho-verbo.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía mira por la ventana: olho (yo miro)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía looks attentively out of an open window at the street view, clearly in the act of looking;
+      simple background. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen
+      text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be
+      blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V2-06
+    file: assets/img/generated/v2-06-garganta.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía se toca la garganta para sentir la vibración de la z."
+    overlay_html: "Ondas de vibración en SVG; casa [ˈkaza]"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía, eyes closed and concentrating, lightly touches the front of her throat with her fingertips
+      while pronouncing a word, plain cream background. Leave empty space beside her mouth for small vibration marks
+      added later. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V2-09-tia
+    file: assets/img/generated/v2-09-tia.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Una tía: tia."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Head-and-shoulders
+      portrait of a Brazilian woman about 45, friendly aunt, short curly hair, colourful blouse, plain warm cream
+      background. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V2-09-filho
+    file: assets/img/generated/v2-09-filho.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Un niño: filho (hijo)."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Head-and-shoulders
+      portrait of a Brazilian boy about 8 years old, smiling, school T-shirt without logos, plain warm cream
+      background. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V2-09-mulher
+    file: assets/img/generated/v2-09-mulher.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Una mujer de rojo: mulher."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Head-and-shoulders
+      portrait of a Brazilian adult woman about 40, red dress, confident smile, plain warm cream background.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-04-gravida
+    file: assets/img/generated/v3-04-gravida.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Una mujer embarazada: grávida."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A smiling pregnant
+      woman about 30, one hand on her belly, simple dress, plain or very simple background. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-04-ruivo
+    file: assets/img/generated/v3-04-ruivo.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Un hombre pelirrojo: ruivo."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A man about 30 with
+      clearly red hair and a short red beard, green T-shirt, plain or very simple background. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-04-pegar-escola
+    file: assets/img/generated/v3-04-pegar-escola.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Un padre recoge a su hija en la escuela: pegar."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A father picking up
+      his young daughter at a school gate, holding her hand, she carries a backpack, plain or very simple
+      background. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-04-acordar
+    file: assets/img/generated/v3-04-acordar.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Una persona se despierta: acordar."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A person waking up in
+      bed, stretching, an alarm clock ringing on the bedside table, morning light, plain or very simple background.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-04-brincar
+    file: assets/img/generated/v3-04-brincar.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Dos niños juegan: brincar."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Two children playing
+      with a ball in a small backyard with a tree, plain or very simple background. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-lanchonete-1
+    file: assets/img/generated/v3-06-lanchonete-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pregunta en la barra."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 1 of 3, same setting and same characters in every panel. Lucía at the counter of a
+      lanchonete asks something; a young attendant (about 25, cap, apron) listens. Leave empty space at the top of
+      the panel for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu
+      text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label
+      must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick
+      marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach
+      clichés), flags.
+    status: pending
+  - id: V3-06-lanchonete-2
+    file: assets/img/generated/v3-06-lanchonete-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "El dependiente ofrece queso."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 2 of 3, same setting and same characters in every panel. The attendant gestures
+      towards a block of cheese, offering it; Lucía nods. Leave empty space at the top of the panel for speech
+      bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-lanchonete-3
+    file: assets/img/generated/v3-06-lanchonete-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Le sirven el sándwich y el agua."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 3 of 3, same setting and same characters in every panel. The attendant places a ham
+      and cheese sandwich and a glass of water in front of Lucía. Leave empty space at the top of the panel for
+      speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-papelaria-1
+    file: assets/img/generated/v3-06-papelaria-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía pregunta en la papelería."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 1 of 3, same setting and same characters in every panel. Lucía at the counter of a
+      small stationery shop asks the clerk (woman about 50, cardigan) for something. Leave empty space at the top of
+      the panel for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu
+      text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label
+      must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick
+      marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach
+      clichés), flags.
+    status: pending
+  - id: V3-06-papelaria-2
+    file: assets/img/generated/v3-06-papelaria-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "La dependienta asiente."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 2 of 3, same setting and same characters in every panel. The clerk nods and reaches
+      into a drawer. Leave empty space at the top of the panel for speech bubbles. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-papelaria-3
+    file: assets/img/generated/v3-06-papelaria-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Le entrega una goma de borrar."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Comic panel 3 of 3, same setting and same characters in every panel. The clerk hands Lucía a small
+      pink eraser. Leave empty space at the top of the panel for speech bubbles. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-oficina-1
+    file: assets/img/generated/v3-06-oficina-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Lucía llega al taller."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 1 of 3, same setting and same characters in
+      every panel. At a small car repair workshop, Seu Jorge (with a work apron over his usual striped shirt) stands
+      next to a small car with the hood open; Lucía arrives. Leave empty space at the top of the panel for speech
+      bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-oficina-2
+    file: assets/img/generated/v3-06-oficina-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Lucía pregunta si va a tardar."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 2 of 3, same setting and same characters in
+      every panel. Lucía asks a question with a worried face; Seu Jorge listens, wrench in hand. Leave empty space
+      at the top of the panel for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage
+      text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook,
+      calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated
+      objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba,
+      football, favela, beach clichés), flags.
+    status: pending
+  - id: V3-06-oficina-3
+    file: assets/img/generated/v3-06-oficina-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Seu Jorge levanta un dedo: un día."
+    overlay_html: "Bocadillos con el diálogo del capítulo 3."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 3 of 3, same setting and same characters in
+      every panel. Seu Jorge raises one finger and smiles reassuringly. Leave empty space at the top of the panel
+      for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen
+      text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be
+      blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V4-04a
+    file: assets/img/generated/v4-04-cade.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [thiago]
+    alt_es: "Thiago busca algo en su mochila: Cadê meu celular?"
+    overlay_html: "Cadê meu celular?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair,
+      light-blue polo shirt, grey trousers, relaxed friendly smile. Thiago searches anxiously inside his backpack on
+      a table, looking for something he expected to find. Absolutely no text anywhere: no letters, words, numbers,
+      signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V4-04b
+    file: assets/img/generated/v4-04-onde-fica.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía busca un lugar en el mapa: Onde fica o banco?"
+    overlay_html: "Onde fica o banco?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía on a street looks at a map on her mobile phone (blank screen) to find a place. Absolutely no
+      text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or
+      watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused
+      fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V4-06a
+    file: assets/img/generated/v4-06-a-gente.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Un grupo de amigos se señala a sí mismo: a gente (nosotros)."
+    overlay_html: "a gente = nosotros"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Lucía, Thiago and two friends at a café table, all pointing
+      to themselves with a laugh, a small group that means 'us'. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V4-06b
+    file: assets/img/generated/v4-06-as-pessoas.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Mucha gente en una plaza: as pessoas (la gente)."
+    overlay_html: "as pessoas = la gente"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A diverse crowd of
+      people walking through a city square, seen from a slight distance, nobody in particular. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-03a
+    file: assets/img/generated/v5-03-habito.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Hábito: cuando llueve, Lucía se queda en casa."
+    overlay_html: "Se chove, eu fico em casa."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Rainy day: Lucía at home on the sofa with a cup of tea and a blanket, rain on the window; a wall
+      calendar with several days marked with small blank rain-drop stickers (no numbers). Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-03b
+    file: assets/img/generated/v5-03-amanha.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Plan: si mañana llueve, Lucía se quedará en casa."
+    overlay_html: "Se chover amanhã, eu fico em casa."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía watches a weather forecast on TV; the screen shows only a simple grey rain-cloud symbol (no
+      text, no numbers); she looks thoughtful, planning tomorrow. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-06-1
+    file: assets/img/generated/v5-06-malas-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía pide ayuda con las maletas."
+    overlay_html: "Diálogo A/B del capítulo 5 con Lucía y Thiago."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 1 of 4, same setting and characters in every
+      panel. Lucía at an apartment door with two suitcases asks Thiago for help. Leave empty space at the top for
+      speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-06-2
+    file: assets/img/generated/v5-06-malas-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Thiago lleva las maletas."
+    overlay_html: "Diálogo A/B del capítulo 5 con Lucía y Thiago."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 2 of 4, same setting and characters in every
+      panel. Thiago carries both suitcases up the stairs, smiling. Leave empty space at the top for speech bubbles.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-06-3
+    file: assets/img/generated/v5-06-malas-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Terminan y proponen ir a almorzar."
+    overlay_html: "Diálogo A/B del capítulo 5 con Lucía y Thiago."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 3 of 4, same setting and characters in every
+      panel. Both finish, Thiago points towards the street, suggesting lunch. Leave empty space at the top for
+      speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V5-06-4
+    file: assets/img/generated/v5-06-malas-4.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Caminan hacia el centro."
+    overlay_html: "Diálogo A/B del capítulo 5 con Lucía y Thiago."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 4 of 4, same setting and characters in every
+      panel. Lucía and Thiago walk towards the busy city centre. Leave empty space at the top for speech bubbles.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V6-03-1
+    file: assets/img/generated/v6-03-pao-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [thiago, lucia]
+    alt_es: "Thiago pregunta si compró el pan."
+    overlay_html: "Você comprou o pão?"
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair,
+      light-blue polo shirt, grey trousers, relaxed friendly smile; Lucía, a Latin American woman about 32 years
+      old, light-tan skin, dark brown hair in a low bun, small gold hoop earrings, cream short-sleeved button shirt,
+      olive-green trousers, curious warm expression. Comic panel 1 of 2: in a home kitchen, Thiago asks Lucía a
+      question while setting the table. Absolutely no text anywhere: no letters, words, numbers, signage text, menu
+      text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label
+      must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick
+      marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach
+      clichés), flags.
+    status: pending
+  - id: V6-03-2
+    file: assets/img/generated/v6-03-pao-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [thiago, lucia]
+    alt_es: "Lucía muestra la bolsa de pan."
+    overlay_html: "Comprei."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair,
+      light-blue polo shirt, grey trousers, relaxed friendly smile; Lucía, a Latin American woman about 32 years
+      old, light-tan skin, dark brown hair in a low bun, small gold hoop earrings, cream short-sleeved button shirt,
+      olive-green trousers, curious warm expression. Comic panel 2 of 2, same kitchen: Lucía smiles and holds up a
+      paper bag full of bread rolls. Absolutely no text anywhere: no letters, words, numbers, signage text, menu
+      text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label
+      must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick
+      marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach
+      clichés), flags.
+    status: pending
+  - id: V6-05
+    file: assets/img/generated/v6-05-presente.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [thiago, lucia]
+    alt_es: "Thiago le da un regalo a Lucía."
+    overlay_html: "Comprei um presente pra você."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair,
+      light-blue polo shirt, grey trousers, relaxed friendly smile; Lucía, a Latin American woman about 32 years
+      old, light-tan skin, dark brown hair in a low bun, small gold hoop earrings, cream short-sleeved button shirt,
+      olive-green trousers, curious warm expression. Thiago hands a small wrapped gift box (plain paper, ribbon) to
+      Lucía, who looks pleasantly surprised. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: V7-06a
+    file: assets/img/generated/v7-06-mercado.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    alt_es: "Hay un mercado cerca: Tem um mercado perto."
+    overlay_html: "Tem um mercado perto."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. A residential street
+      with a small neighbourhood grocery market (blank sign), fruit boxes at the entrance. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V7-06b
+    file: assets/img/generated/v7-06-carro.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia]
+    alt_es: "Lucía tiene un carro: Eu tenho um carro."
+    overlay_html: "Eu tenho um carro."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression. Lucía proudly holds up a car key next to her small compact car parked on a street. Absolutely no
+      text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or
+      watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused
+      fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V7-08
+    file: assets/img/generated/v7-08-assistir.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía y Thiago ven una película: assistir."
+    overlay_html: "Assisti o filme."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Lucía and Thiago watch a film on a sofa with a bowl of
+      popcorn; the TV screen shows only a soft abstract landscape. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-ayuda-1
+    file: assets/img/generated/v8-05-ayuda-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Lucía pregunta por la estación."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 1 of 3, same setting and characters in every
+      panel. On a city sidewalk Lucía approaches Seu Jorge and asks for directions politely. Leave empty space at
+      the top for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text,
+      screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must
+      be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V8-05-ayuda-2
+    file: assets/img/generated/v8-05-ayuda-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Seu Jorge señala el camino."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 2 of 3, same setting and characters in every
+      panel. Seu Jorge points straight ahead and then to the right with his arm. Leave empty space at the top for
+      speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text,
+      logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank.
+      Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-ayuda-3
+    file: assets/img/generated/v8-05-ayuda-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, jorge]
+    alt_es: "Lucía da las gracias."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Seu Jorge, a Brazilian man about 70 years old, dark-brown skin, short white hair, flat cap,
+      striped short-sleeved button shirt, calm and polite. Comic panel 3 of 3, same setting and characters in every
+      panel. Lucía thanks him with a smile, Seu Jorge tips his cap. Leave empty space at the top for speech bubbles.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-comida-1
+    file: assets/img/generated/v8-05-comida-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, cida]
+    alt_es: "Lucía pide un sándwich y agua."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Dona Cida, a Brazilian woman about 65 years old, light-brown skin, short grey hair, glasses on a
+      chain, sage-green apron over a white blouse, kind and practical. Comic panel 1 of 3, same setting and
+      characters in every panel. At the bakery counter Lucía orders; Dona Cida listens. Leave empty space at the top
+      for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen
+      text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be
+      blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V8-05-comida-2
+    file: assets/img/generated/v8-05-comida-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, cida]
+    alt_es: "Dona Cida ofrece queso."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Dona Cida, a Brazilian woman about 65 years old, light-brown skin, short grey hair, glasses on a
+      chain, sage-green apron over a white blouse, kind and practical. Comic panel 2 of 3, same setting and
+      characters in every panel. Dona Cida shows a block of cheese, asking. Leave empty space at the top for speech
+      bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-comida-3
+    file: assets/img/generated/v8-05-comida-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, cida]
+    alt_es: "Lucía paga y recibe la comida."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Dona Cida, a Brazilian woman about 65 years old, light-brown skin, short grey hair, glasses on a
+      chain, sage-green apron over a white blouse, kind and practical. Comic panel 3 of 3, same setting and
+      characters in every panel. Lucía pays with a card at a small machine (blank screen); Dona Cida hands over the
+      food. Leave empty space at the top for speech bubbles. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-colega-1
+    file: assets/img/generated/v8-05-colega-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía y Thiago se saludan."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 1 of 3, same setting and characters in every
+      panel. In a bright office, Lucía and Thiago greet each other. Leave empty space at the top for speech bubbles.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-colega-2
+    file: assets/img/generated/v8-05-colega-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Thiago propone una hora."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 2 of 3, same setting and characters in every
+      panel. Thiago suggests a time, showing a wall clock (no numbers). Leave empty space at the top for speech
+      bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-colega-3
+    file: assets/img/generated/v8-05-colega-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Se despiden hasta mañana."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 3 of 3, same setting and characters in every
+      panel. Both wave goodbye at the end of the day. Leave empty space at the top for speech bubbles. Absolutely no
+      text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or
+      watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused
+      fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-negativa-1
+    file: assets/img/generated/v8-05-negativa-1.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Thiago invita a Lucía a una fiesta."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 1 of 3, same setting and characters in every
+      panel. Thiago, enthusiastic, invites Lucía to a party, holding his phone (blank screen). Leave empty space at
+      the top for speech bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text,
+      screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must
+      be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on
+      cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés),
+      flags.
+    status: pending
+  - id: V8-05-negativa-2
+    file: assets/img/generated/v8-05-negativa-2.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Lucía dice que no puede."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 2 of 3, same setting and characters in every
+      panel. Lucía apologises with a kind face, hand on chest. Leave empty space at the top for speech bubbles.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: V8-05-negativa-3
+    file: assets/img/generated/v8-05-negativa-3.png
+    register: R1
+    size: 1024x1024
+    background: opaque
+    characters: [lucia, thiago]
+    alt_es: "Quedan para otra vez."
+    overlay_html: "Bocadillos con el intercambio correspondiente del capítulo 8."
+    prompt: >-
+      Editorial digital gouache illustration for an adult language-learning book. Soft visible brushwork, gentle
+      paper grain, warm late-afternoon light, muted desaturated palette: deep petrol blue (#192d34), teal (#17645d),
+      terracotta (#994938), warm cream (#f6f3ed), sage green and soft ochre. Everyday urban Brazil, realistic adult
+      proportions, natural relaxed poses, calm friendly mood. Simple uncluttered background with clear empty areas
+      where text labels will be added later. Same painterly style as the book cover reference. Characters (keep
+      exactly this appearance): Lucía, a Latin American woman about 32 years old, light-tan skin, dark brown hair in
+      a low bun, small gold hoop earrings, cream short-sleeved button shirt, olive-green trousers, curious warm
+      expression; Thiago, a Brazilian man about 33 years old, medium-brown skin, short dark wavy hair, light-blue
+      polo shirt, grey trousers, relaxed friendly smile. Comic panel 3 of 3, same setting and characters in every
+      panel. Both smile; Thiago gives a thumbs-up, no hard feelings. Leave empty space at the top for speech
+      bubbles. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-copo-agua
+    file: assets/img/objetos/copo-agua.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [copo, agua, água]
+    alt_es: "Un vaso de agua (sede: sed; copo: vaso)."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a plain clear drinking glass full of water. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-predio-escritorio
+    file: assets/img/objetos/predio-escritorio.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [predio, prédio, escritorio]
+    alt_es: "Un edificio de oficinas (sede de empresa)."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small modern office building with a few floors. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-olho
+    file: assets/img/objetos/olho.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [olho]
+    alt_es: "Un ojo: olho."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a single friendly stylised human eye, like a soft toy, with eyelashes. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-carro-novo
+    file: assets/img/objetos/carro-novo.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [carro]
+    alt_es: "Un carro nuevo: novo."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small shiny brand-new compact car. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-casa-nova
+    file: assets/img/objetos/casa-nova.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [casa]
+    alt_es: "Una casa nueva: nova."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small new house with a fresh coat of paint. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-porco
+    file: assets/img/objetos/porco.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [porco]
+    alt_es: "Un cerdo: porco."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: one pink pig standing. Absolutely no text anywhere: no letters, words, numbers, signage
+      text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook,
+      calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated
+      objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba,
+      football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-porcos
+    file: assets/img/objetos/porcos.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [porcos, porco]
+    alt_es: "Tres cerdos: porcos."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: three pink pigs standing together. Absolutely no text anywhere: no letters, words, numbers,
+      signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-novelo-la
+    file: assets/img/objetos/novelo-la.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [la, lã, novelo]
+    alt_es: "Un ovillo de lana: lã."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a ball of soft wool yarn with knitting needles. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-mao-apontando
+    file: assets/img/objetos/mao-apontando.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [mao, mão, apontar]
+    alt_es: "Una mano que señala lejos: lá."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a hand pointing far away into the distance. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-etiqueta-preco
+    file: assets/img/objetos/etiqueta-preco.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [preco, preço, etiqueta]
+    alt_es: "Una etiqueta de precio: caro."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a blank price tag hanging on a string. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-doce
+    file: assets/img/objetos/doce.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [doce, bala]
+    alt_es: "Un caramelo: doce."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a single wrapped soft caramel candy. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-relogio-12
+    file: assets/img/objetos/relogio-12.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [relogio, relógio]
+    alt_es: "Un reloj que marca las doce: doze."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a round wall clock with a plain face and no numbers, both hands pointing straight up.
+      Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand
+      marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or
+      fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-banho
+    file: assets/img/objetos/banho.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [banho, banheira]
+    alt_es: "Una bañera: banho."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small bathtub with soap bubbles and a rubber duck. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-pneu
+    file: assets/img/objetos/pneu.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [pneu]
+    alt_es: "Un neumático: pneu."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a single car tyre. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: OBJ-cidade
+    file: assets/img/objetos/cidade.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [cidade]
+    alt_es: "Una ciudad: cidade."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small cluster of city buildings on a round base. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-calendario-hoje
+    file: assets/img/objetos/calendario-hoje.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [calendario, calendário, hoje]
+    alt_es: "Un calendario: hoje."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a tear-off daily calendar with a blank page. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-chuva
+    file: assets/img/objetos/chuva.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [chuva]
+    alt_es: "Una nube con lluvia: chuva."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a soft grey rain cloud with falling drops. Absolutely no text anywhere: no letters, words,
+      numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-xicara
+    file: assets/img/objetos/xicara.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [xicara, xícara]
+    alt_es: "Una taza de café: xícara."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a coffee cup with saucer, filled with black coffee. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-taca
+    file: assets/img/objetos/taca.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [taca, taça]
+    alt_es: "Una copa de vino: taça."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a stemmed wine glass with red wine. Absolutely no text anywhere: no letters, words, numbers,
+      signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-polvo
+    file: assets/img/objetos/polvo.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [polvo]
+    alt_es: "Un pulpo: polvo."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a friendly purple octopus. Absolutely no text anywhere: no letters, words, numbers, signage
+      text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook,
+      calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated
+      objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba,
+      football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-cachorro-adulto
+    file: assets/img/objetos/cachorro-adulto.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [cachorro, cao, cão]
+    alt_es: "Un perro adulto: cachorro."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: an adult medium-sized mixed-breed dog sitting, caramel fur, clearly an adult and not a
+      puppy. Absolutely no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos,
+      brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid:
+      extra or fused fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups,
+      photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-rato
+    file: assets/img/objetos/rato.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [rato]
+    alt_es: "Un ratón (el animal): rato."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small grey mouse (the animal) sitting on its hind legs. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-oficina
+    file: assets/img/objetos/oficina.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [oficina]
+    alt_es: "Un taller mecánico: oficina."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a small car on a hydraulic lift with a red toolbox and a wrench beside it. Absolutely no
+      text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or
+      watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused
+      fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-leite
+    file: assets/img/objetos/leite.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [leite]
+    alt_es: "Leche: o leite."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a glass of milk next to a plain unlabelled milk carton. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-mala
+    file: assets/img/objetos/mala.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [mala, viagem]
+    alt_es: "Una maleta: a viagem."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a travel suitcase with wheels. Absolutely no text anywhere: no letters, words, numbers,
+      signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board,
+      notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes,
+      duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival,
+      samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-arvore
+    file: assets/img/objetos/arvore.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [arvore, árvore]
+    alt_es: "Un árbol: a árvore."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a round leafy tree. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: OBJ-nariz
+    file: assets/img/objetos/nariz.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [nariz]
+    alt_es: "Una cara de perfil con la nariz destacada: o nariz."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a cute stylised face in profile with the nose gently highlighted in terracotta. Absolutely
+      no text anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or
+      watermarks. Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused
+      fingers, distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh
+      shadows, stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-sal
+    file: assets/img/objetos/sal.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [sal]
+    alt_es: "Un salero: o sal."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a glass salt shaker. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: OBJ-chave
+    file: assets/img/objetos/chave.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [chave]
+    alt_es: "Una llave: chave."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a single house key. Absolutely no text anywhere: no letters, words, numbers, signage text,
+      menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu board, notebook, calendar or
+      label must be blank. Avoid: extra or fused fingers, distorted hands, faces or eyes, duplicated objects,
+      lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil (carnival, samba, football, favela,
+      beach clichés), flags.
+    status: pending
+  - id: OBJ-cafezinho
+    file: assets/img/objetos/cafezinho.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [cafezinho, cafe, café]
+    alt_es: "Un cafecito: cafezinho."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a tiny espresso cup on a saucer with a small spoon. Absolutely no text anywhere: no letters,
+      words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign, screen, menu
+      board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands, faces or
+      eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-despertador
+    file: assets/img/objetos/despertador.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [despertador]
+    alt_es: "Un despertador: acordar."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a classic twin-bell alarm clock with no numbers on the face. Absolutely no text anywhere: no
+      letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks. Any sign,
+      screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers, distorted hands,
+      faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows, stereotypes of Brazil
+      (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-tv
+    file: assets/img/objetos/tv.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [tv, televisao, televisão]
+    alt_es: "Un televisor: assistir."
+    prompt: >-
+      Soft 3D render of a single isolated object for a picture dictionary in a language-learning book. Centered,
+      three-quarter view, the object fills about 70% of the frame, transparent background, soft diffused studio
+      light from the upper left, only a very soft contact shadow directly under the object, rounded friendly forms,
+      matte clay-like materials, gentle warm pastel colors in harmony with teal (#17645d), terracotta (#994938) and
+      cream (#f6f3ed). Same visual style as the Corgly reference objects (presunto, borracha, janela, cadeira, rua,
+      pão). The object: a flat television on a low stand showing a soft abstract landscape. Absolutely no text
+      anywhere: no letters, words, numbers, signage text, menu text, screen text, logos, brand marks or watermarks.
+      Any sign, screen, menu board, notebook, calendar or label must be blank. Avoid: extra or fused fingers,
+      distorted hands, faces or eyes, duplicated objects, lipstick marks on cups, photorealism, harsh shadows,
+      stereotypes of Brazil (carnival, samba, football, favela, beach clichés), flags.
+    status: pending
+  - id: OBJ-presunto
+    file: assets/img/objetos/presunto.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [presunto, presunto]
+    alt_es: "Objeto del banco Corgly: presunto."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-borracha
+    file: assets/img/objetos/borracha.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [borracha, borracha]
+    alt_es: "Objeto del banco Corgly: borracha."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-janela
+    file: assets/img/objetos/janela.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [janela, janela]
+    alt_es: "Objeto del banco Corgly: janela."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-cadeira
+    file: assets/img/objetos/cadeira.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [cadeira, cadeira]
+    alt_es: "Objeto del banco Corgly: cadeira."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-rua
+    file: assets/img/objetos/rua.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [rua, rua]
+    alt_es: "Objeto del banco Corgly: rua."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-pao
+    file: assets/img/objetos/pao.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [pao, pão]
+    alt_es: "Objeto del banco Corgly: pao."
+    prompt: null   # reutilizar do banco
+    status: pending
+  - id: OBJ-ponte
+    file: assets/img/objetos/ponte.png
+    register: R2
+    size: 1024x1024
+    background: transparent
+    bank_first: true
+    bank_keywords: [ponte, ponte]
+    alt_es: "Objeto del banco Corgly: ponte."
+    prompt: null   # reutilizar do banco
+    status: pending

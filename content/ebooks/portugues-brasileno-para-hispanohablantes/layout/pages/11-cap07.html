@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Capítulo 7. Trampas pequeñas</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="Manual contrastivo de portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia." />
+<meta name="keywords" content="portugués de Brasil, español, pronunciación, falsos amigos" />
+<meta name="dcterms.language" content="es" />
+<meta name="dcterms.rights" content="© 2026 Pedro Corgnati. Edición 1.1, octubre de 2026. El aviso legal completo está pendiente de confirmación del autor." />
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identidad visual del ebook
+ * "Portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia".
+ *
+ * Se inserta en cada pagina mediante layout/compose_pages.py y se aplica sobre
+ * el book.css del generador. Las reglas de aqui usan .ebook-page para ganar
+ * en especificidad. Sin @import.
+ *
+ * Paleta (funcion, no decoracion):
+ *   fondo        #FAF8F3
+ *   texto        #20272D
+ *   portugues    #17645D   palabras y ejemplos en portugues
+ *   espanol      #994938   solo cuando el bloque es espanol
+ *   atencion     #886218   notas del libro, ejercicios, cuidado
+ *   secundario   #5C6169
+ *   fondos suaves #DCEDE9  #F3DFD7  #FAECCE  #F6F3ED
+ * El verde no significa "respuesta correcta". El terracota no significa "error".
+ *
+ * Tipografia: EB Garamond para el texto (acentos, ñ y fonetica).
+ * Liberation Sans para etiquetas, indice, pies y numeros de pagina.
+ * Esas reglas @font-face del cuerpo repiten las del generador a proposito:
+ * book.css se carga sin FontConfiguration y sus @font-face se ignoran.
+ * Las url de EB Garamond se resuelven desde layout/pages/.
+ */
+
+/* --- Fuentes -------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina --------------------------------------------------------------- */
+
+@page {
+  size: 14cm 21cm;
+  margin: 18mm 16mm 16mm 16mm;
+
+  @bottom-center { content: none; }
+
+  @bottom-left { content: none; }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: right;
+  }
+
+  @top-left {
+    content: string(capitulo, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #17645d;
+    letter-spacing: 0.02em;
+  }
+
+  @top-center {
+    content: string(running, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    letter-spacing: 0.02em;
+  }
+}
+
+@page :right {
+  @right-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page :left {
+  @bottom-right { content: none; }
+
+  @bottom-left {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: left;
+  }
+
+  @left-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones {
+  background: #f6f3ed;
+}
+
+@page soluciones:right {
+  @right-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones:left {
+  @left-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+/* Pestaña por capítulo: la posición vertical rota con el capítulo.
+   cap0 arriba, cap1 al medio, cap2 abajo, cap3 arriba, y así sucesivamente.
+   El medio es la regla base de arriba; en los capítulos recolocados se
+   anula el centro y se pinta la pestaña en la caja de arriba o de abajo,
+   con el mismo aspecto (fuente, tamaño, color). Cada capítulo ya viaja con
+   su clase cap-NN (compose_pages.py), que aquí se nombra como página capN. */
+.ebook-chapter.cap-00 { page: cap0; }
+.ebook-chapter.cap-01 { page: cap1; }
+.ebook-chapter.cap-02 { page: cap2; }
+.ebook-chapter.cap-03 { page: cap3; }
+.ebook-chapter.cap-04 { page: cap4; }
+.ebook-chapter.cap-05 { page: cap5; }
+.ebook-chapter.cap-06 { page: cap6; }
+.ebook-chapter.cap-07 { page: cap7; }
+.ebook-chapter.cap-08 { page: cap8; }
+.ebook-chapter.cap-09 { page: cap9; }
+
+@page cap0:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap0:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page cover {
+  size: 14cm 21cm;
+  margin: 0;
+  background: #192d34;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @left-middle { content: none; }
+  @right-middle { content: none; }
+}
+
+/* --- Cuerpo --------------------------------------------------------------- */
+
+.ebook-page {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #20272d;
+  text-align: left;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+.ebook-page p {
+  margin: 0 0 3.1mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page em {
+  color: #17645d;
+  font-style: italic;
+  hyphens: manual;
+}
+
+.ebook-page strong {
+  font-weight: 700;
+  color: #20272d;
+}
+
+/* --- Portada -------------------------------------------------------------- */
+/* Misma estructura que la edición en inglés: franja de título y escena a sangre. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  background: #192d34;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 9mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: none;
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  color: #d5e4e2;
+  margin: 0;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-pair {
+  font-family: 'EB Garamond', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: none;
+  margin: 3.5mm 0 0 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-pair .es {
+  color: #d7cfc4;
+}
+
+.ebook-cover .cover-pair .pt {
+  color: #7ecfc6;
+}
+
+.ebook-cover .cover-pair .mark {
+  border-bottom: 1.6pt solid currentColor;
+  padding-bottom: 0.4mm;
+}
+
+.ebook-cover .cover-pair .arrow {
+  color: #e8b84c;
+  padding: 0 1.5mm;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 3.5mm 0 0 0;
+}
+
+.ebook-cover .cover-art {
+  margin: 4mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 124mm;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+/* --- Apertura de capitulo ------------------------------------------------- */
+
+.ebook-page h1.chapter-title {
+  break-before: page;
+  page-break-before: always;
+  string-set: running attr(data-running), capitulo "";
+  text-align: left;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22pt;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #20272d;
+  margin: 0 0 6mm 0;
+  hyphens: none;
+}
+
+.ebook-page h1.chapter-title:not([data-running-number]) {
+  string-set: running attr(data-running), capitulo "", pestana "";
+}
+
+/* WeasyPrint 69 no aplica :first al inicio de cada grupo de página nombrada.
+   El primer valor vacío queda en la apertura; el siguiente fija el cabecero
+   para las páginas posteriores, leído con string(..., first). */
+.ebook-page h1.chapter-title[data-running-number] {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: running "", capitulo "";
+}
+
+.chapter-running {
+  string-set: running attr(data-running), capitulo attr(data-running-number);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-sep {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.6mm 0;
+  line-height: 1.2;
+}
+
+.chapter-name {
+  display: block;
+}
+
+.chapter-rule {
+  display: block;
+  width: 16mm;
+  height: 1.15mm;
+  margin-top: 3.2mm;
+  background: #994938;
+}
+
+.ebook-page h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.2;
+  color: #20272d;
+  margin: 7.5mm 0 2.8mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ebook-page h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.25;
+  color: #20272d;
+  margin: 5.5mm 0 2.2mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.en-una-frase {
+  margin: 0 0 5mm 0;
+  padding: 3.2mm 4.2mm 3.4mm 4.4mm;
+  background: #f6f3ed;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  line-height: 1.38;
+  hyphens: none;
+  text-align: left;
+}
+
+.en-una-frase strong {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.2mm 0;
+}
+
+.consejo {
+  background: #f6f3ed;
+  border-left: 2.2pt solid #17645d;
+  border-radius: 1.2mm;
+  padding: 2.4mm 3.4mm 2.6mm 3.6mm;
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.nota-regional {
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.nota-regional strong {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3e4450;
+}
+
+.incorrecto {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.incorrecto em {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.audio-pendiente {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6a4e12;
+  hyphens: none;
+}
+
+.dia {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.6pt solid #e2dcd2;
+  border-radius: 1.4mm;
+  padding: 3mm 3.5mm 1.5mm 3.5mm;
+  margin: 0 0 4mm 0;
+  background: #fffdfb;
+}
+
+.dia p {
+  margin: 0 0 1.2mm 0;
+}
+
+.dia-check {
+  font-size: 14pt;
+  line-height: 1;
+  color: #17645d;
+}
+
+.dia .icono.semana {
+  color: #17645d;
+  vertical-align: -1mm;
+  margin-left: 2mm;
+}
+
+.nav-ejercicio {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  margin: -1mm 0 3mm 0;
+}
+
+.nav-ejercicio a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.ebook-page h2.exercise,
+.ebook-page h3.exercise {
+  background: #faecce;
+  border-left: 2.6pt solid #886218;
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+  color: #20272d;
+}
+
+.ebook-page h2.routine {
+  border-top: 0.8pt solid #dcede9;
+  padding-top: 4mm;
+}
+
+.ebook-page h3.know,
+.ebook-page h3.changes,
+.ebook-page h3.review {
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+}
+
+.ebook-page h3.know {
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+}
+
+.ebook-page h3.changes {
+  background: #f3dfd7;
+  border-left: 2.6pt solid #994938;
+}
+
+.ebook-page h3.review {
+  background: #f6f3ed;
+  border-left: 2.6pt solid #886218;
+}
+
+.soluciones {
+  page: soluciones;
+  break-before: page;
+  page-break-before: always;
+  string-set: soluciones-top "", soluciones-middle attr(data-pestana), soluciones-bottom "";
+}
+
+.soluciones-cap-0,
+.soluciones-cap-3,
+.soluciones-cap-6,
+.soluciones-cap-9 {
+  string-set: soluciones-top attr(data-pestana), soluciones-middle "", soluciones-bottom "";
+}
+
+.soluciones-cap-2,
+.soluciones-cap-5,
+.soluciones-cap-8 {
+  string-set: soluciones-top "", soluciones-middle "", soluciones-bottom attr(data-pestana);
+}
+
+.ebook-page h2.solutions {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+  background: #faecce;
+  border-left: 3pt solid #886218;
+  border-radius: 1.4mm;
+  padding: 3.5mm 4mm;
+  margin: 0 0 2.2mm 0;
+}
+
+.solutions .icono {
+  width: 5mm;
+  height: 5mm;
+  vertical-align: -0.6mm;
+  margin-right: 2mm;
+  color: #886218;
+}
+
+.soluciones-aviso {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #886218;
+  margin: 0 0 1mm 0;
+}
+
+.soluciones-aviso strong {
+  color: #886218;
+}
+
+blockquote {
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  border-left: 2pt solid #886218;
+  background: #f6f3ed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Figuras -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure.ebook-figure {
+  margin: 4mm 0 3.5mm 0;
+  padding: 2mm 2mm 1.5mm 2mm;
+  background: #f6f3ed;
+  border-radius: 1.8mm;
+  max-height: 105mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 88mm;
+  width: auto;
+  height: auto;
+}
+
+figcaption {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e4450;
+  margin-top: 2.2mm;
+}
+
+/* --- Tablas --------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  margin: 3.5mm 0 4mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: 0.4pt solid #e2dcd2;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+
+.ebook-page th {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  hyphens: none;
+  background: #f6f3ed;
+  color: #20272d;
+}
+
+.ebook-page table.lang-pair th {
+  background: #f3eee6;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Listas ---------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.5mm 0 3.2mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-chapter h3.exercise + ol,
+.ebook-chapter h3.exercise + ul,
+.ebook-chapter h3.exercise + p + ol,
+.ebook-chapter h3.exercise + p + ul {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page li {
+  margin: 1.1mm 0;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page li p {
+  margin: 0;
+}
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.blank {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #20272d;
+}
+
+/* --- Enlaces --------------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #17645d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* --- Indice ---------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ebook-contents a {
+  color: #20272d;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  color: #5c6169;
+}
+
+.ebook-contents .indice-capitulo {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.indice-escena,
+.indice-detalle {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.indice-escena {
+  position: relative;
+  width: 33mm;
+  height: 20mm;
+  padding-right: 3mm;
+}
+
+.indice-escena img {
+  display: block;
+  width: 30mm;
+  height: 20mm;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1.2mm;
+}
+
+.indice-numero {
+  position: absolute;
+  right: 0;
+  top: 7.5mm;
+  width: 6mm;
+  height: 5mm;
+  border: 0.4pt solid #17645d;
+  border-radius: 0.8mm;
+  background: #f6f3ed;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 4.6mm;
+  text-align: center;
+}
+
+.indice-cap-0 .indice-numero,
+.indice-cap-3 .indice-numero,
+.indice-cap-6 .indice-numero,
+.indice-cap-9 .indice-numero {
+  top: 0;
+}
+
+.indice-cap-2 .indice-numero,
+.indice-cap-5 .indice-numero,
+.indice-cap-8 .indice-numero {
+  top: auto;
+  bottom: 0;
+}
+
+.indice-titulo {
+  display: block;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.indice-resumen {
+  margin: 1mm 0 0.4mm 0;
+  color: #3e4450;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.indice-soluciones {
+  margin: 0;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.indice-soluciones a {
+  color: #17645d;
+}
+
+.ebook-contents .indice-anexos {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #d8d2c6;
+}
+
+.indice-anexos > li {
+  font-size: 12pt;
+}
+
+.indice-anexos-titulo {
+  font-weight: 700;
+}
+
+.ebook-contents ol ol {
+  margin: 1mm 0 0 4mm;
+  padding-left: 0;
+}
+
+.ebook-contents ol ol li {
+  margin: 0.4mm 0;
+  font-size: 9.5pt;
+}
+
+.ebook-contents ol ol a {
+  color: #5c6169;
+}
+
+.ebook-page h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.abertura {
+  margin: 0 0 4mm 0;
+}
+
+.abertura img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 96mm;
+  margin: 0 auto;
+  border-radius: 1.6mm;
+}
+
+.audio-marca {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #17645d;
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.audio-marca .icono {
+  vertical-align: -1.5pt;
+  margin-right: 0.6mm;
+}
+
+.audio-marca a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.objeto-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin: 3mm 0 4mm 0;
+}
+
+.objeto-grade figure {
+  width: 46%;
+  margin: 0;
+  padding: 2mm;
+  background: #f6f3ed;
+  border-radius: 1.4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.objeto-grade img {
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+
+.objeto-grade figcaption {
+  color: #20272d;
+  font-size: 9pt;
+}
+
+.ficha-imprimir {
+  border: 0.6pt dashed #17645d;
+  border-radius: 1.2mm;
+  padding: 3mm;
+  margin: 0 0 4mm 0;
+  break-inside: avoid;
+}
+
+.recorte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.recorte .carta {
+  width: 46%;
+  border: 0.4pt solid #17645d;
+  border-radius: 1mm;
+  padding: 2mm;
+  break-inside: avoid;
+}
+
+.pestaña {
+  string-set: pestana content();
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+}
+
+.icono.marca {
+  color: #17645d;
+  vertical-align: -2pt;
+  margin-right: 0.4mm;
+}
+
+.incorrecto .icono.marca {
+  color: #994938;
+}
+
+.diagrama {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+}
+
+.objeto-grade.densa figure {
+  width: 31%;
+}
+
+.objeto-grade.densa img,
+.objeto-grade.densa .senal {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.objeto-grade .senal {
+  display: block;
+  margin: 0 auto;
+}
+
+.tira {
+  display: flex;
+  gap: 1.6mm;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.tira .quadro {
+  flex: 1 1 0;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira .cuadro-img {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.tira .fala {
+  margin: 0;
+}
+
+.tira .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+}
+
+.indice-palabras {
+  columns: 2;
+  column-gap: 4mm;
+  font-size: 9pt;
+}
+
+.indice-palabras p {
+  margin: 0 0 0.8mm 0;
+  break-inside: avoid;
+}
+
+/* Componentes de la pasada 1.2: percurso (V0-05), gavetas (V4-02), montes (V9-04), miniaturas del Anexo A (VA-01). */
+
+.percurso {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.2mm 0;
+  margin: 4mm -1.2mm;
+  break-inside: avoid;
+}
+
+.percurso .paso {
+  display: table-cell;
+  border-radius: 2.4mm;
+  padding: 2.6mm 1mm 2.2mm;
+  text-align: center;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  color: #20272d;
+}
+
+.percurso .paso strong {
+  font-size: 9pt;
+}
+
+.percurso .p-sonidos strong { color: #17645d; }
+.percurso .p-palabras strong { color: #994938; }
+.percurso .p-gramatica strong { color: #17645d; }
+.percurso .p-habla strong { color: #994938; }
+.percurso .p-plan strong { color: #20272d; }
+
+.percurso .flecha {
+  display: table-cell;
+  width: 5mm;
+  vertical-align: middle;
+  text-align: center;
+  color: #17645d;
+  font-size: 12pt;
+}
+
+.gavetas {
+  display: flex;
+  gap: 2.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.gavetas .gaveta {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  border-top: 1.1mm solid #17645d;
+  padding: 2.4mm 2mm;
+  text-align: center;
+}
+
+.gavetas .gaveta-n {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #17645d;
+}
+
+.gavetas .gaveta-t {
+  margin: 1mm 0;
+  font-size: 8.4pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e {
+  margin: 0;
+  font-size: 8.2pt;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e em {
+  color: #17645d;
+}
+
+.montes {
+  display: flex;
+  gap: 4mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.montes .monte {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  padding: 2.6mm;
+  text-align: center;
+}
+
+.montes .monte-t {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.montes .monte-s {
+  margin: 0.6mm 0 1.6mm;
+  font-size: 8pt;
+  color: #994938;
+}
+
+.montes .monte img {
+  width: 14mm;
+  margin: 0 1mm;
+  vertical-align: middle;
+}
+
+.montes .mezclado {
+  background: #dcede9;
+  border-color: #17645d;
+}
+
+.montes .mezclado .monte-s {
+  color: #17645d;
+}
+
+.montes .tarjeta-g {
+  display: inline-block;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  border: 0.3mm solid #17645d;
+  color: #20272d;
+  font-size: 8.4pt;
+  padding: 1.2mm 2mm;
+  margin: 0.8mm;
+}
+
+.montes .mezclado .tarjeta-g:nth-of-type(2) { transform: rotate(-4deg); }
+.montes .mezclado .tarjeta-g:nth-of-type(3) { transform: rotate(3deg); }
+
+.anexo-a-img {
+  width: 9mm;
+  vertical-align: middle;
+  margin-right: 1.2mm;
+}
+
+.anexo-a-tres .anexo-a-img {
+  width: 6.5mm;
+  margin-right: 0.6mm;
+}
+
+.percurso { width: 100%; }
+
+/* --- Cómo leer este libro --------------------------------------------------- */
+
+.ebook-guide h1.chapter-title,
+.ebook-closing h1.chapter-title {
+  font-size: 21pt;
+  margin-bottom: 3.5mm;
+}
+
+.guia-intro {
+  margin: 0 0 3mm 0;
+  color: #3e4450;
+  font-size: 10pt;
+}
+
+.guia-visual {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guia-linea {
+  display: table-row;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.guia-miniatura,
+.guia-descripcion {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid #e2dcd2;
+  padding: 1.5mm 0;
+}
+
+.guia-miniatura {
+  width: 46mm;
+  padding-right: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.2;
+}
+
+.guia-descripcion {
+  padding-left: 2.5mm;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.guia-miniatura .guia-es {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  color: #994938;
+}
+
+.guia-etiqueta {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5mm 2mm;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.guia-etiqueta .icono {
+  width: 4mm;
+  height: 4mm;
+  margin-right: 1.2mm;
+  vertical-align: -0.8mm;
+}
+
+.guia-consejo .guia-etiqueta {
+  background: #f6f3ed;
+  border-left: 2pt solid #17645d;
+  color: #17645d;
+}
+
+.guia-regional .guia-etiqueta {
+  padding-left: 0;
+  color: #3e4450;
+}
+
+.guia-ejercicio .guia-etiqueta,
+.guia-soluciones .guia-etiqueta {
+  background: #faecce;
+  border-left: 2pt solid #886218;
+  color: #20272d;
+}
+
+.guia-rutina .guia-etiqueta {
+  border-top: 0.7pt solid #17645d;
+  color: #17645d;
+}
+
+/* --- Cierre ---------------------------------------------------------------- */
+
+.cierre-destacado {
+  margin: 3mm 0 5mm 0;
+  padding: 4mm;
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.ebook-closing a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.tarjeta-audio {
+  margin-top: 7mm;
+  padding: 4mm;
+  background: #f6f3ed;
+  border: 0.6pt solid #17645d;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tarjeta-audio h2 {
+  margin: 0 0 2.5mm 0;
+  color: #17645d;
+  font-size: 15pt;
+}
+
+.tarjeta-audio h2 .icono {
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2mm;
+  vertical-align: -0.6mm;
+}
+
+.tarjeta-audio p {
+  margin: 0;
+}
+
+/* --- Créditos en ficha ------------------------------------------------------ */
+
+.ebook-credits {
+  font-size: 7.5pt;
+  line-height: 1.22;
+}
+
+.ebook-credits h1.chapter-title {
+  font-size: 19pt;
+  margin-bottom: 3mm;
+}
+
+.ebook-credits .chapter-rule {
+  margin-top: 2mm;
+}
+
+.ficha-tecnica {
+  width: 100%;
+}
+
+.ficha-linea {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: 0.4pt solid #d8d2c6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ficha-rotulo,
+.ficha-valor {
+  display: table-cell;
+  vertical-align: top;
+  padding: 1mm 0;
+}
+
+.ficha-rotulo {
+  width: 23mm;
+  padding-right: 2.5mm;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: none;
+}
+
+.ficha-valor p {
+  margin: 0 0 0.8mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+.ficha-valor p:last-child {
+  margin-bottom: 0;
+}
+
+.ficha-valor .audio-marca {
+  font-size: 7pt;
+}
+
+/* Tiras R1 y cartones asociados: diálogo siempre en HTML, sin flexbox. */
+.tira-r1 {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.6mm 0;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tira-r1 .quadro {
+  display: table-cell;
+  vertical-align: top;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 .cuadro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56mm;
+  object-fit: contain;
+  border-radius: 0.8mm;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .objeto-img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  object-fit: contain;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .fala {
+  margin: 0 0 0.7mm 0;
+}
+
+.tira-r1 .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira-r1 .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 figcaption {
+  text-align: center;
+  margin-top: 1mm;
+}
+
+.tira-r1 .quadro > :last-child {
+  margin-bottom: 0;
+}
+</style>
+<div lang="es">
+<div class="ebook-page ebook-chapter cap-07">
+<p class="pestaña" aria-hidden="true">7</p><h1 id="cap07" class="chapter-title" data-running="Trampas pequeñas" data-running-number="Capítulo 7"><span class="chapter-kicker">Capítulo 7</span><span class="chapter-sep"> — </span><span class="chapter-name">Trampas pequeñas</span><span class="chapter-rule"></span></h1><span class="chapter-running" aria-hidden="true" data-running="Trampas pequeñas" data-running-number="Capítulo 7"></span>
+<p class="en-una-frase"><strong>En una frase.</strong> Seis estructuras casi iguales al español. Justo por eso se quedan pegadas.</p>
+
+<figure class="ebook-figure abertura"><img src="../../illustrations/v7-01.jpg" alt="Apertura. La puerta de la panadería, con pan a la vista." /><figcaption>Apertura. La puerta de la panadería, con pan a la vista.</figcaption></figure>
+<p><strong>Pilar.</strong> Desactivar el portuñol.</p>
+<p>Al terminar podrás: decir <em lang="pt-BR">Vou comprar pão</em> sin <em lang="pt-BR">a</em> (Mini ejercicio 1); usar <em lang="pt-BR">gostar de</em> con la persona como sujeto (Mini ejercicio 2); contraer <em lang="pt-BR">em/de/por/a</em> con el artículo (Mini ejercicio 4).</p>
+<p>Este capítulo trata de errores que casi no se ven. No son palabras desconocidas ni sonidos nuevos: son estructuras que en portugués y en español se parecen tanto que tu cabeza ni se detiene a comprobarlas, y por eso la forma española se queda pegada. Una <em lang="pt-BR">a</em> de más delante de un infinitivo, una preposición que falta, una contracción que no haces, un tiempo verbal que suena igual pero dice otra cosa. Verás seis trampas, cada una con su contraste, sus ejemplos y un mini ejercicio: ir + infinitivo sin <em lang="pt-BR">a</em>, el régimen de <em lang="pt-BR">gostar de</em>, la «a» personal que el portugués no tiene, las contracciones de preposición y artículo, <em lang="pt-BR">tenho feito</em> frente a «he hecho» y, por último, <em lang="pt-BR">também não</em> en lugar de «tampoco». Son pequeñas, pero juntas son buena parte de lo que hace sonar a portuñol. Después vienen <em lang="pt-BR">ser</em>, <em lang="pt-BR">estar</em> y <em lang="pt-BR">ficar</em>, <em lang="pt-BR">tem</em> frente a <em lang="pt-BR">há</em>, <em lang="pt-BR">por</em> y <em lang="pt-BR">para</em>, el gerundio, y un puñado corto de formas verbales. No es un curso de conjugación.</p>
+<h2>Parte 1. Seis trampas</h2>
+<h2>Por qué lo parecido engaña más</h2>
+<p>Cuando una estructura es muy distinta, la estudias con atención. Cuando es casi igual, la das por sabida. Un estudio con hispanohablantes que aprenden portugués lo señala: los aspectos semejantes entre lenguas próximas son justamente una de las dificultades, y el caso típico es meter la <em lang="pt-BR">a</em> española en ir + infinitivo <a class="fuente" href="#fuente-F36">[F36]</a>. Algunas de estas transferencias, además, aguantan mucho tiempo: la <em lang="pt-BR">a</em> personal del español sigue apareciendo en el portugués de hablantes nativos de español incluso cuando ya tienen un nivel alto <a class="fuente" href="#fuente-F46">[F46]</a>.</p>
+<p>La consecuencia práctica es sencilla. No basta con entender estas reglas una vez; hay que vigilarlas a propósito hasta que la forma brasileña salga sola. Por eso este capítulo trae más ejercicios cortos que explicaciones largas.</p>
+<h2>Primera trampa: ir + infinitivo sin <em lang="pt-BR">a</em></h2>
+<p>En español dices «voy a comprar pan». En portugués, entre el verbo <em lang="pt-BR">ir</em> y el infinitivo no va nada:</p>
+<ul>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Vou comprar pão.</em> (Voy a comprar pan.) <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">7.01</a></span></li>
+<li><em lang="pt-BR">Amanhã a gente vai acordar cedo.</em> (Mañana vamos a despertarnos temprano.)</li>
+<li><em lang="pt-BR">Vocês vão jantar em casa hoje?</em> (¿Van a cenar en casa hoy?)</li>
+<li><em lang="pt-BR">Ela vai começar o curso em março.</em> (Ella va a empezar el curso en marzo.)</li>
+</ul>
+<p>La forma <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Vou a comprar pão</span> es exactamente el error que los hispanohablantes insertan por transferencia <a class="fuente" href="#fuente-F36">[F36]</a>. No suena a variante regional: suena a español traducido.</p>
+<p>Fíjate en la diferencia con el movimiento hacia un lugar. Ahí sí hay preposición, porque indica destino: <em lang="pt-BR">Vou ao mercado.</em> (Voy al mercado.) En el habla también oirás <em lang="pt-BR">Vou pro mercado</em>, con la forma reducida que verás en el <a href="#cap08">capítulo 8</a>. La regla para ti: delante de un lugar, preposición; delante de un infinitivo, nada.</p>
+<h3 class="exercise">Mini ejercicio 1: quita lo que sobra</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<p>Reescribe en portugués de Brasil.</p>
+<ol>
+<li><em lang="pt-BR">Eu vou a ligar para você.</em></li>
+<li><em lang="pt-BR">A gente vai a sair às oito.</em></li>
+<li><em lang="pt-BR">Vocês vão a estudar juntos?</em></li>
+</ol>
+<p>Las respuestas de este capítulo están en Soluciones, al final.</p>
+<h2>Segunda trampa: la preposición que pide el verbo (<em lang="pt-BR">gostar de</em>)</h2>
+<p>Cada verbo pide su preposición. En español y en portugués muchas coinciden, y por eso las que no coinciden se te escapan. Esa preposición es uno de los problemas que el aprendiz trae directamente del español <a class="fuente" href="#fuente-F37">[F37]</a>. El nombre técnico es régimen verbal.</p>
+<p>El caso más frecuente es <em lang="pt-BR">gostar de</em>. En español la cosa que gusta es el sujeto: «me gusta el café». En portugués el sujeto es la persona, y lo que le gusta va con <em lang="pt-BR">de</em>. «¿Te gusto?» es <em lang="pt-BR">Você gosta de mim?</em>: en español el sujeto soy yo; en portugués el sujeto eres tú.</p>
+<ul>
+<li><em lang="pt-BR">Gosto de café.</em> (Me gusta el café.) <em lang="pt-BR">Gosto desse café.</em> (Me gusta este café, el que está a la vista: el <em lang="pt-BR">esse</em> del <a href="#cap06">capítulo 6</a>.)</li>
+<li><em lang="pt-BR">Ela gosta de dançar.</em> (A ella le gusta bailar.)</li>
+<li><em lang="pt-BR">A gente gosta muito dessa praia.</em> (Nos gusta mucho esta playa.)</li>
+<li><em lang="pt-BR">Você gosta de mim?</em> (¿Te gusto?)</li>
+</ul>
+<p>Dos consecuencias que conviene ver despacio. Primera: el verbo concuerda con la persona, no con lo que gusta. «Me gustan los libros» es <em lang="pt-BR">Gosto de livros</em>, con <em lang="pt-BR">gosto</em> en singular porque el sujeto soy yo. Segunda: el <em lang="pt-BR">de</em> no se cae nunca. <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Gosto café</span> es incorrecto, igual que <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Ela gosta dançar</span>. Y como el <em lang="pt-BR">de</em> se junta con el artículo, verás <em lang="pt-BR">do</em>, <em lang="pt-BR">da</em>, <em lang="pt-BR">dos</em>, <em lang="pt-BR">das</em>: <em lang="pt-BR">Gosto do seu trabalho.</em> (Me gusta tu trabajo.)</p>
+<p>Otro verbo que te conviene tener a mano. <em lang="pt-BR">Precisar</em> con un sustantivo lleva <em lang="pt-BR">de</em>: <em lang="pt-BR">Preciso de ajuda.</em> (Necesito ayuda.) Con un infinitivo va sin preposición: <em lang="pt-BR">Preciso sair cedo.</em> (Necesito salir temprano.) Si aprendes los verbos con su preposición pegada, como un bloque (<em lang="pt-BR">gostar de</em>, <em lang="pt-BR">precisar de</em>), el problema desaparece antes de aparecer.</p>
+<h3 class="exercise">Mini ejercicio 2: completa con <em lang="pt-BR">de</em> o deja el hueco vacío</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<ol>
+<li>Eu gosto <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> chocolate.</li>
+<li>Ela precisa <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> um computador novo.</li>
+<li>A gente precisa <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> falar com o gerente.</li>
+</ol>
+<h2>Tercera trampa: la «a» personal que el portugués no tiene</h2>
+<p>En español, cuando el objeto directo es una persona, va con «a»: «vi a mi hermano», «conocí a Juan», «llamé al médico». En portugués esa «a» no existe. El objeto directo de persona va igual que el de cosa, sin preposición:</p>
+<ul>
+<li><em lang="pt-BR">Vi meu irmão no shopping.</em> (Vi a mi hermano en el centro comercial.)</li>
+<li><em lang="pt-BR">Conheci o João na faculdade.</em> (Conocí a João en la universidad.)</li>
+<li><em lang="pt-BR">Chamei o médico.</em> (Llamé al médico.)</li>
+<li><em lang="pt-BR">Ajudo minha mãe na cozinha.</em> (Ayudo a mi madre en la cocina.)</li>
+<li><em lang="pt-BR">Ela ama os filhos.</em> (Ella quiere a sus hijos.)</li>
+</ul>
+<p>El complemento directo de persona es otro de los problemas que el aprendiz trae del español <a class="fuente" href="#fuente-F37">[F37]</a>, y es de los que más duran: la «a» personal transferida persiste en hablantes nativos de español <a class="fuente" href="#fuente-F46">[F46]</a>.</p>
+<p>Ahora, una advertencia para que no te confundas. Vas a ver frases como <em lang="pt-BR">Encontrei a Ana na rua.</em> (Me encontré con Ana en la calle.) Esa <em lang="pt-BR">a</em> no es la «a» personal: es el artículo femenino, como «la» en «la Ana». Ese «la Ana» se oye en algunas zonas de habla hispana, y en Brasil el artículo delante de un nombre conocido es frecuente, con diferencias de una región a otra. La prueba es cambiar a un nombre masculino: se dice <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Encontrei o Pedro</em>, nunca <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Encontrei ao Pedro</span>. Si con un nombre masculino la frase pide <em lang="pt-BR">o</em>, la <em lang="pt-BR">a</em> del femenino era artículo.</p>
+<p>Errores típicos y su corrección:</p>
+<ul>
+<li><span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Vi a meu irmão.</span> Bien: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Vi meu irmão.</em></li>
+<li><span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Conheci ao João.</span> Bien: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Conheci o João.</em></li>
+<li><span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Chamei ao médico.</span> Bien: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Chamei o médico.</em></li>
+</ul>
+<h3 class="exercise">Mini ejercicio 3: ¿artículo o «a» personal?</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<p>Decide si cada frase es correcta en portugués de Brasil. Si no lo es, corrígela.</p>
+<ol>
+<li><em lang="pt-BR">Conheci ao Carlos ontem.</em></li>
+<li><em lang="pt-BR">Encontrei a Júlia no ônibus.</em></li>
+<li><em lang="pt-BR">Visitei a meus avós no domingo.</em></li>
+</ol>
+<h2>Cuarta trampa: las contracciones de preposición y artículo</h2>
+<p>En español solo contraes dos casos: «del» y «al». En portugués, las preposiciones <em lang="pt-BR">em</em>, <em lang="pt-BR">de</em>, <em lang="pt-BR">por</em> y <em lang="pt-BR">a</em> se funden con el artículo casi siempre. Las formas <em lang="pt-BR">no</em> y <em lang="pt-BR">dos</em> son ejemplos de esa contracción <a class="fuente" href="#fuente-F68">[F68]</a>:</p>
+<ul>
+<li><em lang="pt-BR">em</em> + artículo: <em lang="pt-BR">no</em>, <em lang="pt-BR">na</em>, <em lang="pt-BR">nos</em>, <em lang="pt-BR">nas</em>. <em lang="pt-BR">Moro no Rio.</em> (Vivo en Río de Janeiro.) <em lang="pt-BR">Ela está na escola.</em> (Ella está en la escuela.)</li>
+<li><em lang="pt-BR">de</em> + artículo: <em lang="pt-BR">do</em>, <em lang="pt-BR">da</em>, <em lang="pt-BR">dos</em>, <em lang="pt-BR">das</em>. <em lang="pt-BR">Venho do mercado.</em> (Vengo del mercado.) <em lang="pt-BR">Esse é o carro da Marta.</em> (Ese es el carro de Marta.)</li>
+<li><em lang="pt-BR">por</em> + artículo: <em lang="pt-BR">pelo</em>, <em lang="pt-BR">pela</em>, <em lang="pt-BR">pelos</em>, <em lang="pt-BR">pelas</em>. <em lang="pt-BR">Passamos pela praça.</em> (Pasamos por la plaza.)</li>
+<li><em lang="pt-BR">a</em> + artículo: <em lang="pt-BR">ao</em>, <em lang="pt-BR">à</em>, <em lang="pt-BR">aos</em>, <em lang="pt-BR">às</em>. <em lang="pt-BR">Vou ao banco.</em> (Voy al banco.) <em lang="pt-BR">Fui à praia.</em> (Fui a la playa.)</li>
+<li><em lang="pt-BR">em</em> + <em lang="pt-BR">um</em>, <em lang="pt-BR">uma</em>: <em lang="pt-BR">num</em>, <em lang="pt-BR">numa</em>. <em lang="pt-BR">Ele mora num prédio antigo.</em> (Él vive en un edificio antiguo.)</li>
+</ul>
+<p>Aquí tu español te ayuda y te estorba a la vez. Te ayuda porque ya conoces la idea de contraer: el español facilita estas formas <a class="fuente" href="#fuente-F48">[F48]</a>. Te estorba en un punto concreto: las contracciones con <em lang="pt-BR">por</em> son las que menos salen. Puedes decir bien <em lang="pt-BR">pela praça</em>, fallarla al día siguiente y volver a acertar. Ese vaivén es parte del aprendizaje <a class="fuente" href="#fuente-F48">[F48]</a>. Sigue practicando.</p>
+<p>Una trampa visual extra: <em lang="pt-BR">no</em> en portugués es casi siempre <em lang="pt-BR">em</em> + <em lang="pt-BR">o</em>, «en el». La negación es <em lang="pt-BR">não</em>. <em lang="pt-BR">Estou no carro</em> significa «estoy en el carro», no «no estoy».</p>
+<figure class="ebook-figure"><img src="../../illustrations/img10-trampas-pequenas.png" alt="Tres fichas: ir sin a, gostar de y las contracciones, incluidas a + a = à y por + o = pelo. Aquí no significa «en el»." /><figcaption>Tres fichas: ir sin a, gostar de y las contracciones, incluidas a + a = à y por + o = pelo. Aquí no significa «en el».</figcaption></figure>
+<p>Las tres fichas repiten la forma correcta. <em lang="pt-BR">Ir</em> va pegado al infinitivo, <em lang="pt-BR">gostar</em> conserva <em lang="pt-BR">de</em>, y las contracciones se escriben fundidas. El <em lang="pt-BR">no</em> de la tercera ficha es «en el».</p>
+<h3 class="exercise">Mini ejercicio 4: contrae</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<ol>
+<li>Eu trabalho (em + a) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> universidade.</li>
+<li>Ele saiu (de + o) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> escritório tarde.</li>
+<li>A gente passou (por + o) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> centro.</li>
+<li>Vamos (a + a) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> festa?</li>
+</ol>
+<h2>Quinta trampa: <em lang="pt-BR">tenho feito</em> no es «he hecho»</h2>
+<p>Esta es la más traicionera de todas, porque la forma existe en las dos lenguas y se ve casi igual. En español, «he hecho» sirve para algo terminado. En portugués, <em lang="pt-BR">tenho</em> + participio significa una acción que se repite o continúa hasta hoy: <em lang="pt-BR">tenho estudado</em> es una acción continua <a class="fuente" href="#fuente-F42">[F42]</a>.</p>
+<ul>
+<li><em lang="pt-BR">Tenho estudado muito ultimamente.</em> (Últimamente estoy estudiando mucho.)</li>
+<li><em lang="pt-BR">Ele tem trabalhado em casa.</em> (Últimamente trabaja desde casa.)</li>
+<li><em lang="pt-BR">A gente tem saído pouco.</em> (Últimamente salimos poco.)</li>
+</ul>
+<p>Para un hecho terminado, el portugués usa el pretérito perfecto simple, aunque haya ocurrido hoy:</p>
+<ul>
+<li><em lang="pt-BR">Fiz o almoço.</em> (Hice el almuerzo.)</li>
+<li><em lang="pt-BR">Hoje acordei cedo.</em> (Hoy me desperté temprano.)</li>
+</ul>
+<p>Y para la experiencia, lo que en español dirías con «¿has ido alguna vez?», el portugués usa <em lang="pt-BR">já</em> + pretérito perfecto simple <a class="fuente" href="#fuente-F42">[F42]</a>:</p>
+<ul>
+<li><em lang="pt-BR">Você já foi a Salvador?</em> (¿Has ido alguna vez a Salvador?)</li>
+<li><em lang="pt-BR">Já comi feijoada.</em> (Ya he comido feijoada.)</li>
+</ul>
+<p>El error típico es traducir «he hecho» por <em lang="pt-BR">tenho feito</em>. <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Hoje tenho acordado cedo</span> no significa «hoy me he despertado temprano»: suena a que llevas una temporada despertándote temprano, y además choca con <em lang="pt-BR">hoje</em>. Lo correcto es <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Hoje acordei cedo.</em></p>
+<p class="nota-regional"><strong>Nota regional · España.</strong> En buena parte de España el perfecto compuesto se usa para lo ocurrido el mismo día («hoy he desayunado tarde»), así que la tentación de traducirlo por <em lang="pt-BR">tenho</em> + participio es mayor. En portugués, ese «he desayunado» es <em lang="pt-BR">tomei café</em> (o <em lang="pt-BR">tomei café da manhã</em>): en Brasil, <em lang="pt-BR">tomar café</em> también es desayunar.</p>
+<h3 class="exercise">Mini ejercicio 5: ¿pretérito perfecto simple o <em lang="pt-BR">tenho</em> + participio?</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<ol>
+<li>Ontem eu (li / tenho lido) um livro inteiro.</li>
+<li>Nas últimas semanas, ela (dormiu / tem dormido) mal.</li>
+<li>Você (já viu / tem visto) esse filme alguma vez?</li>
+</ol>
+<h2>Sexta trampa: <em lang="pt-BR">também não</em> en lugar de «tampoco»</h2>
+<p>En español, para sumarte a una negación dices «yo tampoco». En portugués existe <em lang="pt-BR">tampouco</em>, pero casi no se usa: lo normal es <em lang="pt-BR">também não</em> <a class="fuente" href="#fuente-F44">[F44]</a>.</p>
+<ul>
+<li><em lang="pt-BR">Não gosto de acordar cedo. Eu também não.</em> (No me gusta despertarme temprano. Yo tampoco.)</li>
+<li><em lang="pt-BR">Ela não veio, e o irmão dela também não.</em> (Ella no vino, y su hermano tampoco.)</li>
+<li><em lang="pt-BR">Eu também não sei.</em> (Yo tampoco lo sé.)</li>
+</ul>
+<p>Si dices <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Eu tampouco</span>, se te entiende, pero suena a libro o a traducción. En la conversación también oirás <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Nem eu</em>, con el mismo sentido. Para la afirmación nada cambia: «yo también» es <em lang="pt-BR">eu também</em>.</p>
+<p>Hasta aquí va la Parte 1. Lo que sigue es la Parte 2, y no es una trampa más.</p>
+<h2>Parte 2. Verbos que se cruzan</h2>
+<p>Son estructuras para decir quién es alguien, qué hay, para quién es algo y qué está pasando. Cada bloque trae el contraste, un uso en contexto y un ítem en el mini ejercicio 6.</p>
+<figure class="ebook-figure abertura">
+<img src="../../illustrations/v7-02.jpg" alt="Lucía consulta un mapa y Thiago le señala dónde queda el banco. Frases: O banco fica perto; O banco é perto; Estou perdida." />
+<figcaption>La Parte 2 empieza con tres trabajos distintos: ubicarse, describir y decir qué hay.</figcaption>
+</figure>
+
+<h2><em lang="pt-BR">Ser</em>, <em lang="pt-BR">estar</em> y <em lang="pt-BR">ficar</em></h2>
+<p>El español reparte estos trabajos entre verbos que no coinciden siempre con el portugués. No hay aquí un estudio que citar.</p>
+<p><strong>Ser</strong> identifica, dice la profesión o presenta una característica como parte de la persona o de la cosa.</p>
+<ul>
+<li><em lang="pt-BR">Eu sou argentino</em> / <em lang="pt-BR">mexicano</em> / <em lang="pt-BR">espanhol.</em> (Soy argentino, mexicano o español. Si hablas de ti en femenino: <em lang="pt-BR">Eu sou argentina</em> / <em lang="pt-BR">mexicana</em> / <em lang="pt-BR">espanhola.</em>)</li>
+<li><em lang="pt-BR">Ela é professora.</em> (Es profesora.)</li>
+<li><em lang="pt-BR">Esse livro é interessante.</em> (Ese libro es interesante.)</li>
+</ul>
+<p><strong>Estar</strong> sitúa, o describe un estado o una situación.</p>
+<ul>
+<li><em lang="pt-BR">Estou cansado.</em> (Estoy cansado. Si hablas de ti en femenino, <em lang="pt-BR">Estou cansada.</em>)</li>
+<li><em lang="pt-BR">O restaurante está aberto.</em> (El restaurante está abierto.)</li>
+<li><em lang="pt-BR">Ela está em casa.</em> (Ella está en casa.)</li>
+</ul>
+<p>No uses la regla «<em lang="pt-BR">ser</em> es siempre permanente y <em lang="pt-BR">estar</em> es siempre temporal». Falla en las dos direcciones. <em lang="pt-BR">Ele está morto.</em> (Él está muerto.) lleva <em lang="pt-BR">estar</em>, y no es pasajero. <em lang="pt-BR">Ela é jovem.</em> (Ella es joven.) lleva <em lang="pt-BR">ser</em>, y la juventud no dura para siempre.</p>
+<p><strong>Ficar</strong> hace varios trabajos que el español no junta en un solo verbo.</p>
+<ul>
+<li>Lugar, «queda»: <em lang="pt-BR">O banco fica perto daqui.</em> (El banco queda cerca de aquí.)</li>
+<li>Quedarse: <em lang="pt-BR">Vou ficar em casa.</em> (Me voy a quedar en casa.)</li>
+<li>Cambio, «ponerse»: <em lang="pt-BR">Ela ficou nervosa.</em> (Se puso nerviosa.)</li>
+<li>Resultado: <em lang="pt-BR">O bolo ficou ótimo.</em> (El pastel quedó buenísimo.)</li>
+</ul>
+<p>Para decir dónde queda un lugar, lo más frecuente es <em lang="pt-BR">ficar</em>: <em lang="pt-BR">O banco fica perto daqui.</em> En la conversación también oirás <em lang="pt-BR">O banco é perto</em> y <em lang="pt-BR">É longe?</em>, y son naturales. Lo que no conviene es traducir «queda» palabra por palabra: <em lang="pt-BR">ficar</em> es el verbo que más te va a servir.</p>
+<h2><em lang="pt-BR">Tem</em>, <em lang="pt-BR">há</em> y <em lang="pt-BR">existe</em></h2>
+<p>En el habla de Brasil, <em lang="pt-BR">tem</em> presenta lo que hay:</p>
+<ul>
+<li><em lang="pt-BR">Tem um mercado perto daqui.</em> (Hay un mercado cerca de aquí.)</li>
+</ul>
+<p>No lo confundas con la posesión. Ahí el sujeto es la persona:</p>
+<ul>
+<li><em lang="pt-BR">Eu tenho um carro.</em> (Tengo un carro.)</li>
+<li><em lang="pt-BR">Tem um carro na garagem.</em> (Hay un carro en el garaje.) Nadie dice de quién es.</li>
+</ul>
+<p><em lang="pt-BR">Há um mercado perto daqui</em> y <em lang="pt-BR">Existe um mercado perto daqui</em> dicen lo mismo, con un tono más de texto escrito. Ninguna de las tres es la única correcta. En la conversación vas a oír <em lang="pt-BR">tem</em>. En un letrero o en un texto cuidado, <em lang="pt-BR">há</em> y <em lang="pt-BR">existe</em> también están bien.</p>
+<p>El español reparte esto entre «hay» y «tengo». En portugués, <em lang="pt-BR">ter</em> cubre las dos lecturas, y el contexto dice cuál es. <em lang="pt-BR">Tem</em> sin sujeto de persona es «hay», no «tiene» de alguien que no nombraste.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v7-06-mercado.jpg" alt="Hay un mercado cerca: Tem um mercado perto." /><figcaption class="glosa">Hay un mercado cerca.</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v7-06-carro.jpg" alt="Lucía tiene un carro: Eu tenho um carro." /><figcaption class="glosa">Tengo un carro.</figcaption></figure>
+</div>
+
+<h2><em lang="pt-BR">Por</em> y <em lang="pt-BR">para</em></h2>
+<p>No hay una equivalencia fija con «por» y «para» del español. Mira el trabajo de cada frase.</p>
+<ul>
+<li>Motivo, o en favor de alguien: <em lang="pt-BR">Fiz isso por você.</em> (Lo hice por ti.)</li>
+<li>Destinatario: <em lang="pt-BR">Comprei isso para você.</em> (Lo compré para ti.)</li>
+<li>Destino: <em lang="pt-BR">Vou para casa.</em> (Me voy a casa.)</li>
+<li>Medio, el camino por donde pasas: <em lang="pt-BR">Passei pela praça.</em> (Pasé por la plaza.) <em lang="pt-BR">Pela</em> es <em lang="pt-BR">por</em> + <em lang="pt-BR">a</em>, la contracción de más arriba.</li>
+<li>Duración: <em lang="pt-BR">Morei lá por dois anos.</em> (Viví allí dos años.)</li>
+<li>Finalidad: <em lang="pt-BR">Estudo português para trabalhar no Brasil.</em> (Estudio portugués para trabajar en Brasil.)</li>
+</ul>
+<p>En el habla, <em lang="pt-BR">para</em> se acorta a <em lang="pt-BR">pra</em>, y <em lang="pt-BR">para o</em> a <em lang="pt-BR">pro</em>: <em lang="pt-BR">Vou pra casa.</em> <em lang="pt-BR">Vou pro trabalho.</em> Son de la conversación. En un texto formal escribe <em lang="pt-BR">para</em> y <em lang="pt-BR">para o</em>. <em lang="pt-BR">Pelo</em> y <em lang="pt-BR">pela</em> se escriben así también cuando hablas con cuidado: no se acortan como <em lang="pt-BR">pra</em>.</p>
+<h2><em lang="pt-BR">Estar</em> + gerundio</h2>
+<p>Se parece al español, y por eso la idea sale sola. Lo que hay que vigilar es la forma.</p>
+<ul>
+<li><em lang="pt-BR">Estou trabalhando.</em> (Estoy trabajando.)</li>
+<li><em lang="pt-BR">Ela está estudando.</em> (Ella está estudiando.)</li>
+<li><em lang="pt-BR">A gente está esperando.</em> (Estamos esperando.)</li>
+<li><em lang="pt-BR">O que você está fazendo?</em> (¿Qué estás haciendo?)</li>
+</ul>
+<p><em lang="pt-BR">Está</em> lleva acento. Sin acento, <em lang="pt-BR">esta</em> es el demostrativo del <a href="#cap06">capítulo 6</a>. En el habla oirás <em lang="pt-BR">tá</em>: <em lang="pt-BR">Tá trabalhando?</em> El gerundio termina en <em lang="pt-BR">-ndo</em>. Si aparece una preposición, se contrae como ya viste: <em lang="pt-BR">Ela está na escola, trabalhando.</em></p>
+<p>Solo como contraste, en Portugal se oye <em lang="pt-BR">estar a</em> + infinitivo: <em lang="pt-BR">Estou a trabalhar.</em> Tú aprendes la de Brasil, con gerundio.</p>
+<h2>Unas formas, no una tabla</h2>
+<p>Con esto hablas del presente, de un pasado breve y de un plan. No sustituye una gramática de verbos.</p>
+<p>Con <em lang="pt-BR">você</em>, y también con <em lang="pt-BR">ele</em>, <em lang="pt-BR">ela</em> y <em lang="pt-BR">a gente</em>, el presente que más vas a usar es: <em lang="pt-BR">é, está, tem, vai, vem, faz, quer, pode, sabe, precisa, gosta, acha, fica, fala, diz, vê, dá, pede, traz, leva, mora, come, bebe, compra, trabalha, aprende.</em></p>
+<p>De <em lang="pt-BR">eu</em>, guarda las que no se adivinan copiando la forma de <em lang="pt-BR">você</em>: <em lang="pt-BR">sou, estou, tenho, vou, venho, faço, quero, posso, sei, digo, vejo, dou, peço, trago.</em></p>
+<p>Del pasado: <em lang="pt-BR">foi, fui, tive, fiz, disse, quis, pude, soube, estava, tinha, queria.</em> <em lang="pt-BR">Foi</em> es «fue» o «fue a un lugar». <em lang="pt-BR">Fui</em> es «fui». <em lang="pt-BR">Estava</em> y <em lang="pt-BR">tinha</em> describen lo que seguía: <em lang="pt-BR">Eu estava em casa.</em> <em lang="pt-BR">Eu tinha tempo.</em> <em lang="pt-BR">Queria</em> es «quería» y también suaviza un pedido: <em lang="pt-BR">Queria um café.</em></p>
+<p>El pretérito perfecto simple regular, el de un hecho ya terminado, contrasta así con el español: <em lang="pt-BR">hablé</em> / <em lang="pt-BR">habló</em> → <em lang="pt-BR">falei</em> / <em lang="pt-BR">falou</em>; <em lang="pt-BR">comí</em> / <em lang="pt-BR">comió</em> → <em lang="pt-BR">comi</em> / <em lang="pt-BR">comeu</em>; <em lang="pt-BR">partí</em> / <em lang="pt-BR">partió</em> → <em lang="pt-BR">parti</em> / <em lang="pt-BR">partiu</em>. La tercera persona del plural (<em lang="pt-BR">falaram</em>, <em lang="pt-BR">comeram</em>, <em lang="pt-BR">partiram</em>) es la que da el futuro de subjuntivo del <a href="#cap05">capítulo 5</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Terminación</th>
+<th><em lang="pt-BR">falar</em></th>
+<th><em lang="pt-BR">comer</em></th>
+<th><em lang="pt-BR">partir</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em lang="pt-BR">eu</em></td>
+<td><em lang="pt-BR">-ei</em></td>
+<td><em lang="pt-BR">falei</em></td>
+<td><em lang="pt-BR">comi</em></td>
+<td><em lang="pt-BR">parti</em></td>
+</tr>
+<tr>
+<td><em lang="pt-BR">você</em>, <em lang="pt-BR">ele</em>, <em lang="pt-BR">ela</em>, <em lang="pt-BR">a gente</em></td>
+<td><em lang="pt-BR">-ou</em>, <em lang="pt-BR">-eu</em>, <em lang="pt-BR">-iu</em></td>
+<td><em lang="pt-BR">falou</em></td>
+<td><em lang="pt-BR">comeu</em></td>
+<td><em lang="pt-BR">partiu</em></td>
+</tr>
+<tr>
+<td><em lang="pt-BR">nós</em></td>
+<td><em lang="pt-BR">-mos</em></td>
+<td><em lang="pt-BR">falamos</em></td>
+<td><em lang="pt-BR">comemos</em></td>
+<td><em lang="pt-BR">partimos</em></td>
+</tr>
+<tr>
+<td><em lang="pt-BR">vocês</em>, <em lang="pt-BR">eles</em></td>
+<td><em lang="pt-BR">-ram</em></td>
+<td><em lang="pt-BR">falaram</em></td>
+<td><em lang="pt-BR">comeram</em></td>
+<td><em lang="pt-BR">partiram</em></td>
+</tr>
+</tbody>
+</table>
+<p>En <em lang="pt-BR">-ar</em>, <em lang="pt-BR">você</em> y <em lang="pt-BR">a gente</em> llevan <em lang="pt-BR">-ou</em>; en <em lang="pt-BR">-er</em>, <em lang="pt-BR">-eu</em>; en <em lang="pt-BR">-ir</em>, <em lang="pt-BR">-iu</em>. <em lang="pt-BR">A gente</em> va en singular, con esa misma forma.</p>
+<p>El plan ya está en la primera trampa: <em lang="pt-BR">ir</em> + infinitivo, sin <em lang="pt-BR">a</em>. <em lang="pt-BR">Vou comprar pão.</em> Lo que está en curso es <em lang="pt-BR">estar</em> + gerundio. <em lang="pt-BR">Estou trabalhando.</em></p>
+<h2>Llegar, llamar, ver una película</h2>
+<p><em lang="pt-BR">Gostar de</em> y <em lang="pt-BR">precisar de</em> ya están arriba: <em lang="pt-BR">Gosto de café.</em> <em lang="pt-BR">Preciso de ajuda.</em> <em lang="pt-BR">Preciso sair cedo.</em> Tres verbos más, porque el español te empuja a otra preposición.</p>
+<ul>
+<li>Llamar por teléfono es <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">ligar para</em>: <em lang="pt-BR">Vou ligar para você.</em> <em lang="pt-BR">Liguei para o banco.</em> No es <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> ligar a</span>.</li>
+<li>Llegar: en la conversación de Brasil se oye <em lang="pt-BR">Cheguei em casa.</em> (Llegué a casa.) En un registro más cuidado, <em lang="pt-BR">Cheguei ao aeroporto.</em> (Llegué al aeropuerto.) Las dos se entienden. Ninguna es la única correcta.</li>
+<li><em lang="pt-BR">Assistir</em>, en Brasil, es ver un espectáculo: <em lang="pt-BR">Assisti o filme.</em> y <em lang="pt-BR">Assisti ao filme.</em> significan «vi la película». Las dos se usan. Para ayudar a alguien, el verbo es <em lang="pt-BR">ajudar</em>: <em lang="pt-BR">Ajudei minha mãe.</em> El español «asistir a alguien» no se traduce por <em lang="pt-BR">assistir</em>.</li>
+</ul>
+<figure class="ebook-figure cena">
+<img src="../../illustrations/v7-08-assistir.jpg" alt="Lucía y Thiago ven una película: assistir. Bocadillo: Assisti o filme." />
+<figcaption><em lang="pt-BR">assistir</em><br>ver un espectáculo</figcaption>
+</figure>
+
+<h3 class="exercise">Mini ejercicio 6: elige según la frase</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<ol>
+<li>Ela <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> professora. (<em lang="pt-BR">é</em> / <em lang="pt-BR">está</em>)</li>
+<li>Ele <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> morto. (<em lang="pt-BR">é</em> / <em lang="pt-BR">está</em>)</li>
+<li>Vou <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> em casa hoje. Quiero decir «quedarme». (<em lang="pt-BR">ser</em> / <em lang="pt-BR">ficar</em>)</li>
+<li><span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> um mercado perto. Quiero decir «hay». (<em lang="pt-BR">Tem</em> / <em lang="pt-BR">Eu tenho</em>)</li>
+<li>Fiz isso <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> você. Lo hice por ti, no se lo compré. (<em lang="pt-BR">por</em> / <em lang="pt-BR">para</em>)</li>
+<li>Estudo português <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> trabalhar no Brasil. (<em lang="pt-BR">por</em> / <em lang="pt-BR">para</em>)</li>
+<li>En la conversación: Cheguei <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> casa. (<em lang="pt-BR">em</em> / <em lang="pt-BR">ao</em>)</li>
+<li>Vi la película, en Brasil. Una frase con <em lang="pt-BR">assistir</em>. Y «ayudé a mi madre», sin <em lang="pt-BR">assistir</em>.</li>
+</ol>
+<h2 class="exercise">Ejercicios</h2><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<h3 class="exercise">Frases para completar</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<p>Completa cada hueco con lo que indica la pista.</p>
+<ol>
+<li>Amanhã eu <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> visitar minha avó. (ir, yo)</li>
+<li>A gente gosta <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> cinema. (de + o)</li>
+<li>Ontem eu vi <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> irmão da Ana no mercado. (artículo, sin «a» personal)</li>
+<li>Eles moram <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> apartamento perto da praia. (em + um)</li>
+<li>Passei <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> praça antes do trabalho. (por + a)</li>
+<li>Você <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> ao Rio alguma vez? (experiencia: ir)</li>
+<li><span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> estudado muito nas últimas semanas. (ter, yo)</li>
+<li>Eu não como carne. Eu <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>. (tampoco)</li>
+<li>Ela precisa <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> ajuda com a mudança. (preposición)</li>
+<li>Vamos <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> festa da Marta no sábado? (a + a)</li>
+</ol>
+<h3 class="exercise">Corrige la trampa</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<p>Cada frase tiene una trampa de este capítulo. Reescríbela en portugués de Brasil.</p>
+<ol>
+<li><em lang="pt-BR">Vou a estudar hoje à noite.</em></li>
+<li><em lang="pt-BR">Gosto muito futebol.</em></li>
+<li><em lang="pt-BR">Conheci ao professor novo.</em></li>
+<li><em lang="pt-BR">Estou em a casa da minha tia.</em></li>
+<li><em lang="pt-BR">Ele passou por o centro.</em></li>
+<li><em lang="pt-BR">Hoje tenho almoçado cedo.</em></li>
+<li><em lang="pt-BR">Eu tampouco sei.</em></li>
+<li><em lang="pt-BR">Ela vai a comprar um presente.</em></li>
+</ol>
+<h3 class="exercise">Cuatro frases tuyas</h3><p class="nav-ejercicio"><a href="#sol07">Soluciones</a></p>
+<p>Escribe una frase en portugués para cada pista. Hay más de una redacción posible. La solución trae un modelo y el criterio.</p>
+<ol>
+<li>El banco queda cerca.</li>
+<li>Hoy estás cansado o cansada.</li>
+<li>Hay un mercado cerca. No digas que el mercado es tuyo.</li>
+<li>Estás trabajando ahora.</li>
+</ol>
+<h2 class="routine">Rutina de práctica</h2>
+<h3>Recuperación y autoevaluación</h3>
+<p>Responde sin mirar y comprueba en Soluciones.</p>
+<ol>
+<li>¿Qué va entre <em lang="pt-BR">ir</em> y un infinitivo en portugués? ¿Y entre <em lang="pt-BR">ir</em> y un lugar?</li>
+<li>Traduce «me gustan las películas» y explica por qué el verbo va en singular.</li>
+<li>¿Cómo dices «vi a mi hermano»? ¿Por qué <em lang="pt-BR">Encontrei a Ana</em> no lleva «a» personal?</li>
+<li>Escribe las contracciones de <em lang="pt-BR">por</em> con los cuatro artículos.</li>
+<li>¿Qué significa <em lang="pt-BR">tenho estudado</em>? ¿Cómo dices «hoy me he despertado temprano»?</li>
+<li>¿Cómo dices «yo tampoco» en una conversación?</li>
+<li>¿<em lang="pt-BR">Ele está morto</em> lleva <em lang="pt-BR">estar</em> porque la situación es temporal?</li>
+<li>¿<em lang="pt-BR">Tem um mercado perto</em> y <em lang="pt-BR">Eu tenho um carro</em> dicen lo mismo?</li>
+</ol>
+<p>Marca lo que falló y escríbelo a mano. Eso es lo que repites la próxima vez.</p>
+<h3 class="review">Repaso espaciado</h3>
+<p>Vuelve en otro momento. En cada vuelta, corrige frases: lo que buscas es detectar el error antes de decirlo.</p>
+<h3 class="know">Lo que ya sabes</h3>
+<p>Tu español te da marcos parecidos: ir + infinitivo, la idea de que un verbo pide preposición, y «del» y «al». Ese parecido es justo lo que hace que la forma española se quede pegada. No significa que ya tengas la estructura brasileña de estas frases. En tu lengua también distingues un hecho terminado de una acción que se repite, y esa distinción no coincide con <em lang="pt-BR">tenho</em> + participio.</p>
+<h3 class="changes">Lo que cambia</h3>
+<p>Tienes que quitar la <em lang="pt-BR">a</em> entre <em lang="pt-BR">ir</em> y el infinitivo <a class="fuente" href="#fuente-F36">[F36]</a>. Tienes que aprender los verbos con la preposición que piden, empezando por <em lang="pt-BR">gostar de</em> con la persona como sujeto <a class="fuente" href="#fuente-F37">[F37]</a>, y seguir con <em lang="pt-BR">precisar de</em>, <em lang="pt-BR">ligar para</em> y las dos llegadas <em lang="pt-BR">Cheguei em casa</em> y <em lang="pt-BR">Cheguei ao aeroporto</em>. Tienes que dejar de poner «a» delante del objeto directo de persona, que es de las transferencias más persistentes <a class="fuente" href="#fuente-F46">[F46]</a>. Tienes que contraer siempre la preposición con el artículo, con especial atención a <em lang="pt-BR">pelo</em> y <em lang="pt-BR">pela</em> <a class="fuente" href="#fuente-F48">[F48]</a>. Tienes que reservar <em lang="pt-BR">tenho</em> + participio para lo que se repite o continúa, y usar el pretérito perfecto simple para lo terminado <a class="fuente" href="#fuente-F42">[F42]</a>. Tienes que cambiar «tampoco» por <em lang="pt-BR">também não</em> <a class="fuente" href="#fuente-F44">[F44]</a>. Y tienes que elegir <em lang="pt-BR">ser</em>, <em lang="pt-BR">estar</em> y <em lang="pt-BR">ficar</em> por el trabajo de la frase, no por la regla de permanente y temporal; decir «hay» con <em lang="pt-BR">tem</em> en la conversación, sin prohibir <em lang="pt-BR">há</em> ni <em lang="pt-BR">existe</em>; y separar <em lang="pt-BR">por</em> de <em lang="pt-BR">para</em> según el ejemplo, no según una equivalencia fija. <em lang="pt-BR">Assistir</em> aquí es ver una película, no ayudar.</p>
+<section class="soluciones soluciones-cap-7" data-pestana="7">
+<h2 id="sol07" class="solutions"><svg class="icono icono-soluciones" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><span>Soluciones</span></h2>
+<p class="soluciones-aviso"><strong>Intenta antes de mirar.</strong></p>
+<p class="nav-ejercicio"><a href="#cap07">← volver al capítulo</a></p>
+<p><strong>Mini ejercicio 1.</strong> 1. <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Eu vou ligar para você.</em> 2. <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">A gente vai sair às oito.</em> 3. <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Vocês vão estudar juntos?</em></p>
+<p><strong>Mini ejercicio 2.</strong> 1. <em lang="pt-BR">de</em>. 2. <em lang="pt-BR">de</em>. 3. Nada: <em lang="pt-BR">A gente precisa falar com o gerente.</em></p>
+<p><strong>Mini ejercicio 3.</strong> 1. Incorrecta: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Conheci o Carlos ontem.</em> 2. Correcta: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Encontrei a Júlia no ônibus.</em> La <em lang="pt-BR">a</em> es el artículo femenino. <em lang="pt-BR">Ônibus</em> es el autobús. 3. Incorrecta: <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Visitei meus avós no domingo.</em></p>
+<p><strong>Mini ejercicio 4.</strong> 1. <em lang="pt-BR">na</em>. 2. <em lang="pt-BR">do</em>. 3. <em lang="pt-BR">pelo</em>. 4. <em lang="pt-BR">à</em>.</p>
+<p><strong>Mini ejercicio 5.</strong> 1. <em lang="pt-BR">li</em>. 2. <em lang="pt-BR">tem dormido</em>. 3. <em lang="pt-BR">já viu</em>.</p>
+<p><strong>Mini ejercicio 6.</strong> 1. <em lang="pt-BR">é</em>. La profesión va con <em lang="pt-BR">ser</em>. El español también dice «es», así que aquí el parecido ayuda. 2. <em lang="pt-BR">está</em>. No porque sea temporal: <em lang="pt-BR">morto</em> no pasa. La regla permanente/temporal es la que estorba. 3. <em lang="pt-BR">ficar</em>: <em lang="pt-BR">Vou ficar em casa hoje.</em> «Quedarse» es <em lang="pt-BR">ficar</em>. 4. <em lang="pt-BR">Tem</em>. <em lang="pt-BR">Eu tenho</em> diría que el mercado es tuyo. El español «hay» no te da <em lang="pt-BR">tem</em>; por eso hay que aprenderlo aparte. 5. <em lang="pt-BR">por</em>. 6. <em lang="pt-BR">para</em>. La finalidad de esta frase es <em lang="pt-BR">para</em>, no <em lang="pt-BR">por</em>. 7. <em lang="pt-BR">em</em>: <em lang="pt-BR">Cheguei em casa.</em> En un registro más cuidado, con otro lugar, <em lang="pt-BR">Cheguei ao aeroporto</em> también es correcto. El español «llegué a» empuja a poner <em lang="pt-BR">a</em> y olvidar <em lang="pt-BR">em</em>. 8. <em lang="pt-BR">Assisti o filme</em> o <em lang="pt-BR">Assisti ao filme.</em> «Ayudé a mi madre» es <em lang="pt-BR">Ajudei minha mãe.</em> <em lang="pt-BR">Assistir</em> no traduce «asistir a alguien».</p>
+<p><strong>Frases para completar.</strong></p>
+<ol>
+<li><em lang="pt-BR">vou</em>: <em lang="pt-BR">Amanhã eu vou visitar minha avó.</em></li>
+<li><em lang="pt-BR">do</em>: <em lang="pt-BR">A gente gosta do cinema.</em></li>
+<li><em lang="pt-BR">o</em>: <em lang="pt-BR">Ontem eu vi o irmão da Ana no mercado.</em></li>
+<li><em lang="pt-BR">num</em>: <em lang="pt-BR">Eles moram num apartamento perto da praia.</em></li>
+<li><em lang="pt-BR">pela</em>: <em lang="pt-BR">Passei pela praça antes do trabalho.</em></li>
+<li><em lang="pt-BR">já foi</em>: <em lang="pt-BR">Você já foi ao Rio alguma vez?</em></li>
+<li><em lang="pt-BR">Tenho</em>: <em lang="pt-BR">Tenho estudado muito nas últimas semanas.</em></li>
+<li><em lang="pt-BR">também não</em>: <em lang="pt-BR">Eu também não.</em></li>
+<li><em lang="pt-BR">de</em>: <em lang="pt-BR">Ela precisa de ajuda com a mudança.</em></li>
+<li><em lang="pt-BR">à</em>: <em lang="pt-BR">Vamos à festa da Marta no sábado?</em></li>
+</ol>
+<p><strong>Corrige la trampa.</strong></p>
+<ol>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Vou estudar hoje à noite.</em> La <em lang="pt-BR">a</em> sobrante es la de «voy a».</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Gosto muito de futebol.</em> <em lang="pt-BR">Gostar</em> pide <em lang="pt-BR">de</em>. En español el verbo no la lleva.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Conheci o professor novo.</em> La «a» personal del español no va en el objeto directo.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Estou na casa da minha tia.</em> <em lang="pt-BR">Em</em> + <em lang="pt-BR">a</em> se contrae. El español deja «en la» separado.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Ele passou pelo centro.</em> <em lang="pt-BR">Por</em> + <em lang="pt-BR">o</em> se contrae en <em lang="pt-BR">pelo</em>.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Hoje almocei cedo.</em> <em lang="pt-BR">Tenho</em> + participio es lo que sigue o se repite, no lo de hoy ya hecho.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Eu também não sei.</em> En la conversación, «tampoco» es <em lang="pt-BR">também não</em>.</li>
+<li><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Ela vai comprar um presente.</em> La <em lang="pt-BR">a</em> sobrante es la de «voy a».</li>
+</ol>
+<p><strong>Cuatro frases tuyas.</strong> Modelos: <em lang="pt-BR">O banco fica perto.</em> <em lang="pt-BR">Hoje estou cansado</em> o <em lang="pt-BR">Hoje estou cansada.</em> <em lang="pt-BR">Tem um mercado perto.</em> <em lang="pt-BR">Estou trabalhando.</em> Criterio: la primera lleva <em lang="pt-BR">fica</em> (también vale <em lang="pt-BR">é</em>); la tercera no dice que el mercado sea tuyo; la cuarta lleva gerundio en <em lang="pt-BR">-ndo</em>, no <em lang="pt-BR">estar a</em>.</p>
+<p><strong>Rutina.</strong> 1) Delante de un infinitivo, nada: <em lang="pt-BR">Vou comprar pão.</em> Delante de un lugar, preposición: <em lang="pt-BR">Vou ao mercado.</em> 2) <em lang="pt-BR">Gosto de filmes.</em> El verbo va en singular porque el sujeto soy yo, no las películas. 3) <em lang="pt-BR">Vi meu irmão.</em> En <em lang="pt-BR">Encontrei a Ana</em> la <em lang="pt-BR">a</em> es el artículo femenino: si el nombre es masculino, la frase es <em lang="pt-BR">Encontrei o Pedro</em>. 4) <em lang="pt-BR">pelo</em>, <em lang="pt-BR">pela</em>, <em lang="pt-BR">pelos</em>, <em lang="pt-BR">pelas</em>. 5) Que últimamente estudio, una acción que sigue. «Hoy me he despertado temprano» es <em lang="pt-BR">Hoje acordei cedo.</em> 6) <em lang="pt-BR">Eu também não.</em> 7) No. <em lang="pt-BR">Estar</em> aquí no significa «temporal». <em lang="pt-BR">Ele está morto</em> es el contraejemplo de esa regla. 8) No. <em lang="pt-BR">Tem um mercado perto</em> es «hay». <em lang="pt-BR">Eu tenho um carro</em> es posesión.</p>
+</section>
+</div>
+</div>
+</body>
+</html>

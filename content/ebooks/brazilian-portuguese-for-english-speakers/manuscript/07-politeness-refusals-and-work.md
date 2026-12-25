@@ -1,159 +1,187 @@
 # Chapter 7: Politeness, Refusals and Work
 
-Up to this point the book has told you how to build sentences and how to hear them. It has not told you how to ask a colleague for a favor without sounding abrupt, how to hear a refusal that never uses the word no, or how to offer someone a coffee in a way that sounds warm instead of transactional. Those are pragmatic choices, and in Brazilian Portuguese they are carried by verb forms, by indirect phrasing and by a tone of affection that English speakers regularly miss.
+**After this chapter you can:** make a request with poderia; ask whether an indirect answer is a yes; and refuse clearly without using a bare no or a formula that leaves someone waiting.
 
-The objective of this chapter is to give you usable politeness strategies and a decoder for indirect refusals and invitations. The English-speaker difficulty has three faces here. The first is over-formal address, the habit of reaching for the most ceremonial words available and sounding distant. The second is reading veiled refusals literally and waiting for an answer that has already been given. The third is the style gap in professional settings, where your directness is read by Brazilian colleagues in ways you did not intend [F87].
+You can build a correct sentence and still sound abrupt, or wait all week for an answer that may already have been a no. Those are pragmatic choices. In Brazilian Portuguese they are carried by a verb form you already half-know, by formulas that never use the word no, and by a warmth English speakers often hear as decoration.
 
-None of this requires new grammar. The forms are ordinary. What changes is when you use them and what you listen for. Work through the chapter in order: the politeness form first, then the refusals you must decode, then the tone, then the workplace, then the scripts where all of it meets.
+None of this is new grammar. What changes is when you use the form, and what you listen for. The workplace is where a miss costs the most. In one case collection, American confidence and directness were sometimes read by Brazilian colleagues as naivety or arrogance [64](#src-64). That was one project's finding, not a portrait of all Americans or all Brazilians — and it is no reason to stop being clear.
 
-## The past future as a politeness form
+<p class="chapter-audio">Chapter 7 audio · A7.01–A7.20 · corgly.app</p>
 
-The past future, futuro do pretérito, is the tense English speakers first meet as the conditional: "I would go", "she would help", "we would need". Portuguese uses it for what would happen under a condition. In Brazilian Portuguese it has a second everyday job, and that job is politeness. Research on the form in Brazilian Portuguese describes it as a device of politeness [F82]. That is why requests and offers in shops, at work and between neighbors so often arrive in a tense that has nothing to do with the past and nothing to do with any future event.
+## How to ask, how to hear a no, and three ways to say the same thing
 
-Author's illustrations:
+### The "would" form
 
-- Poderia me ajudar? "Could you help me?" (poo-deh-REE-ah mee ah-joo-DAHR)
-- Gostaria de um café. "I would like a coffee." (goos-tah-REE-ah djee oong kah-FEH)
+English speakers meet this tense as the conditional: "I would go", "could you", "I would like". The Portuguese name is futuro do pretérito, the past future. It does one job you expect, a hypothetical. In Brazilian Portuguese it does a second everyday job: politeness [65](#src-65). Requests and offers often arrive in a tense that has nothing to do with the past and nothing to do with a condition.
 
-In both sentences the verb is in the past future: poderia comes from poder and gostaria from gostar. Nothing in the situation is set in the past. The speaker is asking now and offering now. The tense is doing social work, not time work, and the politeness function of that form in Brazilian Portuguese is what the source above documents [F82].
+- **Poderia me ajudar?** Could you help me? poo-de-REE-ah mee ah-zhoo-DAH. The first e is the still vowel of "day", with no y. The j is the sound in "measure". The r of poderia is the quick tap of Chapter 4. Stress ajudar on the last syllable. The final r is quiet in speech. <span class="track" role="img" aria-label="Audio track">▶ A7.01</span>
+- **Gostaria de um café.** I would like a coffee. gos-tah-REE-ah dũ kah-FÉ. The o is held still. De um, said quickly, is one nasal syllable, dũ, with no m or g after it. Café has é, the vowel of "bet". <span class="track" role="img" aria-label="Audio track">▶ A7.02</span>
 
-Now compare the same request in the present form. Author's illustration: "Pode me ajudar?" "Can you help me?" (PAW-djee mee ah-joo-DAHR). That sentence is not rude in itself. It is the everyday form between people who already know each other, and it is the shape you will hear most often in fast speech. It is also shorter, more direct and less softened. As the author's suggestion, keep the past future for moments where the other person owes you nothing: a first contact, a favor from a stranger, a request at work. Between friends, the shorter form is normal use.
+Nothing in the situation is past. The speaker is asking now. The tense is doing social work [65](#src-65).
 
-Listening note, as the author's suggestion: when you hear the past future in a request, do not search for the missing condition. There may be no condition at all. The speaker may simply be asking you politely. Replying with a plain yes or a plain no is fine, and adding a softener of your own shows you understood the register.
+In a café or a shop, the most common polite order is Eu queria… — Eu queria um café, por favor. I'd like a coffee, please. The past form here is politeness too. <span class="track" role="img" aria-label="Audio track">▶ A7.03</span>
 
-## Refusals nobody says out loud
+Compare the present:
 
-One expectation will save you a long wait, and it is the author's suggestion rather than a source claim: the answer to a request may come in a sentence about checking, seeing or trying, and it may already be negative. Brazilian interaction has well-known formulas for refusing without saying no, and research on veiled refusal names two of them: "Vou ver e te aviso" and "Vou ver se dá" [F83].
+- **Pode me ajudar?** Can you help me? PÓ-jee mee ah-zhoo-DAH. The ó is the open o. <span class="track" role="img" aria-label="Audio track">▶ A7.04</span>
 
-### The two formulas to recognize first
+That sentence is not rude. It is the everyday form between people who already know each other, and it is what you will hear most often. It is shorter and less softened. Use the "would" form when the other person owes you nothing: a first contact, a favor from a stranger, a request at work. Between friends, the shorter form is normal.
 
-Take the phrases apart. Vou ver e te aviso is literally "I will see and I will let you know", and vou ver se dá is "I will see if it works out" or "if it can be done". In the interaction described by the source, both work as refusals [F83]: the answer is negative, and the speaker protects the relationship by leaving the door formally open.
+<div class="vthermo" role="img" aria-label="Politeness thermometer, four points from direct to softest. One: você me ajuda agora, direct. Two: pode me ajudar, everyday, people you know. Three: poderia me ajudar, first contact. Four: desculpa te incomodar, poderia me dar uma mão quando der, softest. In a café, the everyday polite order is eu queria um café, por favor.">
+<div class="vthermo-step"><span class="vthermo-n">1</span><span class="vthermo-line"><span class="pt" lang="pt-BR">Voc&#234; me ajuda agora?</span> <span class="vthermo-tag">direct</span></span></div>
+<div class="vthermo-step"><span class="vthermo-n">2</span><span class="vthermo-line"><span class="pt" lang="pt-BR">Pode me ajudar?</span> <span class="vthermo-tag">everyday, people you know</span> <span class="track" role="img" aria-label="Audio track">▶ A7.04</span></span></div>
+<div class="vthermo-step"><span class="vthermo-n">3</span><span class="vthermo-line"><span class="pt" lang="pt-BR">Poderia me ajudar?</span> <span class="vthermo-tag">first contact</span> <span class="track" role="img" aria-label="Audio track">▶ A7.01</span></span></div>
+<div class="vthermo-step"><span class="vthermo-n">4</span><span class="vthermo-line"><span class="pt" lang="pt-BR">Desculpa te incomodar. Poderia me dar uma m&#227;o quando der?</span> <span class="vthermo-tag">softest</span></span></div>
+<p class="vthermo-note">The everyday polite order in a caf&#233;: <span class="pt" lang="pt-BR">Eu queria um caf&#233;, por favor.</span> <span class="track" role="img" aria-label="Audio track">▶ A7.03</span></p>
+</div>
 
-Author's illustrations of the formulas in conversation:
+When you hear poderia in a request, do not search for a missing "if". There may be no condition. The speaker is being polite. A plain yes or a plain no is a fine answer. A softener of your own shows you heard the register.
 
-- A: Você vem no aniversário no sábado? B: Vou ver se dá e te aviso.
-- A: Consegue me emprestar o carro amanhã? B: Vou ver e te aviso.
+Your English already has this device. "Could you" is the same move as poderia. "I would like" is the same move as gostaria de. When you want to soften a request, reach for the "would" form in the same spot where English reaches for "could" or "would". Check it against what you hear. It is a transfer to try, not a result from a methods study.
 
-The decoder, as the author's suggestion, is simple: treat the phrase as a no and stop counting on the promised message. If the answer really matters to you, make it easy for the other person to close the subject. Author's illustration: "Sem problema, se não der, tudo bem." "No problem, if it does not work out, that is fine." Then drop it. Pressing for a date or a commitment after a veiled refusal puts your interlocutor in the position this whole system exists to avoid: saying no to your face.
+### Two formulas that can already be a no
 
-### The documented case of "Passe lá em casa mais tarde!"
+Brazilian interaction has formulas for refusing without saying no. Two of them are named in the research on veiled refusal: Vou ver e te aviso, and Vou ver se dá [66](#src-66).
 
-One case is documented in detail, and it is worth reading carefully precisely because it is a case. A visitor hears the words "Passe lá em casa mais tarde!", literally "Drop by the house later!", reads the timing, understands that they have arrived at a bad moment, and nobody says anything further [F84]. No one refuses. No one explains. The visitor draws the conclusion from the situation and the timing alone.
+- **Vou ver e te aviso.** Literally, "I'll see and I'll let you know." <span class="track" role="img" aria-label="Audio track">▶ A7.05</span>
+- **Vou ver se dá.** "I'll see if it works out." <span class="track" role="img" aria-label="Audio track">▶ A7.06</span>
+- **Depois a gente combina.** We'll figure it out later. <span class="track" role="img" aria-label="Audio track">▶ A7.07</span>
 
-Read this as a documented case and not as a universal rule about invitations in Brazil. The value of the case is the reading process it shows: timing and context carried the meaning, and an explicit statement was not needed. As the author's suggestion, when an invitation arrives with a vague time attached, answer at the same level of openness and let the other person reopen the subject if they mean it. Author's illustration: "Passo sim, mais tarde!" "I will drop by, later!" Then let it go.
+In the interactions the source describes, Vou ver e te aviso and Vou ver se dá do the work of a refusal [66](#src-66). That is evidence about those interactions, not a rule that the sentences mean no every time you hear them. The same words can be a real delay: the person intends to check a calendar and write back. Context, the relationship, and what happens next decide. A real yes tends to come back with a time or a place. Silence after the formula makes a refusal more likely. It does not prove one.
 
-## The diminutive, affection, and the no that does not come
+Do not plan the week on the formula alone. If you need a firm answer, ask for one without forcing a speech.
 
-The diminutive ending is one of the first things English speakers overuse and one of the last they understand. It is not only about size. A study of interactional pragmatics reports the diminutive carrying affection and confidence [F81], and the same source describes a difficulty in Brazilian interaction with saying no [F81]. The two facts belong together: in an interaction where a flat no is hard to give, warmth is carried by the forms around the message.
+- **Só pra eu me organizar: vai dar ou não vai dar?** Just so I can plan: can you make it or not? <span class="track" role="img" aria-label="Audio track">▶ A7.08</span>
+- **Sem problema, se não der, tudo bem.** No problem. If it doesn't work out, that's fine. <span class="track" role="img" aria-label="Audio track">▶ A7.09</span>
 
-Author's illustrations:
+- **Você vem no aniversário no sábado? Vou ver se dá e te aviso.**
+- **Consegue me emprestar o carro amanhã? Vou ver e te aviso.**
 
-- Vamos tomar um cafezinho? "Let's have a little coffee?" (vah-MOOS too-MAHR oong kah-feh-ZEE-nyoo)
-- É rapidinho, só um minutinho. "It is quick, just a little minute." (eh hah-pee-dah-ZEE-nyoo soo oong mee-noo-CHEE-nyoo)
-- Fica à vontade. "Make yourself at home." (FEE-kah ah vohn-TAH-djee)
+Pressing for a date after a likely refusal asks the other person to do the thing the formula can exist to avoid. One polite confirmation is enough. A second chase is not.
 
-A cafezinho is often a small coffee and often not about size at all: it is a warm way to offer someone your time. Rapidinho and minutinho soften a wait or an interruption. Fica à vontade invites someone to relax. None of these carry a measurement, and none of them need one.
+<div class="vdecoder" role="img" aria-label="Decoder for the formulas Vou ver e te aviso and Vou ver se dá. Did the answer come with a day or a time? If yes, it is probably a yes. If no, ask yourself whether you need an answer. If you need one, ask once: só pra eu me organizar, vai dar ou não vai dar? If you do not, let it be. End rule: do not chase twice.">
+<div class="vnode">You hear <span class="pt" lang="pt-BR">Vou ver e te aviso</span> / <span class="pt" lang="pt-BR">Vou ver se d&#225;</span></div>
+<div class="varrow-down"></div>
+<div class="vnode vnode-decision">Did it come with a day or a time?</div>
+<div class="varrow-down"></div>
+<div class="vdecoder-split">
+<div class="vdecoder-branch"><p class="vbranch-tag">yes</p><div class="vnode">Probably a yes. A real yes tends to come back with a time or a place.</div></div>
+<div class="vdecoder-branch"><p class="vbranch-tag no">no</p><div class="vnode">Do you need an answer?</div><div class="varrow-down"></div>
+<div class="vdecoder-split">
+<div class="vdecoder-branch"><p class="vbranch-tag">yes</p><div class="vnode">Ask once: <span class="pt" lang="pt-BR">S&#243; pra eu me organizar: vai dar ou n&#227;o vai dar?</span></div></div>
+<div class="vdecoder-branch"><p class="vbranch-tag no">no</p><div class="vnode">Let it be.</div></div>
+</div></div>
+</div>
+<div class="varrow-down"></div>
+<div class="vnode vnode-end">Do not chase twice.</div>
+</div>
 
-As the author's suggestion, learn a few of these chunks and reuse them, instead of attaching the ending to every noun you meet. More important, put your energy where the difficulty actually is: recognition. You must hear the veiled refusal instantly. Producing one yourself is a later step, and it is less urgent than never again taking "Vou ver se dá" at face value.
+Producing these formulas yourself is a later skill. Recognizing them as possible refusals is the urgent one. At work, a vague "I'll let you know" from you can waste someone's time when they needed a decision. If the other person needs a real no, use the polite explicit version below. A direct question is not rude in itself: Pode me ajudar? is normal between people who know each other. Preciso da resposta até sexta is clear and professional when the deadline is real. What goes wrong is a direct demand that ignores the other person's right to refuse.
 
-## Work: when confidence is read as something else
+### "Drop by later" can mean "not now"
 
-The workplace is where this gap in style costs the most, because the stakes are repeated. A case collection from the Brazilians Working with Americans project documents the mismatch: American directness and confidence can be read by Brazilians as naivety or arrogance [F87]. The same project is a place to see what such encounters look like in practice, through the case studies it gathers [F87].
+One documented case is worth reading because of how little is said. A visitor hears *Passe lá em casa mais tarde!* <span class="track" role="img" aria-label="Audio track">▶ A7.10</span> ("Drop by my place later!"), reads the timing, understands that this is a bad moment, and nobody explains [67](#src-67). The timing carried the meaning.
 
-Nothing in that means you should stop being confident. It means your confidence is being read through a Brazilian lens, and the reading is not the one you intended. Here is the author's reading of what to change.
+This is one case, not a rule that every Brazilian invitation is false. The lesson is the reading process. When an invitation arrives with a vague time, answer at the same level of openness. Do not show up on the strength of that vague time. If they meant it, they will name a day.
 
-- Lead with the softened form. Ask with the past future, and let the direct version be the one you think rather than the one you say.
-- Separate confidence in your idea from confidence in your reading of the room. The first is welcome. The second is what gets read as naivety when you have missed a signal.
-- Watch for indirect disagreement. "Vou ver se dá" in a meeting can be the answer and not a delay, and treating it as a delay makes you press where you should stop.
-- Give people an exit in every request. The indirect system works because the other person never has to refuse in public.
+- **Depois a gente combina.** We'll figure it out later.
 
-As the author's suggestion, rehearse these situations aloud before you need them. The open Portuguese materials from UT Austin and COERLL are released under Creative Commons [F88], so you can work with them at no cost and imitate what you hear.
+Then let it go.
 
-## Three versions of the same scene
+<figure class="vscene"><img src="../../illustrations/scenes/ch07-drop-by-later.jpg" alt="A host smiles at the door of a busy home while Daniel, holding a gift, understands it is a bad moment." /><figcaption><span class="pt" lang="pt-BR">Passe lá em casa mais tarde!</span> <span class="en">Drop by my place later! The timing says: not now.</span></figcaption></figure>
 
-What follows are the author's illustrations. The three versions of each scene are written by the author for this book, and the judgment about which one sounds rude is the author's reading, not a source claim. Read them as patterns to adapt.
+### The diminutive does more than measure
 
-Scenario A: asking a colleague for help with a report.
+The ending -inho / -zinho is one of the first things English speakers overuse and one of the last they understand. Size is only part of it. Brazilian Portuguese uses the diminutive for warmth as well as size. A flat no is hard to give, and warmth does some of the work that a direct no will not do.
 
-- Direct: Você me ajuda com esse relatório agora? "Can you help me with this report now?"
-- Polite: Poderia me ajudar com esse relatório? "Could you help me with this report?"
-- Brazilian: Desculpa te incomodar. Poderia me dar uma mão com esse relatório quando der? "Sorry to bother you. Could you give me a hand with this report whenever you can?"
+- **Vamos tomar um cafezinho?** Want to grab a coffee? VÃ-moos too-MAH ũ kah-fe-ZĨ-nyoo. This is the full vamos, with an s, not a z. Chapter 6's spoken vamo drops that s. The ã and the ũ are nasal, with no m or g after them. The stressed vowel of cafezinho is nasal too. Often the size of the coffee is not the point. The offer is. <span class="track" role="img" aria-label="Audio track">▶ A7.11</span>
+- **É rapidinho.** It'll only take a sec. é hah-pee-JĨ-nyoo. The stress is on JĨ. That vowel is nasal. There is no extra syllable, and there is no n after it. The nh is the "ny" of Chapter 1. <span class="track" role="img" aria-label="Audio track">▶ A7.12</span>
+- **Só um minutinho.** Just a minute. SÓ ũ mee-noo-CHĨ-nyoo. Só has ó, the open o. The ũ is nasal. Same "ny" as rapidinho. <span class="track" role="img" aria-label="Audio track">▶ A7.13</span>
+- **Fica à vontade.** Make yourself at home. FEE-kah ah võ-TAH-jee. The first vowel of vontade is nasal. The d before ee is the "j" of "job". <span class="track" role="img" aria-label="Audio track">▶ A7.14</span>
 
-Scenario B: turning down an invitation to lunch.
+Learn a few of these as blocks. Do not add -inho to every noun. Hear Vou ver se dá as a possible no, and then check, the way the section above says.
 
-- Direct: Não posso hoje. "I cannot today."
-- Polite: Gostaria muito, mas hoje não vai dar. "I would like to very much, but today will not work."
-- Brazilian: Vou ver se dá e te aviso, tá? "I will see if it works out and let you know, ok?"
+<div class="vdimin" role="img" aria-label="Four diminutive blocks. Um cafezinho, a small coffee or just the offer, shown with a small cup. Só um minutinho, just a minute, shown with a clock. É rapidinho, it will only take a sec, shown with a stopwatch. Fica à vontade, make yourself at home, shown with a sofa.">
+<div class="vdimin-card"><img class="vobj" src="../../illustrations/objects/xicara.jpg" alt="A small coffee cup." /><span class="pt" lang="pt-BR">um cafezinho</span><span class="en">the offer, not the size</span><span class="track" role="img" aria-label="Audio track">▶ A7.11</span></div>
+<div class="vdimin-card"><img class="vobj" src="../../illustrations/objects/relogio.jpg" alt="A clock." /><span class="pt" lang="pt-BR">s&#243; um minutinho</span><span class="en">just a minute</span><span class="track" role="img" aria-label="Audio track">▶ A7.13</span></div>
+<div class="vdimin-card"><img class="vobj vobj-icon" src="../../illustrations/icons/i10-rapidinho.png" alt="A stopwatch with speed lines, for é rapidinho, it will only take a sec." /><span class="pt" lang="pt-BR">&#233; rapidinho</span><span class="en">it&#8217;ll only take a sec</span><span class="track" role="img" aria-label="Audio track">▶ A7.12</span></div>
+<div class="vdimin-card"><img class="vobj" src="../../illustrations/objects/sofa.jpg" alt="A sofa." /><span class="pt" lang="pt-BR">fica &#224; vontade</span><span class="en">make yourself at home</span><span class="track" role="img" aria-label="Audio track">▶ A7.14</span></div>
+</div>
 
-Scenario C: asking for an answer at work.
+### At work
 
-- Direct: Preciso da sua resposta hoje. "I need your answer today."
-- Polite: Você conseguiria me responder hoje? "Would you be able to answer me today?"
-- Brazilian: Consegue me responder hoje? Se não der, me avisa. "Can you answer me today? If it does not work out, let me know."
+The case collection from the Brazilians Working with Americans project is where this mismatch is documented: American confidence and directness can be read as naivety or as arrogance [64](#src-64). Your confidence in an idea can still be welcome. Confidence that you have already read the room, when you have missed the signal, is the part that goes wrong.
 
-In the author's reading, the direct version is the one that can sound rude in each set, and the reason differs. In scenario A the direct version treats your colleague's time as already yours. In scenario B it is a bare no, and this chapter has already shown how hard a flat no is in Brazilian interaction [F81]. In scenario C it reads as an order. The polite version is safe in every register and is the one to use in writing. The Brazilian version is conversational: it apologizes or softens first, it leaves an exit, and it reaches for the veiled formula when the answer is negative.
+- Ask with the "would" form. Let the blunt version be the one you thought, not the one you said, until you know the person.
+- Hear "Vou ver se dá" in a meeting as a possible answer. Ask once if you need a decision. Do not chase it.
+- Give an exit in the request, so the other person can decline without a speech.
 
-Now the transfer English speakers can make immediately, offered as the author's suggestion and not as a tested method. Your English already has the politeness device this chapter teaches. "Could you" is the past future in disguise, and "I would like" is the same move as "Gostaria de". Transfer the habit directly. When you want to soften a request in Portuguese, reach for the past future exactly where you would say "Could you" in English, and reach for "Gostaria de" exactly where you would say "I would like". The mapping is a suggestion from the author; verify it against real use as you go.
+Rehearse the situations out loud before you need them. The open materials from COERLL at the University of Texas at Austin are under Creative Commons [63](#src-63). Imitate what you hear there.
+
+### Three versions
+
+The scenes below are illustrations. Read them as patterns you can vary. "Direct" can sound rude when it assumes the other person's time, and it can be the right line when a deadline or a safety issue is real. "Polite" is the safe request or the clear refusal. "What you will hear" is the conversational shape, useful for recognition. Use the clear line when the other person needs to know where they stand.
+
+Asking a colleague for help with a report.
+
+- Direct: **Você me ajuda com esse relatório agora?** Can you help me with this report now? This treats their time as already yours.
+- Polite: **Poderia me ajudar com esse relatório?** Could you help me with this report? <span class="track" role="img" aria-label="Audio track">▶ A7.15</span>
+- What you will hear: **Desculpa te incomodar. Poderia me dar uma mão com esse relatório quando der?** Sorry to bother you. Could you give me a hand with this report when you can? <span class="track" role="img" aria-label="Audio track">▶ A7.16</span>
+
+Turning down lunch.
+
+- Direct: **Não posso hoje.** I can't today. A bare no, in a culture where a flat no is hard to give.
+- Polite, and the one to use if they need to know: **Gostaria muito, mas hoje não vai dar.** I'd love to, but I can't make it today. In speech you will also hear: **Bem que eu queria, mas hoje não vai dar.** I wish I could, but I can't make it today. <span class="track" role="img" aria-label="Audio track">▶ A7.17</span>
+- What you may hear, and should not leave someone waiting on: **Vou ver se dá e te aviso, tá?** I'll see if it works out and let you know, OK? <span class="track" role="img" aria-label="Audio track">▶ A7.18</span>
+
+Asking for an answer at work.
+
+- Direct: **Preciso da sua resposta hoje.** I need your answer today. This can land as an order.
+- Polite: **Você conseguiria me responder hoje?** Would you be able to get back to me today? <span class="track" role="img" aria-label="Audio track">▶ A7.19</span>
+- What you will hear, with an exit built in: **Consegue me responder hoje? Se não der, me avisa.** Can you get back to me today? If you can't, just let me know. <span class="track" role="img" aria-label="Audio track">▶ A7.20</span>
 
 ## Where to spend your time
 
-Two forms carry most of the value in this chapter: the past future of poder and gostar for requests and offers, and the two refusal formulas for recognition. The diminutive chunks come next, because they are cheap to learn and they change the temperature of a sentence. The workplace material is a matter of applying those forms and adding an exit to every request. If you memorize one line, make it "Vou ver e te aviso", and know what it means when you hear it.
+Two forms carry most of the value. Poderia and gostaria for requests and offers. Vou ver e te aviso and Vou ver se dá for recognition, as possible refusals, not as a code that always means no. The line that asks "vai dar ou não vai dar?" is how you check. The diminutive chunks next, because they are short and they change the temperature of a sentence. If the other person needs a decision, give the clear no: Gostaria muito, mas hoje não vai dar.
 
 ## If you speak Spanish
 
-Spanish is both support and trap, and politeness is one of the places where the support can mislead you. English-Spanish bilinguals depend on Spanish when learning Portuguese, whatever the order in which they acquired their languages [F62]. Spanish hands you a conditional for free and a diminutive for free, and both arrive with Spanish habits attached.
+Three traps in this chapter:
 
-The three traps most relevant to this chapter are the author's suggestions, not sourced claims.
-
-- Do not map your Spanish formal register onto o senhor. Portuguese uses a wider range of address in everyday life than a Spanish usted habit suggests, so follow the people around you instead of defaulting to the most formal option.
-- Do not assume the conditional does the same work in both languages. Spanish "Podría" and Portuguese "Poderia" look like twins, so copy the form confidently, but watch where Brazilians actually soften and where they do not.
-- Do not treat -inho as the twin of -ito. The diminutive carries affection and confidence in Brazilian Portuguese [F81], and the chunks worth having are the ones you hear, not the ones you build by rule.
-
-Now the sound drill, because a soft message still needs hard consonants. English-Spanish bilinguals produce voiced stops as Spanish-style approximants [F36], so b, d and g can come out soft and continuous instead of closed. In Portuguese, produce them as real stops, with a complete closure and a clean release, especially between vowels. Say these author's illustrations slowly and keep the consonant hard:
-
-- cada = KAH-dah
-- lado = LAH-doo
-- fogo = FOH-goo
-
-Put each word into a short phrase of your own, then say it again at conversational speed without letting the consonant soften. The dependence described above [F62] is the reason this drill is not optional polish.
+1. Do not map Spanish usted onto o senhor and stop there. Everyday Brazilian address is wider than a single formal pronoun. Follow the people around you. Chapter 6 is the map.
+2. Spanish podría and Portuguese poderia look like twins. Copy the form, and still watch where Brazilians soften and where they do not. The form is free. The timing is not.
+3. Do not treat -inho as the twin of Spanish -ito and build it by rule. The chunks worth having are the ones you hear. The ending carries affection and trust.
 
 ## Self-test
 
-Retrieving what you just read is what makes it stick: research comparing self-testing with rereading favors testing [F94]. Answer from memory first, then check the key.
+Cover the key. Answer from memory. Testing yourself beats rereading [7](#src-7). Write the Portuguese the question asks for.
 
-1. Which verb form carries the politeness function in Brazilian Portuguese requests and offers, and what does the source call that function?
-2. What do the author's illustrations "Poderia me ajudar?" and "Gostaria de um café." have in common grammatically?
-3. How does the present form "Pode me ajudar?" differ in tone from the past future version, and when does the author suggest using each?
-4. What do "Vou ver e te aviso" and "Vou ver se dá" do in the interaction, and what decoder does the author suggest?
-5. What happens in the documented case of "Passe lá em casa mais tarde!", and what is the limit of that case?
-6. What does the diminutive carry in Brazilian interaction, according to the source on interactional pragmatics?
-7. Why does the difficulty of saying no matter more for you as a listener than as a speaker?
-8. How can American directness and confidence be read in a Brazilian professional setting, and what project documents that mismatch?
-9. In the author's reading of the three-version scripts, which version can sound rude, and what is the reason in scenario B?
-10. What is the author's suggestion about transferring "Could you" and "I would like", and what status does that suggestion have?
+1. Write a polite request for help with this report, to someone who owes you nothing. Then write the everyday request you would use with someone you already know.
+2. You need the report finished, and you do not know the person well. Which of these do you send, and which one treats their time as already yours: Você me ajuda com esse relatório agora? or Poderia me ajudar com esse relatório?
+3. You hear: Vou ver se dá e te aviso. What might it be doing? What do you ask once if you need to know? What do you not do after that?
+4. You cannot go to lunch today, and the other person needs a real answer. Write the clear refusal.
+5. Write one request that gives the other person an exit, using the work scene in this chapter.
+6. When do you refuse to answer with Vou ver e te aviso yourself?
+7. Someone says É rapidinho. What does it mean, where is the stress, and what do you not add after the stressed vowel?
+8. An invitation arrives as Passe lá em casa mais tarde! What do you not do, and what is the limit of that case?
+9. A colleague you know says Pode me ajudar? Is that rude? Write the offer Gostaria de um café is making, and say what the tense is doing.
+10. You want to soften "Can you help me?" Which Portuguese form do you reach for, and what do you still have to check?
 
 ## Answer key
 
-Checking against the text is part of the work, not a failure [F94].
+1. Poderia me ajudar com esse relatório? With someone you already know: Pode me ajudar? The "would" form is for a first contact, a stranger, or a request at work, when the other person owes you nothing [65](#src-65). The present is the everyday form between people who already know each other. It is not rude.
+2. Send Poderia me ajudar com esse relatório? Você me ajuda com esse relatório agora? treats their time as already yours.
+3. In the interactions studied, Vou ver e te aviso and Vou ver se dá do the work of a refusal [66](#src-66). The same words can be a real delay. A yes tends to name a time or a place. Ask once: Só pra eu me organizar: vai dar ou não vai dar? Then stop. A second chase asks them to do the thing the formula can exist to avoid.
+4. Gostaria muito, mas hoje não vai dar. Bem que eu queria, mas hoje não vai dar also counts. Não posso hoje is the bare no. The veiled line, Vou ver se dá e te aviso, tá?, is for recognizing. Do not leave someone waiting on it when they need an answer.
+5. Consegue me responder hoje? Se não der, me avisa. Or the longer request that already contains quando der: Desculpa te incomodar. Poderia me dar uma mão com esse relatório quando der? Either exit counts.
+6. When the other person needs a firm answer, especially at work. Use the polite explicit no. Recognition comes before production. Preciso da resposta até sexta is clear when the deadline is real.
+7. It'll only take a sec. The stress is on JĨ in hah-pee-JĨ-nyoo, and that vowel is nasal. Do not add an n. D before ee is the "j" of "job". The nh is the "ny" of Chapter 1. Here the diminutive is about closeness, not the size of the job.
+8. Do not show up on the strength of that vague time. Answer at the same level of openness, and let it go. The visitor in the documented case reads the timing, understands it is a bad moment, and nobody explains [67](#src-67). It is one case, not a rule that every Brazilian invitation is false.
+9. No. Pode me ajudar? is ordinary between people who know each other. Gostaria de um café is "I would like a coffee", asked now. Eu queria um café, por favor is the everyday polite order in a café. The tense is doing politeness, not placing the coffee in the past [65](#src-65).
+10. Poderia me ajudar? English "Could you" sits in the same spot. Try it against what you hear. The workplace reading in the opening of this chapter is one project's finding. It is no reason to stop being clear.
 
-1. The past future, futuro do pretérito. Research on the form in Brazilian Portuguese describes it as a device of politeness [F82].
-2. Both verbs are in the past future: poderia from poder and gostaria from gostar. The sentences ask and offer in the present, so the tense does social work rather than time work.
-3. The present form is shorter, more direct and less softened. The author suggests the past future where the other person owes you nothing, such as a first contact or a request at work, and the shorter form between friends.
-4. They work as refusals [F83]. The decoder is to treat the phrase as a no, to stop counting on the promised message, and to close the subject yourself.
-5. The visitor hears the phrase, reads the timing, understands that they arrived at a bad moment, and nobody says anything further [F84]. The limit: it is one documented case and not a universal rule, and its value is the reading process it shows.
-6. Affection and confidence [F81], not only size.
-7. Because a flat no is hard to give in Brazilian interaction [F81], the negative answer arrives in veiled form, so recognition is the urgent skill and production is a later step.
-8. American directness and confidence can be read by Brazilians as naivety or arrogance [F87], and the mismatch is documented in the case collection of the Brazilians Working with Americans project [F87].
-9. The direct version can sound rude in each set. In scenario B it is a bare no, which runs against the interactional difficulty of saying no described above [F81].
-10. The suggestion is to use the past future exactly where you would say "Could you" in English, and "Gostaria de" where you would say "I would like". It is the author's suggestion and not a tested method.
+## Come back to this chapter
 
-## Spaced review plan
+Come back on the rhythm in How to use this book. Answer from memory before you reread.
 
-As the author's suggestion, here is a simple calendar for this chapter. Read it once today, then come back on these days:
-
-- D+1 after reading
-- D+3 after reading
-- D+8 after reading
-- D+27 after reading
-
-On each return, run the self-test from memory before you reread anything, then reread only the parts you missed. These review points are the author's adaptation of the interval idea in a spacing study [F90], which measured a single gap between two study sessions. That source did not test this calendar, and the points above are a suggestion, not a result reported by that study. Adjust the timing to your own week if you need to; the habit of returning and retrieving matters more than the exact day.
+On the way back, say Poderia me ajudar?, the clear refusal, and the one-line confirmation. Do not gloss the formulas as "always no".

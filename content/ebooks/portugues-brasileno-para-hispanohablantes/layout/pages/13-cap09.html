@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Capítulo 9. Plan de 30 días</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="Manual contrastivo de portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia." />
+<meta name="keywords" content="portugués de Brasil, español, pronunciación, falsos amigos" />
+<meta name="dcterms.language" content="es" />
+<meta name="dcterms.rights" content="© 2026 Pedro Corgnati. Edición 1.1, octubre de 2026. El aviso legal completo está pendiente de confirmación del autor." />
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identidad visual del ebook
+ * "Portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia".
+ *
+ * Se inserta en cada pagina mediante layout/compose_pages.py y se aplica sobre
+ * el book.css del generador. Las reglas de aqui usan .ebook-page para ganar
+ * en especificidad. Sin @import.
+ *
+ * Paleta (funcion, no decoracion):
+ *   fondo        #FAF8F3
+ *   texto        #20272D
+ *   portugues    #17645D   palabras y ejemplos en portugues
+ *   espanol      #994938   solo cuando el bloque es espanol
+ *   atencion     #886218   notas del libro, ejercicios, cuidado
+ *   secundario   #5C6169
+ *   fondos suaves #DCEDE9  #F3DFD7  #FAECCE  #F6F3ED
+ * El verde no significa "respuesta correcta". El terracota no significa "error".
+ *
+ * Tipografia: EB Garamond para el texto (acentos, ñ y fonetica).
+ * Liberation Sans para etiquetas, indice, pies y numeros de pagina.
+ * Esas reglas @font-face del cuerpo repiten las del generador a proposito:
+ * book.css se carga sin FontConfiguration y sus @font-face se ignoran.
+ * Las url de EB Garamond se resuelven desde layout/pages/.
+ */
+
+/* --- Fuentes -------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina --------------------------------------------------------------- */
+
+@page {
+  size: 14cm 21cm;
+  margin: 18mm 16mm 16mm 16mm;
+
+  @bottom-center { content: none; }
+
+  @bottom-left { content: none; }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: right;
+  }
+
+  @top-left {
+    content: string(capitulo, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #17645d;
+    letter-spacing: 0.02em;
+  }
+
+  @top-center {
+    content: string(running, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    letter-spacing: 0.02em;
+  }
+}
+
+@page :right {
+  @right-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page :left {
+  @bottom-right { content: none; }
+
+  @bottom-left {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: left;
+  }
+
+  @left-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones {
+  background: #f6f3ed;
+}
+
+@page soluciones:right {
+  @right-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones:left {
+  @left-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+/* Pestaña por capítulo: la posición vertical rota con el capítulo.
+   cap0 arriba, cap1 al medio, cap2 abajo, cap3 arriba, y así sucesivamente.
+   El medio es la regla base de arriba; en los capítulos recolocados se
+   anula el centro y se pinta la pestaña en la caja de arriba o de abajo,
+   con el mismo aspecto (fuente, tamaño, color). Cada capítulo ya viaja con
+   su clase cap-NN (compose_pages.py), que aquí se nombra como página capN. */
+.ebook-chapter.cap-00 { page: cap0; }
+.ebook-chapter.cap-01 { page: cap1; }
+.ebook-chapter.cap-02 { page: cap2; }
+.ebook-chapter.cap-03 { page: cap3; }
+.ebook-chapter.cap-04 { page: cap4; }
+.ebook-chapter.cap-05 { page: cap5; }
+.ebook-chapter.cap-06 { page: cap6; }
+.ebook-chapter.cap-07 { page: cap7; }
+.ebook-chapter.cap-08 { page: cap8; }
+.ebook-chapter.cap-09 { page: cap9; }
+
+@page cap0:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap0:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page cover {
+  size: 14cm 21cm;
+  margin: 0;
+  background: #192d34;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @left-middle { content: none; }
+  @right-middle { content: none; }
+}
+
+/* --- Cuerpo --------------------------------------------------------------- */
+
+.ebook-page {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #20272d;
+  text-align: left;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+.ebook-page p {
+  margin: 0 0 3.1mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page em {
+  color: #17645d;
+  font-style: italic;
+  hyphens: manual;
+}
+
+.ebook-page strong {
+  font-weight: 700;
+  color: #20272d;
+}
+
+/* --- Portada -------------------------------------------------------------- */
+/* Misma estructura que la edición en inglés: franja de título y escena a sangre. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  background: #192d34;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 9mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: none;
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  color: #d5e4e2;
+  margin: 0;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-pair {
+  font-family: 'EB Garamond', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: none;
+  margin: 3.5mm 0 0 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-pair .es {
+  color: #d7cfc4;
+}
+
+.ebook-cover .cover-pair .pt {
+  color: #7ecfc6;
+}
+
+.ebook-cover .cover-pair .mark {
+  border-bottom: 1.6pt solid currentColor;
+  padding-bottom: 0.4mm;
+}
+
+.ebook-cover .cover-pair .arrow {
+  color: #e8b84c;
+  padding: 0 1.5mm;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 3.5mm 0 0 0;
+}
+
+.ebook-cover .cover-art {
+  margin: 4mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 124mm;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+/* --- Apertura de capitulo ------------------------------------------------- */
+
+.ebook-page h1.chapter-title {
+  break-before: page;
+  page-break-before: always;
+  string-set: running attr(data-running), capitulo "";
+  text-align: left;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22pt;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #20272d;
+  margin: 0 0 6mm 0;
+  hyphens: none;
+}
+
+.ebook-page h1.chapter-title:not([data-running-number]) {
+  string-set: running attr(data-running), capitulo "", pestana "";
+}
+
+/* WeasyPrint 69 no aplica :first al inicio de cada grupo de página nombrada.
+   El primer valor vacío queda en la apertura; el siguiente fija el cabecero
+   para las páginas posteriores, leído con string(..., first). */
+.ebook-page h1.chapter-title[data-running-number] {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: running "", capitulo "";
+}
+
+.chapter-running {
+  string-set: running attr(data-running), capitulo attr(data-running-number);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-sep {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.6mm 0;
+  line-height: 1.2;
+}
+
+.chapter-name {
+  display: block;
+}
+
+.chapter-rule {
+  display: block;
+  width: 16mm;
+  height: 1.15mm;
+  margin-top: 3.2mm;
+  background: #994938;
+}
+
+.ebook-page h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.2;
+  color: #20272d;
+  margin: 7.5mm 0 2.8mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ebook-page h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.25;
+  color: #20272d;
+  margin: 5.5mm 0 2.2mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.en-una-frase {
+  margin: 0 0 5mm 0;
+  padding: 3.2mm 4.2mm 3.4mm 4.4mm;
+  background: #f6f3ed;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  line-height: 1.38;
+  hyphens: none;
+  text-align: left;
+}
+
+.en-una-frase strong {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.2mm 0;
+}
+
+.consejo {
+  background: #f6f3ed;
+  border-left: 2.2pt solid #17645d;
+  border-radius: 1.2mm;
+  padding: 2.4mm 3.4mm 2.6mm 3.6mm;
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.nota-regional {
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.nota-regional strong {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3e4450;
+}
+
+.incorrecto {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.incorrecto em {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.audio-pendiente {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6a4e12;
+  hyphens: none;
+}
+
+.dia {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.6pt solid #e2dcd2;
+  border-radius: 1.4mm;
+  padding: 3mm 3.5mm 1.5mm 3.5mm;
+  margin: 0 0 4mm 0;
+  background: #fffdfb;
+}
+
+.dia p {
+  margin: 0 0 1.2mm 0;
+}
+
+.dia-check {
+  font-size: 14pt;
+  line-height: 1;
+  color: #17645d;
+}
+
+.dia .icono.semana {
+  color: #17645d;
+  vertical-align: -1mm;
+  margin-left: 2mm;
+}
+
+.nav-ejercicio {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  margin: -1mm 0 3mm 0;
+}
+
+.nav-ejercicio a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.ebook-page h2.exercise,
+.ebook-page h3.exercise {
+  background: #faecce;
+  border-left: 2.6pt solid #886218;
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+  color: #20272d;
+}
+
+.ebook-page h2.routine {
+  border-top: 0.8pt solid #dcede9;
+  padding-top: 4mm;
+}
+
+.ebook-page h3.know,
+.ebook-page h3.changes,
+.ebook-page h3.review {
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+}
+
+.ebook-page h3.know {
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+}
+
+.ebook-page h3.changes {
+  background: #f3dfd7;
+  border-left: 2.6pt solid #994938;
+}
+
+.ebook-page h3.review {
+  background: #f6f3ed;
+  border-left: 2.6pt solid #886218;
+}
+
+.soluciones {
+  page: soluciones;
+  break-before: page;
+  page-break-before: always;
+  string-set: soluciones-top "", soluciones-middle attr(data-pestana), soluciones-bottom "";
+}
+
+.soluciones-cap-0,
+.soluciones-cap-3,
+.soluciones-cap-6,
+.soluciones-cap-9 {
+  string-set: soluciones-top attr(data-pestana), soluciones-middle "", soluciones-bottom "";
+}
+
+.soluciones-cap-2,
+.soluciones-cap-5,
+.soluciones-cap-8 {
+  string-set: soluciones-top "", soluciones-middle "", soluciones-bottom attr(data-pestana);
+}
+
+.ebook-page h2.solutions {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+  background: #faecce;
+  border-left: 3pt solid #886218;
+  border-radius: 1.4mm;
+  padding: 3.5mm 4mm;
+  margin: 0 0 2.2mm 0;
+}
+
+.solutions .icono {
+  width: 5mm;
+  height: 5mm;
+  vertical-align: -0.6mm;
+  margin-right: 2mm;
+  color: #886218;
+}
+
+.soluciones-aviso {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #886218;
+  margin: 0 0 1mm 0;
+}
+
+.soluciones-aviso strong {
+  color: #886218;
+}
+
+blockquote {
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  border-left: 2pt solid #886218;
+  background: #f6f3ed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Figuras -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure.ebook-figure {
+  margin: 4mm 0 3.5mm 0;
+  padding: 2mm 2mm 1.5mm 2mm;
+  background: #f6f3ed;
+  border-radius: 1.8mm;
+  max-height: 105mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 88mm;
+  width: auto;
+  height: auto;
+}
+
+figcaption {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e4450;
+  margin-top: 2.2mm;
+}
+
+/* --- Tablas --------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  margin: 3.5mm 0 4mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: 0.4pt solid #e2dcd2;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+
+.ebook-page th {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  hyphens: none;
+  background: #f6f3ed;
+  color: #20272d;
+}
+
+.ebook-page table.lang-pair th {
+  background: #f3eee6;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Listas ---------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.5mm 0 3.2mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-chapter h3.exercise + ol,
+.ebook-chapter h3.exercise + ul,
+.ebook-chapter h3.exercise + p + ol,
+.ebook-chapter h3.exercise + p + ul {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page li {
+  margin: 1.1mm 0;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page li p {
+  margin: 0;
+}
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.blank {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #20272d;
+}
+
+/* --- Enlaces --------------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #17645d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* --- Indice ---------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ebook-contents a {
+  color: #20272d;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  color: #5c6169;
+}
+
+.ebook-contents .indice-capitulo {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.indice-escena,
+.indice-detalle {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.indice-escena {
+  position: relative;
+  width: 33mm;
+  height: 20mm;
+  padding-right: 3mm;
+}
+
+.indice-escena img {
+  display: block;
+  width: 30mm;
+  height: 20mm;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1.2mm;
+}
+
+.indice-numero {
+  position: absolute;
+  right: 0;
+  top: 7.5mm;
+  width: 6mm;
+  height: 5mm;
+  border: 0.4pt solid #17645d;
+  border-radius: 0.8mm;
+  background: #f6f3ed;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 4.6mm;
+  text-align: center;
+}
+
+.indice-cap-0 .indice-numero,
+.indice-cap-3 .indice-numero,
+.indice-cap-6 .indice-numero,
+.indice-cap-9 .indice-numero {
+  top: 0;
+}
+
+.indice-cap-2 .indice-numero,
+.indice-cap-5 .indice-numero,
+.indice-cap-8 .indice-numero {
+  top: auto;
+  bottom: 0;
+}
+
+.indice-titulo {
+  display: block;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.indice-resumen {
+  margin: 1mm 0 0.4mm 0;
+  color: #3e4450;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.indice-soluciones {
+  margin: 0;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.indice-soluciones a {
+  color: #17645d;
+}
+
+.ebook-contents .indice-anexos {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #d8d2c6;
+}
+
+.indice-anexos > li {
+  font-size: 12pt;
+}
+
+.indice-anexos-titulo {
+  font-weight: 700;
+}
+
+.ebook-contents ol ol {
+  margin: 1mm 0 0 4mm;
+  padding-left: 0;
+}
+
+.ebook-contents ol ol li {
+  margin: 0.4mm 0;
+  font-size: 9.5pt;
+}
+
+.ebook-contents ol ol a {
+  color: #5c6169;
+}
+
+.ebook-page h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.abertura {
+  margin: 0 0 4mm 0;
+}
+
+.abertura img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 96mm;
+  margin: 0 auto;
+  border-radius: 1.6mm;
+}
+
+.audio-marca {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #17645d;
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.audio-marca .icono {
+  vertical-align: -1.5pt;
+  margin-right: 0.6mm;
+}
+
+.audio-marca a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.objeto-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin: 3mm 0 4mm 0;
+}
+
+.objeto-grade figure {
+  width: 46%;
+  margin: 0;
+  padding: 2mm;
+  background: #f6f3ed;
+  border-radius: 1.4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.objeto-grade img {
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+
+.objeto-grade figcaption {
+  color: #20272d;
+  font-size: 9pt;
+}
+
+.ficha-imprimir {
+  border: 0.6pt dashed #17645d;
+  border-radius: 1.2mm;
+  padding: 3mm;
+  margin: 0 0 4mm 0;
+  break-inside: avoid;
+}
+
+.recorte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.recorte .carta {
+  width: 46%;
+  border: 0.4pt solid #17645d;
+  border-radius: 1mm;
+  padding: 2mm;
+  break-inside: avoid;
+}
+
+.pestaña {
+  string-set: pestana content();
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+}
+
+.icono.marca {
+  color: #17645d;
+  vertical-align: -2pt;
+  margin-right: 0.4mm;
+}
+
+.incorrecto .icono.marca {
+  color: #994938;
+}
+
+.diagrama {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+}
+
+.objeto-grade.densa figure {
+  width: 31%;
+}
+
+.objeto-grade.densa img,
+.objeto-grade.densa .senal {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.objeto-grade .senal {
+  display: block;
+  margin: 0 auto;
+}
+
+.tira {
+  display: flex;
+  gap: 1.6mm;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.tira .quadro {
+  flex: 1 1 0;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira .cuadro-img {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.tira .fala {
+  margin: 0;
+}
+
+.tira .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+}
+
+.indice-palabras {
+  columns: 2;
+  column-gap: 4mm;
+  font-size: 9pt;
+}
+
+.indice-palabras p {
+  margin: 0 0 0.8mm 0;
+  break-inside: avoid;
+}
+
+/* Componentes de la pasada 1.2: percurso (V0-05), gavetas (V4-02), montes (V9-04), miniaturas del Anexo A (VA-01). */
+
+.percurso {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.2mm 0;
+  margin: 4mm -1.2mm;
+  break-inside: avoid;
+}
+
+.percurso .paso {
+  display: table-cell;
+  border-radius: 2.4mm;
+  padding: 2.6mm 1mm 2.2mm;
+  text-align: center;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  color: #20272d;
+}
+
+.percurso .paso strong {
+  font-size: 9pt;
+}
+
+.percurso .p-sonidos strong { color: #17645d; }
+.percurso .p-palabras strong { color: #994938; }
+.percurso .p-gramatica strong { color: #17645d; }
+.percurso .p-habla strong { color: #994938; }
+.percurso .p-plan strong { color: #20272d; }
+
+.percurso .flecha {
+  display: table-cell;
+  width: 5mm;
+  vertical-align: middle;
+  text-align: center;
+  color: #17645d;
+  font-size: 12pt;
+}
+
+.gavetas {
+  display: flex;
+  gap: 2.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.gavetas .gaveta {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  border-top: 1.1mm solid #17645d;
+  padding: 2.4mm 2mm;
+  text-align: center;
+}
+
+.gavetas .gaveta-n {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #17645d;
+}
+
+.gavetas .gaveta-t {
+  margin: 1mm 0;
+  font-size: 8.4pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e {
+  margin: 0;
+  font-size: 8.2pt;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e em {
+  color: #17645d;
+}
+
+.montes {
+  display: flex;
+  gap: 4mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.montes .monte {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  padding: 2.6mm;
+  text-align: center;
+}
+
+.montes .monte-t {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.montes .monte-s {
+  margin: 0.6mm 0 1.6mm;
+  font-size: 8pt;
+  color: #994938;
+}
+
+.montes .monte img {
+  width: 14mm;
+  margin: 0 1mm;
+  vertical-align: middle;
+}
+
+.montes .mezclado {
+  background: #dcede9;
+  border-color: #17645d;
+}
+
+.montes .mezclado .monte-s {
+  color: #17645d;
+}
+
+.montes .tarjeta-g {
+  display: inline-block;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  border: 0.3mm solid #17645d;
+  color: #20272d;
+  font-size: 8.4pt;
+  padding: 1.2mm 2mm;
+  margin: 0.8mm;
+}
+
+.montes .mezclado .tarjeta-g:nth-of-type(2) { transform: rotate(-4deg); }
+.montes .mezclado .tarjeta-g:nth-of-type(3) { transform: rotate(3deg); }
+
+.anexo-a-img {
+  width: 9mm;
+  vertical-align: middle;
+  margin-right: 1.2mm;
+}
+
+.anexo-a-tres .anexo-a-img {
+  width: 6.5mm;
+  margin-right: 0.6mm;
+}
+
+.percurso { width: 100%; }
+
+/* --- Cómo leer este libro --------------------------------------------------- */
+
+.ebook-guide h1.chapter-title,
+.ebook-closing h1.chapter-title {
+  font-size: 21pt;
+  margin-bottom: 3.5mm;
+}
+
+.guia-intro {
+  margin: 0 0 3mm 0;
+  color: #3e4450;
+  font-size: 10pt;
+}
+
+.guia-visual {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guia-linea {
+  display: table-row;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.guia-miniatura,
+.guia-descripcion {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid #e2dcd2;
+  padding: 1.5mm 0;
+}
+
+.guia-miniatura {
+  width: 46mm;
+  padding-right: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.2;
+}
+
+.guia-descripcion {
+  padding-left: 2.5mm;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.guia-miniatura .guia-es {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  color: #994938;
+}
+
+.guia-etiqueta {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5mm 2mm;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.guia-etiqueta .icono {
+  width: 4mm;
+  height: 4mm;
+  margin-right: 1.2mm;
+  vertical-align: -0.8mm;
+}
+
+.guia-consejo .guia-etiqueta {
+  background: #f6f3ed;
+  border-left: 2pt solid #17645d;
+  color: #17645d;
+}
+
+.guia-regional .guia-etiqueta {
+  padding-left: 0;
+  color: #3e4450;
+}
+
+.guia-ejercicio .guia-etiqueta,
+.guia-soluciones .guia-etiqueta {
+  background: #faecce;
+  border-left: 2pt solid #886218;
+  color: #20272d;
+}
+
+.guia-rutina .guia-etiqueta {
+  border-top: 0.7pt solid #17645d;
+  color: #17645d;
+}
+
+/* --- Cierre ---------------------------------------------------------------- */
+
+.cierre-destacado {
+  margin: 3mm 0 5mm 0;
+  padding: 4mm;
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.ebook-closing a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.tarjeta-audio {
+  margin-top: 7mm;
+  padding: 4mm;
+  background: #f6f3ed;
+  border: 0.6pt solid #17645d;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tarjeta-audio h2 {
+  margin: 0 0 2.5mm 0;
+  color: #17645d;
+  font-size: 15pt;
+}
+
+.tarjeta-audio h2 .icono {
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2mm;
+  vertical-align: -0.6mm;
+}
+
+.tarjeta-audio p {
+  margin: 0;
+}
+
+/* --- Créditos en ficha ------------------------------------------------------ */
+
+.ebook-credits {
+  font-size: 7.5pt;
+  line-height: 1.22;
+}
+
+.ebook-credits h1.chapter-title {
+  font-size: 19pt;
+  margin-bottom: 3mm;
+}
+
+.ebook-credits .chapter-rule {
+  margin-top: 2mm;
+}
+
+.ficha-tecnica {
+  width: 100%;
+}
+
+.ficha-linea {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: 0.4pt solid #d8d2c6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ficha-rotulo,
+.ficha-valor {
+  display: table-cell;
+  vertical-align: top;
+  padding: 1mm 0;
+}
+
+.ficha-rotulo {
+  width: 23mm;
+  padding-right: 2.5mm;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: none;
+}
+
+.ficha-valor p {
+  margin: 0 0 0.8mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+.ficha-valor p:last-child {
+  margin-bottom: 0;
+}
+
+.ficha-valor .audio-marca {
+  font-size: 7pt;
+}
+
+/* Tiras R1 y cartones asociados: diálogo siempre en HTML, sin flexbox. */
+.tira-r1 {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.6mm 0;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tira-r1 .quadro {
+  display: table-cell;
+  vertical-align: top;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 .cuadro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56mm;
+  object-fit: contain;
+  border-radius: 0.8mm;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .objeto-img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  object-fit: contain;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .fala {
+  margin: 0 0 0.7mm 0;
+}
+
+.tira-r1 .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira-r1 .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 figcaption {
+  text-align: center;
+  margin-top: 1mm;
+}
+
+.tira-r1 .quadro > :last-child {
+  margin-bottom: 0;
+}
+</style>
+<div lang="es">
+<div class="ebook-page ebook-chapter cap-09">
+<p class="pestaña" aria-hidden="true">9</p><h1 id="cap09" class="chapter-title" data-running="Plan de 30 días" data-running-number="Capítulo 9"><span class="chapter-kicker">Capítulo 9</span><span class="chapter-sep"> — </span><span class="chapter-name">Plan de 30 días</span><span class="chapter-rule"></span></h1><span class="chapter-running" aria-hidden="true" data-running="Plan de 30 días" data-running-number="Capítulo 9"></span>
+<p class="en-una-frase"><strong>En una frase.</strong> Cada sesión tiene tres partes (recordar, practicar, anotar) y el mes está escrito día por día. El calendario se ajusta; las tres partes, no.</p>
+
+<figure class="ebook-figure abertura"><img src="../../illustrations/v9-01.jpg" alt="Apertura. Mesa de estudio con cuaderno en blanco, tarjetas y auriculares." /><figcaption>Apertura. Mesa de estudio con cuaderno en blanco, tarjetas y auriculares.</figcaption></figure>
+<p>El plan es también tu orden de lectura: cada día dice qué leer.</p>
+<p><strong>Pilar.</strong> El español como recurso y rutina de práctica.</p>
+<p><strong>Al terminar podrás:</strong></p>
+<ul>
+<li>comparar la evaluación A del día 1 con la evaluación B del día 30, punto por punto (0, 1 o 2; total 20), sin tratar esa diferencia como fluidez;</li>
+<li>resolver la práctica mezclada del final de este capítulo (futuro de subjuntivo, objeto que no se repite o pronombre delante, <em lang="pt-BR">ir</em> sin <em lang="pt-BR">a</em>, <em lang="pt-BR">gostar de</em> y una contracción) sin que el enunciado diga el capítulo.</li>
+</ul>
+<p>Este capítulo no enseña portugués nuevo. Trata del problema que más planes de estudio arruina: leer un libro de corrido, sentir que todo se entiende y abandonar al cabo de pocos días, porque leer no es lo mismo que recordar ni que hablar. Aquí vas a convertir lo que viste en los capítulos anteriores en una rutina de un mes. El calendario es una sugerencia: ajústalo a tu vida, pero no cambies las tres partes de cada sesión. Completar los 30 días no produce fluidez. Hace visible lo que este libro sí trabajó.</p>
+<h3>El mes en cuatro líneas</h3>
+<ol>
+<li><strong>Días 1 a 7.</strong> Sonidos: <a href="#cap00">capítulos 0</a>, 1 y 2.</li>
+<li><strong>Días 8 a 14.</strong> Palabras: <a href="#cap03">capítulos 3</a> y 4. Las listas no se mezclan.</li>
+<li><strong>Días 15 a 21.</strong> Gramática: <a href="#cap05">capítulos 5</a>, 6 y 7. Aquí sí se mezclan los ejercicios.</li>
+<li><strong>Días 22 a 28.</strong> Cómo se habla: <a href="#cap08">capítulo 8</a>. Los días 29 y 30 comparan con el diagnóstico.</li>
+</ol>
+<p>Cada sesión tiene tres partes: recordar sin mirar, practicar la tarea del día y anotar lo que falló. El detalle de las técnicas está más abajo. Después, el calendario va día por día.</p>
+<h2>Las técnicas que sostienen el plan</h2>
+<h3>Recuperar en lugar de releer</h3>
+<p>La técnica central es la que ya usaste al final de cada capítulo: intentar recordar antes de mirar. En pares de vocabulario, quienes siguieron poniéndose a prueba recordaron cerca de un 80% una semana después; quienes dejaron de ponerse a prueba, aunque siguieran estudiando, se quedaron en torno al 36% y al 33% <a class="fuente" href="#fuente-F78">[F78]</a>. La ventaja se mantiene a los dos días y a la semana <a class="fuente" href="#fuente-F79">[F79]</a>, y es mayor cuando compruebas la respuesta <a class="fuente" href="#fuente-F80">[F80]</a>. Por eso casi ninguna sesión de este plan empieza leyendo: empieza preguntándote algo y comprobando después.</p>
+<h3>Espaciar los repasos</h3>
+<p>Volver a un mismo contenido en días distintos rinde más que concentrarlo todo en una sola sesión, y el intervalo ideal crece cuanto más lejos está el momento en que necesitas recordar <a class="fuente" href="#fuente-F75">[F75]</a>. Ese efecto también aparece en el aprendizaje de segundas lenguas, aunque varía según el área y el tipo de actividad <a class="fuente" href="#fuente-F77">[F77]</a>. Un estudio de referencia buscó el intervalo óptimo para distintos plazos y encontró que crece con el plazo, pero lo midió con un único intervalo entre dos sesiones <a class="fuente" href="#fuente-F76">[F76]</a>; por eso no lo conviertas en un calendario exacto. La práctica de recuperación y la práctica distribuida están entre las técnicas de estudio de mayor utilidad <a class="fuente" href="#fuente-F81">[F81]</a>. En el plan, cada semana vuelve sobre las anteriores, con huecos cada vez más largos.</p>
+<h3>Mezclar, pero con criterio</h3>
+<p>Hacer las cosas un poco más difíciles puede mejorar la retención, siempre que tengas base para responder <a class="fuente" href="#fuente-F82">[F82]</a>. Una de esas dificultades es intercalar: en lugar de practicar un tema hasta terminarlo y pasar al siguiente, alternas temas. El intercalado rinde más cuando las categorías se parecen y se confunden entre sí, y empeora el aprendizaje de listas de palabras <a class="fuente" href="#fuente-F83">[F83]</a>. Traducido a este libro: mezcla temas de gramática que se confunden (las contracciones con el régimen de <em lang="pt-BR">gostar de</em>, <em lang="pt-BR">tenho feito</em> con el pretérito simple, el objeto nulo con <em lang="pt-BR">ele</em> como objeto), pero no mezcles tus listas de vocabulario; esas, repásalas por separado.</p>
+<div class="montes">
+<div class="monte"><p class="monte-t">Vocabulario</p><p class="monte-s">por separado</p>
+<img src="../../illustrations/objetos/janela.png" alt="Tarjeta de janela, ventana." />
+<img src="../../illustrations/objetos/cadeira.png" alt="Tarjeta de cadeira, silla." />
+<img src="../../illustrations/objetos/rua.png" alt="Tarjeta de rua, calle." /></div>
+<div class="monte mezclado"><p class="monte-t">Gramática que se confunde</p><p class="monte-s">mezclada</p>
+<span class="tarjeta-g">contracciones</span>
+<span class="tarjeta-g"><em lang="pt-BR">gostar de</em></span>
+<span class="tarjeta-g"><em lang="pt-BR">tenho feito</em></span></div>
+</div>
+
+<h3>Hablar con alguien y dejar que te corrijan</h3>
+<p>La interacción en la que negocias el sentido (pides que te repitan, reformulas, compruebas que te entendieron) beneficia la adquisición, también cuando ocurre en línea y en tiempo real <a class="fuente" href="#fuente-F94">[F94]</a>. Y la corrección oral funciona: el feedback correctivo oral tiene efectos significativos y duraderos <a class="fuente" href="#fuente-F88">[F88]</a>. Además, los alumnos suelen querer más corrección de la que sus profesores consideran conveniente <a class="fuente" href="#fuente-F89">[F89]</a>, así que pide que te corrijan sin miedo.</p>
+<h3>Producir lo tuyo</h3>
+<p>Hablar y escribir con tus propias frases no es solo práctica: te hace notar lo que no sabes decir, te deja probar hipótesis sobre cómo funciona la lengua y te obliga a reflexionar sobre ella <a class="fuente" href="#fuente-F95">[F95]</a>. Por eso varios días del plan piden una frase, una grabación o un diálogo tuyos.</p>
+<h3>Shadowing, con sus límites</h3>
+<p>El shadowing, la repetición en sombra del <a href="#cap02">capítulo 2</a>, consiste en escuchar un audio y repetirlo en voz alta casi al mismo tiempo, siguiendo la voz. Ayuda a la comprensión oral, sobre todo en niveles más bajos, y llega a un techo: a partir de cierto punto, repetir más el mismo audio ya no aporta <a class="fuente" href="#fuente-F93">[F93]</a>. Úsalo como complemento, no como el centro del plan, y cambia de audio cuando notes que ya no avanzas.</p>
+<h3>Leer, sin perseguir un porcentaje</h3>
+<p>Cuanto mayor es la proporción de palabras que conoces en un texto, mejor lo comprendes, en una relación aproximadamente lineal y sin un umbral mágico a partir del cual todo se entiende <a class="fuente" href="#fuente-F97">[F97]</a>. Para ti, eso significa dos cosas: leer textos un poco por encima de tu nivel ayuda, y ningún porcentaje de palabras conocidas es una meta que tengas que alcanzar antes de empezar.</p>
+<h2>Cómo es una sesión</h2>
+<p class="consejo"><strong>Consejo.</strong> Cada sesión tiene tres partes cortas.</p>
+<ol>
+<li><strong>Recordar:</strong> antes de abrir el libro, respondes las preguntas de recuperación de un capítulo ya visto, en voz alta o por escrito, y después compruebas.</li>
+<li><strong>Practicar:</strong> haces la tarea del día, que puede ser un ejercicio del capítulo, un audio para shadowing, una conversación o un texto propio.</li>
+<li><strong>Anotar:</strong> apuntas lo que falló. Esa lista es lo primero que recuperas en la sesión siguiente.</li>
+</ol>
+<p>Las sesiones son cortas y frecuentes, en días distintos. Si un día no puedes, no recuperes el atraso con una sesión larga: sigue con la siguiente. Lo que funciona es la repetición espaciada, no el maratón.</p>
+<figure class="ebook-figure"><img src="../../illustrations/img12-plan-30-dias.png" alt="Días 1 a 28 en cuatro semanas: sonidos, palabras, gramática, habla. Los días 29 y 30 cierran. Seguir después es opcional." /><figcaption>Días 1 a 28 en cuatro semanas: sonidos, palabras, gramática, habla. Los días 29 y 30 cierran. Seguir después es opcional.</figcaption></figure>
+<p>El tablero es el mes entero. Cada número es un día para marcar, no una fecha del calendario. Los días 1 a 28 llenan las cuatro semanas. Los días 29 y 30 cierran el mes. Si sigues después, vuelves a la primera semana con huecos más largos. Abajo, cada día.</p>
+<h2>Días 1 a 7. Sonidos</h2>
+<p class="consejo"><strong>Consejo.</strong> Cada día de este calendario pide 25–40 minutos cuando hay lectura. Es tiempo para que la sesión quepa en un día normal, no una medida de cuánto se aprende. Si tienes menos, haz solo la recuperación. Al cerrar, anota una cosa que falló.</p>
+<p>Si no tienes a un hablante de portugués de Brasil, no saltes el día. Escribe el diálogo y léelo en voz alta, o responde por escrito como si la otra persona hubiera dicho la frase. Ninguna de las dos es hablar con alguien. Las dos mantienen el trabajo. Cuando un día traiga el icono de audio, el «listo» de lectura y el de oído van separados: no se suman. Sin la pista, anota que el oído quedó sin entrenar.</p>
+<p>El día 1 también deja seis frases para parar una conversación. Úsalas desde ya. No esperes al <a href="#cap08">capítulo 8</a>.</p>
+<p>La meta de estos siete días sigue siendo que te entiendan. Un acento extranjero marcado puede ser perfectamente inteligible <a class="fuente" href="#fuente-F90">[F90]</a>.</p>
+<div class="dia">
+<p><strong>Día 1. El punto de partida.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 0.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> <a href="#cap00">Capítulo 0</a>, en este orden: «Cómo usar este libro»; «Lo que el español ya te da»; «Leer primero, hablar después»; «El riesgo que viene con la ventaja»; «La meta: que te entiendan»; «El método de este libro: siete pilares»; «Cómo está organizado el libro»; «Tu primer ejercicio de lectura»; «Frases para usar desde hoy»; «Diagnóstico de partida». El mapa de correspondencias queda para el día 2: no lo leas hoy.</p>
+<p><strong>Objetivo.</strong> Dejar una hoja comparable con el día 30.</p>
+<p><strong>Recuperar.</strong> Una línea sobre lo que crees que ya haces en portugués.</p>
+<p><strong>Practicar.</strong> Haz la evaluación A antes de leer el <a href="#cap01">capítulo 1</a>. Si ya leíste el libro, hazla igual y anota que fue hecha después de leer: la comparación del día 30 valdrá menos. Escríbela sin mirar las soluciones.</p>
+<p><strong>Producir.</strong> Guarda la hoja.</p>
+<p><strong>Listo cuando.</strong> Las cuatro partes están escritas, aunque alguna esté en blanco.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 2. Correspondencias.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 0 y Anexo B.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Un mapa de correspondencias, en panorama» y el Anexo B: «Palabras emparentadas (<a href="#cap00">capítulo 0</a>)», «Pistas ortográficas para las vocales (<a href="#cap01">capítulo 1</a>)», «Sonidos y letras que cambian de forma (<a href="#cap02">capítulo 2</a>)», «Cambios de género y de sílaba tónica (<a href="#cap03">capítulo 3</a>)».</p>
+<p><strong>Objetivo.</strong> Reconocer cambios de forma sin dar por bueno el significado.</p>
+<p><strong>Recuperar.</strong> Di, sin mirar, qué te adelanta el español y qué no promete el libro.</p>
+<p><strong>Practicar.</strong> Tapa la columna española de las correspondencias y di la palabra. No mezcles esta lista con los falsos amigos. Marca un par que falló.</p>
+<p><strong>Producir.</strong> Anota ese par, con la forma portuguesa y el sentido que corresponde.</p>
+<p><strong>Listo cuando.</strong> Aciertas cuatro pares seguidos con la columna tapada.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 3. Una vocal, dos palabras.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 1.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «La regla 7-5-3»; «Percibir mal lleva a producir mal»; «Por qué cuesta (y por qué se puede)»; «Pares mínimos: cuando una vocal cambia la palabra».</p>
+<p><strong>Objetivo.</strong> Aplicar la pista escrita de <em lang="pt-BR">avó</em> y <em lang="pt-BR">avô</em>. Oír la diferencia es otro trabajo y no se suma a este.</p>
+<p><strong>Recuperar.</strong> ¿Qué marca el acento agudo en <em lang="pt-BR">e</em> u <em lang="pt-BR">o</em>?</p>
+<p><strong>Practicar.</strong> El mini ejercicio 2: <em lang="pt-BR">café</em>, <em lang="pt-BR">você</em>, <em lang="pt-BR">avó</em> y <em lang="pt-BR">avô</em>. Ya no incluye <em lang="pt-BR">novo</em> ni <em lang="pt-BR">nova</em>. Escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.01</a></span> antes de mirar la lista y pausa después de cada palabra. Si no tienes la pista, haz solo la parte escrita y anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> Anota cuál te sonó igual al español, si pudiste oírlas. Esa nota no entra en el «listo» de lectura.</p>
+<p><strong>Listo cuando.</strong> Lectura: dices cuál es abierta en <em lang="pt-BR">café</em> y en <em lang="pt-BR">avó</em> por el acento, sin mirar la solución. Oído: con <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.01</a></span>, antes de mirar, marcas abierta o cerrada. Los dos resultados no se suman.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 4. Pistas de la escritura.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 1.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Pistas ortográficas para prever e y o abiertas».</p>
+<p><strong>Objetivo.</strong> Predecir abierta o cerrada antes de oír la palabra.</p>
+<p><strong>Recuperar.</strong> Di el par <em lang="pt-BR">avó</em> / <em lang="pt-BR">avô</em> y qué significa cada uno.</p>
+<p><strong>Practicar.</strong> Escribe cinco palabras del capítulo con la vocal que predices. La pista de <em lang="pt-BR">quero</em>, <em lang="pt-BR">festa</em>, <em lang="pt-BR">dorme</em>, <em lang="pt-BR">pode</em> y <em lang="pt-BR">forte</em> es <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.04</a></span>. Comprueba la predicción en la solución. Si escuchas la pista antes de mirar, ese acierto es oído y va aparte.</p>
+<p><strong>Producir.</strong> La hoja con la predicción al lado de la comprobación.</p>
+<p><strong>Listo cuando.</strong> Lectura: la predicción y la comprobación están en la misma hoja. Oído, si hubo pista: no se suma a esa hoja.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 5. Tres pares.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 1.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Metafonía: la vocal cambia según la forma de la palabra»; «Las átonas que se escapan»; «Entrenar la percepción con muchas voces»; «Un recurso para consultar como archivo: Tá Falado».</p>
+<p><strong>Objetivo.</strong> Separar <em lang="pt-BR">avó/avô</em> por el acento y memorizar por el significado las dos lecturas de <em lang="pt-BR">sede</em> y de <em lang="pt-BR">olho</em>, donde la escritura no avisa.</p>
+<p><strong>Recuperar.</strong> Sin mirar, di si la vocal de <em lang="pt-BR">você</em> es abierta o cerrada.</p>
+<p><strong>Practicar.</strong> El mini ejercicio 3, en voz alta. <em lang="pt-BR">novo</em> y <em lang="pt-BR">nova</em> están en el mini ejercicio 5, dentro de «Metafonía», no en el mini ejercicio 2. Para el oído de <em lang="pt-BR">sede</em> y de <em lang="pt-BR">olho</em>, escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.02</a></span> antes de mirar. Las secciones de hoy, si las oyes, van en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.03</a></span> (metafonía), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.05</a></span> (<em lang="pt-BR">nome</em>, <em lang="pt-BR">menino</em>, <em lang="pt-BR">comida</em>) y <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.06</a></span> (varias voces). Si no tienes la pista, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> Una frase tuya con <em lang="pt-BR">avó</em> o con <em lang="pt-BR">avô</em>.</p>
+<p><strong>Listo cuando.</strong> Lectura: marcas la abierta de <em lang="pt-BR">avó/avô</em> por el acento y dices de memoria qué <em lang="pt-BR">sede</em> y qué <em lang="pt-BR">olho</em> llevan vocal abierta. Oído: el acierto en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.02</a></span>, <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.03</a></span>, <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.05</a></span> o <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">1.06</a></span> no se suma a eso.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 6. Nasales.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 2.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Las vocales nasales: el aire también sale por la nariz»; «t y d antes de i: tia, cidade, noite»; «La r fuerte: el contraste ya lo conoces, el sonido cambia».</p>
+<p><strong>Objetivo.</strong> Reconocer por la escritura que la vocal es nasal, y no cerrar los labios si dices una <em lang="pt-BR">-m</em> final.</p>
+<p><strong>Recuperar.</strong> Una pista ortográfica del día 4, sin abrir el <a href="#cap01">capítulo 1</a>.</p>
+<p><strong>Practicar.</strong> Di tres palabras del capítulo. Para ensayar el oído, <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.01</a></span> (nasales, incluidas <em lang="pt-BR">lã</em> y <em lang="pt-BR">lá</em>), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.02</a></span> (<em lang="pt-BR">t</em> y <em lang="pt-BR">d</em> antes de i) y <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.03</a></span> (la <em lang="pt-BR">r</em> fuerte). Anota si cerraste los labios. Esas pistas no miden el «listo» de lectura. Si no las tienes, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> La nota de los labios, aparte de la lectura.</p>
+<p><strong>Listo cuando.</strong> Lectura: puedes decir por qué <em lang="pt-BR">bom</em> no termina en una <em lang="pt-BR">m</em> española. Oído: el acierto en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.01</a></span>, <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.02</a></span> o <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.03</a></span> no se suma.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 7. Sonidos nuevos y un minuto tuyo.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 1 0 11 0c0 2.7-1.8 3.8-3 4.9-1 .8-1.5 1.5-1.5 2.5a2.7 2.7 0 1 1-5.4 0"/><path d="M9.7 9.5a2.3 2.3 0 0 1 4.6 0c0 1-.5 1.6-1.1 2.2"/></svg></p>
+<p><strong>Capítulo.</strong> 2.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> Lectura rápida: «La l final de sílaba que suena como u»; «s y z: lo que suena no es lo que ves»; «j y ch, y el destino de la ll española»; «nh y lh: dos sonidos que ya casi tienes»; «b, d, g firmes, incluso entre vocales»; «La vocal de apoyo: cuando el grupo de consonantes pide ayuda».</p>
+<p><strong>Objetivo.</strong> Reconocer por la lectura la <em lang="pt-BR">l</em> final, <em lang="pt-BR">s</em> y <em lang="pt-BR">z</em>, <em lang="pt-BR">j</em> y <em lang="pt-BR">ch</em>, <em lang="pt-BR">nh</em> y <em lang="pt-BR">lh</em>, <em lang="pt-BR">b</em>, <em lang="pt-BR">d</em> y <em lang="pt-BR">g</em> entre vocales y la vocal de apoyo, y presentarte un minuto. El ejercicio D no cubre <em lang="pt-BR">t/d</em> ni la <em lang="pt-BR">l</em> final.</p>
+<p><strong>Recuperar.</strong> ¿<em lang="pt-BR">casa</em> y <em lang="pt-BR">caça</em> suenan igual?</p>
+<p><strong>Practicar.</strong> Los ejercicios A y D del <a href="#cap02">capítulo 2</a>. A pide el rasgo de <em lang="pt-BR">bem</em>, <em lang="pt-BR">noite</em>, <em lang="pt-BR">Brasil</em>, <em lang="pt-BR">carro</em> y <em lang="pt-BR">rosa</em>. D elige <em lang="pt-BR">casa</em> o <em lang="pt-BR">caça</em>, <em lang="pt-BR">lã</em> o <em lang="pt-BR">lá</em>, y <em lang="pt-BR">carro</em> o <em lang="pt-BR">caro</em>. Oído, aparte: <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.04</a></span> (<em lang="pt-BR">l</em> final), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.05</a></span> (<em lang="pt-BR">s</em> y <em lang="pt-BR">z</em>), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.06</a></span> (<em lang="pt-BR">j</em> y <em lang="pt-BR">ch</em>), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.07</a></span> (<em lang="pt-BR">nh</em> y <em lang="pt-BR">lh</em>), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.08</a></span> (<em lang="pt-BR">b</em>, <em lang="pt-BR">d</em>, <em lang="pt-BR">g</em>), <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.09</a></span> (vocal de apoyo) y <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.10</a></span> (frases de ejemplo, no un modelo de tu minuto). <em lang="pt-BR">t</em> y <em lang="pt-BR">d</em>, si los oyes, son el ejercicio A con <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.02</a></span>, no el D. Si no tienes las pistas, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> Graba un minuto con tu nombre, de dónde eres y qué haces. El teléfono alcanza. Escúchalo y anota un sonido que te salió en español. No hay pista modelo de esa presentación entre los identificadores definidos: no la compares con una grabación que no existe.</p>
+<p><strong>Listo cuando.</strong> Lectura: la grabación existe y tiene una nota. No cuando suena nativa. Oído: los aciertos de A y de D en las pistas no se suman a esa nota. El D no se da por hecho con <em lang="pt-BR">t/d</em> ni con la <em lang="pt-BR">l</em> final.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<h2>Días 8 a 14. Palabras</h2>
+<p>Las listas de estos días no se mezclan <a class="fuente" href="#fuente-F83">[F83]</a>. Primero un montón, después el otro.</p>
+<div class="dia">
+<p><strong>Día 8. Falsos amigos.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 3.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Por qué el parecido engaña»; «El mapa: 109 palabras que no son lo que parecen»; «El antivirus: la frase de prueba»; «La lista comentada»; «Comida, animales y objetos».</p>
+<p><strong>Objetivo.</strong> Frenar la primera lectura.</p>
+<p><strong>Recuperar.</strong> El ítem de significados del diagnóstico, sin la hoja si puedes.</p>
+<p><strong>Practicar.</strong> Tarjetas de <em lang="pt-BR">presunto</em>, <em lang="pt-BR">cachorro</em>, <em lang="pt-BR">borracha</em>, <em lang="pt-BR">rato</em> y <em lang="pt-BR">oficina</em>. Portugués de un lado, significado del otro. Si las recortas, usa el Anexo F. Este montón no se junta con el del <a href="#cap04">capítulo 4</a>.</p>
+<p><strong>Producir.</strong> Una frase de prueba para la que fallaste.</p>
+<p><strong>Listo cuando.</strong> Traduces las cinco al español que corresponde, sin girar la tarjeta.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 9. Género y plural.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 3, y el cierre de sonidos del 2.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Personas y apariencia»; «Casa, trabajo y tiempo»; «Cuando cambia el género»; «Cuando cambia la sílaba tónica»; «Cómo entrenar estos sonidos sin volverte loco».</p>
+<p><strong>Objetivo.</strong> Artículo y plural donde el español no adivina.</p>
+<p><strong>Recuperar.</strong> Solo el montón del día 8.</p>
+<p><strong>Practicar.</strong> Escribe <em lang="pt-BR">a ponte</em>, <em lang="pt-BR">o leite</em>, <em lang="pt-BR">a viagem</em>, <em lang="pt-BR">a árvore</em>, <em lang="pt-BR">o nariz</em> y un plural de <em lang="pt-BR">-ão</em> aprendido con la palabra (<em lang="pt-BR">mãos</em>, <em lang="pt-BR">corações</em> o <em lang="pt-BR">pães</em>). Shadowing: <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">9.01</a></span>. El fragmento está por grabar; no hay texto grabado. El criterio de oído de ese fragmento queda pendiente y no se suma al de este día.</p>
+<p><strong>Producir.</strong> <em lang="pt-BR">As viagens são longas</em> y otra frase tuya con artículo.</p>
+<p><strong>Listo cuando.</strong> Lectura: el artículo va delante y no inventas un solo plural para todo <em lang="pt-BR">-ão</em>. Oído: el fragmento <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">9.01</a></span> no cuenta hasta que exista la grabación.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 10. La lanchonete.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 3.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Cuando la frase cambia de tono»; «Una escena, para no dejarlo en lista».</p>
+<p><strong>Objetivo.</strong> Pedir sin caer en el falso amigo.</p>
+<p><strong>Recuperar.</strong> ¿Qué es <em lang="pt-BR">presunto</em> y qué es <em lang="pt-BR">copo</em>?</p>
+<p><strong>Practicar.</strong> La escena de la <em lang="pt-BR">lanchonete</em> y el ejercicio 5.</p>
+<p><strong>Producir.</strong> Tu pedido en una frase.</p>
+<p><strong>Listo cuando.</strong> Pides jamón cocido y un vaso, no «supuesto» ni una copa de vino.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 11. Palabras opacas.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 4.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Cuando el parecido deja de servirte»; «El núcleo de palabras que no adivinas»; «Objetos, lugares y maneras»; «Verbos que se te resisten».</p>
+<p><strong>Objetivo.</strong> Decir <em lang="pt-BR">janela</em>, <em lang="pt-BR">cadeira</em> y <em lang="pt-BR">rua</em> sin traducirlas por parecido.</p>
+<p><strong>Recuperar.</strong> El montón del día 8, en una pasada aparte.</p>
+<p><strong>Practicar.</strong> Otro montón, nuevo, con <em lang="pt-BR">janela</em>, <em lang="pt-BR">cadeira</em>, <em lang="pt-BR">rua</em>, <em lang="pt-BR">achar</em>, <em lang="pt-BR">ficar</em> y <em lang="pt-BR">morar</em>. Las tres primeras están en el Anexo F.</p>
+<p><strong>Producir.</strong> Tres frases, una con cada lugar u objeto.</p>
+<p><strong>Listo cuando.</strong> Las tres usan la palabra portuguesa.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 12. Pares cortos.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 4.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Palabras cortas que deciden la frase»; «Pares que deciden la frase».</p>
+<p><strong>Objetivo.</strong> No cambiar el sentido con <em lang="pt-BR">mas/mais</em>, <em lang="pt-BR">já/ainda</em> y <em lang="pt-BR">cadê</em>.</p>
+<p><strong>Recuperar.</strong> Traduce <em lang="pt-BR">janela</em> y <em lang="pt-BR">cadeira</em> sin mirar.</p>
+<p><strong>Practicar.</strong> El mini ejercicio «elige el par».</p>
+<p><strong>Producir.</strong> Una frase con <em lang="pt-BR">mas</em> y otra con <em lang="pt-BR">mais</em>.</p>
+<p><strong>Listo cuando.</strong> <em lang="pt-BR">cadê</em> busca algo que no aparece y <em lang="pt-BR">onde fica</em> busca un lugar.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 13. Bloques.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 4.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Por frecuencia primero»; «Bloques hechos: memorízalos enteros»; «A gente: cuidado con la gente».</p>
+<p><strong>Objetivo.</strong> Soltar <em lang="pt-BR">Tá bom</em>, <em lang="pt-BR">Ainda não</em>, <em lang="pt-BR">Pode ser</em> y <em lang="pt-BR">A gente se vê</em> como piezas enteras.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">mas</em> o <em lang="pt-BR">mais</em> en «quiero ir, pero estoy cansado».</p>
+<p><strong>Practicar.</strong> Lee los bloques y tapa la traducción.</p>
+<p><strong>Producir.</strong> Tres líneas de diálogo que usen dos bloques.</p>
+<p><strong>Listo cuando.</strong> Dices el bloque entero, sin armarlo pieza por pieza.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 14. Un párrafo, dos montones.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="13" height="11" rx="1.5"/><path d="M8 4.5h8.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M7 11.5h6M7 15h4"/></svg></p>
+<p><strong>Capítulo.</strong> 3 y 4.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Tu mapa personal de muletillas». Ninguna otra sección nueva: los dos montones ya están leídos.</p>
+<p><strong>Objetivo.</strong> Escribir tu rutina con palabras de los dos capítulos, sin mezclar los repasos.</p>
+<p><strong>Recuperar.</strong> Primero los falsos amigos; después, en otra pasada, las palabras opacas. Los dos montones son los del Anexo F.</p>
+<p><strong>Practicar.</strong> Cuatro o cinco frases sobre tu rutina, con al menos una palabra del <a href="#cap04">capítulo 4</a>.</p>
+<p><strong>Producir.</strong> Si hay alguien, pide que marque solo lo que no se entiende <a class="fuente" href="#fuente-F88">[F88]</a>. Si no hay nadie, léelo mañana sin mirar y anota la frase que no reconstruiste.</p>
+<p><strong>Listo cuando.</strong> El párrafo está escrito y los dos montones se repasaron por separado.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<h2>Días 15 a 21. Gramática</h2>
+<p>Aquí sí se mezclan categorías que se confunden <a class="fuente" href="#fuente-F83">[F83]</a>. Las tarjetas de palabras, no.</p>
+<div class="dia">
+<p><strong>Día 15. Hábito o plan.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 5.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Lo que falta en tu español»; «El futuro de subjuntivo: la forma de las condiciones»; «Cómo se forma: una regla sin excepciones».</p>
+<p><strong>Objetivo.</strong> No meter el futuro de subjuntivo en un hábito que ya es real.</p>
+<p><strong>Recuperar.</strong> Di <em lang="pt-BR">Tá bom</em> y <em lang="pt-BR">Ainda não</em> sin mirar.</p>
+<p><strong>Practicar.</strong> Escribe <em lang="pt-BR">Se chove, eu fico em casa</em> y <em lang="pt-BR">Quando eu tiver tempo, te aviso</em>. Marca cuál ya es real.</p>
+<p><strong>Producir.</strong> El mini ejercicio del futuro de subjuntivo que ya está después de la tabla de personas.</p>
+<p><strong>Listo cuando.</strong> No fuerzas <em lang="pt-BR">chover</em> en el hábito de la lluvia.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 16. Infinitivo personal.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 5.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «El infinitivo personal: el verbo con sujeto»; «Dónde lo vas a oír en Brasil»; «Cuando tu español se cuela».</p>
+<p><strong>Objetivo.</strong> Usar la primera orientación, la del sujeto distinto, sin tomarla por la descripción completa.</p>
+<p><strong>Recuperar.</strong> La pareja del día 15, sin mirar.</p>
+<p><strong>Practicar.</strong> El mini ejercicio 3.</p>
+<p><strong>Producir.</strong> Una frase tuya en la que el infinitivo tenga otro sujeto.</p>
+<p><strong>Listo cuando.</strong> Puedes decir por qué la forma cambia en un ítem y no en otro, con la salvedad del capítulo.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 17. El objeto que no se repite.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 6.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «El pronombre va antes»; «El objeto que no está».</p>
+<p><strong>Objetivo.</strong> Omitir el objeto directo cuando la pregunta ya lo dijo.</p>
+<p><strong>Recuperar.</strong> Una frase del día 16.</p>
+<p><strong>Practicar.</strong> El mini ejercicio 2, el de los tomates, la llave y el informe. No uses <em lang="pt-BR">ligar para</em> como si fuera el mismo caso. Di en una línea qué omite <em lang="pt-BR">Liguei</em> después de <em lang="pt-BR">Você ligou para o banco?</em></p>
+<p><strong>Producir.</strong> <em lang="pt-BR">Você viu o filme? Vi.</em></p>
+<p><strong>Listo cuando.</strong> <em lang="pt-BR">Comprei</em> y <em lang="pt-BR">Guardei</em> salen sin <em lang="pt-BR">lo</em> ni <em lang="pt-BR">la</em>, y sin confundirlos con <em lang="pt-BR">Liguei</em>.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 18. Pronombre, distancia.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 6.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Ele y ela como objeto: lo que oyes en la calle»; «Te, você y pra você»; «Seu, sua, dele, dela»; «A gente: el «nosotros» con verbo en singular»; «Este, esse, aquele»; «El error típico, en dos frentes».</p>
+<p><strong>Objetivo.</strong> <em lang="pt-BR">ele/ela</em> al hablar, <em lang="pt-BR">te</em> y <em lang="pt-BR">pra você</em>, y <em lang="pt-BR">esse</em> frente a <em lang="pt-BR">aquele</em>.</p>
+<p><strong>Recuperar.</strong> Responde <em lang="pt-BR">Você comprou o livro?</em> sin pronombre de objeto.</p>
+<p><strong>Practicar.</strong> Los mini ejercicios 3, 4 y 5.</p>
+<p><strong>Producir.</strong> <em lang="pt-BR">Cadê a chave?</em> y una respuesta con <em lang="pt-BR">aqui</em>, <em lang="pt-BR">aí</em> o <em lang="pt-BR">lá</em>.</p>
+<p><strong>Listo cuando.</strong> <em lang="pt-BR">este</em> te suena a texto y <em lang="pt-BR">esse</em>, a conversación, sin prohibir el otro.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 19. La <em lang="pt-BR">a</em> que sobra y la que falta.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 7.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> Parte 1. «Por qué lo parecido engaña más»; «Primera trampa: ir + infinitivo sin a»; «Segunda trampa: la preposición que pide el verbo (gostar de)»; «Tercera trampa: la «a» personal que el portugués no tiene»; «Cuarta trampa: las contracciones de preposición y artículo».</p>
+<p><strong>Objetivo.</strong> <em lang="pt-BR">ir</em> + infinitivo sin <em lang="pt-BR">a</em>, <em lang="pt-BR">gostar de</em>, objeto de persona sin <em lang="pt-BR">a</em> personal, y una contracción.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">Me dá um café</em>, con el pronombre delante.</p>
+<p><strong>Practicar.</strong> Los mini ejercicios 1 a 4.</p>
+<p><strong>Producir.</strong> <em lang="pt-BR">Vou comprar pão</em> y <em lang="pt-BR">Gosto de café</em>.</p>
+<p><strong>Listo cuando.</strong> Ninguna de las dos lleva la preposición del español en el sitio equivocado.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 20. Tres verbos y lo que está pasando.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 7.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> Parte 2. «Quinta trampa: tenho feito no es «he hecho»»; «Sexta trampa: também não en lugar de «tampoco»»; «Ser, estar y ficar»; «Tem, há y existe»; «Estar + gerundio»; «Unas formas, no una tabla».</p>
+<p><strong>Objetivo.</strong> Elegir <em lang="pt-BR">ser</em>, <em lang="pt-BR">estar</em> o <em lang="pt-BR">ficar</em> por el trabajo de la frase, decir «hay» con <em lang="pt-BR">tem</em> y reconocer el gerundio.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">Hoje acordei cedo</em>, no <em lang="pt-BR">tenho acordado</em>.</p>
+<p><strong>Practicar.</strong> Los ítems 1 a 4 del mini ejercicio 6, más <em lang="pt-BR">Estou trabalhando.</em></p>
+<p><strong>Producir.</strong> <em lang="pt-BR">O banco fica perto</em> y <em lang="pt-BR">Ele está morto</em>, y di por qué la segunda no prueba que <em lang="pt-BR">estar</em> sea temporal.</p>
+<p><strong>Listo cuando.</strong> <em lang="pt-BR">Tem um mercado perto</em> no se te vuelve <em lang="pt-BR">Eu tenho um mercado</em>.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 21. <em lang="pt-BR">Por</em>, <em lang="pt-BR">para</em> y una mezcla.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.5M12 17.7v2.5M3.8 12h2.5M17.7 12h2.5M6.2 6.2l1.8 1.8M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.8M8.1 15.9l-1.9 1.9"/></svg></p>
+<p><strong>Capítulo.</strong> 5, 6 y 7.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Por y para»; «Llegar, llamar, ver una película».</p>
+<p><strong>Objetivo.</strong> Separar <em lang="pt-BR">por</em> de <em lang="pt-BR">para</em> y mezclar estructuras de los tres capítulos sin saber de antemano cuál es.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">fica</em>, <em lang="pt-BR">tem</em> y <em lang="pt-BR">estou trabalhando</em>, sin mirar.</p>
+<p><strong>Practicar.</strong> Los ítems 5 a 8 del mini ejercicio 6 (el <em lang="pt-BR">por</em>, el <em lang="pt-BR">para</em>, <em lang="pt-BR">chegar</em> y <em lang="pt-BR">assistir</em>) y la «Práctica mezclada» del final de este capítulo. Doce ítems, sin capítulo en el enunciado. No elijas tú una frase de cada capítulo.</p>
+<p><strong>Producir.</strong> Seis líneas de diálogo, escritas por ti, con un <em lang="pt-BR">por</em> o un <em lang="pt-BR">para</em> y un <em lang="pt-BR">vou</em> + infinitivo. Si hay hablante, díselas y pide corrección de pronombres y preposiciones <a class="fuente" href="#fuente-F88">[F88]</a><a class="fuente" href="#fuente-F94">[F94]</a>. Si no hay, léelas en voz alta al día siguiente sin el papel.</p>
+<p><strong>Listo cuando.</strong> El diálogo usa las dos preposiciones en trabajos distintos y los doce ítems mezclados están hechos. Terminar el día no es sostener una conversación libre.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<h2>Días 22 a 28. Habla</h2>
+<div class="dia">
+<p><strong>Día 22. El trato.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Você para tú, o senhor para usted»; «Tu en Brasil: lo vas a oír, aunque no lo uses».</p>
+<p><strong>Objetivo.</strong> Elegir <em lang="pt-BR">você</em>, <em lang="pt-BR">o senhor</em> o reconocer <em lang="pt-BR">tu</em> según la situación, no según la edad sola.</p>
+<p><strong>Recuperar.</strong> Una frase del diálogo del día 21.</p>
+<p><strong>Practicar.</strong> El mini ejercicio 1 y el párrafo de <em lang="pt-BR">o senhor</em>.</p>
+<p><strong>Producir.</strong> La misma pregunta, <em lang="pt-BR">Onde fica a estação?</em>, una vez a un colega y otra a un desconocido mayor.</p>
+<p><strong>Listo cuando.</strong> La segunda puede llevar <em lang="pt-BR">o senhor</em> y sabes que no toda persona mayor lo exige.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 23. Lo que se acorta.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Las formas reducidas: tá, pra, cê, né»; «Panorama: lo que vas a oír y lo que te conviene decir».</p>
+<p><strong>Objetivo.</strong> Reconocer <em lang="pt-BR">tá</em>, <em lang="pt-BR">pra</em>, <em lang="pt-BR">cê</em> y <em lang="pt-BR">né</em>, y saber cuándo no usarlos.</p>
+<p><strong>Recuperar.</strong> Colega o desconocido mayor, sin mirar.</p>
+<p><strong>Practicar.</strong> El mini ejercicio 2. Oído, aparte: <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.01</a></span>, forma completa y forma del habla. Anota cada forma que reconozcas antes de mirar la transcripción. Si no tienes la pista, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> <em lang="pt-BR">Cê tá indo pro centro, né?</em> en voz alta, y la misma frase en forma completa, para un correo.</p>
+<p><strong>Listo cuando.</strong> Lectura: las dos versiones están escritas y sabes cuál no va en un texto formal. Oído: los aciertos en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.01</a></span> no se suman a esas dos versiones.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 24. Ayuda y comida.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Cuatro intercambios». Hoy practicas «Pedir ayuda» y «Comprar comida»; el colega y la negativa se producen los días 25 y 26, sin volver a contar esta sección.</p>
+<p><strong>Objetivo.</strong> Pedir una dirección y hacer un pedido.</p>
+<p><strong>Recuperar.</strong> Pasa <em lang="pt-BR">Você está com fome?</em> a la forma del habla.</p>
+<p><strong>Practicar.</strong> Lee «Pedir ayuda» y «Comprar comida». Oído, aparte: <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.04</a></span>, los cuatro intercambios, antes de mirar la transcripción. Si no tienes la pista, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> Escríbelos de memoria, en cuatro líneas cada uno, y complétalos si falta el cierre. Sin hablante, léelos en voz alta.</p>
+<p><strong>Listo cuando.</strong> Lectura: en lo que escribes aparecen <em lang="pt-BR">Onde fica</em>, <em lang="pt-BR">Pode repetir</em> y <em lang="pt-BR">Quanto custa</em>. Oído: seguir <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.04</a></span> no se suma a esas tres frases.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 25. Colega y cita.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «El diminutivo: cafezinho, rapidinho». El intercambio del colega ya está en la sección leída el día 24: hoy no la vuelvas a contar.</p>
+<p><strong>Objetivo.</strong> Saludar, proponer una hora y confirmar.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">Quanto custa?</em>, sin mirar el día 24.</p>
+<p><strong>Practicar.</strong> El intercambio del colega.</p>
+<p><strong>Producir.</strong> Cámbiale la hora y el día, y cierra con <em lang="pt-BR">É isso mesmo?</em> y <em lang="pt-BR">Até amanhã.</em></p>
+<p><strong>Listo cuando.</strong> El diálogo tiene saludo, propuesta y confirmación.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 26. Desconocido y una negativa.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «La negación doble: Não sei não». La negativa del intercambio ya está en la sección leída el día 24.</p>
+<p><strong>Objetivo.</strong> Entrar en la conversación y decir que no sin cortarla.</p>
+<p><strong>Recuperar.</strong> <em lang="pt-BR">É isso mesmo?</em></p>
+<p><strong>Practicar.</strong> La negativa del capítulo y, si el trato es de respeto, la variante sin <em lang="pt-BR">tá</em>.</p>
+<p><strong>Producir.</strong> Alguien te invita hoy y no puedes. Tres líneas, con <em lang="pt-BR">Queria, mas não posso.</em></p>
+<p><strong>Listo cuando.</strong> Hay una puerta abierta (<em lang="pt-BR">Fica para a próxima</em> o <em lang="pt-BR">Até depois</em>) y el registro no mezcla <em lang="pt-BR">cê</em> con <em lang="pt-BR">o senhor</em> en la misma frase de apertura.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 27. Reparar.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «Números, horas y precios»; «Preguntas para seguir»; «Cuando no entendiste».</p>
+<p><strong>Objetivo.</strong> Seguir cuando no entendiste.</p>
+<p><strong>Recuperar.</strong> La negativa del día 26, sin mirar.</p>
+<p><strong>Practicar.</strong> La lista «Cuando no entendiste», con una respuesta posible para cada petición. Las pistas de esas dos secciones, si las oyes, son <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.02</a></span> y <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">8.03</a></span>. El acierto de oído no entra en el «listo» de las frases que escribes. Si no tienes las pistas, anota que el oído quedó sin entrenar.</p>
+<p><strong>Producir.</strong> El ejercicio «Qué dirías», ítems 1 a 4.</p>
+<p><strong>Listo cuando.</strong> Pides repetición, preguntas un precio, confirmas y dices que no, cada cosa con su frase. Eso es producción escrita, no el oído de las pistas.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 28. Un diálogo tuyo.</strong><svg class="icono semana" aria-hidden="true" viewBox="0 0 24 24" width="4.5mm" height="4.5mm" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-7.6L7.8 19.3V16H5A1.5 1.5 0 0 1 3.5 14.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg></p>
+<p><strong>Capítulo.</strong> 8.</p>
+<p><strong>Tiempo.</strong> 25–40 minutos</p>
+<p><strong>Lectura.</strong> «La cordialidad: una interpretación, no un rasgo fijo».</p>
+<p><strong>Objetivo.</strong> Juntar trato, una pregunta y una reparación en una situación tuya.</p>
+<p><strong>Recuperar.</strong> Una pregunta de cada semana anterior, sin abrir el libro.</p>
+<p><strong>Practicar.</strong> Elige un lugar real (una tienda, un trabajo, una calle).</p>
+<p><strong>Producir.</strong> Ocho líneas como máximo, con apertura, una pregunta del núcleo (<em lang="pt-BR">onde</em>, <em lang="pt-BR">quando</em>, <em lang="pt-BR">quanto</em>, <em lang="pt-BR">como</em> o <em lang="pt-BR">que horas</em>), un <em lang="pt-BR">Não entendi</em> o un <em lang="pt-BR">Pode repetir</em>, y un cierre. Anota la frase que no supiste decir: esa lista es el material si sigues después del mes. Sin hablante, léelo en voz alta.</p>
+<p><strong>Listo cuando.</strong> Las cuatro partes están en el papel.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<h2>Días 29 y 30. Cierre</h2>
+<p>Estos dos días no añaden materia. Comprueban lo que los otros veintiocho trabajaron. No miden fluidez.</p>
+<div class="dia">
+<p><strong>Día 29. Cuatro preguntas, antes de releer.</strong></p>
+<p><strong>Capítulo.</strong> <a href="#cap02">Capítulos 2</a>, 3, 4, 7 y 8.</p>
+<p><strong>Tiempo.</strong> 25 minutos</p>
+<p><strong>Lectura.</strong> Ninguna sección nueva. Respondes antes de abrir el libro.</p>
+<p><strong>Objetivo.</strong> Recuperar una cosa de cada semana sin abrir el libro.</p>
+<p><strong>Recuperar.</strong> Es el día entero.</p>
+<p><strong>Practicar.</strong> Responde por escrito, y solo después comprueba. 1) ¿<em lang="pt-BR">casa</em> y <em lang="pt-BR">caça</em> suenan igual? 2) ¿Qué son <em lang="pt-BR">presunto</em> y <em lang="pt-BR">janela</em>? 3) ¿Qué sobra en <em lang="pt-BR">Vou a comprar pão</em>? 4) ¿<em lang="pt-BR">Você</em> u <em lang="pt-BR">o senhor</em> con un colega de tu edad?</p>
+<p><strong>Producir.</strong> La lista de lo que fallaste, en una columna.</p>
+<p><strong>Listo cuando.</strong> Las cuatro respuestas se escribieron antes de mirar.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<div class="dia">
+<p><strong>Día 30. La misma prueba, otras frases.</strong></p>
+<p><strong>Capítulo.</strong> 0, 3, 4, 7 y 8.</p>
+<p><strong>Tiempo.</strong> 25 minutos para la comparación</p>
+<p><strong>Lectura.</strong> Ninguna sección nueva. La evaluación B, sin mirar los modelos hasta terminar.</p>
+<p><strong>Objetivo.</strong> La evaluación B, las mismas cuatro competencias del día 1, con otras frases. Ningún ítem repite la evaluación A ni las tarjetas de los días 8 y 11.</p>
+<p><strong>Recuperar.</strong> La columna del día 29.</p>
+<p><strong>Practicar.</strong> 1) Qué significan <em lang="pt-BR">hospital</em>, <em lang="pt-BR">polvo</em>, <em lang="pt-BR">largo</em> y <em lang="pt-BR">bolo</em>. 2) Traduce: «Me voy a quedar en casa», «Me gusta este libro», «Estoy ocupado», «El mercado queda cerca». 3) Le preguntas una dirección a una señora mayor que no conoces. ¿<em lang="pt-BR">Você</em> o <em lang="pt-BR">a senhora</em>? ¿Por qué? 4) No oíste el número de la sala. Pide que lo repitan más despacio.</p>
+<p><strong>Producir.</strong> Pon las dos hojas juntas. Cada subítem vale 0, 1 o 2. Compara solo los puntos. No es una nota de nivel ni de fluidez. Si sigues, vuelve al día 1 con huecos más largos y con la columna de fallos. No hace falta empezar el libro de cero.</p>
+<p><strong>Listo cuando.</strong> La comparación está hecha. Esa diferencia es el avance en esas cuatro competencias. No es hablar con fluidez.</p>
+<p class="dia-check"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" rx="1.5"/></svg></p>
+</div>
+
+<p>Después, y sin mezclarlo con esa comparación, la consolidación del mes. Unos diez minutos más, si caben. 1) «Hay un mercado cerca.» 2) «Estoy trabajando.» 3) <em lang="pt-BR">Fiz isso ___ você</em> (lo hice por ti, no se lo compré) y <em lang="pt-BR">Comprei isso ___ você</em>. 4) Pregunta dónde queda un restaurante. Esta parte no se cuenta contra la hoja del día 1.</p>
+<h2>Si te descuelgas del plan</h2>
+<p>Un momento de riesgo frecuente llega al final de la primera semana: la novedad se acaba, el portugués todavía no suena natural y leer parece más cómodo que recordar. Algunas sugerencias para no abandonar:</p>
+<ul>
+<li><strong>Baja el tamaño, no la frecuencia.</strong> Si no tienes tiempo para una sesión completa, haz solo la parte de recordar. Una sesión mínima mantiene el hábito; saltarte varias lo rompe.</li>
+<li><strong>No vuelvas a empezar desde cero.</strong> Si dejaste el plan una temporada, retómalo en el día donde estabas y empieza por las preguntas de recuperación de lo último que viste. Lo que no recuerdes te dice qué repasar.</li>
+<li><strong>Mide lo que haces, no lo que sientes.</strong> La sensación de que algo se entiende al releer engaña; la prueba es poder responder sin mirar <a class="fuente" href="#fuente-F78">[F78]</a><a class="fuente" href="#fuente-F79">[F79]</a>.</li>
+<li><strong>Busca a alguien.</strong> Una conversación agendada con otra persona es un compromiso más difícil de saltar que una sesión a solas, y además te da corrección <a class="fuente" href="#fuente-F88">[F88]</a><a class="fuente" href="#fuente-F94">[F94]</a>.</li>
+</ul>
+<h2>Recursos gratuitos y su estado</h2>
+<p>Una advertencia antes de la lista: los recursos gratuitos cambian, se archivan o desaparecen. Comprueba siempre el estado de cada uno antes de organizar tu plan alrededor de él.</p>
+<ul>
+<li><strong>Tá Falado</strong> (COERLL, Universidad de Texas en Austin): curso de pronunciación pensado para hispanohablantes, archivado desde el 2 de marzo de 2026 <a class="fuente" href="#fuente-F5">[F5]</a>. Ya no es un recurso activo; si lo encuentras en un archivo, úsalo solo como material de consulta <a class="fuente" href="#fuente-F5">[F5]</a>.</li>
+<li>Las lecciones de Tá Falado se publicaron como recurso educativo abierto: 46 lecciones hechas para quien ya habla español, con licencia CC BY <a class="fuente" href="#fuente-F6">[F6]</a>. Su estado actual es el de archivo <a class="fuente" href="#fuente-F5">[F5]</a>.</li>
+<li>En el portafolio de portugués del COERLL, Tá Falado era el único recurso marcado para hablantes de español <a class="fuente" href="#fuente-F56">[F56]</a><a class="fuente" href="#fuente-F5">[F5]</a>.</li>
+<li>Audios de habla natural de Brasil: podcasts y programas de radio en portugués de Brasil, para shadowing y escucha. Elige los que tengan transcripción.</li>
+<li>Lectura: noticias, blogs y textos breves en portugués de Brasil, un poco por encima de tu nivel <a class="fuente" href="#fuente-F97">[F97]</a>.</li>
+<li>Interacción: plataformas de intercambio de idiomas y grupos de conversación en línea <a class="fuente" href="#fuente-F94">[F94]</a>.</li>
+</ul>
+<h2 class="exercise">Ejercicios</h2><p class="nav-ejercicio"><a href="#sol09">Soluciones</a></p>
+<h3 class="exercise">Tarjetas de recuperación</h3><p class="nav-ejercicio"><a href="#sol09">Soluciones</a></p>
+<p>Responde sin mirar el capítulo.</p>
+<ol>
+<li>¿Por qué el plan empieza cada sesión intentando recordar en lugar de releer?</li>
+<li>¿Qué pasa con el intervalo de repaso cuando necesitas recordar algo durante más tiempo?</li>
+<li>¿Cuándo conviene intercalar y cuándo no?</li>
+<li>¿Qué dos efectos de la corrección oral viste en este capítulo?</li>
+<li>¿Qué límite tiene el shadowing?</li>
+<li>¿Por qué no debes fijarte un porcentaje de palabras conocidas antes de leer?</li>
+</ol>
+<h3 class="exercise">Arma tu semana</h3><p class="nav-ejercicio"><a href="#sol09">Soluciones</a></p>
+<p>Para cada situación, decide qué harías según el plan.</p>
+<ol>
+<li>Te saltaste dos sesiones seguidas. ¿Haces una sesión larga para recuperar?</li>
+<li>Quieres repasar las tarjetas de falsos amigos y las de vocabulario sin cognado. ¿Las mezclas en una sola ronda?</li>
+<li>Llevas varios días haciendo shadowing con el mismo audio y ya no notas progreso. ¿Qué haces?</li>
+<li>Tienes una conversación en línea con una persona de Brasil. ¿Qué le pides?</li>
+<li>Terminaste el día 30. ¿Qué haces con la hoja del día 1?</li>
+</ol>
+<h2 class="routine">Rutina de práctica</h2>
+<h3>Recuperación y autoevaluación</h3>
+<p>Responde sin mirar y comprueba en Soluciones. El porqué de cada técnica está al principio de este capítulo. Intentar recordar, y luego comprobar, fija más que releer <a class="fuente" href="#fuente-F78">[F78]</a><a class="fuente" href="#fuente-F79">[F79]</a><a class="fuente" href="#fuente-F80">[F80]</a>.</p>
+<ol>
+<li>¿Cuáles son las tres partes de una sesión?</li>
+<li>¿Qué capítulos corresponden a cada tramo del mes?</li>
+<li>¿En qué semana conviene intercalar y por qué?</li>
+<li>¿Qué producción cierran los días 7, 14, 21, 28 y 30?</li>
+<li>¿Qué tienes que comprobar antes de usar un recurso gratuito?</li>
+</ol>
+<p>Marca lo que falló y escríbelo a mano. Eso es lo que repites la próxima vez.</p>
+<h3 class="review">Repaso espaciado</h3>
+<p>Relee el plan antes de empezar cada semana. Si algo sale solo, alarga el hueco; si fallas, acórtalo <a class="fuente" href="#fuente-F75">[F75]</a><a class="fuente" href="#fuente-F81">[F81]</a>.</p>
+<h3 class="know">Lo que ya sabes</h3>
+<p>Ya sabes estudiar: tu español te dio la experiencia de aprender a leer y escribir una lengua, y te adelanta en muchas palabras y en la lectura de una frase simple. No te da, hecha, la mayor parte de la gramática que este libro corrige. En cada capítulo practicaste la recuperación y el repaso espaciado.</p>
+<h3 class="changes">Lo que cambia</h3>
+<p>Tienes que dejar de releer como forma principal de estudio y empezar cada sesión intentando recordar <a class="fuente" href="#fuente-F78">[F78]</a><a class="fuente" href="#fuente-F79">[F79]</a><a class="fuente" href="#fuente-F80">[F80]</a>. Tienes que espaciar los repasos en lugar de concentrarlos <a class="fuente" href="#fuente-F75">[F75]</a><a class="fuente" href="#fuente-F81">[F81]</a>. Tienes que intercalar solo lo que se confunde <a class="fuente" href="#fuente-F83">[F83]</a>. Tienes que hablar con otras personas y pedir corrección <a class="fuente" href="#fuente-F88">[F88]</a><a class="fuente" href="#fuente-F94">[F94]</a>, producir tus propias frases <a class="fuente" href="#fuente-F95">[F95]</a> y comprobar el estado real de cada recurso antes de depender de él.</p>
+<h2>Práctica mezclada</h2>
+<p>Doce ítems, en desorden. El enunciado no dice el capítulo. Frases cortas. Resuélvelos sin mirar las soluciones. El día 21 manda hacer este conjunto.</p>
+<ol>
+<li>Corrige: <em lang="pt-BR">Vou a comprar pão.</em></li>
+<li>Completa: <em lang="pt-BR">Quando você <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> (chegar), me liga.</em></li>
+<li>Responde sin repetir el objeto: <em lang="pt-BR">Você viu o filme?</em></li>
+<li>Di «Me gusta el café»: <em lang="pt-BR">Eu <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> café.</em></li>
+<li>Ordena: <em lang="pt-BR">dá</em> / <em lang="pt-BR">me</em> / <em lang="pt-BR">um café</em>.</li>
+<li>Completa: <em lang="pt-BR">Se eu <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> (poder), vou com você.</em></li>
+<li>Une <em lang="pt-BR">em</em> + <em lang="pt-BR">o</em>: <em lang="pt-BR">Estou ___ banco.</em></li>
+<li>Responde sin <em lang="pt-BR">o</em> ni <em lang="pt-BR">lo</em>: <em lang="pt-BR">Você comprou o livro?</em></li>
+<li>Completa: <em lang="pt-BR">Assim que ele <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> (terminar), saímos.</em></li>
+<li>Une <em lang="pt-BR">a</em> + <em lang="pt-BR">o</em>: <em lang="pt-BR">Vou ___ mercado.</em></li>
+<li>El pronombre va delante: <em lang="pt-BR"><span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> (te + ligar) amanhã.</em></li>
+<li>Completa: <em lang="pt-BR">Quando eu <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> (ter) tempo, te aviso.</em></li>
+</ol>
+<section class="soluciones soluciones-cap-9" data-pestana="9">
+<h2 id="sol09" class="solutions"><svg class="icono icono-soluciones" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><span>Soluciones</span></h2>
+<p class="soluciones-aviso"><strong>Intenta antes de mirar.</strong></p>
+<p class="nav-ejercicio"><a href="#cap09">← volver al capítulo</a></p>
+<p><strong>Tarjetas de recuperación.</strong></p>
+<ol>
+<li>Porque evaluarse rinde más que volver a estudiar <a class="fuente" href="#fuente-F78">[F78]</a><a class="fuente" href="#fuente-F79">[F79]</a>.</li>
+<li>El intervalo ideal se alarga <a class="fuente" href="#fuente-F75">[F75]</a>.</li>
+<li>Conviene con categorías parecidas que se confunden, como temas de gramática. No conviene con listas de palabras <a class="fuente" href="#fuente-F83">[F83]</a>.</li>
+<li>Tiene efectos que duran <a class="fuente" href="#fuente-F88">[F88]</a>, y los alumnos quieren más corrección de la que sus profesores consideran conveniente <a class="fuente" href="#fuente-F89">[F89]</a>.</li>
+<li>Llega a un techo: repetir más el mismo audio deja de aportar <a class="fuente" href="#fuente-F93">[F93]</a>.</li>
+<li>Porque la comprensión crece de forma aproximadamente lineal con las palabras conocidas, sin un umbral mágico <a class="fuente" href="#fuente-F97">[F97]</a>.</li>
+</ol>
+<p><strong>Arma tu semana.</strong></p>
+<ol>
+<li>No. Sigues con la sesión siguiente. Lo que funciona es volver en momentos distintos, no el maratón.</li>
+<li>No. Las listas de palabras se repasan por separado <a class="fuente" href="#fuente-F83">[F83]</a>.</li>
+<li>Cambias de audio <a class="fuente" href="#fuente-F93">[F93]</a>.</li>
+<li>Que te corrija cuando te equivoques <a class="fuente" href="#fuente-F88">[F88]</a><a class="fuente" href="#fuente-F89">[F89]</a>.</li>
+<li>La comparas con la prueba del día 30. Lo que ahora sale y el día 1 no, es el avance en lo que el libro trabajó. Seguir después, con huecos más largos, es opcional. Terminar el mes no es hablar con fluidez.</li>
+</ol>
+<p><strong>Rutina.</strong> 1) Recordar sin mirar, practicar la tarea del día y anotar lo que falló. 2) Días 1 a 7: <a href="#cap00">capítulos 0</a>, 1 y 2. Días 8 a 14: 3 y 4. Días 15 a 21: 5, 6 y 7. Días 22 a 28: <a href="#cap08">capítulo 8</a>. Días 29 y 30: repaso y prueba final. 3) En la tercera, porque ahí se mezclan categorías de gramática que se confunden. Las listas de palabras no se mezclan <a class="fuente" href="#fuente-F83">[F83]</a>. 4) Día 7: una presentación de un minuto. Día 14: un párrafo de tu rutina, con los montones de tarjetas por separado. Día 21: la práctica mezclada y un diálogo escrito (o dicho, si hay hablante). Día 28: un diálogo tuyo. Día 30: la prueba comparable con el día 1. 5) Que siga disponible. Los recursos gratuitos se archivan o desaparecen.</p>
+<p><strong>Día 29.</strong> 1) No. <em lang="pt-BR">casa</em> lleva [z] y <em lang="pt-BR">caça</em> lleva [s]. 2) <em lang="pt-BR">presunto</em> es el jamón cocido del sándwich. <em lang="pt-BR">janela</em> es la ventana. 3) La <em lang="pt-BR">a</em> entre <em lang="pt-BR">vou</em> y <em lang="pt-BR">comprar</em>. 4) <em lang="pt-BR">Você.</em></p>
+<p><strong>Día 30, comparación.</strong> Ningún ítem es el de la evaluación A. 1) <em lang="pt-BR">hospital</em> es hospital. <em lang="pt-BR">polvo</em> es pulpo. <em lang="pt-BR">largo</em> es ancho. <em lang="pt-BR">bolo</em> es pastel (torta, tarta). 2) <em lang="pt-BR">Vou ficar em casa.</em> <em lang="pt-BR">Gosto deste livro</em> o, en la conversación, <em lang="pt-BR">Gosto desse livro.</em> <em lang="pt-BR">Estou ocupado.</em> (Si hablas de ti en femenino, <em lang="pt-BR">Estou ocupada.</em>) <em lang="pt-BR">O mercado fica perto.</em> También vale <em lang="pt-BR">O mercado é perto.</em> 3) <em lang="pt-BR">a senhora.</em> Es una desconocida mayor: trato de respeto. 4) <em lang="pt-BR">Não entendi. Pode repetir mais devagar, por favor?</em> Rúbrica, la misma de la evaluación A: cada subítem vale 0 (en blanco o mal), 1 (comprensible, con el error de la trampa) o 2 (correcto). Ítems 1 y 2: ocho subítems. Ítems 3 y 4: dos. Total 20. Compara solo los puntos. No es una nota de nivel ni de fluidez.</p>
+<p><strong>Práctica mezclada.</strong> 1) <em lang="pt-BR">Vou comprar pão.</em> <a href="#cap07">Capítulo 7</a>. 2) <em lang="pt-BR">chegar.</em> <em lang="pt-BR">Quando você chegar, me liga.</em> <a href="#cap05">Capítulo 5</a>. 3) <em lang="pt-BR">Vi.</em> <a href="#cap06">Capítulo 6</a>. 4) <em lang="pt-BR">gosto de.</em> <em lang="pt-BR">Eu gosto de café.</em> <a href="#cap07">Capítulo 7</a>. 5) <em lang="pt-BR">Me dá um café.</em> <a href="#cap06">Capítulo 6</a>. 6) <em lang="pt-BR">puder.</em> <em lang="pt-BR">Se eu puder, vou com você.</em> <a href="#cap05">Capítulo 5</a>. 7) <em lang="pt-BR">no.</em> <em lang="pt-BR">Estou no banco.</em> <a href="#cap07">Capítulo 7</a>. 8) <em lang="pt-BR">Comprei.</em> <a href="#cap06">Capítulo 6</a>. 9) <em lang="pt-BR">terminar.</em> <em lang="pt-BR">Assim que ele terminar, saímos.</em> <a href="#cap05">Capítulo 5</a>. 10) <em lang="pt-BR">ao.</em> <em lang="pt-BR">Vou ao mercado.</em> <a href="#cap07">Capítulo 7</a>. 11) <em lang="pt-BR">Te ligo.</em> <em lang="pt-BR">Te ligo amanhã.</em> <a href="#cap06">Capítulo 6</a>. 12) <em lang="pt-BR">tiver.</em> <em lang="pt-BR">Quando eu tiver tempo, te aviso.</em> <a href="#cap05">Capítulo 5</a>.</p>
+<p><strong>Día 30, consolidación.</strong> No entra en la comparación con el día 1. 1) <em lang="pt-BR">Tem um mercado perto.</em> No es <em lang="pt-BR">Eu tenho um mercado.</em> 2) <em lang="pt-BR">Estou trabalhando.</em> 3) <em lang="pt-BR">por</em> en <em lang="pt-BR">Fiz isso por você.</em> <em lang="pt-BR">para</em> o, al hablar, <em lang="pt-BR">pra</em> en <em lang="pt-BR">Comprei isso para você.</em> 4) <em lang="pt-BR">Onde fica o restaurante?</em></p>
+</section>
+</div>
+</div>
+</body>
+</html>

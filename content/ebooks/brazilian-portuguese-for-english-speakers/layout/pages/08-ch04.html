@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chapter 4: Sounds That Change Meaning Versus Sounds That Are Only Accent</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="A strategy guide to Brazilian Portuguese for English speakers who studied before: cognates and false friends, the sounds that change meaning, the grammar traps English sets, and how Brazilians really talk." />
+<meta name="keywords" content="Brazilian Portuguese, Portuguese for English speakers, false beginners, cognates, false friends, pronunciation, self-study" />
+<meta name="dcterms.created" content="2026-10-23" />
+<meta name="dcterms.modified" content="2026-10-23" />
+</head>
+<body>
+<style>
+/*
+ * ebook.css - page furniture for the ebook
+ * "Brazilian Portuguese for English Speakers: A Strategy Guide for False Beginners".
+ *
+ * Inlined into every page by layout/compose_pages.py and applied on top of the
+ * generator's book.css: the body typography (EB Garamond, 10pt, justify,
+ * hyphens) is inherited from there and is not redefined here.
+ * No @import and no other external resource.
+ *
+ * The @font-face rules below repeat the ones in book.css on purpose: the
+ * generator loads book.css without a WeasyPrint FontConfiguration, so its
+ * @font-face rules are ignored and the PDF falls back to a system serif.
+ * Rules inside the page's own <style> are honored. The urls resolve against
+ * the composed pages directory (layout/pages/) and point at the font files
+ * shipped with the generator; they are read, never copied.
+ */
+
+/* --- Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Functional face: tables, captions, navigation, kickers.
+   Liberation Sans is OFL and covers the Latin and IPA this book sets in type. */
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Phonetic symbols. Charis is SIL OFL and places the combining tilde. */
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+/* --- Page --------------------------------------------------------------- */
+/* 14×21 cm stays. The generator's book.css already sets that size. Type and
+   spacing grow instead of the page, so a longer book is expected. */
+
+@page {
+  background: #faf8f3;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+@page chapter-page {
+  background: #faf8f3;
+  @top-left {
+    content: "Brazilian Portuguese";
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #174b66;
+  }
+  @top-right {
+    content: string(chapter);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #3e5160;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+/* Cover page: no page number, no running head. The generator's
+   @page cover already sets margin 0, so the painting can reach the edge. */
+@page cover {
+  background: #174b66;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* --- Cover ---------------------------------------------------------------- */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 10mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-size: 32pt;
+  font-weight: bold;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  margin: 0;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-foot {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  margin: 3mm 4mm 0 4mm;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-art {
+  margin: 5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 108mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 4mm 0 0 0;
+}
+
+/* --- Reading -------------------------------------------------------------- */
+
+.ebook-page {
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #202b35;
+}
+
+.ebook-chapter {
+  page: chapter-page;
+}
+
+.ebook-page p {
+  text-indent: 0;
+  margin: 0 0 2.6mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+/* --- Headings ------------------------------------------------------------- */
+
+/* Chapter headings start a new page. The credits heading does not:
+   the cover already ended the previous page, and a second break would
+   leave a blank sheet. */
+.ebook-page h1 {
+  break-before: page;
+  page-break-before: always;
+  hyphens: none;
+  font-size: 18pt;
+  line-height: 1.15;
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  margin: 1mm 0 5mm 0;
+  color: #174b66;
+}
+
+/* The kicker and the name are separate blocks, so the default bookmark
+   concatenates them. The label lives on the element, not in the text. */
+h1.chapter-title {
+  bookmark-level: 1;
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page a {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #174b66;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
+.ebook-credits h1,
+.ebook-front h1,
+.ebook-contents h1 {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+}
+
+.ebook-front {
+  break-after: page;
+  page-break-after: always;
+}
+
+.ebook-contents {
+  break-after: page;
+  page-break-after: always;
+}
+
+.title-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 18mm 0 8mm 0;
+}
+
+.title-sub {
+  font-size: 13pt;
+  color: #174b66;
+  margin-top: 4mm;
+}
+
+.title-author {
+  margin-top: 18mm;
+  font-size: 14pt;
+}
+
+.audio-line {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #174b66;
+  margin-top: 6mm;
+}
+
+.review-hold {
+  font-size: 9pt;
+  color: #3e5160;
+}
+
+.resp {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  color: #174b66;
+}
+
+.en {
+  font-family: 'EB Garamond', serif;
+  color: #3b3f42;
+}
+
+.ipa {
+  font-family: 'Charis SIL', 'EB Garamond', serif;
+  font-style: normal;
+  font-size: 0.9em;
+  color: #6f777b;
+  white-space: nowrap;
+}
+
+.chapter-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1.2mm 3mm;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.track {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+}
+
+.ch-kicker {
+  display: block;
+  string-set: chapter content();
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.ch-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8mm;
+  height: 2pt;
+  background: #e8b84c;
+  margin-right: 2.4mm;
+  vertical-align: middle;
+}
+
+.ch-name {
+  display: block;
+  font-size: 18pt;
+  line-height: 1.15;
+  color: #174b66;
+}
+
+.ebook-page h2 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 13pt;
+  line-height: 1.25;
+  hyphens: none;
+  color: #174b66;
+  margin: 6mm 0 2.4mm 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2::after {
+  content: "";
+  display: block;
+  width: 14mm;
+  height: 1.5pt;
+  background: #e8b84c;
+  margin-top: 1.3mm;
+}
+
+.chapter-opener {
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: page;
+  page-break-after: always;
+}
+
+/* The chapter title h1 lives inside the opener, right under the painting:
+   it must not inherit the global h1 page break, or the opener splits into
+   an image page and a title page. */
+.chapter-opener h1 {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.opener-sign {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.opener-sign .en {
+  display: inline;
+  margin-left: 2mm;
+  font-size: 10pt;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.chapter-opener img {
+  width: 100%;
+  max-height: 105mm;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0 0 4mm 0;
+}
+
+.comic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+  margin: 4mm 0;
+}
+
+.comic figure {
+  flex: 1 1 45%;
+  margin: 0;
+}
+
+.comic img {
+  width: 100%;
+  max-height: 55mm;
+  object-fit: cover;
+}
+
+.ebook-page h3 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 11.5pt;
+  hyphens: none;
+  color: #202b35;
+  margin: 4mm 0 1.6mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* --- Figures -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.5mm;
+  padding: 2mm 2mm 1.6mm 2mm;
+  margin: 4mm 0;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 12.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.vsplit {
+  display: flex;
+  gap: 3mm;
+}
+
+.vsplit-3 .vcol {
+  flex: 1;
+}
+
+.vcol {
+  flex: 1;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 2mm;
+}
+
+.vcol-help {
+  border-top: 2.4pt solid #258a77;
+}
+
+.vcol-far {
+  border-top: 2.4pt solid #dc705e;
+}
+
+.vlabel {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+
+.vsub,
+.vnote,
+.vcard .en,
+.vcol .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+}
+
+.vgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.vcard {
+  flex: 1 1 42%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2mm;
+}
+
+.vobj {
+  width: 28mm;
+  height: 22mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.vcard .pt,
+.vcol .pt,
+.vmachine .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+.vmachine {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 1.2mm 0;
+  font-size: 11pt;
+}
+
+.varrow {
+  color: #e3b341;
+  font-weight: 700;
+}
+
+.vbad {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #9a3b32;
+  text-decoration: line-through;
+}
+
+.vtag {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #174b66;
+}
+
+.vtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+}
+
+.vtable th,
+.vtable td {
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  border-bottom: 0.4pt solid #d5e0e6;
+  vertical-align: top;
+}
+
+.vtable th {
+  color: #faf8f3;
+  font-size: 8.5pt;
+}
+
+.vpath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+
+.vstep {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1mm 2.4mm;
+}
+
+.vfan .vcard {
+  flex: 1 1 100%;
+  margin-bottom: 1.5mm;
+}
+
+figcaption {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e5160;
+  margin-top: 1.8mm;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.25pt;
+  line-height: 1.35;
+  margin: 3.5mm 0;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 0;
+  border-bottom: 0.4pt solid #d5e0e6;
+  padding: 1.8mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+
+th {
+  font-weight: 700;
+  background: #174b66;
+  color: #faf8f3;
+  border-bottom: 0;
+}
+
+tr:nth-child(even) td {
+  background: #e8f1f5;
+}
+
+/* --- Lists ---------------------------------------------------------------- */
+
+ul,
+ol {
+  padding-left: 5.5mm;
+}
+
+li {
+  margin: 1.2mm 0;
+  text-align: left;
+}
+
+/* --- Inline code: body face, no ugly monospace ---------------------------- */
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+/* --- Links ---------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Table of contents ---------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+
+.ebook-contents li {
+  margin: 0;
+  padding: 2.6mm 0;
+  text-align: left;
+  hyphens: none;
+  border-bottom: 0.4pt solid #d5e0e6;
+}
+
+.ebook-contents li,
+.ebook-contents a {
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: #202b35;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  color: #174b66;
+}
+
+/* --- Callouts: the places a reader should be able to find by color ------ */
+
+.section-spanish-block,
+.section-variety-block,
+.section-test-block,
+.section-priority-block,
+.section-review-block,
+.section-key-block {
+  margin: 5mm 0;
+  padding: 2.5mm 3.5mm 3mm 3.5mm;
+}
+
+.section-priority-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Optional track. Gold bar plus a warm ground. The h2 still names it. */
+.section-spanish-block {
+  background: #fbf3dc;
+  border-left: 0;
+  border-top: 2.4pt solid #e8b84c;
+  border-radius: 0 0 1.5mm 1.5mm;
+}
+
+/* A different English. Blue rule, no fill competing with the Spanish box. */
+.section-variety-block {
+  background: transparent;
+  border: 0.7pt solid #174b66;
+  border-radius: 1.5mm;
+}
+
+/* Practice. Green ground. The list is the exercise. */
+.section-test-block {
+  background: #e6f3ed;
+  border-left: 2.4pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-test-block li {
+  margin: 1.8mm 0;
+}
+
+/* Where the hours go. Coral mark, dark text, not a red page. */
+.section-priority-block {
+  background: #f8e8e4;
+  border-left: 0;
+  border-bottom: 2.4pt solid #d96f5d;
+  border-radius: 1.5mm 1.5mm 0 0;
+}
+
+/* Return later. Open, with a rule, not another filled box. */
+.section-review-block {
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  padding: 1mm 0 0 0;
+  margin-top: 6mm;
+}
+
+.section-review-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Answers start on the next page, so the questions are not in the same view. */
+.section-key-block {
+  break-before: page;
+  page-break-before: always;
+  background: #fffdf8;
+  border: 0.7pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-spanish-block h2,
+.section-variety-block h2,
+.section-test-block h2,
+.section-priority-block h2,
+.section-review-block h2,
+.section-key-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  background: transparent;
+}
+
+.section-spanish-block h2::after,
+.section-variety-block h2::after,
+.section-test-block h2::after,
+.section-priority-block h2::after,
+.section-review-block h2::after,
+.section-key-block h2::after {
+  content: none;
+}
+
+/* --- Visual program components (spec §7.4/§7.7) --------------------------- */
+
+/* Audio chip: pill + inline headphone icon (§7.4.2).
+   The chip sits after punctuation: no right margin, small left margin. */
+.track {
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 0.2mm 1.8mm 0.3mm 1.4mm;
+  margin-left: 0.25em;
+  margin-right: 0;
+}
+.track svg.ticon {
+  width: 2.7mm;
+  height: 2.7mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* Section icons at box titles (§7.4.3). */
+h2 svg.secicon,
+h3.listening-check svg.secicon {
+  width: 4.4mm;
+  height: 4.4mm;
+  vertical-align: -0.9mm;
+  margin-right: 1.7mm;
+}
+
+/* Minimal-pair cards (V-20). Fixed two columns, no empty trailing row. */
+.vpairgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+}
+.vpair {
+  flex: 0 0 40%;
+  min-width: 0;
+  display: flex;
+  gap: 1.6mm;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vpair-flat {
+  flex: 0 1 auto;
+  background: transparent;
+  padding: 0;
+  gap: 2mm;
+}
+.vtile {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.vtile .vobj {
+  width: 11mm;
+  height: 9mm;
+}
+.vobj-vowel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11mm;
+  height: 11mm;
+  border: 1.4pt solid #dc705e;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #dc705e;
+  margin-bottom: 1mm;
+}
+.vtile .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vmeta {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  white-space: nowrap;
+}
+.vtile .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+.vcontrast {
+  align-self: center;
+  flex: 0 0 auto;
+  background: #fffdf8;
+  border: 0.8pt solid #e3b341;
+  border-radius: 999px;
+  padding: 0.3mm 1.6mm 0.5mm 1.6mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 1;
+}
+
+/* False-friend cards (V-16). */
+.vcard-ff .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vcard-ff .vobj {
+  width: 19mm;
+  height: 9.5mm;
+}
+.vtrue {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #258a77;
+  margin: 0.3mm 0;
+}
+.vsay {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+
+/* Paper-test panels (V-19). */
+.vpaper {
+  display: flex;
+  gap: 2.5mm;
+}
+.vpanel {
+  flex: 1;
+  min-width: 0;
+}
+.vpanel svg {
+  width: 100%;
+  display: block;
+}
+.vcap {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  text-align: center;
+  color: #3b3f42;
+  margin: 1mm 0 0 0;
+}
+
+/* Verb-color tags (V-28). */
+.vgrid-3 .vcard {
+  flex: 1 1 29%;
+}
+.vcard-verb .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+}
+.vcard-verb .vobj {
+  width: 24mm;
+  height: 12mm;
+}
+.vverb {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.2mm 2.2mm 0.4mm 2.2mm;
+  margin: 0.6mm 0;
+  color: #faf8f3;
+}
+.vverb-ser { background: #174b66; }
+.vverb-estar { background: #258a77; }
+.vverb-ficar { background: #e3b341; color: #174b66; }
+.vcard-verb .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+}
+
+/* Chat x email mockup (V-35). */
+.vmock-chat,
+.vmock-mail {
+  background: #fffdf8;
+}
+.vchat-a,
+.vchat-b {
+  border-radius: 3mm;
+  padding: 1.4mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vchat-a {
+  background: #ffffff;
+  border: 0.6pt solid #d5e0e6;
+  margin-right: 8mm;
+  border-bottom-left-radius: 0.8mm;
+}
+.vchat-b {
+  background: #e8f1f5;
+  margin-left: 8mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vchat-a .pt,
+.vchat-b .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vchat-a .en,
+.vchat-b .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vmail-head {
+  border-bottom: 0.6pt solid #d5e0e6;
+  margin-bottom: 1.6mm;
+}
+.vmail-head span {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  padding: 0.5mm 0;
+}
+.vmail-head span:first-child {
+  border-bottom: 0.4pt solid #e8e1d3;
+}
+.vmail-line .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmail-line .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin-bottom: 1.6mm;
+}
+
+/* Speech balloons (V-40). */
+.vbal {
+  background: #e8f1f5;
+  border-radius: 3mm;
+  border-bottom-left-radius: 0.8mm;
+  padding: 1.6mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vbal-alt {
+  background: #fbf3dc;
+  border-bottom-left-radius: 3mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vbal-warn {
+  background: #f8e8e4;
+}
+.vbal .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vbal .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vtagline {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin: 0.6mm 0 0 0;
+}
+.vtagline-warn {
+  color: #9a3b32;
+}
+
+/* Ear-training poster (V-48). */
+.vcol-poster .vposter-line {
+  margin: 0 0 1.1mm 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vposter-line .pt {
+  font-weight: 600;
+  margin-right: 1mm;
+}
+.vcol-poster .vposter-hint {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0 0 1.6mm 0;
+}
+
+/* Chapter-opener checklist ("After this chapter you can", §7.4.1). */
+.after-can {
+  background: #fffdf8;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm 2.6mm 3mm;
+  margin: 3mm 0 2mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.after-label {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 1.2mm 0;
+}
+.after-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.after-list li {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-start;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: #202b35;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.after-list svg {
+  flex: 0 0 3.4mm;
+  width: 3.4mm;
+  height: 3.4mm;
+  margin-top: 0.9mm;
+}
+
+/* Priority ladder ("Where to spend your time", §7.4.4). */
+.vladder {
+  list-style: none;
+  padding-left: 0;
+  margin: 2mm 0 0 0;
+}
+.vladder li {
+  display: flex;
+  gap: 2.6mm;
+  align-items: flex-start;
+  margin: 0 0 1.6mm 0;
+}
+.vladder-n {
+  position: relative;
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  background: #e8f1f5;
+  color: #174b66;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  margin-top: 0.5mm;
+}
+.vladder li:not(:last-child) .vladder-n::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4.8mm;
+  bottom: -2.1mm;
+  width: 0.6pt;
+  background: #b9cbd6;
+}
+.vladder p {
+  margin: 0;
+}
+
+/* Write-in lines for the listening checks (§7.4.10). */
+.writelines {
+  margin: 1.6mm 0 1mm 0;
+}
+.writelines i {
+  display: block;
+  height: 5.6mm;
+  border-bottom: 0.5pt solid #9aa4a9;
+  margin-bottom: 0.8mm;
+}
+
+/* In-manuscript components (R3). */
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vthermo,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket {
+  margin: 3.5mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vanatomy {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 3mm 3.5mm;
+}
+.vanatomy-word {
+  font-family: 'EB Garamond', serif;
+  font-size: 17pt;
+  letter-spacing: 0.04em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+  text-align: center;
+}
+.vanatomy-word .vsyl-p {
+  display: inline-block;
+  border: 0.8pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 0 1.6mm;
+  margin: 0 0.4mm;
+}
+.vanatomy-word .vsyl-on {
+  border: 1.4pt solid #dc705e;
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 19pt;
+}
+.vanatomy-calls {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.vanatomy-calls li {
+  display: flex;
+  gap: 2mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.vanatomy-calls .vcallmark {
+  flex: 0 0 2.4mm;
+  width: 2.4mm;
+  height: 2.4mm;
+  border-radius: 50%;
+  border: 1.2pt solid #dc705e;
+  margin-top: 0.6mm;
+}
+.vanatomy-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.4mm;
+}
+.vanatomy-note .pt {
+  font-weight: 600;
+}
+
+/* V-14: the two labels. */
+.vband {
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.6mm;
+  margin: 0 0 1.8mm 0;
+}
+.vband-coral {
+  background: #f8e8e4;
+  border-left: 2.4pt solid #dc705e;
+}
+.vband-blue {
+  background: #e8f1f5;
+  border-left: 2.4pt solid #174b66;
+}
+.vband-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 0.6mm 0;
+}
+.vband-coral .vband-title { color: #9a3b32; }
+.vband-words {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+  margin: 0;
+}
+.vband-words .pt { font-weight: 600; }
+.vband-order {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 1.2mm 0 0 0;
+}
+
+/* V-17: the PUXE/EMPURRE door. */
+.vdoorwrap svg {
+  width: 100%;
+  display: block;
+}
+
+/* V-18: extended-list minicards (inline-block: robust in WeasyPrint). */
+.vextlist {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vmini {
+  display: inline-block;
+  vertical-align: top;
+  width: 30.5%;
+  margin: 0 1% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.4mm 1.8mm;
+  text-align: center;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vmini .vobj {
+  width: 15mm;
+  height: 9mm;
+  margin-bottom: 0.6mm;
+}
+.vmini-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9mm;
+  height: 9mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9pt;
+  color: #174b66;
+  margin-bottom: 0.6mm;
+}
+.vmini .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmini .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-26: stress blocks. */
+.vstress-row {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.2mm;
+  margin: 0 0 1.6mm 0;
+}
+.vsyls {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vsyl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.6mm;
+  height: 7.6mm;
+  padding: 0 1mm;
+  border: 1.2pt solid #174b66;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #174b66;
+  white-space: nowrap;
+}
+.vsyl-stress {
+  min-width: 9.4mm;
+  height: 9.4mm;
+  border: 1.6pt solid #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+  font-size: 11.5pt;
+}
+.vstress-word {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+}
+.vstress-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+.vstress-row .vobj {
+  width: 10mm;
+  height: 8mm;
+  margin: 0;
+}
+
+/* V-27/V-47: step ladders. */
+.vstepline {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vstepline-n {
+  flex: 0 0 5.2mm;
+  width: 5.2mm;
+  height: 5.2mm;
+  border-radius: 50%;
+  background: #174b66;
+  color: #faf8f3;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 5.2mm;
+}
+.vstepline.listen .vstepline-n { background: #258a77; }
+.vstepline p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #202b35;
+}
+.vstepline .pt { font-weight: 600; font-size: 10.5pt; }
+.vpath .vstep svg {
+  width: 2.8mm;
+  height: 2.8mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* V-30: quando/se timeline. */
+.vtl {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vtl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vtl-tag {
+  flex: 0 0 20mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6b73;
+  hyphens: none;
+}
+.vtl-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+}
+.vtl-line .pt { font-weight: 600; color: #174b66; }
+.vtl-verb {
+  background: #fbf3dc;
+  border-bottom: 1.4pt solid #e3b341;
+  padding: 0 0.8mm;
+}
+.vtl-arrow {
+  margin: 0.6mm 0 1.4mm 22.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #258a77;
+}
+.vtl-habit {
+  border-top: 0.4pt solid #e8e1d3;
+  margin-top: 1.4mm;
+  padding-top: 1.6mm;
+}
+.vtl-habit .vtl-tag { color: #258a77; }
+.vtl-habit .vtl-line { font-size: 10pt; color: #3b3f42; }
+.vtl-habit svg {
+  width: 3mm;
+  height: 3mm;
+  vertical-align: -0.5mm;
+  margin-right: 1mm;
+}
+
+/* V-31: preposition puzzle + contractions. */
+.vpieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin-bottom: 2.2mm;
+}
+.vpiece {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  padding: 1mm 2mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  background: #fffdf8;
+}
+.vpiece .pv { font-weight: 600; color: #174b66; }
+.vpiece .pp { color: #dc705e; font-weight: 700; }
+.vcontractions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+.vcontraction {
+  flex: 1 1 28%;
+  background: #e8f1f5;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.2mm 1mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vcontraction .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+/* V-32: gender cards. */
+.vgenderwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vgender {
+  flex: 1 1 29%;
+  min-width: 26mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  overflow: hidden;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vgender-art {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #faf8f3;
+  padding: 0.8mm 0 1mm 0;
+}
+.vgender-art .vgender-g {
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 1.2mm;
+}
+.vgender-o .vgender-art { background: #174b66; }
+.vgender-a .vgender-art { background: #dc705e; }
+.vgender .vobj {
+  width: 15mm;
+  height: 10mm;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10mm;
+  height: 10mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  padding-bottom: 1.4mm;
+}
+
+/* V-34: shrinking forms. */
+.vshrink {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vshrink-full {
+  flex: 0 0 22mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vshrink-arrow {
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.vshrink-short {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #174b66;
+}
+.vshrink-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vshrink-cade {
+  border: 1.2pt dashed #e3b341;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.4mm;
+  margin-top: 2mm;
+}
+.vshrink-cade .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+  margin-right: 2mm;
+}
+.vshrink-cade span {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+
+/* V-36: you-map. */
+.vyoumap {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vyoumap-q {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vyoumap-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.4mm 0;
+}
+.vyoumap-when {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vyoumap-row svg {
+  flex: 0 0 3mm;
+  width: 3mm;
+  height: 3mm;
+}
+.vyoumap-pick {
+  flex: 1;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+.vyoumap-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.2mm;
+}
+
+/* V-37: politeness thermometer. */
+.vthermo-step {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vthermo-n {
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  color: #faf8f3;
+  background: #dc705e;
+}
+.vthermo-step:nth-child(2) .vthermo-n { background: #e39a5e; }
+.vthermo-step:nth-child(3) .vthermo-n { background: #8db5a0; }
+.vthermo-step:nth-child(4) .vthermo-n { background: #258a77; }
+.vthermo-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vthermo-line .pt { font-weight: 600; }
+.vthermo-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vthermo-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.4mm 0 0 0;
+  padding-top: 1.2mm;
+}
+.vthermo-note .pt { font-weight: 600; }
+
+/* V-38: "Vou ver e te aviso" decoder. */
+.vdecoder {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vnode {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  background: #fffdf8;
+  padding: 1.2mm 2.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vnode .pt { font-weight: 600; color: #174b66; }
+.vnode-decision {
+  border-color: #e3b341;
+  background: #fbf3dc;
+  font-weight: 700;
+  color: #174b66;
+}
+.vnode-end {
+  border-color: #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+}
+.varrow-down {
+  width: 0.6pt;
+  height: 3.4mm;
+  background: #b9cbd6;
+  margin: 0.8mm auto;
+}
+.vdecoder-split {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+.vdecoder-branch {
+  flex: 1;
+  text-align: center;
+}
+.vbranch-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #258a77;
+  margin-bottom: 0.8mm;
+}
+.vbranch-tag.no { color: #dc705e; }
+
+/* V-41: diminutives strip (inline-block). */
+.vdimin {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vdimin-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 22.5%;
+  margin: 0 1.4% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.6mm 1.6mm 1.8mm 1.6mm;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vdimin-card .vobj {
+  width: 14mm;
+  height: 10mm;
+  margin-bottom: 0.6mm;
+}
+.vdimin-card .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+  hyphens: none;
+}
+.vdimin-card .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-43: Spanish false friends. */
+.vffwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vff {
+  flex: 1 1 45%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vff .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vff-sense {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 1mm;
+}
+.vff-sense .vobj {
+  width: 9mm;
+  height: 7mm;
+  margin: 0;
+  flex: 0 0 9mm;
+}
+.vff-sense .vobj-vowel {
+  width: 7mm;
+  height: 7mm;
+  font-size: 8pt;
+  margin: 0;
+  flex: 0 0 7mm;
+}
+.vff-sense p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  line-height: 1.3;
+}
+.vff-sense .vff-lang {
+  font-weight: 700;
+  color: #174b66;
+}
+.vff-sense.es .vff-lang { color: #9a3b32; }
+
+/* V-45: model flashcards. */
+.vflashwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4mm;
+}
+.vflash {
+  flex: 1 1 29%;
+  min-width: 27mm;
+  background: #fff;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vflash-side {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa4a9;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-front p {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #202b35;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-sep {
+  border-top: 0.7pt dashed #d5e0e6;
+  margin: 1.4mm 0;
+}
+.vflash-back .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vflash-back .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+
+/* V-46: week planner. */
+.vplanner {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm;
+}
+.vplanner-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 1.4mm 0;
+}
+.vplanner-when {
+  flex: 0 0 24mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+}
+.vplanner-row p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+}
+
+/* V-49: survival pocket card. */
+.vpocket {
+  position: relative;
+  border: 1.2pt dashed #174b66;
+  border-radius: 2mm;
+  padding: 4mm 3.5mm 3mm 3.5mm;
+  background: #fffdf8;
+}
+.vpocket-cut {
+  position: absolute;
+  top: 1.2mm;
+  left: 3mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  color: #5c6b73;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vpocket-cut svg {
+  width: 3.2mm;
+  height: 3.2mm;
+}
+.vpocket-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vpocket-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.1mm 0;
+}
+.vpocket-icon {
+  flex: 0 0 3.6mm;
+  width: 3.6mm;
+  height: 3.6mm;
+}
+.vpocket-pt {
+  flex: 1.4;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9.5pt;
+  color: #174b66;
+  text-align: left;
+}
+.vpocket-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  text-align: left;
+}
+
+
+/* --- Final polish round (spec §5/§6/§7, 2026-10-23) ------------------------ */
+
+/* No hyphenation or word-breaking inside figures, cards, balloons, tables. */
+figure,
+.vcard,
+.vbal,
+.vchat-a,
+.vchat-b,
+.vmail-mini,
+.vpair,
+.vtile,
+.vcol,
+.vnode,
+.vmini,
+.vgender,
+.vdimin-card,
+.vflash,
+.vpocket-row,
+.vthermo-step,
+.vyoumap-row,
+.vplanner-row,
+.vfull-block,
+.vpaper,
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket,
+.comic,
+figcaption {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Citations are raised numbers, still linked (spec §5.6). */
+sup.cite {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+sup.cite a {
+  font-size: inherit;
+}
+
+/* Chapter opener: the audio chip lives inside the goal box (spec §6), and
+   a tall goal box (4+ items) caps the painting at 52% of the usable height. */
+.after-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+  margin: 1.2mm 0 0 0;
+  padding: 1mm 3mm;
+}
+.chapter-opener-tall img {
+  max-height: 90mm;
+}
+
+/* The word PUXE is set in type over the blank sign in the ch02 painting. */
+.opener-fig {
+  position: relative;
+  margin: 0 0 4mm 0;
+}
+.opener-fig img {
+  width: 100%;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0;
+}
+.opener-puxe {
+  position: absolute;
+  left: 52%;
+  top: 27%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fig UI', sans-serif;
+  font-weight: 700;
+  font-size: 12pt;
+  letter-spacing: 0.12em;
+  color: #174b66;
+}
+
+/* In-chapter scene figures (spec §9.3): 70% of the column, rounded. */
+figure.vscene {
+  width: 70%;
+  margin: 4mm auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.vscene img {
+  width: 100%;
+  border-radius: 1.5mm;
+}
+
+/* Chat x full text (spec §5.1). The full form is a plain block with a side
+   rule, not an email; the mini email below is a real two-line example. */
+.vmock-full {
+  background: #fffdf8;
+}
+.vfull-block {
+  border-left: 2pt solid #e3b341;
+  padding-left: 2.6mm;
+}
+.vmail-mini {
+  margin-top: 2.4mm;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.4mm;
+}
+.vmail-mini-sub {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line {
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line .pt {
+  font-weight: 600;
+  color: #174b66;
+}
+.vmail-mini .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0;
+}
+
+/* Bank icons (R2) and generated icons sit on the same tiles as the objects. */
+.vobj-icon {
+  object-fit: contain;
+}
+
+/* Audio chips inside diminutive cards. */
+.vdimin-card .track {
+  display: inline-block;
+  margin-top: 0.6mm;
+}
+
+/* The Sources list is set tighter so it closes on the previous page
+   (spec §6). */
+#sources ~ ul li {
+  line-height: 1.18;
+  margin: 0.35mm 0;
+  font-size: 9.6pt;
+}
+
+/* "Come back to this chapter" may rise to the previous page: no forced
+   break, just keep the block together (spec §6). */
+.section-review-block {
+  margin-top: 3mm;
+}
+
+/* "(continued)" label between the two halves of the false-friends grid. */
+.vgrid-continued {
+  margin: 1.6mm 0 1.2mm 0;
+  color: #5c6b73;
+  font-weight: 400;
+}
+</style>
+<div lang="en" class="ebook-page ebook-chapter">
+<section class="chapter-opener"><img src="../../illustrations/openers/ch04.jpg" alt="Daniel is surprised by the price of a small car while Marina laughs." /><h1 id="ch04" class="chapter-title" data-bookmark="Chapter 4 — Sounds That Change Meaning Versus Sounds That Are Only Accent"><span class="ch-kicker">Chapter 4</span><span class="ch-name">Sounds That Change Meaning Versus Sounds That Are Only Accent</span></h1><div class="after-can"><p class="after-label">After this chapter you can</p><ul class="after-list"><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>tell <span lang="pt-BR">caro</span> from <span lang="pt-BR">carro</span></span></li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>place stress so that <span lang="pt-BR">sábia</span>, <span lang="pt-BR">sabia</span> and <span lang="pt-BR">sabiá</span> stay three different words</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>decide whether a sound in this chapter usually changes the word or usually only marks an accent.</span></li></ul><p class="after-audio">Chapter 4 audio · A4.01–A4.23 · test A4.T1 · corgly.app</p></div></section>
+
+<p>Chapter 3 was the work that can change the word. This chapter is the rest of the pronunciation work, in the order it pays.</p>
+
+
+<p>The goal is to be understood without effort. That is not the same goal as sounding local. Accent, comprehensibility and intelligibility are only partly tied to one another <sup class="cite"><a href="#src-33">33</a></sup>. Speech with a strong accent can still be highly intelligible <sup class="cite"><a href="#src-34">34</a></sup>. You can be easy to understand without a perfect accent.</p>
+<p>The ranking below is this book&#x27;s teaching order. The sources say what learners do. They do not hand you this table ready-made.</p>
+<h2 class="section-teach">What changes the word, and what only marks you</h2>
+<table>
+<thead>
+<tr>
+<th>Changes the word</th>
+<th>Accent only, once the word is already the right one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p against b, t against d, k against g. The English puff is what makes the wrong one likely. Chapter 3.</td>
+<td>A leftover puff on a Portuguese p, t or k that was already the right consonant</td>
+</tr>
+<tr>
+<td>Open against closed e, and open against closed o. Chapter 3.</td>
+<td>s at the end of a syllable voiced before a voiced sound: <span lang="pt-BR">os dois</span>, desde <sup class="cite"><a href="#src-35">35</a></sup></td>
+</tr>
+<tr>
+<td>Nasal vowels against oral vowels. Chapter 3.</td>
+<td>l at the end of a syllable, which becomes a w-like vowel: Brasil, sol <sup class="cite"><a href="#src-36">36</a></sup></td>
+</tr>
+<tr>
+<td>The quick tap r against the strong h-like r: <span lang="pt-BR">caro</span>, expensive, against <span lang="pt-BR">carro</span>, car <sup class="cite"><a href="#src-37">37</a></sup> <sup class="cite"><a href="#src-38">38</a></sup> <sup class="cite"><a href="#src-36">36</a></sup></td>
+<td>t and d before an ee sound, which become &quot;ch&quot; and &quot;j&quot;: cidade, <span lang="pt-BR">tarde</span> <sup class="cite"><a href="#src-36">36</a></sup></td>
+</tr>
+<tr>
+<td>Stress on the wrong syllable, when the language uses that syllable to tell words apart</td>
+<td>English &quot;uh&quot; in the vowel before the stress, which usually does not create a new word <sup class="cite"><a href="#src-39">39</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>The two columns are a teaching order, not a classification of every sound in every sentence. One phenomenon can change a word in one pair and only mark an accent in another. The figure shows the pairs that sit cleanly on one side. Stress does not. It is in the text, not in that figure, because it belongs in both conversations.</p>
+<p>The right column is not optional forever. It is part of what turns &quot;understood with effort&quot; into &quot;understood without effort&quot; <sup class="cite"><a href="#src-33">33</a></sup>. It is second, not never. Being easy to understand is not a reason to skip a contrast that can change the word.</p>
+<p>If your hours are tight, learn the stressed syllable with every new word, in the same pass as the meaning column. Then, inside the right column: s voicing, then the w-like l and the &quot;ch&quot;/&quot;j&quot; pattern. The reason s voicing leads that column is below: time in Brazil does not install it by itself <sup class="cite"><a href="#src-35">35</a></sup>.</p>
+<figure class="ebook-figure ebook-diagram" id="img06"><div class="vsplit"><div class="vcol vcol-far"><p class="vlabel">Changes the word</p><div class="vpair vpair-flat"><div class="vtile"><img class="vobj" src="../../illustrations/objects/price.jpg" alt="A blank price tag, for caro, expensive." /><span class="pt" lang="pt-BR">caro</span><span class="vmeta"><span class="ipa" lang="und-fonipa">[ˈkaɾu]</span> <span class="resp">KAH-roo</span></span><span class="en">expensive</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.01</span></div><div class="vcontrast">tap / strong r</div><div class="vtile"><img class="vobj" src="../../illustrations/objects/car.jpg" alt="A small car with no badge, for carro." /><span class="pt" lang="pt-BR">carro</span><span class="vmeta"><span class="ipa" lang="und-fonipa">[ˈkahu]</span> <span class="resp">KAH-hoo</span></span><span class="en">car</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.04</span></div></div></div><div class="vcol vcol-help"><p class="vlabel">Accent, in the usual case</p><p class="pt" lang="pt-BR">Brasil</p><p class="en">l at the end of a syllable sounds like w</p><p class="pt" lang="pt-BR">os dois</p><p class="en">s at the end of a syllable, before a voiced sound</p></div></div><figcaption>Clean pairs only: <span lang="pt-BR">caro</span> against <span lang="pt-BR">carro</span> changes the word. L at the end of a syllable, and s at the end of a syllable, usually only mark an accent. Stress is in the text, because it can do both</figcaption></figure><h2 class="section-teach">The tap, the strong r, and the consonants that mark an accent</h2>
+<p>Brazilian Portuguese has two main sounds written with r <sup class="cite"><a href="#src-36">36</a></sup>.</p>
+<p>The tap <span class="ipa" lang="und-fonipa">[ɾ]</span> is one quick strike of the tongue tip. You hear it in <span lang="pt-BR">caro</span>, expensive, <span class="ipa" lang="und-fonipa">[ˈkaɾu]</span>, <span class="resp">KAH-roo</span>; <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.01</span> in para, for; <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.02</span> and in <span lang="pt-BR">três</span>, three. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.03</span> The single r in the respelling is that tap. It is lighter than the &quot;tt&quot; of American &quot;butter&quot;, and it differs from an English r.</p>
+<p>The strong r is written rr, or r at the start of a syllable, as in <span lang="pt-BR">carro</span>, car, <span class="ipa" lang="und-fonipa">[ˈkahu]</span>, <span class="resp">KAH-hoo</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.04</span> and rua, street. In many Brazilian accents it is the &quot;h&quot; of &quot;house&quot;. A final r, as in cantar, is this family too, and in ordinary speech the final r of a verb is often very quiet. <span lang="pt-BR">Vou falar</span> with almost no r at the end is normal listening, not a mistake you need to chase. That last point is a listening note, not a measured rate. Hearing a quiet final r is not permission to delete the r of <span lang="pt-BR">carro</span> or rua.</p>
+<p>Both r sounds can separate words, so both sit in the meaning column. <span lang="pt-BR">Caro</span> against <span lang="pt-BR">carro</span> is the pair to keep: <span class="resp">KAH-roo</span> against <span class="resp">KAH-hoo</span>.</p>
+<p>English speakers replace the tap with an English r, with an l-like sound, with an added vowel, or with a trill <sup class="cite"><a href="#src-37">37</a></sup>. The American flap, the tapped t and d of &quot;butter&quot; and &quot;ladder&quot;, is a variant of t and d in that variety <sup class="cite"><a href="#src-37">37</a></sup>. If your own &quot;butter&quot; already has that quick tap, and this is usual in American English and common in Australian English, use it as the model for the r of <span lang="pt-BR">caro</span> and para. If your &quot;butter&quot; has a clear t, which is usual in Southern British English, do not invent a transfer you do not have. Build the tap from the description: the tongue tip strikes once, just behind the teeth, and leaves.</p>
+<p>For the strong r, English speakers substitute an English r, delete the sound, or replace it with a vowel-plus-&quot;uh&quot; <sup class="cite"><a href="#src-38">38</a></sup>. In one study, English-speaking learners often dropped the strong r altogether <sup class="cite"><a href="#src-38">38</a></sup>. The h of <span lang="pt-BR">carro</span> and rua has to be there, or the word becomes another word. Depending on the region the strong r ranges from the h of &quot;house&quot; to a sound like the ch of Scottish &quot;loch&quot;.</p>
+<p>Before a consonant or at the end of a word, r varies by region: an h-like sound in Rio de Janeiro, Belo Horizonte and much of the North and Northeast; a tap in the city of <span lang="pt-BR">São Paulo</span> and in the South; an r close to the American one in inland <span lang="pt-BR">São Paulo</span> and parts of the Center-West. At the end of verbs it often disappears everywhere. This book writes it as a light h or leaves it out (<span class="resp">ĩ-poh-TÃ-chee</span>, <span class="resp">TAH-jee</span>). Any of these is understood.</p>
+<h3>S before a voiced sound</h3>
+<p>When a syllable ends in s and the next sound is voiced, Brazilian Portuguese turns that s into a z. The spelling does not change. <span lang="pt-BR">Os dois</span>, the two, and desde, since, have [z] in that position <sup class="cite"><a href="#src-35">35</a></sup>.</p>
+<ul>
+<li><span lang="pt-BR">os dois</span> <span class="ipa" lang="und-fonipa">[uz ˈdojs]</span>, ooz <span lang="pt-BR">DÔYS</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.05</span></li>
+<li>desde <span class="ipa" lang="und-fonipa">[ˈdezdʒi]</span>, <span class="resp">DÊZ-jee</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.06</span> <span lang="pt-BR">The ê</span> is the still vowel of &quot;day&quot;, with no y.</li>
+<li>mesmo, same, <span class="ipa" lang="und-fonipa">[ˈmezmu]</span>, <span class="resp">MÊZ-moo</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.07</span></li>
+</ul>
+<p>Failing to voice the s does not create a different word, so this is accent only. It is a stubborn accent. English speakers in that study still skipped the voicing after a long stay in Brazil <sup class="cite"><a href="#src-35">35</a></sup>. Exposure will not install it. If you want it, train it.</p>
+<p>In Rio de Janeiro and some nearby accents, s at the end of a syllable sounds like &quot;sh&quot; before a voiceless consonant or a pause — festa ≈ <span class="resp">FESH-tah</span>, <span lang="pt-BR">mais</span> ≈ MAYSH <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.08</span> — and like the middle sound of &quot;measure&quot; before a voiced one: mesmo ≈ <span class="resp">MÊZH-moo</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.09</span> Learn the z-voicing first; it travels. Treat the Rio sound as something to recognize.</p>
+<h3>L that becomes a w, and t and d that become &quot;ch&quot; and &quot;j&quot;</h3>
+<p>The same general description of Brazilian Portuguese records final unstressed vowels, the &quot;ch&quot;/&quot;j&quot; pattern, an added vowel in some clusters, the two r sounds, and the l that is no longer an l <sup class="cite"><a href="#src-36">36</a></sup>.</p>
+<p>After a vowel, or at the end of a syllable, l in most of Brazil is a w-like vowel, not an English l.</p>
+<ul>
+<li>Brasil <span class="ipa" lang="und-fonipa">[bɾaˈziw]</span>, <span class="resp">bra-ZEEW</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.10</span> The final w is the old l, one glide, not a separate syllable.</li>
+<li>sol <span class="ipa" lang="und-fonipa">[sɔw]</span>, <span lang="pt-BR">SÓW</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.11</span> <span lang="pt-BR">The ó</span> is the open o, not the <span lang="pt-BR">ô</span> of &quot;note&quot;, and the w is the old l.</li>
+<li>mal, MAW. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.12</span> This &quot;aw&quot; is the vowel of &quot;cow&quot;, not the <span lang="pt-BR">ó</span> of &quot;law&quot;.</li>
+</ul>
+<p>This is accent only in this book. The tap and the strong r come first if your hours are tight. It is still worth doing, because an English l in Brasil is one of the sounds people notice immediately.</p>
+<p>Before an ee sound, t becomes the &quot;ch&quot; of &quot;church&quot; and d becomes the &quot;j&quot; of &quot;job&quot;, in most of Brazil. Unstressed -e at the end is that ee sound.</p>
+<ul>
+<li>cidade, city, <span class="ipa" lang="und-fonipa">[siˈdadʒi]</span>, <span class="resp">see-DAH-jee</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.13</span></li>
+<li><span lang="pt-BR">tarde</span>, afternoon, <span class="ipa" lang="und-fonipa">[ˈtahdʒi]</span>, <span class="resp">TAH-jee</span>, or <span class="ipa" lang="und-fonipa">[ˈtaɾdʒi]</span> in the city of <span lang="pt-BR">São Paulo</span>. The d is the &quot;j&quot; of &quot;job&quot;. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.14</span></li>
+<li>noite, night, <span class="resp">NÔY-chee</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.15</span> <span lang="pt-BR">The ô</span> is the closed o, held still. The &quot;oy&quot; of English &quot;boy&quot; is the wrong slide.</li>
+</ul>
+<p>Final -o does not trigger it. <span lang="pt-BR">Tudo</span>, everything, <span class="ipa" lang="und-fonipa">[ˈtudu]</span>, <span class="resp">TOO-doo</span>, <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.16</span> keeps a plain d. A clean English t or d before ee marks you at once. The pattern is regular. Once your ear expects &quot;ch&quot; and &quot;j&quot; before ee, the mouth can follow. It is accent only, and it is cheap.</p>
+<figure class="ebook-figure ebook-diagram" id="img07"><table class="vtable"><thead><tr><th>Sound</th><th>Example</th><th>What the mouth does</th></tr></thead><tbody><tr><td>Tap</td><td lang="pt-BR">caro</td><td>The tongue tip strikes once, then leaves.</td></tr><tr><td>Strong r</td><td lang="pt-BR">carro, rua</td><td>Like the h of “house” in many accents.</td></tr><tr><td>s before a voiced sound</td><td lang="pt-BR">os dois, desde</td><td>The s is voiced. The spelling stays.</td></tr><tr><td>l at the end of a syllable</td><td lang="pt-BR">Brasil, sol</td><td>The l becomes a w on the vowel.</td></tr></tbody></table><figcaption>Four sounds: what the mouth does</figcaption></figure><h2 class="section-teach">Stress, and three steps for each sound</h2>
+<p>Most Brazilian Portuguese words are stressed on one of the last two syllables, but some are stressed on the third-to-last. Whether the language is truly syllable-timed is still debated <sup class="cite"><a href="#src-39">39</a></sup>. This book does not teach you a rhythm rule. It teaches you to learn the stressed syllable with the word.</p>
+<p>Stress can fall on the last syllable, the second-to-last, or the third-to-last. Those three positions are enough. You do not need the grammatical names.</p>
+<ul>
+<li>Third-to-last: <span lang="pt-BR">sábia</span>, a wise woman. <span class="resp">SAH-bee-ah</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.17</span> The written accent marks that stress.</li>
+<li>Second-to-last: <span lang="pt-BR">sabia</span>, the past of saber, &quot;I knew&quot; or &quot;he/she knew&quot;. <span class="resp">sah-BEE-ah</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.18</span></li>
+<li>Last syllable: <span lang="pt-BR">sabiá</span>, a thrush. <span class="resp">sah-bee-AH</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.19</span></li>
+</ul>
+<p>Same letters, three stress patterns, three meanings. The accent mark on <span lang="pt-BR">sábia</span> and <span lang="pt-BR">sabiá</span> is there to show the stress. <span lang="pt-BR">Sabia</span>, &quot;knew&quot;, has no accent mark, and the stress is still not on the first syllable.</p>
+<div class="vstress" role="img" aria-label="Three stress patterns. Sa-bi-a with the stress on the first syllable: sábia, a wise woman. Sa-bi-a with the stress on the middle syllable: sabia, knew. Sa-bi-a with the stress on the last syllable: sabiá, a thrush.">
+<div class="vstress-row"><span class="vsyls"><span class="vsyl vsyl-stress"><span lang="pt-BR">sá</span></span><span class="vsyl">bi</span><span class="vsyl">a</span></span><span class="vstress-word"><span class="pt" lang="pt-BR">sábia</span></span><span class="vstress-en">a wise woman · the written accent shows the stress <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.17</span></span><img class="vobj" src="../../illustrations/objects/book.jpg" alt="An open book, for sábia, a wise woman." /></div>
+<div class="vstress-row"><span class="vsyls"><span class="vsyl">sa</span><span class="vsyl vsyl-stress">bi</span><span class="vsyl">a</span></span><span class="vstress-word"><span class="pt" lang="pt-BR">sabia</span></span><span class="vstress-en">“knew” · no accent mark, stress still not on the first syllable <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.18</span></span><span class="vobj vobj-vowel" lang="pt-BR">…</span></div>
+<div class="vstress-row"><span class="vsyls"><span class="vsyl">sa</span><span class="vsyl">bi</span><span class="vsyl vsyl-stress"><span lang="pt-BR">á</span></span></span><span class="vstress-word"><span class="pt" lang="pt-BR">sabiá</span></span><span class="vstress-en">a thrush · last-syllable stress <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.19</span></span><img class="vobj" src="../../illustrations/objects/sabia.jpg" alt="An orange-brown thrush on a branch, for sabiá." /></div>
+</div>
+
+<p>A wrong stress can make the listener hear another word. It can also leave the word intact and simply hard to recognize. Both are reasons to learn the stress with the word, on the first day, not after the accent details. Mark it when you write the word down. The &quot;uh&quot; problem below is the part that usually stays in the accent column.</p>
+<p>English reduces the vowel before the stress to a neutral &quot;uh&quot;. Portuguese usually keeps that vowel identifiable, just shorter. In batata, say each a as a short &quot;ah&quot; (<span class="resp">bah-TAH-tah</span>), not the schwa of &quot;about&quot;. &quot;Uh&quot; is the sound to avoid, not a second option. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.20</span></p>
+<p>For each sound, use the same three steps. This shape is the book&#x27;s, built on one finding: pronunciation teaching pays off on a specific feature and on controlled speaking <sup class="cite"><a href="#src-40">40</a></sup>. Pick one sound, not six.</p>
+<ol>
+<li>Controlled. Three or four words, nothing else competing. For the tap: <span lang="pt-BR">caro</span>, para, <span lang="pt-BR">três</span>. Check the respelling.</li>
+<li>In a short phrase you finish yourself. Para mim. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.21</span> <span lang="pt-BR">Três reais</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.22</span> <span lang="pt-BR">O carro é</span> novo. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.23</span> The target sound is still predictable.</li>
+<li>Something you actually want to say, at conversation speed, with the target sound inside it. A short recording of yourself is enough to hear whether the sound survived.</li>
+</ol>
+<div role="img" aria-label="The three steps as a ladder. Step zero: listen, one contrast in several voices. Step one: controlled words, caro, para, três. Step two: a short phrase you finish yourself, Para mim, Três reais. Step three: a real sentence at conversation speed, O carro é novo, and record yourself.">
+<div class="vstepline listen"><span class="vstepline-n">0</span><p><strong>Listen first.</strong> One contrast, several Brazilian voices, before any speaking.</p></div>
+<div class="vstepline"><span class="vstepline-n">1</span><p><strong>Controlled.</strong> <span class="pt" lang="pt-BR">caro</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.01</span> <span class="pt" lang="pt-BR">para</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.02</span> <span class="pt" lang="pt-BR">três</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.03</span> — three or four words, nothing else competing.</p></div>
+<div class="vstepline"><span class="vstepline-n">2</span><p><strong>A short phrase you finish yourself.</strong> <span class="pt" lang="pt-BR">Para mim</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.21</span> · <span class="pt" lang="pt-BR">Três reais</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.22</span></p></div>
+<div class="vstepline"><span class="vstepline-n">3</span><p><strong>A real sentence, at conversation speed.</strong> <span class="pt" lang="pt-BR">O carro é novo</span> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.23</span> — record yourself and listen back.</p></div>
+</div>
+
+<p>Before step 1, listen. The listening practice from Chapter 3, one contrast in several voices, is where the reliable gain is <sup class="cite"><a href="#src-27">27</a></sup>. The speaking gain from that same training is smaller and fades sooner <sup class="cite"><a href="#src-28">28</a></sup>.</p>
+<p>For listening at lower levels, add shadowing: play a short stretch and speak along with it, just behind the voice. Shadowing helps listening at lower levels, and the benefit levels off <sup class="cite"><a href="#src-41">41</a></sup>. Use it early. Do not expect it to keep paying forever on its own.</p>
+<p>The companion audio has every example in this chapter (A4.01–A4.23). The listening check is A4.T1.</p>
+<section class="section-variety-block">
+<h2 class="section-variety"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="#174B66" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.6" ry="6" fill="none" stroke="#174B66" stroke-width="1.2"/><path d="M2.2 8 H13.8" fill="none" stroke="#174B66" stroke-width="1.2"/></svg>If your English is not North American</h2>
+<p>This box is for British, Irish, Scottish, Australian, New Zealand and South African English. Not pronouncing r after the vowel in &quot;car&quot; is a fact about your English r. It does not tell you whether you have the tap of &quot;butter&quot;. Chapter 4&#x27;s bridge is that tap, and it exists only if your own &quot;butter&quot; already has it. Many American speakers have it, and many Australian speakers have it. Most speakers of Southern British English do not.</p>
+<ul>
+<li>If &quot;butter&quot; already has a quick tap, use that tap for <span lang="pt-BR">caro</span>. Many Australian speakers are in this group even though they do not pronounce r in &quot;car&quot;.</li>
+<li>If &quot;butter&quot; has a clear t, build the tap from the description in this chapter. Most speakers of Southern British English are in this group.</li>
+<li>The r you sometimes pronounce in &quot;far away&quot;, the linking r, is not the Brazilian tap. The tap is one strike in the middle of a word such <span lang="pt-BR">as caro</span>. Do not use your careful English r as the model.</li>
+<li>English &quot;law&quot; is a risky model for <span lang="pt-BR">ó</span>. Use it only if it survives the <span lang="pt-BR">avô/avó</span> test in Chapter 3. Otherwise think of <span lang="pt-BR">ó as</span> an o with the mouth more open than for <span lang="pt-BR">ô</span>. Keep the English &quot;uh&quot; out of the vowel before the stress.</li>
+</ul>
+</section>
+<section class="section-spanish-block">
+<h2 class="section-spanish"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="2" width="6.4" height="4.6" rx="1.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M3 6.6 L3 8 L4.6 6.6" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="8.6" y="8.4" width="6.4" height="4.6" rx="1.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M13 13 L13 14.4 L11.6 13" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M7.4 5 H8.6 M8 4.2 L8.6 5 L8 5.8" fill="none" stroke="#174B66" stroke-width="1.2"/></svg>If you speak Spanish</h2>
+<p>Three traps in this chapter:</p>
+<ol>
+<li>Between vowels, b, d and g come out soft and continuous, the Spanish way, where Portuguese wants a full closure <sup class="cite"><a href="#src-6">6</a></sup>.</li>
+<li>Spanish already has a tap and a trill. The tap of <span lang="pt-BR">caro</span> may feel easy. The strong r of <span lang="pt-BR">carro</span> and rua may then come out as a Spanish trill, or as a Spanish final r. Check it against the h of &quot;house&quot;.</li>
+<li>Some varieties of Spanish weaken or drop s at the end of a syllable. Whatever your habit is, the Portuguese pattern here is to voice that s before a voiced sound, and to keep it otherwise <sup class="cite"><a href="#src-35">35</a></sup>.</li>
+</ol>
+<p>In informal Brazilian usage, propina means a bribe <sup class="cite"><a href="#src-26">26</a></sup>. It is not the tip left on a table. That warning lives only in these Spanish sections. Chapter 8 is the full track.</p>
+<p>Say each word, put it in a short phrase, then say it at conversation speed. Do not let b, d or g soften.</p>
+<ul>
+<li>cada = <span class="resp">KAH-dah</span></li>
+<li>lado = <span class="resp">LAH-doo</span></li>
+<li>fogo = <span class="resp">FÔ-goo</span></li>
+</ul>
+</section>
+<section class="section-priority-block">
+<h2 class="section-priority"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M10.6 5.4 L9 9 L5.4 10.6 L7 7 Z" fill="#174B66"/></svg>Where to spend your time</h2><ol class="vladder"><li><span class="vladder-n">1</span><p>The meaning column comes first: the three contrasts in Chapter 3, <span lang="pt-BR">caro</span> against <span lang="pt-BR">carro</span>, and the stressed syllable of each new word, because stress can change the word.</p></li><li><span class="vladder-n">2</span><p>Start with the pair you still cannot hear.</p></li><li><span class="vladder-n">3</span><p>Then s turning into z before a voiced sound, because living in Brazil does not install it <sup class="cite"><a href="#src-35">35</a></sup>.</p></li><li><span class="vladder-n">4</span><p>Then the w-like l, and the &quot;ch&quot; and &quot;j&quot; before ee.</p></li></ol>
+<p>One sound at a time: listen, then controlled, then a phrase, then a real sentence <sup class="cite"><a href="#src-40">40</a></sup>. The goal is speech that is understood without effort <sup class="cite"><a href="#src-33">33</a></sup> <sup class="cite"><a href="#src-34">34</a></sup>.</p>
+</section>
+<section class="section-test-block">
+<h2 class="section-test"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 12.8 L4.2 9.6 L10.4 3.4 L12.6 5.6 L6.4 11.8 Z" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M9.4 4.4 L11.6 6.6" fill="none" stroke="#174B66" stroke-width="1.2"/></svg>Self-test</h2>
+<p>Cover the key. Answer from memory. Testing yourself beats rereading <sup class="cite"><a href="#src-7">7</a></sup>.</p>
+<ol>
+<li>Read: <span lang="pt-BR">O carro é caro</span>. Which word is the car, which is &quot;expensive&quot;, and which r is the tap?</li>
+<li>Give the respelling of <span lang="pt-BR">caro</span> and of <span lang="pt-BR">carro</span>. What happens to the word if the strong r of <span lang="pt-BR">carro</span> is missing?</li>
+<li>Give the meaning and the stress of <span lang="pt-BR">sábia</span>, <span lang="pt-BR">sabia</span> and <span lang="pt-BR">sabiá</span>. Why is stress not filed under &quot;accent only&quot;?</li>
+<li>In desde and in <span lang="pt-BR">os dois</span>, what happens to the s? Write the respelling of desde.</li>
+<li>How do you say Brasil and sol, and what happened to the written l? What vowel does mal use instead?</li>
+<li>Why is <span lang="pt-BR">tudo</span> <span class="resp">TOO-doo</span>, while cidade is <span class="resp">see-DAH-jee</span>?</li>
+<li>Your &quot;butter&quot; has a clear t. Do you use that word as the tap bridge? What do you do instead?</li>
+<li>For one new sound, what comes before the speaking, and what are the three speaking steps?</li>
+<li>The English &quot;uh&quot; before the stress of a long word: in the usual case, does it change the word or mark an accent?</li>
+<li>A leftover puff on a Portuguese p that was already the right consonant. Meaning change, or accent? What comes first if your hours are tight: that puff, or <span lang="pt-BR">caro</span> against <span lang="pt-BR">carro</span>?</li>
+</ol>
+<h3 class="listening-check"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 12 V8.4 a5.5 5.5 0 0 1 11 0 V12" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="1.2" y="8" width="2.6" height="4" rx="1" fill="#174B66"/><rect x="12.2" y="8" width="2.6" height="4" rx="1" fill="#174B66"/></svg>Listening check</h3>
+<p>Play <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A4.T1</span> and write <span lang="pt-BR">caro</span> or <span lang="pt-BR">carro</span>. Then mark the stress you hear: <span lang="pt-BR">sábia</span>, <span lang="pt-BR">sabia</span> or <span lang="pt-BR">sabiá</span>.</p><div class="writelines" role="img" aria-label="Five ruled lines for writing your answers"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="section-key-block">
+<h2 class="section-key"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M5 8.4 L7.4 10.8 L11.4 5.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>Answer key</h2>
+<ol>
+<li><span lang="pt-BR">Carro</span> is the car, <span class="ipa" lang="und-fonipa">[ˈkahu]</span>, <span class="resp">KAH-hoo</span>, the strong r. <span lang="pt-BR">Caro</span> is expensive, <span class="ipa" lang="und-fonipa">[ˈkaɾu]</span>, <span class="resp">KAH-roo</span>, the tap <span class="ipa" lang="und-fonipa">[ɾ]</span> <sup class="cite"><a href="#src-37">37</a></sup> <sup class="cite"><a href="#src-38">38</a></sup> <sup class="cite"><a href="#src-36">36</a></sup>.</li>
+<li><span lang="pt-BR">Caro</span> is <span class="resp">KAH-roo</span>. <span lang="pt-BR">Carro</span> is <span class="resp">KAH-hoo</span>. If the strong r is missing, the word can become another word. The h of <span lang="pt-BR">carro</span> and rua has to be there <sup class="cite"><a href="#src-38">38</a></sup>.</li>
+<li><span lang="pt-BR">Sábia</span> is a wise woman: <span class="resp">SAH-bee-ah</span>, stress on the third-to-last. <span lang="pt-BR">Sabia</span> is &quot;knew&quot;: <span class="resp">sah-BEE-ah</span>, stress on the second-to-last. <span lang="pt-BR">Sabiá</span> is a thrush: <span class="resp">sah-bee-AH</span>, stress on the last syllable. The wrong stress can produce a different word, so it sits with the meaning work. Do not give <span lang="pt-BR">sabia</span> and <span lang="pt-BR">sábia</span> the same respelling.</li>
+<li>The s is voiced, a [z], before the voiced sound. Desde is <span class="resp">DÊZ-jee</span>, <span class="ipa" lang="und-fonipa">[ˈdezdʒi]</span>. The spelling does not change <sup class="cite"><a href="#src-35">35</a></sup>.</li>
+<li><span class="resp">Bra-ZEEW</span> and <span lang="pt-BR">SÓW</span>. The l has become a w-glide on the vowel, not an English l <sup class="cite"><a href="#src-36">36</a></sup>. Sol has <span lang="pt-BR">ó</span>, the open o. Mal is MAW, the vowel of &quot;cow&quot;, which is a different vowel from sol.</li>
+<li>The &quot;ch&quot;/&quot;j&quot; pattern happens before an ee sound. Final -o is &quot;oo&quot;, so the d of <span lang="pt-BR">tudo</span> stays a d <sup class="cite"><a href="#src-36">36</a></sup>. Cidade is <span class="resp">see-DAH-jee</span>, <span class="ipa" lang="und-fonipa">[siˈdadʒi]</span>.</li>
+<li>No. A clear t means you do not have the tap to transfer. Build it from the description: the tongue tip strikes once, just behind the teeth, and leaves. The bridge is for speakers whose &quot;butter&quot; already has that quick tap, usual in American English and common in Australian English <sup class="cite"><a href="#src-37">37</a></sup>.</li>
+<li>Listen to the companion audio first (A4.01–A4.23). Then controlled words, then a short phrase, then a real sentence <sup class="cite"><a href="#src-40">40</a></sup>. The speaking gain is smaller and fades sooner than the listening gain <sup class="cite"><a href="#src-27">27</a></sup> <sup class="cite"><a href="#src-28">28</a></sup>.</li>
+<li>In the usual case it marks an accent <sup class="cite"><a href="#src-39">39</a></sup>. Stress itself can still change the word, as in question 3. The two columns are a study order, not a law.</li>
+<li>Accent only, once the consonant was already right. <span lang="pt-BR">Caro</span> against <span lang="pt-BR">carro</span> comes first, with the contrasts in Chapter 3 and the stressed syllable of each new word. The goal is to be understood without effort, which is not the same as sounding local <sup class="cite"><a href="#src-33">33</a></sup> <sup class="cite"><a href="#src-34">34</a></sup>.</li>
+</ol>
+<p>Listening check. A4.T1 plays <span lang="pt-BR">carro</span>, then <span lang="pt-BR">sabia</span> (<span class="resp">sah-BEE-ah</span>, stress on the middle syllable). The training tracks use a different order.</p>
+</section>
+<section class="section-review-block">
+<h2 class="section-review"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.8 8 a4.8 4.8 0 1 1 -1.6 -3.6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M13.4 2.4 V5.4 H10.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>Come back to this chapter</h2>
+<p>Come back on the rhythm in How to use this book. Answer from memory before you reread.</p>
+<p>On the way back, say <span lang="pt-BR">caro</span> and <span lang="pt-BR">carro</span>, then <span lang="pt-BR">sábia</span>, <span lang="pt-BR">sabia</span> and <span lang="pt-BR">sabiá</span>, and mark the stress before you record yourself.</p></section>
+
+</div>
+</body>
+</html>

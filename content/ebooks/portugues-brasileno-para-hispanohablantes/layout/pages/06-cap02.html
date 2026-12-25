@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Capítulo 2. Nasales y sonidos nuevos</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="Manual contrastivo de portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia." />
+<meta name="keywords" content="portugués de Brasil, español, pronunciación, falsos amigos" />
+<meta name="dcterms.language" content="es" />
+<meta name="dcterms.rights" content="© 2026 Pedro Corgnati. Edición 1.1, octubre de 2026. El aviso legal completo está pendiente de confirmación del autor." />
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identidad visual del ebook
+ * "Portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia".
+ *
+ * Se inserta en cada pagina mediante layout/compose_pages.py y se aplica sobre
+ * el book.css del generador. Las reglas de aqui usan .ebook-page para ganar
+ * en especificidad. Sin @import.
+ *
+ * Paleta (funcion, no decoracion):
+ *   fondo        #FAF8F3
+ *   texto        #20272D
+ *   portugues    #17645D   palabras y ejemplos en portugues
+ *   espanol      #994938   solo cuando el bloque es espanol
+ *   atencion     #886218   notas del libro, ejercicios, cuidado
+ *   secundario   #5C6169
+ *   fondos suaves #DCEDE9  #F3DFD7  #FAECCE  #F6F3ED
+ * El verde no significa "respuesta correcta". El terracota no significa "error".
+ *
+ * Tipografia: EB Garamond para el texto (acentos, ñ y fonetica).
+ * Liberation Sans para etiquetas, indice, pies y numeros de pagina.
+ * Esas reglas @font-face del cuerpo repiten las del generador a proposito:
+ * book.css se carga sin FontConfiguration y sus @font-face se ignoran.
+ * Las url de EB Garamond se resuelven desde layout/pages/.
+ */
+
+/* --- Fuentes -------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina --------------------------------------------------------------- */
+
+@page {
+  size: 14cm 21cm;
+  margin: 18mm 16mm 16mm 16mm;
+
+  @bottom-center { content: none; }
+
+  @bottom-left { content: none; }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: right;
+  }
+
+  @top-left {
+    content: string(capitulo, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #17645d;
+    letter-spacing: 0.02em;
+  }
+
+  @top-center {
+    content: string(running, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    letter-spacing: 0.02em;
+  }
+}
+
+@page :right {
+  @right-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page :left {
+  @bottom-right { content: none; }
+
+  @bottom-left {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: left;
+  }
+
+  @left-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones {
+  background: #f6f3ed;
+}
+
+@page soluciones:right {
+  @right-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones:left {
+  @left-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+/* Pestaña por capítulo: la posición vertical rota con el capítulo.
+   cap0 arriba, cap1 al medio, cap2 abajo, cap3 arriba, y así sucesivamente.
+   El medio es la regla base de arriba; en los capítulos recolocados se
+   anula el centro y se pinta la pestaña en la caja de arriba o de abajo,
+   con el mismo aspecto (fuente, tamaño, color). Cada capítulo ya viaja con
+   su clase cap-NN (compose_pages.py), que aquí se nombra como página capN. */
+.ebook-chapter.cap-00 { page: cap0; }
+.ebook-chapter.cap-01 { page: cap1; }
+.ebook-chapter.cap-02 { page: cap2; }
+.ebook-chapter.cap-03 { page: cap3; }
+.ebook-chapter.cap-04 { page: cap4; }
+.ebook-chapter.cap-05 { page: cap5; }
+.ebook-chapter.cap-06 { page: cap6; }
+.ebook-chapter.cap-07 { page: cap7; }
+.ebook-chapter.cap-08 { page: cap8; }
+.ebook-chapter.cap-09 { page: cap9; }
+
+@page cap0:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap0:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page cover {
+  size: 14cm 21cm;
+  margin: 0;
+  background: #192d34;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @left-middle { content: none; }
+  @right-middle { content: none; }
+}
+
+/* --- Cuerpo --------------------------------------------------------------- */
+
+.ebook-page {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #20272d;
+  text-align: left;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+.ebook-page p {
+  margin: 0 0 3.1mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page em {
+  color: #17645d;
+  font-style: italic;
+  hyphens: manual;
+}
+
+.ebook-page strong {
+  font-weight: 700;
+  color: #20272d;
+}
+
+/* --- Portada -------------------------------------------------------------- */
+/* Misma estructura que la edición en inglés: franja de título y escena a sangre. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  background: #192d34;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 9mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: none;
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  color: #d5e4e2;
+  margin: 0;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-pair {
+  font-family: 'EB Garamond', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: none;
+  margin: 3.5mm 0 0 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-pair .es {
+  color: #d7cfc4;
+}
+
+.ebook-cover .cover-pair .pt {
+  color: #7ecfc6;
+}
+
+.ebook-cover .cover-pair .mark {
+  border-bottom: 1.6pt solid currentColor;
+  padding-bottom: 0.4mm;
+}
+
+.ebook-cover .cover-pair .arrow {
+  color: #e8b84c;
+  padding: 0 1.5mm;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 3.5mm 0 0 0;
+}
+
+.ebook-cover .cover-art {
+  margin: 4mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 124mm;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+/* --- Apertura de capitulo ------------------------------------------------- */
+
+.ebook-page h1.chapter-title {
+  break-before: page;
+  page-break-before: always;
+  string-set: running attr(data-running), capitulo "";
+  text-align: left;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22pt;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #20272d;
+  margin: 0 0 6mm 0;
+  hyphens: none;
+}
+
+.ebook-page h1.chapter-title:not([data-running-number]) {
+  string-set: running attr(data-running), capitulo "", pestana "";
+}
+
+/* WeasyPrint 69 no aplica :first al inicio de cada grupo de página nombrada.
+   El primer valor vacío queda en la apertura; el siguiente fija el cabecero
+   para las páginas posteriores, leído con string(..., first). */
+.ebook-page h1.chapter-title[data-running-number] {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: running "", capitulo "";
+}
+
+.chapter-running {
+  string-set: running attr(data-running), capitulo attr(data-running-number);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-sep {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.6mm 0;
+  line-height: 1.2;
+}
+
+.chapter-name {
+  display: block;
+}
+
+.chapter-rule {
+  display: block;
+  width: 16mm;
+  height: 1.15mm;
+  margin-top: 3.2mm;
+  background: #994938;
+}
+
+.ebook-page h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.2;
+  color: #20272d;
+  margin: 7.5mm 0 2.8mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ebook-page h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.25;
+  color: #20272d;
+  margin: 5.5mm 0 2.2mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.en-una-frase {
+  margin: 0 0 5mm 0;
+  padding: 3.2mm 4.2mm 3.4mm 4.4mm;
+  background: #f6f3ed;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  line-height: 1.38;
+  hyphens: none;
+  text-align: left;
+}
+
+.en-una-frase strong {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.2mm 0;
+}
+
+.consejo {
+  background: #f6f3ed;
+  border-left: 2.2pt solid #17645d;
+  border-radius: 1.2mm;
+  padding: 2.4mm 3.4mm 2.6mm 3.6mm;
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.nota-regional {
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.nota-regional strong {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3e4450;
+}
+
+.incorrecto {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.incorrecto em {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.audio-pendiente {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6a4e12;
+  hyphens: none;
+}
+
+.dia {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.6pt solid #e2dcd2;
+  border-radius: 1.4mm;
+  padding: 3mm 3.5mm 1.5mm 3.5mm;
+  margin: 0 0 4mm 0;
+  background: #fffdfb;
+}
+
+.dia p {
+  margin: 0 0 1.2mm 0;
+}
+
+.dia-check {
+  font-size: 14pt;
+  line-height: 1;
+  color: #17645d;
+}
+
+.dia .icono.semana {
+  color: #17645d;
+  vertical-align: -1mm;
+  margin-left: 2mm;
+}
+
+.nav-ejercicio {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  margin: -1mm 0 3mm 0;
+}
+
+.nav-ejercicio a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.ebook-page h2.exercise,
+.ebook-page h3.exercise {
+  background: #faecce;
+  border-left: 2.6pt solid #886218;
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+  color: #20272d;
+}
+
+.ebook-page h2.routine {
+  border-top: 0.8pt solid #dcede9;
+  padding-top: 4mm;
+}
+
+.ebook-page h3.know,
+.ebook-page h3.changes,
+.ebook-page h3.review {
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+}
+
+.ebook-page h3.know {
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+}
+
+.ebook-page h3.changes {
+  background: #f3dfd7;
+  border-left: 2.6pt solid #994938;
+}
+
+.ebook-page h3.review {
+  background: #f6f3ed;
+  border-left: 2.6pt solid #886218;
+}
+
+.soluciones {
+  page: soluciones;
+  break-before: page;
+  page-break-before: always;
+  string-set: soluciones-top "", soluciones-middle attr(data-pestana), soluciones-bottom "";
+}
+
+.soluciones-cap-0,
+.soluciones-cap-3,
+.soluciones-cap-6,
+.soluciones-cap-9 {
+  string-set: soluciones-top attr(data-pestana), soluciones-middle "", soluciones-bottom "";
+}
+
+.soluciones-cap-2,
+.soluciones-cap-5,
+.soluciones-cap-8 {
+  string-set: soluciones-top "", soluciones-middle "", soluciones-bottom attr(data-pestana);
+}
+
+.ebook-page h2.solutions {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+  background: #faecce;
+  border-left: 3pt solid #886218;
+  border-radius: 1.4mm;
+  padding: 3.5mm 4mm;
+  margin: 0 0 2.2mm 0;
+}
+
+.solutions .icono {
+  width: 5mm;
+  height: 5mm;
+  vertical-align: -0.6mm;
+  margin-right: 2mm;
+  color: #886218;
+}
+
+.soluciones-aviso {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #886218;
+  margin: 0 0 1mm 0;
+}
+
+.soluciones-aviso strong {
+  color: #886218;
+}
+
+blockquote {
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  border-left: 2pt solid #886218;
+  background: #f6f3ed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Figuras -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure.ebook-figure {
+  margin: 4mm 0 3.5mm 0;
+  padding: 2mm 2mm 1.5mm 2mm;
+  background: #f6f3ed;
+  border-radius: 1.8mm;
+  max-height: 105mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 88mm;
+  width: auto;
+  height: auto;
+}
+
+figcaption {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e4450;
+  margin-top: 2.2mm;
+}
+
+/* --- Tablas --------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  margin: 3.5mm 0 4mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: 0.4pt solid #e2dcd2;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+
+.ebook-page th {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  hyphens: none;
+  background: #f6f3ed;
+  color: #20272d;
+}
+
+.ebook-page table.lang-pair th {
+  background: #f3eee6;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Listas ---------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.5mm 0 3.2mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-chapter h3.exercise + ol,
+.ebook-chapter h3.exercise + ul,
+.ebook-chapter h3.exercise + p + ol,
+.ebook-chapter h3.exercise + p + ul {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page li {
+  margin: 1.1mm 0;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page li p {
+  margin: 0;
+}
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.blank {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #20272d;
+}
+
+/* --- Enlaces --------------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #17645d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* --- Indice ---------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ebook-contents a {
+  color: #20272d;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  color: #5c6169;
+}
+
+.ebook-contents .indice-capitulo {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.indice-escena,
+.indice-detalle {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.indice-escena {
+  position: relative;
+  width: 33mm;
+  height: 20mm;
+  padding-right: 3mm;
+}
+
+.indice-escena img {
+  display: block;
+  width: 30mm;
+  height: 20mm;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1.2mm;
+}
+
+.indice-numero {
+  position: absolute;
+  right: 0;
+  top: 7.5mm;
+  width: 6mm;
+  height: 5mm;
+  border: 0.4pt solid #17645d;
+  border-radius: 0.8mm;
+  background: #f6f3ed;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 4.6mm;
+  text-align: center;
+}
+
+.indice-cap-0 .indice-numero,
+.indice-cap-3 .indice-numero,
+.indice-cap-6 .indice-numero,
+.indice-cap-9 .indice-numero {
+  top: 0;
+}
+
+.indice-cap-2 .indice-numero,
+.indice-cap-5 .indice-numero,
+.indice-cap-8 .indice-numero {
+  top: auto;
+  bottom: 0;
+}
+
+.indice-titulo {
+  display: block;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.indice-resumen {
+  margin: 1mm 0 0.4mm 0;
+  color: #3e4450;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.indice-soluciones {
+  margin: 0;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.indice-soluciones a {
+  color: #17645d;
+}
+
+.ebook-contents .indice-anexos {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #d8d2c6;
+}
+
+.indice-anexos > li {
+  font-size: 12pt;
+}
+
+.indice-anexos-titulo {
+  font-weight: 700;
+}
+
+.ebook-contents ol ol {
+  margin: 1mm 0 0 4mm;
+  padding-left: 0;
+}
+
+.ebook-contents ol ol li {
+  margin: 0.4mm 0;
+  font-size: 9.5pt;
+}
+
+.ebook-contents ol ol a {
+  color: #5c6169;
+}
+
+.ebook-page h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.abertura {
+  margin: 0 0 4mm 0;
+}
+
+.abertura img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 96mm;
+  margin: 0 auto;
+  border-radius: 1.6mm;
+}
+
+.audio-marca {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #17645d;
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.audio-marca .icono {
+  vertical-align: -1.5pt;
+  margin-right: 0.6mm;
+}
+
+.audio-marca a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.objeto-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin: 3mm 0 4mm 0;
+}
+
+.objeto-grade figure {
+  width: 46%;
+  margin: 0;
+  padding: 2mm;
+  background: #f6f3ed;
+  border-radius: 1.4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.objeto-grade img {
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+
+.objeto-grade figcaption {
+  color: #20272d;
+  font-size: 9pt;
+}
+
+.ficha-imprimir {
+  border: 0.6pt dashed #17645d;
+  border-radius: 1.2mm;
+  padding: 3mm;
+  margin: 0 0 4mm 0;
+  break-inside: avoid;
+}
+
+.recorte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.recorte .carta {
+  width: 46%;
+  border: 0.4pt solid #17645d;
+  border-radius: 1mm;
+  padding: 2mm;
+  break-inside: avoid;
+}
+
+.pestaña {
+  string-set: pestana content();
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+}
+
+.icono.marca {
+  color: #17645d;
+  vertical-align: -2pt;
+  margin-right: 0.4mm;
+}
+
+.incorrecto .icono.marca {
+  color: #994938;
+}
+
+.diagrama {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+}
+
+.objeto-grade.densa figure {
+  width: 31%;
+}
+
+.objeto-grade.densa img,
+.objeto-grade.densa .senal {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.objeto-grade .senal {
+  display: block;
+  margin: 0 auto;
+}
+
+.tira {
+  display: flex;
+  gap: 1.6mm;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.tira .quadro {
+  flex: 1 1 0;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira .cuadro-img {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.tira .fala {
+  margin: 0;
+}
+
+.tira .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+}
+
+.indice-palabras {
+  columns: 2;
+  column-gap: 4mm;
+  font-size: 9pt;
+}
+
+.indice-palabras p {
+  margin: 0 0 0.8mm 0;
+  break-inside: avoid;
+}
+
+/* Componentes de la pasada 1.2: percurso (V0-05), gavetas (V4-02), montes (V9-04), miniaturas del Anexo A (VA-01). */
+
+.percurso {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.2mm 0;
+  margin: 4mm -1.2mm;
+  break-inside: avoid;
+}
+
+.percurso .paso {
+  display: table-cell;
+  border-radius: 2.4mm;
+  padding: 2.6mm 1mm 2.2mm;
+  text-align: center;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  color: #20272d;
+}
+
+.percurso .paso strong {
+  font-size: 9pt;
+}
+
+.percurso .p-sonidos strong { color: #17645d; }
+.percurso .p-palabras strong { color: #994938; }
+.percurso .p-gramatica strong { color: #17645d; }
+.percurso .p-habla strong { color: #994938; }
+.percurso .p-plan strong { color: #20272d; }
+
+.percurso .flecha {
+  display: table-cell;
+  width: 5mm;
+  vertical-align: middle;
+  text-align: center;
+  color: #17645d;
+  font-size: 12pt;
+}
+
+.gavetas {
+  display: flex;
+  gap: 2.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.gavetas .gaveta {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  border-top: 1.1mm solid #17645d;
+  padding: 2.4mm 2mm;
+  text-align: center;
+}
+
+.gavetas .gaveta-n {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #17645d;
+}
+
+.gavetas .gaveta-t {
+  margin: 1mm 0;
+  font-size: 8.4pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e {
+  margin: 0;
+  font-size: 8.2pt;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e em {
+  color: #17645d;
+}
+
+.montes {
+  display: flex;
+  gap: 4mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.montes .monte {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  padding: 2.6mm;
+  text-align: center;
+}
+
+.montes .monte-t {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.montes .monte-s {
+  margin: 0.6mm 0 1.6mm;
+  font-size: 8pt;
+  color: #994938;
+}
+
+.montes .monte img {
+  width: 14mm;
+  margin: 0 1mm;
+  vertical-align: middle;
+}
+
+.montes .mezclado {
+  background: #dcede9;
+  border-color: #17645d;
+}
+
+.montes .mezclado .monte-s {
+  color: #17645d;
+}
+
+.montes .tarjeta-g {
+  display: inline-block;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  border: 0.3mm solid #17645d;
+  color: #20272d;
+  font-size: 8.4pt;
+  padding: 1.2mm 2mm;
+  margin: 0.8mm;
+}
+
+.montes .mezclado .tarjeta-g:nth-of-type(2) { transform: rotate(-4deg); }
+.montes .mezclado .tarjeta-g:nth-of-type(3) { transform: rotate(3deg); }
+
+.anexo-a-img {
+  width: 9mm;
+  vertical-align: middle;
+  margin-right: 1.2mm;
+}
+
+.anexo-a-tres .anexo-a-img {
+  width: 6.5mm;
+  margin-right: 0.6mm;
+}
+
+.percurso { width: 100%; }
+
+/* --- Cómo leer este libro --------------------------------------------------- */
+
+.ebook-guide h1.chapter-title,
+.ebook-closing h1.chapter-title {
+  font-size: 21pt;
+  margin-bottom: 3.5mm;
+}
+
+.guia-intro {
+  margin: 0 0 3mm 0;
+  color: #3e4450;
+  font-size: 10pt;
+}
+
+.guia-visual {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guia-linea {
+  display: table-row;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.guia-miniatura,
+.guia-descripcion {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid #e2dcd2;
+  padding: 1.5mm 0;
+}
+
+.guia-miniatura {
+  width: 46mm;
+  padding-right: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.2;
+}
+
+.guia-descripcion {
+  padding-left: 2.5mm;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.guia-miniatura .guia-es {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  color: #994938;
+}
+
+.guia-etiqueta {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5mm 2mm;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.guia-etiqueta .icono {
+  width: 4mm;
+  height: 4mm;
+  margin-right: 1.2mm;
+  vertical-align: -0.8mm;
+}
+
+.guia-consejo .guia-etiqueta {
+  background: #f6f3ed;
+  border-left: 2pt solid #17645d;
+  color: #17645d;
+}
+
+.guia-regional .guia-etiqueta {
+  padding-left: 0;
+  color: #3e4450;
+}
+
+.guia-ejercicio .guia-etiqueta,
+.guia-soluciones .guia-etiqueta {
+  background: #faecce;
+  border-left: 2pt solid #886218;
+  color: #20272d;
+}
+
+.guia-rutina .guia-etiqueta {
+  border-top: 0.7pt solid #17645d;
+  color: #17645d;
+}
+
+/* --- Cierre ---------------------------------------------------------------- */
+
+.cierre-destacado {
+  margin: 3mm 0 5mm 0;
+  padding: 4mm;
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.ebook-closing a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.tarjeta-audio {
+  margin-top: 7mm;
+  padding: 4mm;
+  background: #f6f3ed;
+  border: 0.6pt solid #17645d;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tarjeta-audio h2 {
+  margin: 0 0 2.5mm 0;
+  color: #17645d;
+  font-size: 15pt;
+}
+
+.tarjeta-audio h2 .icono {
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2mm;
+  vertical-align: -0.6mm;
+}
+
+.tarjeta-audio p {
+  margin: 0;
+}
+
+/* --- Créditos en ficha ------------------------------------------------------ */
+
+.ebook-credits {
+  font-size: 7.5pt;
+  line-height: 1.22;
+}
+
+.ebook-credits h1.chapter-title {
+  font-size: 19pt;
+  margin-bottom: 3mm;
+}
+
+.ebook-credits .chapter-rule {
+  margin-top: 2mm;
+}
+
+.ficha-tecnica {
+  width: 100%;
+}
+
+.ficha-linea {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: 0.4pt solid #d8d2c6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ficha-rotulo,
+.ficha-valor {
+  display: table-cell;
+  vertical-align: top;
+  padding: 1mm 0;
+}
+
+.ficha-rotulo {
+  width: 23mm;
+  padding-right: 2.5mm;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: none;
+}
+
+.ficha-valor p {
+  margin: 0 0 0.8mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+.ficha-valor p:last-child {
+  margin-bottom: 0;
+}
+
+.ficha-valor .audio-marca {
+  font-size: 7pt;
+}
+
+/* Tiras R1 y cartones asociados: diálogo siempre en HTML, sin flexbox. */
+.tira-r1 {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.6mm 0;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tira-r1 .quadro {
+  display: table-cell;
+  vertical-align: top;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 .cuadro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56mm;
+  object-fit: contain;
+  border-radius: 0.8mm;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .objeto-img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  object-fit: contain;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .fala {
+  margin: 0 0 0.7mm 0;
+}
+
+.tira-r1 .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira-r1 .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 figcaption {
+  text-align: center;
+  margin-top: 1mm;
+}
+
+.tira-r1 .quadro > :last-child {
+  margin-bottom: 0;
+}
+</style>
+<div lang="es">
+<div class="ebook-page ebook-chapter cap-02">
+<p class="pestaña" aria-hidden="true">2</p><h1 id="cap02" class="chapter-title" data-running="Nasales y sonidos nuevos" data-running-number="Capítulo 2"><span class="chapter-kicker">Capítulo 2</span><span class="chapter-sep"> — </span><span class="chapter-name">Nasales y sonidos nuevos</span><span class="chapter-rule"></span></h1><span class="chapter-running" aria-hidden="true" data-running="Nasales y sonidos nuevos" data-running-number="Capítulo 2"></span>
+<p class="en-una-frase"><strong>En una frase.</strong> Un ajuste de boca cada vez. Elige uno, trabaja unas pocas palabras y solo después suma el siguiente.</p>
+
+<figure class="ebook-figure abertura"><img src="../../illustrations/v2-01.jpg" alt="Apertura. En la panadería, un pan pasa de mano en mano." /><figcaption>Apertura. En la panadería, un pan pasa de mano en mano.</figcaption></figure>
+<p>Al terminar podrás: decir si la vocal de <em lang="pt-BR">pão</em>, <em lang="pt-BR">mãe</em>, <em lang="pt-BR">lã</em>, <em lang="pt-BR">lá</em> y <em lang="pt-BR">bem</em> es nasal u oral (Mini ejercicio 1); marcar dónde esperas el sonido de «ch» o de «dy» (Mini ejercicio 2); decidir si esperas [s] o [z] en <em lang="pt-BR">mesa</em>, <em lang="pt-BR">caça</em>, <em lang="pt-BR">rosa</em>, <em lang="pt-BR">doce</em> y <em lang="pt-BR">base</em> (Mini ejercicio 5).</p>
+<p><strong>Pilar.</strong> Vocales y sonidos.</p>
+<p>El español te da una ventaja enorme con el vocabulario escrito: lees un texto en portugués y entiendes muchísimo antes de haber estudiado nada. El problema aparece cuando abres la boca. Gran parte de lo que el oído capta en portugués de Brasil vive en detalles de sonido que el español no usa: vocales que salen por la nariz, una t que suena como ch, una r fuerte que se parece a tu j, una l que se disuelve en una u. Ninguno de estos sonidos es imposible para ti. Todos son variantes de cosas que ya haces, solo que colocadas de otra manera.</p>
+<p>En este capítulo recorremos los sonidos nuevos y las correspondencias de forma entre español y portugués que te ayudan a anticiparlos. La meta es que te entiendan sin esfuerzo y que tú entiendas lo que oyes. No se trata de borrar tu acento.</p>
+<p>Cómo leer los símbolos nuevos de este capítulo:</p>
+<ul>
+<li>[tʃ] es la «ch» de «ocho».</li>
+<li>[dʒ] es esa «ch» con vibración: una «d» y una «y» pegadas («dy»).</li>
+<li>[ʃ] es el sonido de pedir silencio.</li>
+<li>[ʒ] es ese sonido con vibración, cercano a la «ll» o la «y» de muchas personas del Río de la Plata.</li>
+<li>[w] es una «u» breve, como el final de «auto».</li>
+<li>Una tilde sobre la vocal, como en ẽ, quiere decir que el aire también sale por la nariz.</li>
+<li>[s] es la «s» de «sí», sin vibración. [z] es la misma con vibración, como un zumbido.</li>
+<li>[h] dentro de una transcripción no es la h muda del español: es un soplo, la r fuerte de Brasil.</li>
+<li>[ɾ] es la r simple. [ˈ] marca la sílaba tónica en una palabra de dos o más sílabas. Estas transcripciones son aproximadas.</li>
+</ul>
+<h2>Las vocales nasales: el aire también sale por la nariz</h2>
+<p>En el español general, la nasalidad no distingue palabras como lo hace en portugués. Algunas vocales españolas pueden nasalizarse por los sonidos que las rodean, pero eso no cambia el significado. En portugués sí hay contrastes de nasalidad, y tendrás que aprender a reconocerlos. Muchas de esas vocales se nasalizan cuando detrás hay una <em lang="pt-BR">m</em> o una <em lang="pt-BR">n</em> al final de sílaba, o cuando la vocal lleva tilde (~), como <em lang="pt-BR">ã</em> y <em lang="pt-BR">õ</em>. No es la misma boca en todos los casos: <em lang="pt-BR">bem</em> no cierra los labios, y <em lang="pt-BR">ão</em> es un diptongo, no una vocal sola.</p>
+<p>Una <em lang="pt-BR">m</em> o una <em lang="pt-BR">n</em> al principio de sílaba se pronuncia, como en <em lang="pt-BR">não</em>, <em lang="pt-BR">nada</em> y <em lang="pt-BR">nome</em>. Al final de sílaba, como en <em lang="pt-BR">sim</em>, <em lang="pt-BR">bom</em> o <em lang="pt-BR">campo</em>, la letra marca que la vocal es nasal. No borres la <em lang="pt-BR">n</em> del principio de <em lang="pt-BR">não</em> y no le añadas la <em lang="pt-BR">n</em> de «año».</p>
+<p>La terminación átona <em lang="pt-BR">-am</em> y la átona <em lang="pt-BR">-em</em> suenan como un diptongo nasal, no como [am] del español. Tres ejemplos: <em lang="pt-BR">falam</em> [ˈfalɐ̃w], <em lang="pt-BR">comem</em>, <em lang="pt-BR">partem</em>.</p>
+<p>Mira estos casos:</p>
+<ul>
+<li><em lang="pt-BR">pão</em> (pan): el diptongo nasal ão, tal vez el sonido más reconocible del portugués. El error típico es nasalizarlo poco y decir algo parecido a un <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> pao</span> español <a class="fuente" href="#fuente-F3">[F3]</a>. Aviso: muchos materiales entrenan esta nasal con el par <em lang="pt-BR">pão</em> / <em lang="pt-BR">pau</em>; aquí no lo usamos porque <em lang="pt-BR">pau</em> puede tener un sentido vulgar en el habla coloquial de Brasil (es una cautela del autor, no un dato de estudio). Para la diferencia entre nasal y oral, este libro usa el par <em lang="pt-BR">lã</em> / <em lang="pt-BR">lá</em>.</li>
+<li><em lang="pt-BR">mãe</em> (madre): nasal de principio a fin.</li>
+<li><em lang="pt-BR">bem</em> (bien): se transcribe de forma aproximada como [bẽj]. El sonido es nasal, pero fíjate en el error clásico: los labios no se cierran en la -m final <a class="fuente" href="#fuente-F3">[F3]</a>. Si cierras los labios y dices una m completa, la palabra suena extranjera. La -m final marca la nasalización de la vocal y nada más.</li>
+<li><em lang="pt-BR">muito</em> (mucho): suena nasal aunque después de la vocal no haya ninguna <em lang="pt-BR">m</em> ni <em lang="pt-BR">n</em>. Es un caso casi único: apréndelo como palabra suelta. Con la práctica, tu oído empezará a percibir la nasalidad sin mirar la palabra escrita.</li>
+</ul>
+<p class="consejo"><strong>Consejo.</strong> Este par mínimo sirve para entrenar la diferencia. Ningún estudio de los citados lo usa; es una herramienta de este libro.</p>
+<ul>
+<li><em lang="pt-BR">lã</em> (lana), con vocal nasal. Esa <em lang="pt-BR">a</em> también se oye un poco más cerrada que la de <em lang="pt-BR">lá</em>. La boca se abre menos.</li>
+<li><em lang="pt-BR">lá</em> (allá), con vocal oral.</li>
+</ul>
+<div class="objeto-grade densa">
+<figure><img src="../../illustrations/objetos/la.png" alt="Un ovillo de lana: lã, con vocal nasal." /><figcaption><em lang="pt-BR">lã</em><br>lana, nasal</figcaption></figure>
+<figure><img src="../../illustrations/objetos/mao-apontando.png" alt="Una mano que señala lejos: lá." /><figcaption><em lang="pt-BR">lá</em><br>allá, oral</figcaption></figure>
+</div>
+
+<figure class="ebook-figure diagrama"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-label="Esquema del aire: en lá sale solo por la boca; en lã, por la boca y por la nariz; en bem los labios quedan abiertos.">
+  <rect width="720" height="250" fill="#f6f3ed"/>
+  <g font-family="Liberation Sans, sans-serif" font-size="15" fill="#20272d">
+    <rect x="16" y="16" width="220" height="168" rx="12" fill="#ffffff"/>
+    <rect x="250" y="16" width="220" height="168" rx="12" fill="#ffffff"/>
+    <rect x="484" y="16" width="220" height="168" rx="12" fill="#ffffff"/>
+  </g>
+  <g fill="none" stroke="#20272d" stroke-width="2" stroke-linecap="round">
+    <path d="M70 40 C40 70 40 150 78 168 C110 150 150 120 146 78 C140 48 110 36 70 40 Z"/>
+    <path d="M304 40 C274 70 274 150 312 168 C344 150 384 120 380 78 C374 48 344 36 304 40 Z"/>
+    <path d="M538 40 C508 70 508 150 546 168 C578 150 618 120 614 78 C608 48 578 36 538 40 Z"/>
+  </g>
+  <g fill="none" stroke="#17645d" stroke-width="2.4" stroke-linecap="round">
+    <path d="M118 92 L146 108"/>
+    <path d="M352 70 L380 58"/>
+    <path d="M352 100 L384 112"/>
+    <path d="M586 70 L614 58"/>
+  </g>
+  <path d="M112 78 L136 96" fill="none" stroke="#994938" stroke-width="3" stroke-linecap="round"/>
+  <path d="M346 86 L360 108" fill="none" stroke="#17645d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M580 86 L594 108" fill="none" stroke="#17645d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M600 150 L628 150" fill="none" stroke="#20272d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M600 162 L628 162" fill="none" stroke="#20272d" stroke-width="3" stroke-linecap="round"/>
+  <text x="36" y="156" font-family="EB Garamond, serif" font-size="22" font-style="italic" fill="#17645d">lá</text>
+  <text x="36" y="176" font-family="Liberation Sans, sans-serif" font-size="14" fill="#5c6169">solo la boca</text>
+  <text x="270" y="156" font-family="EB Garamond, serif" font-size="22" font-style="italic" fill="#17645d">lã</text>
+  <text x="270" y="176" font-family="Liberation Sans, sans-serif" font-size="14" fill="#5c6169">boca y nariz</text>
+  <text x="504" y="146" font-family="EB Garamond, serif" font-size="22" font-style="italic" fill="#17645d">bem</text>
+  <text x="504" y="166" font-family="Liberation Sans, sans-serif" font-size="14" fill="#5c6169">labios abiertos</text>
+  <text x="16" y="214" font-family="Liberation Sans, sans-serif" font-size="15" fill="#20272d">La raya terracota cierra el paso a la nariz. La raya teal lo deja abierto.</text>
+  <text x="16" y="236" font-family="Liberation Sans, sans-serif" font-size="15" fill="#5c6169">Esquema. No es un corte anatómico. Con la -m final, los labios no se cierran.</text>
+</svg><figcaption>En lá el aire sale solo por la boca. En lã sale por la boca y por la nariz. En bem los labios quedan abiertos.</figcaption></figure>
+<p>La lengua y los labios hacen casi lo mismo; lo que más cambia es la nariz. En <em lang="pt-BR">lã</em>, además, la boca se abre un poco menos que en <em lang="pt-BR">lá</em>. Un ejercicio clásico: leer en voz alta alternando <em lang="pt-BR">lã</em> y <em lang="pt-BR">lá</em> hasta notar la nariz y esa boca un poco más cerrada. <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.01</a></span> está prevista en corgly.app: <em lang="pt-BR">pão</em>, <em lang="pt-BR">mãe</em>, <em lang="pt-BR">bem</em>, <em lang="pt-BR">muito</em>, <em lang="pt-BR">lã</em>, <em lang="pt-BR">lá</em> y las frases de abajo. Todavía no está publicada y no puntúa tu pronunciación. Sin ella, resuelve por la escritura y anota que el oído quedó sin entrenar.</p>
+<p>Ejemplos para practicar:</p>
+<ul>
+<li><em lang="pt-BR">Bom dia.</em> (Buenos días.)</li>
+<li><em lang="pt-BR">Amanhã vamos à praia.</em> (Mañana vamos a la playa.)</li>
+<li><em lang="pt-BR">Muito obrigado pela ajuda.</em> (Muchas gracias por la ayuda.) Si quien habla es mujer, la forma es <em lang="pt-BR">obrigada</em>. Concuerda con la persona que agradece, no con quien escucha.</li>
+</ul>
+<p>Sugerencia: graba tu voz y, cuando <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.01</a></span> exista, compárala con esa pista. La pista te hace oír un modelo. No puntúa lo que tú produces. Sin el audio, compara solo con la escritura.</p>
+<p><strong>Mini ejercicio 1.</strong> Da la traducción de cada palabra y decide si su vocal es nasal u oral: <em lang="pt-BR">pão</em>, <em lang="pt-BR">mãe</em>, <em lang="pt-BR">lã</em>, <em lang="pt-BR">lá</em>, <em lang="pt-BR">bem</em>. Por la escritura, la tilde y la <em lang="pt-BR">m</em> final ya te avisan. Para el oído, escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.01</a></span>. Sin esa pista, resuelve por la escritura y anota que el oído quedó sin entrenar.</p>
+<p>Las respuestas de este capítulo están en Soluciones, al final.</p>
+<h2>t y d antes de i: tia, cidade, noite</h2>
+<p>En gran parte de Brasil, la <em lang="pt-BR">t</em> y la <em lang="pt-BR">d</em> cambian cuando van delante de un sonido de <em lang="pt-BR">i</em>. La <em lang="pt-BR">t</em> suena como la «ch» de «ocho», [tʃ]. La <em lang="pt-BR">d</em> suena como esa «ch» con vibración, [dʒ]: una «d» y una «y» pegadas <a class="fuente" href="#fuente-F1">[F1]</a><a class="fuente" href="#fuente-F4">[F4]</a>. <em lang="pt-BR">cidade</em> se oye cerca de «sidádyi»; <em lang="pt-BR">noite</em>, cerca de «noitchi»: el diptongo es <em lang="pt-BR">oi</em> (no una <em lang="pt-BR">o</em> abierta) y la <em lang="pt-BR">t</em> se hace «ch». La <em lang="pt-BR">e</em> final sin acento suele sonar <em lang="pt-BR">i</em>, así que también dispara el cambio.</p>
+<ul>
+<li><em lang="pt-BR">tia</em> (tía): [ˈtʃia].</li>
+<li><em lang="pt-BR">cidade</em> (ciudad): [siˈdadʒi].</li>
+<li><em lang="pt-BR">noite</em> (noche): [ˈnojtʃi].</li>
+</ul>
+<p>Un aviso importante: esta palatalización varía según la región de Brasil <a class="fuente" href="#fuente-F4">[F4]</a>. Si escuchas a alguien de algunas zonas del sur o del nordeste decir <em lang="pt-BR">tia</em> con una t como la española, no está hablando mal, está hablando de otra manera. Para ti, cualquiera de las dos versiones es inteligible; elige la de la región que más escuches.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">Minha tia mora na cidade.</em> (Mi tía vive en la ciudad.)</li>
+<li><em lang="pt-BR">A noite está fria.</em> (La noche está fría.)</li>
+<li><em lang="pt-BR">A ponte fica longe daqui.</em> (El puente queda lejos de aquí.)</li>
+</ul>
+<figure class="ebook-figure cena">
+<img src="../../illustrations/v2-09-tia.jpg" alt="Una tía: tia." />
+<figcaption>Una tía: <em lang="pt-BR">tia</em> [ˈtʃia].</figcaption>
+</figure>
+
+<p><strong>Mini ejercicio 2.</strong> Pronuncia estas palabras y decide dónde esperas el sonido de «ch» o de «dy»: <em lang="pt-BR">tinta</em>, <em lang="pt-BR">dica</em>, <em lang="pt-BR">tia</em>, <em lang="pt-BR">medida</em>, <em lang="pt-BR">ponte</em>. Escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.02</a></span> (<em lang="pt-BR">tia</em>, <em lang="pt-BR">cidade</em>, <em lang="pt-BR">noite</em>, <em lang="pt-BR">ponte</em>, <em lang="pt-BR">tinta</em>, <em lang="pt-BR">dica</em>, <em lang="pt-BR">medida</em>). Sin el audio, decide por la escritura y anota que el oído quedó sin entrenar.</p>
+<h2>La r fuerte: el contraste ya lo conoces, el sonido cambia</h2>
+<p>El portugués distingue una r simple y una r fuerte, y el contraste cambia el significado:</p>
+<ul>
+<li><em lang="pt-BR">carro</em> (carro; en América Latina también auto; <strong>Nota regional · España.</strong> «coche»): la r doble es fuerte y, en Brasil, suele sonar aspirada, parecida a la j española <a class="fuente" href="#fuente-F1">[F1]</a>.</li>
+<li><em lang="pt-BR">caro</em> (caro, costoso): la r simple, igual que la r simple española entre vocales.</li>
+</ul>
+<p>El español tiene exactamente el mismo contraste («pero» y «perro», «caro» y «carro»), así que ya sabes dónde va cada una: la rr y la r inicial son fuertes, la r simple entre vocales es suave. Lo nuevo es el sonido de la fuerte: en Brasil no suele ser una vibración múltiple, sino una aspiración en la garganta, muy cercana a tu «j» de «jamón». Si dices <em lang="pt-BR">carro</em> con una rr española vibrante, se te entiende; si la dices con algo parecido a una j, suenas mucho más cerca del habla de Brasil.</p>
+<p>Frase para practicar el par: <em lang="pt-BR">Esse carro é caro.</em> (Ese carro es caro.)</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/carro.png" alt="Un carro pequeño: carro." /><figcaption><em lang="pt-BR">carro</em><br>rr fuerte</figcaption></figure>
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/etiqueta-preco.png" alt="Una etiqueta de precio: caro." /><figcaption><em lang="pt-BR">caro</em><br>r simple</figcaption></figure>
+</div>
+
+<p>La r al final de sílaba o de palabra es variable <a class="fuente" href="#fuente-F1">[F1]</a>: <em lang="pt-BR">comer</em> (comer) o <em lang="pt-BR">porta</em> (puerta) pueden sonar con una r suave, aspirada o casi muda según la región y el registro. <strong>Consejo.</strong> No inviertas tiempo en perfeccionar esa r todavía. Cualquiera de las variantes se entiende.</p>
+<p class="nota-regional"><strong>Nota regional · España.</strong> Si tu «j» suena con mucha fricción, suavízala para la <em lang="pt-BR">r</em> fuerte de Brasil. Basta con una salida de aire.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">O carro do meu pai é novo.</em> (El carro de mi padre es nuevo.)</li>
+<li><em lang="pt-BR">O rato correu.</em> (El ratón corrió.)</li>
+<li><em lang="pt-BR">Comer fruta faz bem.</em> (Comer fruta hace bien.)</li>
+</ul>
+<p><strong>Mini ejercicio 3.</strong> Lee en voz alta y marca si la r es fuerte o simple: <em lang="pt-BR">carro</em>, <em lang="pt-BR">rato</em>, <em lang="pt-BR">caro</em>, <em lang="pt-BR">correr</em> (la <em lang="pt-BR">rr</em> del medio), <em lang="pt-BR">para</em>. Escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.03</a></span> (<em lang="pt-BR">carro</em>, <em lang="pt-BR">caro</em>, <em lang="pt-BR">rato</em>, <em lang="pt-BR">correr</em>). Sin el audio, márcalo por la escritura y anota que el oído quedó sin entrenar.</p>
+<h2>La l final de sílaba que suena como u</h2>
+<p>En el habla cotidiana de la mayor parte de Brasil, cuando la <em lang="pt-BR">l</em> aparece al final de sílaba o de palabra, no suena como la <em lang="pt-BR">l</em> española: se convierte en una <em lang="pt-BR">u</em> semiconsonante <a class="fuente" href="#fuente-F1">[F1]</a>. No es la única realización posible en todo el país ni en todo registro. Por eso:</p>
+<ul>
+<li><em lang="pt-BR">Brasil</em>: [braˈziw].</li>
+<li><em lang="pt-BR">mal</em> (mal) y <em lang="pt-BR">mau</em> (malo): suenan igual, aunque se escriben distinto y significan cosas distintas.</li>
+</ul>
+<p>La consecuencia práctica es doble: al hablar, no hace falta que pronuncies una l española al final de sílaba; al escuchar, no te alarmes si la l que esperabas aparece convertida en u.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">O hotel fica no final da rua.</em> (El hotel queda al final de la calle.)</li>
+<li><em lang="pt-BR">O sal está na mesa.</em> (La sal está en la mesa.)</li>
+<li><em lang="pt-BR">Hoje o sol está forte.</em> (Hoy el sol está fuerte.)</li>
+</ul>
+<p><strong>Mini ejercicio 4.</strong> Escribe cómo suena de forma aproximada cada palabra: <em lang="pt-BR">Brasil</em>, <em lang="pt-BR">papel</em>, <em lang="pt-BR">final</em>, <em lang="pt-BR">sol</em>, <em lang="pt-BR">mel</em>. Puedes oír <em lang="pt-BR">Brasil</em>, <em lang="pt-BR">papel</em>, <em lang="pt-BR">sol</em>, <em lang="pt-BR">mel</em> y el par <em lang="pt-BR">mal</em>/<em lang="pt-BR">mau</em> en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.04</a></span>. Sin el audio, escribe la aproximación con la convención del capítulo y anota que el oído quedó sin entrenar.</p>
+<h2>s y z: lo que suena no es lo que ves</h2>
+<p>En el español de la mayor parte de América, la s y la z suenan igual. En portugués, la <em lang="pt-BR">z</em> al principio de palabra o entre vocales, y la <em lang="pt-BR">s</em> sola entre vocales, suenan [z], con vibración en la garganta, como el zumbido de una abeja: <em lang="pt-BR">zero</em>, <em lang="pt-BR">casa</em>, <em lang="pt-BR">doze</em>. Al final de palabra, la <em lang="pt-BR">z</em> suena como una <em lang="pt-BR">s</em>: <em lang="pt-BR">feliz</em>, <em lang="pt-BR">vez</em>, <em lang="pt-BR">nariz</em> (en Río de Janeiro y otras zonas, como [ʃ]); si la palabra siguiente empieza por vocal, vuelve a sonar [z]: <em lang="pt-BR">feliz aniversário</em>. La <em lang="pt-BR">ss</em> y la <em lang="pt-BR">ç</em> suenan siempre [s], sin vibración <a class="fuente" href="#fuente-F11">[F11]</a>.</p>
+<ul>
+<li><em lang="pt-BR">casa</em> (casa): [ˈkaza].</li>
+<li><em lang="pt-BR">caça</em> (caza): [ˈkasa].</li>
+<li><em lang="pt-BR">doce</em> (dulce): [ˈdosi].</li>
+<li><em lang="pt-BR">doze</em> (doce): [ˈdozi].</li>
+</ul>
+<div class="objeto-grade densa">
+<figure><img src="../../illustrations/objetos/doce.png" alt="Un caramelo envuelto: doce, dulce, con s." /><figcaption><em lang="pt-BR">doce</em><br>dulce, [ˈdosi]</figcaption></figure>
+<figure><img src="../../illustrations/objetos/relogio.png" alt="Un reloj sin números: doze es el número doce, con z." /><figcaption><em lang="pt-BR">doze</em><br>el número 12, [ˈdozi]</figcaption></figure>
+</div>
+<ul>
+<li><em lang="pt-BR">mesa</em> (mesa) y <em lang="pt-BR">rosa</em> (rosa): con z sonora entre vocales.</li>
+</ul>
+<p>Este es un punto donde el español puede estorbarte un poco: un estudio con hispanohablantes encontró que cuesta más producir el sonido [z] que el [s] <a class="fuente" href="#fuente-F11">[F11]</a>. Si notas que te sale siempre una s, no es raro. Trabaja primero la sensación física de vibración: pon los dedos en la garganta y compara <em lang="pt-BR">casa</em> con <em lang="pt-BR">caça</em>.</p>
+<figure class="ebook-figure cena">
+<img src="../../illustrations/v2-06-garganta.jpg" alt="Lucía se toca la garganta para sentir la vibración de la z; casa [ˈkaza]." />
+<figcaption>Los dedos en la garganta: <em lang="pt-BR">casa</em> [ˈkaza], con vibración.</figcaption>
+</figure>
+
+<p class="nota-regional"><strong>Nota regional · España.</strong> La «z» de «zapato», ese sonido que no es una «s», no sirve aquí. La <em lang="pt-BR">z</em> portuguesa nunca suena así.</p>
+<p>Antes de consonante, o al final de palabra, la <em lang="pt-BR">s</em> también cambia de ciudad. En São Paulo, <em lang="pt-BR">festa</em> suele quedarse en [s], y delante de una consonante sonora la <em lang="pt-BR">s</em> vibra: <em lang="pt-BR">mesmo</em> se oye con [z]. En Río de Janeiro, la <em lang="pt-BR">s</em> de <em lang="pt-BR">festa</em> se parece a «sh», y delante de consonante sonora se acerca a la <em lang="pt-BR">j</em> de <em lang="pt-BR">hoje</em>. Las dos se entienden. Este libro no elige una como la única correcta. <em lang="pt-BR">casa</em>, <em lang="pt-BR">caça</em>, <em lang="pt-BR">doce</em>, <em lang="pt-BR">doze</em>, <em lang="pt-BR">mesa</em> y <em lang="pt-BR">rosa</em> están en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.05</a></span>. Sin esa pista, aplica la regla por la escritura y anota que el oído quedó sin entrenar.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">A casa fica na rua nova.</em> (La casa queda en la calle nueva.)</li>
+<li><em lang="pt-BR">São doze horas.</em> (Son las doce.)</li>
+<li><em lang="pt-BR">Ela comprou rosas.</em> (Ella compró rosas.)</li>
+</ul>
+<p><strong>Mini ejercicio 5.</strong> Decide en cada palabra si esperas [s] o [z]: <em lang="pt-BR">mesa</em>, <em lang="pt-BR">caça</em>, <em lang="pt-BR">rosa</em>, <em lang="pt-BR">doce</em>, <em lang="pt-BR">base</em>. Escucha <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.05</a></span> (<em lang="pt-BR">casa</em>, <em lang="pt-BR">caça</em>, <em lang="pt-BR">doce</em>, <em lang="pt-BR">doze</em>, <em lang="pt-BR">mesa</em>, <em lang="pt-BR">rosa</em>). Sin el audio, decide por la regla y anota que el oído quedó sin entrenar.</p>
+<h2>j y ch, y el destino de la ll española</h2>
+<p>Dos sonidos del portugués que el español general no tiene:</p>
+<ul>
+<li>La <em lang="pt-BR">j</em>, y la <em lang="pt-BR">g</em> delante de <em lang="pt-BR">e</em> o <em lang="pt-BR">i</em>, suenan [ʒ]: se parece a la «ll» o la «y» del español rioplatense. Ejemplos: <em lang="pt-BR">hoje</em> (hoy), <em lang="pt-BR">gente</em> (gente).</li>
+<li>La ch suena [ʃ]: parecido a la sh, el sonido que se usa para pedir silencio. Ejemplos: <em lang="pt-BR">chuva</em> (lluvia), <em lang="pt-BR">chegar</em> (llegar).</li>
+</ul>
+<p>Para oírlas: <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.06</a></span> (<em lang="pt-BR">hoje</em>, <em lang="pt-BR">gente</em>, <em lang="pt-BR">chuva</em>, <em lang="pt-BR">chegar</em>). Sin el audio, quédate con la escritura y anota que el oído quedó sin entrenar.</p>
+<p class="nota-regional"><strong>Nota regional · Río de la Plata.</strong> Si tu «ll» suena como «sh» o como «zh», pruébala como punto de partida de estos dos sonidos. Colócala en la letra portuguesa que corresponde y compárala con <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.06</a></span> cuando se publique. Ningún estudio citado lo confirma. Sin esa pista, la comparación queda en la escritura y el oído no se entrena.</p>
+<p>Ojo con la j: la j portuguesa nunca suena como la j española. Ese sonido de garganta, en portugués, corresponde a la r fuerte.</p>
+<p>La <em lang="pt-BR">ll</em> española <strong>al principio de la palabra</strong> suele corresponder a <em lang="pt-BR">ch</em> en portugués, como tendencia <a class="fuente" href="#fuente-F1">[F1]</a><a class="fuente" href="#fuente-F18">[F18]</a>: «llamar» / <em lang="pt-BR">chamar</em>, «llegar» / <em lang="pt-BR">chegar</em>, «lluvia» / <em lang="pt-BR">chuva</em>, «lleno» / <em lang="pt-BR">cheio</em>, «llave» / <em lang="pt-BR">chave</em>. En medio de la palabra casi nunca pasa: «caballo» / <em lang="pt-BR">cavalo</em>, «ella» / <em lang="pt-BR">ela</em>, «estrella» / <em lang="pt-BR">estrela</em>; a veces da <em lang="pt-BR">lh</em>: «batalla» / <em lang="pt-BR">batalha</em>.</p>
+<p>Es una tendencia del principio de la palabra, no una regla. <em lang="pt-BR">Levar</em> (llevar) no tiene <em lang="pt-BR">ch</em>, y <em lang="pt-BR">lhama</em> (llama, el animal) se escribe con <em lang="pt-BR">lh</em>. Cuando dudes, comprueba la palabra en lugar de forzar la correspondencia.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">Chegamos cedo.</em> (Llegamos temprano.)</li>
+<li><em lang="pt-BR">Hoje está chovendo muito.</em> (Hoy está lloviendo mucho.)</li>
+<li><em lang="pt-BR">O copo está cheio.</em> (El vaso está lleno.)</li>
+</ul>
+<p><strong>Mini ejercicio 6.</strong> Traduce al portugués usando la correspondencia de la ll inicial con ch: llamar, lluvia, llegar, lleno, llevar. Luego revisa cuál no sigue el patrón.</p>
+<h2>nh y lh: dos sonidos que ya casi tienes</h2>
+<p>La combinación nh representa un sonido muy parecido a la ñ española, y la lh representa un sonido parecido a la ll de las variedades del español que todavía la distinguen de la y <a class="fuente" href="#fuente-F1">[F1]</a>.</p>
+<ul>
+<li><em lang="pt-BR">banho</em> (baño): nh como ñ.</li>
+<li><em lang="pt-BR">filho</em> (hijo): lh como un solo sonido, no tres.</li>
+<li><em lang="pt-BR">mulher</em> (mujer).</li>
+</ul>
+<div class="tira-r1">
+<figure class="quadro"><img class="objeto-img" src="../../illustrations/objetos/banho.png" alt="Una ducha: banho." /><figcaption><em lang="pt-BR">banho</em><br>baño</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v2-09-filho.jpg" alt="Un niño: filho (hijo)." /><figcaption><em lang="pt-BR">filho</em><br>hijo</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v2-09-mulher.jpg" alt="Una mujer de rojo: mulher." /><figcaption><em lang="pt-BR">mulher</em><br>mujer</figcaption></figure>
+</div>
+
+<p>El error típico del hispanohablante es decir <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> fi-li-o</span> en vez de un solo sonido <a class="fuente" href="#fuente-F1">[F1]</a>. La lengua se pega al paladar de una vez y sale el sonido completo. Si sabes decir «niño», sabes decir <em lang="pt-BR">banho</em>. Para <em lang="pt-BR">filho</em>, piensa en una l con la lengua apoyada más atrás, contra el paladar, en un solo gesto.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">Meu filho tem cinco anos.</em> (Mi hijo tiene cinco años.)</li>
+<li><em lang="pt-BR">A mulher de vermelho.</em> (La mujer de rojo.)</li>
+<li><em lang="pt-BR">Sábado é dia de banho de mar.</em> (El sábado es día de baño de mar.)</li>
+</ul>
+<p><strong>Mini ejercicio 7.</strong> Pronuncia sin separar en sílabas: <em lang="pt-BR">filho</em>, <em lang="pt-BR">manhã</em>, <em lang="pt-BR">trabalho</em>, <em lang="pt-BR">amanhã</em>, <em lang="pt-BR">olho</em>. <em lang="pt-BR">banho</em>, <em lang="pt-BR">filho</em> y <em lang="pt-BR">mulher</em> están en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.07</a></span>. Sin el audio, practica por la escritura y anota que el oído quedó sin entrenar.</p>
+<h2>b, d, g firmes, incluso entre vocales</h2>
+<p>En español, la b, la d y la g se suavizan cuando están entre vocales: casi se deshacen. En portugués de Brasil se mantienen más firmes, con contacto completo <a class="fuente" href="#fuente-F1">[F1]</a>.</p>
+<ul>
+<li><em lang="pt-BR">nada</em> (nada): con d clara.</li>
+<li><em lang="pt-BR">água</em> (agua): con g clara.</li>
+<li><em lang="pt-BR">abusar</em> (abusar): con b clara.</li>
+</ul>
+<p>Suena extraño al principio, porque en español eso daría un aire exagerado. Aquí es lo normal. Si suavizas demasiado, el nativo entiende de todas formas, pero la palabra pierde nitidez y en frases rápidas se va la precisión.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">Nada mudou.</em> (Nada cambió.)</li>
+<li><em lang="pt-BR">Uma água gelada, por favor.</em> (Un agua fría, por favor.)</li>
+<li><em lang="pt-BR">Não quero abusar da sua paciência.</em> (No quiero abusar de su paciencia.)</li>
+</ul>
+<p><em lang="pt-BR">nada</em> y <em lang="pt-BR">água</em> están en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.08</a></span>. Sin el audio, lee los ejemplos por la escritura y anota que el oído quedó sin entrenar.</p>
+<p><strong>Mini ejercicio 8.</strong> Lee en voz alta marcando una b, d o g firmes: <em lang="pt-BR">cada</em>, <em lang="pt-BR">dado</em>, <em lang="pt-BR">paga</em>, <em lang="pt-BR">bebida</em>, <em lang="pt-BR">igual</em>.</p>
+<h2>La vocal de apoyo: cuando el grupo de consonantes pide ayuda</h2>
+<p>El portugués de Brasil suele evitar algunos grupos de consonantes que el español tolera sin problema, y a menudo resuelve el conflicto añadiendo una vocal de apoyo, casi siempre una i breve, entre las consonantes <a class="fuente" href="#fuente-F1">[F1]</a>. No es obligatorio en cada palabra ni en cada hablante. Si oyes el grupo sin esa i, no está «mal dicho». Si a ti te sale como en español, también se te entiende:</p>
+<ul>
+<li><em lang="pt-BR">ritmo</em>: [ˈhitʃimu], cerca de «jí-chi-mu». La <em lang="pt-BR">r</em> inicial es la r fuerte (un soplo, no una vibración) y la <em lang="pt-BR">i</em> de apoyo hace que la <em lang="pt-BR">t</em> suene «ch».</li>
+<li><em lang="pt-BR">advogado</em>: [adʒivoˈgadu].</li>
+<li><em lang="pt-BR">pneu</em> (neumático): [piˈnew].</li>
+</ul>
+<div class="objeto-grade densa">
+<figure><img src="../../illustrations/objetos/pneu.png" alt="Un neumático: pneu." /><figcaption><em lang="pt-BR">pneu</em><br>neumático</figcaption></figure>
+<figure><img src="../../illustrations/objetos/carro.png" alt="Un carro pequeño: carro." /><figcaption><em lang="pt-BR">carro</em><br>carro</figcaption></figure>
+</div>
+<ul>
+<li><em lang="pt-BR">abstrato</em> (abstracto): [abisˈtɾatu].</li>
+</ul>
+<p>Esa i no está escrita. Cuando aparece, la vas a oír. Al hablar, no hace falta forzarla.</p>
+<p>Otro fenómeno, distinto, que también confunde al oído: ante una s final, la vocal a veces desarrolla una i. Por eso <em lang="pt-BR">mas</em> (pero) puede sonar igual que <em lang="pt-BR">mais</em> (más), y <em lang="pt-BR">rapaz</em> (chico) puede sonar como «rapaiz» <a class="fuente" href="#fuente-F1">[F1]</a>. Al escuchar, la palabra que llega a tu oído no siempre coincide letra por letra con la que ves escrita.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><em lang="pt-BR">O ritmo é acelerado.</em> (El ritmo es acelerado.)</li>
+<li><em lang="pt-BR">O advogado chegou.</em> (El abogado llegó.)</li>
+<li><em lang="pt-BR">O pneu furou.</em> (Se pinchó la llanta / el neumático.)</li>
+<li><em lang="pt-BR">Um rapaz alto.</em> (Un chico alto.)</li>
+</ul>
+<p><strong>Mini ejercicio 9.</strong> Di en voz alta dónde suele oírse una vocal de apoyo, si el hablante la pone: <em lang="pt-BR">ritmo</em>, <em lang="pt-BR">advogado</em>, <em lang="pt-BR">abstrato</em>, <em lang="pt-BR">pneu</em>, <em lang="pt-BR">objeto</em>. No marques como error una pronunciación sin esa i. <em lang="pt-BR">ritmo</em>, <em lang="pt-BR">advogado</em> y <em lang="pt-BR">pneu</em> están en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.09</a></span>. Sin el audio, márcalo por la escritura y anota que el oído quedó sin entrenar.</p>
+<figure class="ebook-figure"><img src="../../illustrations/img05-sonidos-nuevos.png" alt="Seis de los ajustes del capítulo. En cada ficha, la pista es cómo se oye." /><figcaption>Seis de los ajustes del capítulo. En cada ficha, la pista es cómo se oye.</figcaption></figure>
+<p>El tablero junta seis de los ajustes de este capítulo. La pista de cada ficha es lo que tienes que oír. No es una regla de escritura.</p>
+<h2>Cómo entrenar estos sonidos sin volverte loco</h2>
+<p>No tiene sentido atacar todos los sonidos a la vez. La investigación sobre enseñanza de pronunciación indica que la instrucción funciona mejor cuando se centra en rasgos concretos y en tareas de producción controlada <a class="fuente" href="#fuente-F91">[F91]</a>. Es decir: elige un sonido, trabaja unas pocas palabras y frases, y solo después súmalo a una frase larga.</p>
+<p>Técnica recomendada: el shadowing, o repetición en sombra, que consiste en repetir un audio casi al mismo tiempo que suena, imitando el ritmo y la melodía del hablante. Funciona con audio externo, que es lo que tienes a mano: una serie brasileña con subtítulos en portugués, un podcast breve o frases grabadas por una persona nativa. Empieza con fragmentos muy cortos y aumenta la longitud cuando la repetición te salga sin esfuerzo. Un estudio sobre shadowing indica que ayuda a la comprensión oral en los niveles más bajos y que, pasado cierto número de repeticiones, el beneficio se estanca <a class="fuente" href="#fuente-F93">[F93]</a>: cuando un fragmento ya te sale bien, cambia de fragmento.</p>
+<p>Sugerencia práctica: dedica un tiempo a un sonido de este capítulo y pasa al siguiente cuando el actual te salga sin esfuerzo. Elige unas pocas palabras con ese sonido, algunas frases cortas con esas palabras y un fragmento breve de audio. Con eso hay material de sobra.</p>
+<h2 class="exercise">Ejercicios integrados</h2><p class="nav-ejercicio"><a href="#sol02">Soluciones</a></p>
+<p>Las palabras clave de estos cuatro ejercicios están en <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">2.10</a></span>. Sin el audio, resuélvelos por la escritura y anota que el oído quedó sin entrenar.</p>
+<p><strong>Ejercicio A.</strong> Anota solo el rasgo que se pide: la nasal de <em lang="pt-BR">bem</em>, el cambio de <em lang="pt-BR">t</em> en <em lang="pt-BR">noite</em>, la <em lang="pt-BR">l</em> final de <em lang="pt-BR">Brasil</em>, la <em lang="pt-BR">r</em> fuerte de <em lang="pt-BR">carro</em>, la <em lang="pt-BR">z</em> sonora de <em lang="pt-BR">rosa</em>.</p>
+<p><strong>Ejercicio B.</strong> Corrige los errores típicos del hispanohablante en estas pronunciaciones: fi-li-o para <em lang="pt-BR">filho</em>; <em lang="pt-BR">bem</em> con los labios cerrados al final; dosi para <em lang="pt-BR">doze</em>; <em lang="pt-BR">Brasil</em> con l española al final.</p>
+<p><strong>Ejercicio C.</strong> Traduce al español y marca cuál de los sonidos de este capítulo aparece en cada frase: <em lang="pt-BR">Chegamos cedo.</em> / <em lang="pt-BR">São doze horas.</em> / <em lang="pt-BR">Meu filho tem cinco anos.</em></p>
+<p><strong>Ejercicio D.</strong> Elige la opción correcta: ¿en cuál de estas palabras la s suena [z], <em lang="pt-BR">casa</em> o <em lang="pt-BR">caça</em>? ¿Cuál significa lana, <em lang="pt-BR">lã</em> o <em lang="pt-BR">lá</em>? Completa: <em lang="pt-BR">Esse (carro / caro) é (carro / caro).</em></p>
+<h2 class="routine">Rutina de práctica</h2>
+<h3>Recuperación y autoevaluación</h3>
+<p>Responde sin mirar y comprueba en Soluciones.</p>
+<ol>
+<li>¿Por qué los labios no deben cerrarse al final de <em lang="pt-BR">bem</em>?</li>
+<li>¿Qué le pasa a la t y a la d antes de un sonido de i en gran parte de Brasil?</li>
+<li>¿Cómo suenan <em lang="pt-BR">casa</em> y <em lang="pt-BR">caça</em>, y cuál es la diferencia?</li>
+<li>¿Por qué <em lang="pt-BR">mal</em> y <em lang="pt-BR">mau</em> suenan igual?</li>
+<li>¿Qué le pasa a la ll española al pasar al portugués, y qué excepciones recuerdas?</li>
+<li>¿A qué sonido del español se parece la r fuerte de Brasil?</li>
+<li>¿Qué hace el portugués de Brasil con los grupos difíciles de consonantes?</li>
+</ol>
+<h3 class="review">Repaso espaciado</h3>
+<p>Parte el repaso en grupos y alarga el hueco entre uno y otro. Primero nasales y el cambio de <em lang="pt-BR">t</em> y <em lang="pt-BR">d</em>; después <em lang="pt-BR">s</em>/<em lang="pt-BR">z</em> y <em lang="pt-BR">nh</em>/<em lang="pt-BR">lh</em>; al final, los ejercicios integrados. Si un grupo sale solo, alarga; si fallas, acorta <a class="fuente" href="#fuente-F75">[F75]</a><a class="fuente" href="#fuente-F81">[F81]</a>.</p>
+<h3 class="know">Lo que ya sabes</h3>
+<ul>
+<li>Reconoces casi todas las letras y lees el portugués escrito con mucha comprensión.</li>
+<li>Sabes producir vocales orales claras, que son la base sobre la que se apoya la nasalización.</li>
+<li>Ya distingues la r simple de la fuerte, y ya pronuncias la j española, que se parece mucho a la r fuerte de Brasil.</li>
+<li>Sabes decir ñ, la base de nh.</li>
+<li>Notas la diferencia entre un sonido con vibración y sin vibración en la garganta, que es lo que necesitas para s y z.</li>
+</ul>
+<h3 class="changes">Lo que cambia</h3>
+<ul>
+<li>Debes nasalizar vocales sin cerrar los labios, algo que el español nunca te pide.</li>
+<li>La t y la d antes de i cambian de sonido, y no igual en todo Brasil.</li>
+<li>La r fuerte se aspira en vez de vibrar, y la j portuguesa nunca suena como la j española.</li>
+<li>La l final de sílaba se convierte en u, con lo que cambia lo que oyes y la relación entre lo escrito y lo hablado.</li>
+<li>La <em lang="pt-BR">z</em> portuguesa nunca suena como la «z» de «zapato» en España, sea cual sea tu variedad de español.</li>
+<li>La ll española al principio de la palabra suele pasar a ch; en medio, casi nunca. Las excepciones se aprenden como palabras sueltas.</li>
+<li>La b, la d y la g se mantienen firmes entre vocales, justo donde el español te enseñó a suavizarlas.</li>
+<li>Los grupos difíciles de consonantes se resuelven con una i de apoyo que no está escrita pero se oye.</li>
+</ul>
+<section class="soluciones soluciones-cap-2" data-pestana="2">
+<h2 id="sol02" class="solutions"><svg class="icono icono-soluciones" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><span>Soluciones</span></h2>
+<p class="soluciones-aviso"><strong>Intenta antes de mirar.</strong></p>
+<p class="nav-ejercicio"><a href="#cap02">← volver al capítulo</a></p>
+<ul>
+<li><strong>Mini ejercicio 1:</strong> <em lang="pt-BR">pão</em> (pan), nasal; <em lang="pt-BR">mãe</em> (madre), nasal; <em lang="pt-BR">lã</em> (lana), nasal; <em lang="pt-BR">lá</em> (allá), oral; <em lang="pt-BR">bem</em> (bien), nasal.</li>
+<li><strong>Mini ejercicio 2:</strong> <em lang="pt-BR">ch</em> en <em lang="pt-BR">tinta</em> (ti), <em lang="pt-BR">tia</em> (ti) y <em lang="pt-BR">ponte</em> (la <em lang="pt-BR">e</em> final suena <em lang="pt-BR">i</em>). «dy» en <em lang="pt-BR">dica</em> (di) y <em lang="pt-BR">medida</em> (di).</li>
+<li><strong>Mini ejercicio 3:</strong> fuerte en <em lang="pt-BR">carro</em>, <em lang="pt-BR">rato</em> y la <em lang="pt-BR">rr</em> del medio de <em lang="pt-BR">correr</em>; simple en <em lang="pt-BR">caro</em> y <em lang="pt-BR">para</em>.</li>
+<li><strong>Mini ejercicio 4:</strong> [braˈziw], [paˈpɛw], [fiˈnaw], [ˈsɔw], [ˈmɛw]. Ojo con la vocal: en <em lang="pt-BR">papel</em>, <em lang="pt-BR">sol</em> y <em lang="pt-BR">mel</em> es abierta. Sin la vocal abierta, esas tres transcripciones coincidirían con <em lang="pt-BR">sou</em> y con <em lang="pt-BR">meu</em>.</li>
+<li><strong>Mini ejercicio 5:</strong> [z] en <em lang="pt-BR">mesa</em>, <em lang="pt-BR">rosa</em> y <em lang="pt-BR">base</em>; [s] en <em lang="pt-BR">caça</em> y <em lang="pt-BR">doce</em>.</li>
+<li><strong>Mini ejercicio 6:</strong> <em lang="pt-BR">chamar</em>, <em lang="pt-BR">chuva</em>, <em lang="pt-BR">chegar</em>, <em lang="pt-BR">cheio</em>. «Llevar» no sigue el patrón: es <em lang="pt-BR">levar</em>.</li>
+<li><strong>Mini ejercicio 7:</strong> las cinco palabras se pronuncian con un solo sonido de nh o lh, sin separar en sílabas.</li>
+<li><strong>Mini ejercicio 8:</strong> las cinco con contacto completo de b, d o g.</li>
+<li><strong>Mini ejercicio 9:</strong> donde suele oírse, si aparece: entre t y m en <em lang="pt-BR">ritmo</em>, entre d y v en <em lang="pt-BR">advogado</em>, entre b y s en <em lang="pt-BR">abstrato</em>, entre p y n en <em lang="pt-BR">pneu</em>, entre b y j en <em lang="pt-BR">objeto</em>. No toda persona la pone en las cinco.</li>
+<li><strong>Ejercicio A:</strong> [bẽj], [ˈnojtʃi], [braˈziw], r aspirada parecida a la j española, [z] sonora.</li>
+<li><strong>Ejercicio B:</strong> <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> un solo sonido en <em lang="pt-BR">filho</em>; <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> labios abiertos y vocal nasal en <em lang="pt-BR">bem</em>; <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> [z] sonora en <em lang="pt-BR">doze</em>, [ˈdozi]; <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">l</em> final como <em lang="pt-BR">u</em> en <em lang="pt-BR">Brasil</em>, [braˈziw].</li>
+<li><strong>Ejercicio C:</strong> «Llegamos temprano» (ch); «Son las doce» (z sonora en <em lang="pt-BR">doze</em> y vocal nasal en <em lang="pt-BR">São</em>); «Mi hijo tiene cinco años» (lh).</li>
+<li><strong>Ejercicio D:</strong> <em lang="pt-BR">casa</em>; <em lang="pt-BR">lã</em>; <em lang="pt-BR">Esse carro é caro.</em></li>
+<li><strong>Rutina.</strong> 1) La <em lang="pt-BR">-m</em> solo marca que la vocal es nasal. Si cierras los labios, suena a <em lang="pt-BR">m</em> española y la palabra se oye extranjera <a class="fuente" href="#fuente-F3">[F3]</a>. 2) La <em lang="pt-BR">t</em> suena como la «ch» de «ocho» y la <em lang="pt-BR">d</em> como esa «ch» con vibración. No en todo Brasil <a class="fuente" href="#fuente-F1">[F1]</a><a class="fuente" href="#fuente-F4">[F4]</a>. 3) <em lang="pt-BR">casa</em> con [z], <em lang="pt-BR">caça</em> con [s]. La vibración es la diferencia. 4) La <em lang="pt-BR">l</em> final de sílaba, en el habla cotidiana de la mayor parte de Brasil, suena [w], igual que el diptongo de <em lang="pt-BR">mau</em> <a class="fuente" href="#fuente-F1">[F1]</a>. No es la única realización. 5) Al principio de la palabra suele pasar a <em lang="pt-BR">ch</em> (<em lang="pt-BR">chamar</em>, <em lang="pt-BR">chuva</em>, <em lang="pt-BR">chegar</em>, <em lang="pt-BR">cheio</em>). En medio, casi nunca: <em lang="pt-BR">cavalo</em>, <em lang="pt-BR">ela</em>, <em lang="pt-BR">estrela</em>; a veces <em lang="pt-BR">lh</em>, como <em lang="pt-BR">batalha</em>. <em lang="pt-BR">Levar</em> y <em lang="pt-BR">lhama</em> tampoco siguen el patrón del principio. 6) A la <em lang="pt-BR">j</em> española, dicha con poco roce si la tuya es muy fuerte. 7) A menudo se oye una <em lang="pt-BR">i</em> breve de apoyo entre las consonantes del grupo <a class="fuente" href="#fuente-F1">[F1]</a>. No es la única pronunciación posible.</li>
+</ul>
+</section>
+</div>
+</div>
+</body>
+</html>

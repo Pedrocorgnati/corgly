@@ -20,8 +20,8 @@ export const portogheseBrasilianoPerItalofoniCopy: EbookCatalogInput['copy'] = {
     'Capitolo 13: Você, o senhor, a gente. La mappa dei trattamenti brasiliani e perché o senhor non è il Lei italiano: i dati sulle risposte alla nonna e al professore mostrano dove cambiano le regole. Vedi quando usare você e a gente, con il verbo che resta al singolare, chi si chiama per nome in cinque situazioni tipiche, la nota regionale sul tu e un mini-dialogo per strada.',
     'Capitolo 14: Parlare come un brasiliano. Le mosse del parlato quotidiano: l\'oggetto che sparisce e ele usato come complemento, il pronome quasi sempre prima del verbo, a gente con il verbo al singolare e le forme accorciate come tá, pra e cê. In chiusura i marcatori come né, la risposta che ripete il verbo, le frasi fatte da tenere pronte, l\'avviso sui falsi amici e un mini-dialogo con trascrizione.',
     'Capitolo 15: Cortesia, richieste e rifiuti. Come si attenua una richiesta con será que, você tem como e queria, e come si dice di no senza chiudere la porta, con le percentuali di due studi che confrontano italiano e portoghese brasiliano. Tre scene di vita e un mini-dialogo al bar, tutti con la trascrizione.',
-    'Capitolo 16: Piano di studio di 12 settimane. Obiettivo, ripresa, produzione e criterio per continuare, settimana per settimana. I falsi amici del capitolo 7 si imparano a gruppi e si ripassano in blocco solo dopo. La serie 1/3/8/21 giorni è una proposta del libro. In chiusura, verifiche, prova finale senza certificato e un mantenimento per i cartellini che scadono dopo la settimana 12.',
-    'Allegati: legenda di pronuncia, tabella dei falsi amici, verbi da non confondere, frasi pronte, dove stanno le chiavi, scheda delle fonti e mantenimento dopo le dodici settimane. I fondamenti di presente, domande, negazione e contrazioni stanno in un modulo fra il capitolo 7 e il capitolo 8.',
+    'Capitolo 16: Piano di studio di 12 settimane. Obiettivo, ripasso, produzione e criterio per continuare, settimana per settimana. I falsi amici del capitolo 7 si imparano a gruppi e si ripassano in blocco solo dopo. La serie 1/3/8/21 giorni è una proposta del libro. In chiusura, verifiche, prova finale senza certificato e un mantenimento per i cartellini che scadono dopo la settimana 12.',
+    'Allegati: legenda di pronuncia, tabella dei falsi amici, verbi da non confondere, frasi pronte, dove stanno le chiavi, scheda delle fonti e mantenimento dopo le dodici settimane. I fondamenti di presente, domande, negazione e contrazioni stanno in un modulo fra il capitolo 3 e il capitolo 4.',
   ],
   faq: [
     {
@@ -47,7 +47,7 @@ export const portogheseBrasilianoPerItalofoniCopy: EbookCatalogInput['copy'] = {
     {
       question: 'Come è stato realizzato il libro?',
       answer:
-        'Il testo è stato redatto con l\'assistenza dell\'intelligenza artificiale. I disegni di capitolo sono didattici e il testo che contengono è composto nel libro, non inventato da un modello. Le figure degli oggetti, quando mostrano il senso portoghese di un falso amico, vengono dal vocabolario illustrato Corgly. Non ritraggono persone, luoghi o eventi reali. Le affermazioni sono state verificate sulle fonti citate nelle Note e fonti di ogni capitolo. Il testo non è ancora stato rivisto da un madrelingua brasiliano.',
+        'Il testo è stato redatto con l\'assistenza dell\'intelligenza artificiale. I disegni di capitolo sono didattici e il testo che contengono è composto nel libro, non inventato da un modello. Le figure degli oggetti, quando mostrano il senso portoghese di un falso amico, vengono dal vocabolario illustrato Corgly. Non ritraggono persone, luoghi o eventi reali. Le affermazioni con riferimenti [Fnn] riportano le fonti usate per il controllo; la scheda distingue le fonti di autorità da quelle orientative e ne registra i limiti. Il testo è stato rivisto da un madrelingua brasiliano (ottobre 2026).',
     },
     {
       question: 'Come si usano gli esercizi di ogni capitolo?',
@@ -56,7 +56,7 @@ export const portogheseBrasilianoPerItalofoniCopy: EbookCatalogInput['copy'] = {
     },
   ],
   aiNotice:
-    'Redazione del testo con l\'assistenza dell\'intelligenza artificiale. I disegni di capitolo sono didattici, con il testo composto nel libro. Le figure degli oggetti vengono dal vocabolario illustrato Corgly quando il disegno coincide con il senso portoghese. Non ritraggono persone, luoghi o eventi reali. Il testo non è ancora stato rivisto da un madrelingua brasiliano. Gli esempi senza una fonte citata sono esempi propri del libro.',
+    'Redazione del testo con l\'assistenza dell\'intelligenza artificiale. I disegni di capitolo sono didattici, con il testo composto nel libro. Le figure degli oggetti vengono dal vocabolario illustrato Corgly quando il disegno coincide con il senso portoghese. Non ritraggono persone, luoghi o eventi reali. Il testo è stato rivisto da un madrelingua brasiliano (ottobre 2026). Gli esempi senza una fonte citata sono esempi propri del libro.',
   seo: {
     title: 'Portoghese brasiliano per italofoni: guida per chi parla italiano',
     description:

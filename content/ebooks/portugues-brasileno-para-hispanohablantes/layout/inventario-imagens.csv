@@ -1,0 +1,58 @@
+palabra_pt,archivo_corgly,coincide_nombre,n_archivos,usar,motivo
+casa,casa.png,sí,4,dudoso,nome bate; conferir sentido antes de usar
+cafe,textos/cafe-da-manha-biblioteca.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+carro,carro.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+banco,cenários/banco.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+mercado,mercado.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+rua,rua.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+janela,janela.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+presunto,presunto.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+copo,copo.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+livro,livro.png,sí,4,dudoso,nome bate; conferir sentido antes de usar
+filho,filho.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+pao,pao-amanhecido.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+olho,olho.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+borracha,borracha.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+oficina,oficina.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+rato,rato.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+cadeira,cadeira.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+noite,noite.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+ponte,ponte.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+mesa,mesa.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+cachorro,cachorro.png,sí,6,no,filhote conhecido; no livro cachorro é cão adulto
+chave,chave.png,sí,7,dudoso,nome bate; conferir sentido antes de usar
+festa,festa.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+agua,agua.png,sí,4,dudoso,nome bate; conferir sentido antes de usar
+praia,praia.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+tia,,no,0,no,não há arquivo com esse nome
+mae,mae.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+avo,avo-senhora.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+chuva,cenários/chuva.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+leite,leite.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+arvore,,no,0,no,não há arquivo com esse nome
+nariz,nariz.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+sol,sol.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+rosa,rosa.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+pneu,cenários/pneu-furado.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+porta,porta.png,sí,3,dudoso,nome bate; conferir sentido antes de usar
+aeroporto,aeroporto.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+predio,,no,0,no,não há arquivo com esse nome
+estacao,,no,0,no,não há arquivo com esse nome
+praca,,no,0,no,não há arquivo com esse nome
+sanduiche,,no,0,no,não há arquivo com esse nome
+cozinha,cozinha.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+escola,escola.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+polvo,,no,0,no,não há arquivo com esse nome
+bolo,bolo.png,sí,5,dudoso,nome bate; conferir sentido antes de usar
+xicara,,no,0,no,não há arquivo com esse nome
+taca,,no,0,no,não há arquivo com esse nome
+mel,mel-abelha.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+papel,papel-folha.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+doce,doce-manga.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+la,la-embaixo.png,sí,4,dudoso,nome bate; conferir sentido antes de usar
+mala,mala.png,sí,1,dudoso,nome bate; conferir sentido antes de usar
+celular,celular.png,sí,4,dudoso,nome bate; conferir sentido antes de usar
+onibus,onibus.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+relogio,relogio-de-pulso.png,sí,2,dudoso,nome bate; conferir sentido antes de usar
+banheira,,no,0,no,não há arquivo com esse nome
+chuveiro,chuveiro.png,sí,1,dudoso,nome bate; conferir sentido antes de usar

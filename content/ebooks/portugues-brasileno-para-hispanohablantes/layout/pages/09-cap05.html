@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Capítulo 5. Lo que el español no tiene</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="Manual contrastivo de portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia." />
+<meta name="keywords" content="portugués de Brasil, español, pronunciación, falsos amigos" />
+<meta name="dcterms.language" content="es" />
+<meta name="dcterms.rights" content="© 2026 Pedro Corgnati. Edición 1.1, octubre de 2026. El aviso legal completo está pendiente de confirmación del autor." />
+</head>
+<body>
+<style>
+/*
+ * ebook.css — identidad visual del ebook
+ * "Portugués de Brasil para hispanohablantes: lo que ya sabes y lo que cambia".
+ *
+ * Se inserta en cada pagina mediante layout/compose_pages.py y se aplica sobre
+ * el book.css del generador. Las reglas de aqui usan .ebook-page para ganar
+ * en especificidad. Sin @import.
+ *
+ * Paleta (funcion, no decoracion):
+ *   fondo        #FAF8F3
+ *   texto        #20272D
+ *   portugues    #17645D   palabras y ejemplos en portugues
+ *   espanol      #994938   solo cuando el bloque es espanol
+ *   atencion     #886218   notas del libro, ejercicios, cuidado
+ *   secundario   #5C6169
+ *   fondos suaves #DCEDE9  #F3DFD7  #FAECCE  #F6F3ED
+ * El verde no significa "respuesta correcta". El terracota no significa "error".
+ *
+ * Tipografia: EB Garamond para el texto (acentos, ñ y fonetica).
+ * Liberation Sans para etiquetas, indice, pies y numeros de pagina.
+ * Esas reglas @font-face del cuerpo repiten las del generador a proposito:
+ * book.css se carga sin FontConfiguration y sus @font-face se ignoran.
+ * Las url de EB Garamond se resuelven desde layout/pages/.
+ */
+
+/* --- Fuentes -------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Libro Sans';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* --- Pagina --------------------------------------------------------------- */
+
+@page {
+  size: 14cm 21cm;
+  margin: 18mm 16mm 16mm 16mm;
+
+  @bottom-center { content: none; }
+
+  @bottom-left { content: none; }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: right;
+  }
+
+  @top-left {
+    content: string(capitulo, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #17645d;
+    letter-spacing: 0.02em;
+  }
+
+  @top-center {
+    content: string(running, first);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    letter-spacing: 0.02em;
+  }
+}
+
+@page :right {
+  @right-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page :left {
+  @bottom-right { content: none; }
+
+  @bottom-left {
+    content: counter(page);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 8pt;
+    color: #5c6169;
+    text-align: left;
+  }
+
+  @left-middle {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones {
+  background: #f6f3ed;
+}
+
+@page soluciones:right {
+  @right-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @right-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page soluciones:left {
+  @left-top {
+    content: string(soluciones-top);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-middle {
+    content: string(soluciones-middle);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+  @left-bottom {
+    content: string(soluciones-bottom);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+/* Pestaña por capítulo: la posición vertical rota con el capítulo.
+   cap0 arriba, cap1 al medio, cap2 abajo, cap3 arriba, y así sucesivamente.
+   El medio es la regla base de arriba; en los capítulos recolocados se
+   anula el centro y se pinta la pestaña en la caja de arriba o de abajo,
+   con el mismo aspecto (fuente, tamaño, color). Cada capítulo ya viaja con
+   su clase cap-NN (compose_pages.py), que aquí se nombra como página capN. */
+.ebook-chapter.cap-00 { page: cap0; }
+.ebook-chapter.cap-01 { page: cap1; }
+.ebook-chapter.cap-02 { page: cap2; }
+.ebook-chapter.cap-03 { page: cap3; }
+.ebook-chapter.cap-04 { page: cap4; }
+.ebook-chapter.cap-05 { page: cap5; }
+.ebook-chapter.cap-06 { page: cap6; }
+.ebook-chapter.cap-07 { page: cap7; }
+.ebook-chapter.cap-08 { page: cap8; }
+.ebook-chapter.cap-09 { page: cap9; }
+
+@page cap0:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap0:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap2:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap3:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap5:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap6:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:right {
+  @right-middle { content: none; }
+  @right-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap8:left {
+  @left-middle { content: none; }
+  @left-bottom {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:right {
+  @right-middle { content: none; }
+  @right-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+@page cap9:left {
+  @left-middle { content: none; }
+  @left-top {
+    content: string(pestana);
+    font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #17645d;
+  }
+}
+
+@page cover {
+  size: 14cm 21cm;
+  margin: 0;
+  background: #192d34;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @left-middle { content: none; }
+  @right-middle { content: none; }
+}
+
+/* --- Cuerpo --------------------------------------------------------------- */
+
+.ebook-page {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #20272d;
+  text-align: left;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+.ebook-page p {
+  margin: 0 0 3.1mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page em {
+  color: #17645d;
+  font-style: italic;
+  hyphens: manual;
+}
+
+.ebook-page strong {
+  font-weight: 700;
+  color: #20272d;
+}
+
+/* --- Portada -------------------------------------------------------------- */
+/* Misma estructura que la edición en inglés: franja de título y escena a sangre. */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  background: #192d34;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 9mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: none;
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 0 0 4mm 0;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  color: #d5e4e2;
+  margin: 0;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-pair {
+  font-family: 'EB Garamond', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: none;
+  margin: 3.5mm 0 0 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-pair .es {
+  color: #d7cfc4;
+}
+
+.ebook-cover .cover-pair .pt {
+  color: #7ecfc6;
+}
+
+.ebook-cover .cover-pair .mark {
+  border-bottom: 1.6pt solid currentColor;
+  padding-bottom: 0.4mm;
+}
+
+.ebook-cover .cover-pair .arrow {
+  color: #e8b84c;
+  padding: 0 1.5mm;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 3.5mm 0 0 0;
+}
+
+.ebook-cover .cover-art {
+  margin: 4mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 124mm;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+/* --- Apertura de capitulo ------------------------------------------------- */
+
+.ebook-page h1.chapter-title {
+  break-before: page;
+  page-break-before: always;
+  string-set: running attr(data-running), capitulo "";
+  text-align: left;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22pt;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #20272d;
+  margin: 0 0 6mm 0;
+  hyphens: none;
+}
+
+.ebook-page h1.chapter-title:not([data-running-number]) {
+  string-set: running attr(data-running), capitulo "", pestana "";
+}
+
+/* WeasyPrint 69 no aplica :first al inicio de cada grupo de página nombrada.
+   El primer valor vacío queda en la apertura; el siguiente fija el cabecero
+   para las páginas posteriores, leído con string(..., first). */
+.ebook-page h1.chapter-title[data-running-number] {
+  break-before: auto;
+  page-break-before: auto;
+  string-set: running "", capitulo "";
+}
+
+.chapter-running {
+  string-set: running attr(data-running), capitulo attr(data-running-number);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-sep {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.6mm 0;
+  line-height: 1.2;
+}
+
+.chapter-name {
+  display: block;
+}
+
+.chapter-rule {
+  display: block;
+  width: 16mm;
+  height: 1.15mm;
+  margin-top: 3.2mm;
+  background: #994938;
+}
+
+.ebook-page h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.2;
+  color: #20272d;
+  margin: 7.5mm 0 2.8mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ebook-page h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.25;
+  color: #20272d;
+  margin: 5.5mm 0 2.2mm 0;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.en-una-frase {
+  margin: 0 0 5mm 0;
+  padding: 3.2mm 4.2mm 3.4mm 4.4mm;
+  background: #f6f3ed;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  line-height: 1.38;
+  hyphens: none;
+  text-align: left;
+}
+
+.en-una-frase strong {
+  display: block;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #17645d;
+  margin: 0 0 1.2mm 0;
+}
+
+.consejo {
+  background: #f6f3ed;
+  border-left: 2.2pt solid #17645d;
+  border-radius: 1.2mm;
+  padding: 2.4mm 3.4mm 2.6mm 3.6mm;
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.nota-regional {
+  margin: 3.2mm 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.nota-regional strong {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3e4450;
+}
+
+.incorrecto {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.incorrecto em {
+  color: #994938;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.audio-pendiente {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6a4e12;
+  hyphens: none;
+}
+
+.dia {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 0.6pt solid #e2dcd2;
+  border-radius: 1.4mm;
+  padding: 3mm 3.5mm 1.5mm 3.5mm;
+  margin: 0 0 4mm 0;
+  background: #fffdfb;
+}
+
+.dia p {
+  margin: 0 0 1.2mm 0;
+}
+
+.dia-check {
+  font-size: 14pt;
+  line-height: 1;
+  color: #17645d;
+}
+
+.dia .icono.semana {
+  color: #17645d;
+  vertical-align: -1mm;
+  margin-left: 2mm;
+}
+
+.nav-ejercicio {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  margin: -1mm 0 3mm 0;
+}
+
+.nav-ejercicio a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.ebook-page h2.exercise,
+.ebook-page h3.exercise {
+  background: #faecce;
+  border-left: 2.6pt solid #886218;
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+  color: #20272d;
+}
+
+.ebook-page h2.routine {
+  border-top: 0.8pt solid #dcede9;
+  padding-top: 4mm;
+}
+
+.ebook-page h3.know,
+.ebook-page h3.changes,
+.ebook-page h3.review {
+  border-radius: 1.2mm;
+  padding: 1.8mm 3.2mm 2mm 3.4mm;
+}
+
+.ebook-page h3.know {
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+}
+
+.ebook-page h3.changes {
+  background: #f3dfd7;
+  border-left: 2.6pt solid #994938;
+}
+
+.ebook-page h3.review {
+  background: #f6f3ed;
+  border-left: 2.6pt solid #886218;
+}
+
+.soluciones {
+  page: soluciones;
+  break-before: page;
+  page-break-before: always;
+  string-set: soluciones-top "", soluciones-middle attr(data-pestana), soluciones-bottom "";
+}
+
+.soluciones-cap-0,
+.soluciones-cap-3,
+.soluciones-cap-6,
+.soluciones-cap-9 {
+  string-set: soluciones-top attr(data-pestana), soluciones-middle "", soluciones-bottom "";
+}
+
+.soluciones-cap-2,
+.soluciones-cap-5,
+.soluciones-cap-8 {
+  string-set: soluciones-top "", soluciones-middle "", soluciones-bottom attr(data-pestana);
+}
+
+.ebook-page h2.solutions {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+  background: #faecce;
+  border-left: 3pt solid #886218;
+  border-radius: 1.4mm;
+  padding: 3.5mm 4mm;
+  margin: 0 0 2.2mm 0;
+}
+
+.solutions .icono {
+  width: 5mm;
+  height: 5mm;
+  vertical-align: -0.6mm;
+  margin-right: 2mm;
+  color: #886218;
+}
+
+.soluciones-aviso {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #886218;
+  margin: 0 0 1mm 0;
+}
+
+.soluciones-aviso strong {
+  color: #886218;
+}
+
+blockquote {
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  border-left: 2pt solid #886218;
+  background: #f6f3ed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Figuras -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure.ebook-figure {
+  margin: 4mm 0 3.5mm 0;
+  padding: 2mm 2mm 1.5mm 2mm;
+  background: #f6f3ed;
+  border-radius: 1.8mm;
+  max-height: 105mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 88mm;
+  width: auto;
+  height: auto;
+}
+
+figcaption {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 9pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e4450;
+  margin-top: 2.2mm;
+}
+
+/* --- Tablas --------------------------------------------------------------- */
+
+.ebook-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  margin: 3.5mm 0 4mm 0;
+  page-break-inside: auto;
+}
+
+.ebook-page th,
+.ebook-page td {
+  border: 0.4pt solid #e2dcd2;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+
+.ebook-page th {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  hyphens: none;
+  background: #f6f3ed;
+  color: #20272d;
+}
+
+.ebook-page table.lang-pair th {
+  background: #f3eee6;
+}
+
+.ebook-page thead {
+  display: table-header-group;
+}
+
+.ebook-page tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --- Listas ---------------------------------------------------------------- */
+
+.ebook-page ul,
+.ebook-page ol {
+  margin: 1.5mm 0 3.2mm 0;
+  padding-left: 5.5mm;
+}
+
+.ebook-chapter h3.exercise + ol,
+.ebook-chapter h3.exercise + ul,
+.ebook-chapter h3.exercise + p + ol,
+.ebook-chapter h3.exercise + p + ul {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ebook-page li {
+  margin: 1.1mm 0;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.ebook-page li p {
+  margin: 0;
+}
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.blank {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #20272d;
+}
+
+/* --- Enlaces --------------------------------------------------------------- */
+
+.ebook-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ebook-page a[href^="http"] {
+  color: #17645d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* --- Indice ---------------------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ebook-contents a {
+  color: #20272d;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  color: #5c6169;
+}
+
+.ebook-contents .indice-capitulo {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+  hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.indice-escena,
+.indice-detalle {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.indice-escena {
+  position: relative;
+  width: 33mm;
+  height: 20mm;
+  padding-right: 3mm;
+}
+
+.indice-escena img {
+  display: block;
+  width: 30mm;
+  height: 20mm;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1.2mm;
+}
+
+.indice-numero {
+  position: absolute;
+  right: 0;
+  top: 7.5mm;
+  width: 6mm;
+  height: 5mm;
+  border: 0.4pt solid #17645d;
+  border-radius: 0.8mm;
+  background: #f6f3ed;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 4.6mm;
+  text-align: center;
+}
+
+.indice-cap-0 .indice-numero,
+.indice-cap-3 .indice-numero,
+.indice-cap-6 .indice-numero,
+.indice-cap-9 .indice-numero {
+  top: 0;
+}
+
+.indice-cap-2 .indice-numero,
+.indice-cap-5 .indice-numero,
+.indice-cap-8 .indice-numero {
+  top: auto;
+  bottom: 0;
+}
+
+.indice-titulo {
+  display: block;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.indice-resumen {
+  margin: 1mm 0 0.4mm 0;
+  color: #3e4450;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.indice-soluciones {
+  margin: 0;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.indice-soluciones a {
+  color: #17645d;
+}
+
+.ebook-contents .indice-anexos {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid #d8d2c6;
+}
+
+.indice-anexos > li {
+  font-size: 12pt;
+}
+
+.indice-anexos-titulo {
+  font-weight: 700;
+}
+
+.ebook-contents ol ol {
+  margin: 1mm 0 0 4mm;
+  padding-left: 0;
+}
+
+.ebook-contents ol ol li {
+  margin: 0.4mm 0;
+  font-size: 9.5pt;
+}
+
+.ebook-contents ol ol a {
+  color: #5c6169;
+}
+
+.ebook-page h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.abertura {
+  margin: 0 0 4mm 0;
+}
+
+.abertura img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 96mm;
+  margin: 0 auto;
+  border-radius: 1.6mm;
+}
+
+.audio-marca {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #17645d;
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.audio-marca .icono {
+  vertical-align: -1.5pt;
+  margin-right: 0.6mm;
+}
+
+.audio-marca a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.objeto-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin: 3mm 0 4mm 0;
+}
+
+.objeto-grade figure {
+  width: 46%;
+  margin: 0;
+  padding: 2mm;
+  background: #f6f3ed;
+  border-radius: 1.4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.objeto-grade img {
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+
+.objeto-grade figcaption {
+  color: #20272d;
+  font-size: 9pt;
+}
+
+.ficha-imprimir {
+  border: 0.6pt dashed #17645d;
+  border-radius: 1.2mm;
+  padding: 3mm;
+  margin: 0 0 4mm 0;
+  break-inside: avoid;
+}
+
+.recorte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.recorte .carta {
+  width: 46%;
+  border: 0.4pt solid #17645d;
+  border-radius: 1mm;
+  padding: 2mm;
+  break-inside: avoid;
+}
+
+.pestaña {
+  string-set: pestana content();
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+}
+
+.icono.marca {
+  color: #17645d;
+  vertical-align: -2pt;
+  margin-right: 0.4mm;
+}
+
+.incorrecto .icono.marca {
+  color: #994938;
+}
+
+.diagrama {
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  max-height: 72mm;
+}
+
+.objeto-grade.densa figure {
+  width: 31%;
+}
+
+.objeto-grade.densa img,
+.objeto-grade.densa .senal {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.objeto-grade .senal {
+  display: block;
+  margin: 0 auto;
+}
+
+.tira {
+  display: flex;
+  gap: 1.6mm;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+}
+
+.tira .quadro {
+  flex: 1 1 0;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira .cuadro-img {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.tira .fala {
+  margin: 0;
+}
+
+.tira .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+}
+
+.indice-palabras {
+  columns: 2;
+  column-gap: 4mm;
+  font-size: 9pt;
+}
+
+.indice-palabras p {
+  margin: 0 0 0.8mm 0;
+  break-inside: avoid;
+}
+
+/* Componentes de la pasada 1.2: percurso (V0-05), gavetas (V4-02), montes (V9-04), miniaturas del Anexo A (VA-01). */
+
+.percurso {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.2mm 0;
+  margin: 4mm -1.2mm;
+  break-inside: avoid;
+}
+
+.percurso .paso {
+  display: table-cell;
+  border-radius: 2.4mm;
+  padding: 2.6mm 1mm 2.2mm;
+  text-align: center;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  color: #20272d;
+}
+
+.percurso .paso strong {
+  font-size: 9pt;
+}
+
+.percurso .p-sonidos strong { color: #17645d; }
+.percurso .p-palabras strong { color: #994938; }
+.percurso .p-gramatica strong { color: #17645d; }
+.percurso .p-habla strong { color: #994938; }
+.percurso .p-plan strong { color: #20272d; }
+
+.percurso .flecha {
+  display: table-cell;
+  width: 5mm;
+  vertical-align: middle;
+  text-align: center;
+  color: #17645d;
+  font-size: 12pt;
+}
+
+.gavetas {
+  display: flex;
+  gap: 2.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.gavetas .gaveta {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  border-top: 1.1mm solid #17645d;
+  padding: 2.4mm 2mm;
+  text-align: center;
+}
+
+.gavetas .gaveta-n {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #17645d;
+}
+
+.gavetas .gaveta-t {
+  margin: 1mm 0;
+  font-size: 8.4pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e {
+  margin: 0;
+  font-size: 8.2pt;
+  color: #20272d;
+}
+
+.gavetas .gaveta-e em {
+  color: #17645d;
+}
+
+.montes {
+  display: flex;
+  gap: 4mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.montes .monte {
+  flex: 1;
+  border-radius: 2.4mm;
+  background: #f6f3ed;
+  border: 0.35mm solid #d8d2c6;
+  padding: 2.6mm;
+  text-align: center;
+}
+
+.montes .monte-t {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  color: #20272d;
+}
+
+.montes .monte-s {
+  margin: 0.6mm 0 1.6mm;
+  font-size: 8pt;
+  color: #994938;
+}
+
+.montes .monte img {
+  width: 14mm;
+  margin: 0 1mm;
+  vertical-align: middle;
+}
+
+.montes .mezclado {
+  background: #dcede9;
+  border-color: #17645d;
+}
+
+.montes .mezclado .monte-s {
+  color: #17645d;
+}
+
+.montes .tarjeta-g {
+  display: inline-block;
+  border-radius: 1.6mm;
+  background: #ffffff;
+  border: 0.3mm solid #17645d;
+  color: #20272d;
+  font-size: 8.4pt;
+  padding: 1.2mm 2mm;
+  margin: 0.8mm;
+}
+
+.montes .mezclado .tarjeta-g:nth-of-type(2) { transform: rotate(-4deg); }
+.montes .mezclado .tarjeta-g:nth-of-type(3) { transform: rotate(3deg); }
+
+.anexo-a-img {
+  width: 9mm;
+  vertical-align: middle;
+  margin-right: 1.2mm;
+}
+
+.anexo-a-tres .anexo-a-img {
+  width: 6.5mm;
+  margin-right: 0.6mm;
+}
+
+.percurso { width: 100%; }
+
+/* --- Cómo leer este libro --------------------------------------------------- */
+
+.ebook-guide h1.chapter-title,
+.ebook-closing h1.chapter-title {
+  font-size: 21pt;
+  margin-bottom: 3.5mm;
+}
+
+.guia-intro {
+  margin: 0 0 3mm 0;
+  color: #3e4450;
+  font-size: 10pt;
+}
+
+.guia-visual {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guia-linea {
+  display: table-row;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.guia-miniatura,
+.guia-descripcion {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid #e2dcd2;
+  padding: 1.5mm 0;
+}
+
+.guia-miniatura {
+  width: 46mm;
+  padding-right: 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.2;
+}
+
+.guia-descripcion {
+  padding-left: 2.5mm;
+  font-size: 10pt;
+  line-height: 1.25;
+}
+
+.guia-miniatura .guia-es {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  color: #994938;
+}
+
+.guia-etiqueta {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5mm 2mm;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.guia-etiqueta .icono {
+  width: 4mm;
+  height: 4mm;
+  margin-right: 1.2mm;
+  vertical-align: -0.8mm;
+}
+
+.guia-consejo .guia-etiqueta {
+  background: #f6f3ed;
+  border-left: 2pt solid #17645d;
+  color: #17645d;
+}
+
+.guia-regional .guia-etiqueta {
+  padding-left: 0;
+  color: #3e4450;
+}
+
+.guia-ejercicio .guia-etiqueta,
+.guia-soluciones .guia-etiqueta {
+  background: #faecce;
+  border-left: 2pt solid #886218;
+  color: #20272d;
+}
+
+.guia-rutina .guia-etiqueta {
+  border-top: 0.7pt solid #17645d;
+  color: #17645d;
+}
+
+/* --- Cierre ---------------------------------------------------------------- */
+
+.cierre-destacado {
+  margin: 3mm 0 5mm 0;
+  padding: 4mm;
+  background: #dcede9;
+  border-left: 2.6pt solid #17645d;
+  border-radius: 1.4mm;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.ebook-closing a {
+  color: #17645d;
+  text-decoration: underline;
+}
+
+.tarjeta-audio {
+  margin-top: 7mm;
+  padding: 4mm;
+  background: #f6f3ed;
+  border: 0.6pt solid #17645d;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tarjeta-audio h2 {
+  margin: 0 0 2.5mm 0;
+  color: #17645d;
+  font-size: 15pt;
+}
+
+.tarjeta-audio h2 .icono {
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2mm;
+  vertical-align: -0.6mm;
+}
+
+.tarjeta-audio p {
+  margin: 0;
+}
+
+/* --- Créditos en ficha ------------------------------------------------------ */
+
+.ebook-credits {
+  font-size: 7.5pt;
+  line-height: 1.22;
+}
+
+.ebook-credits h1.chapter-title {
+  font-size: 19pt;
+  margin-bottom: 3mm;
+}
+
+.ebook-credits .chapter-rule {
+  margin-top: 2mm;
+}
+
+.ficha-tecnica {
+  width: 100%;
+}
+
+.ficha-linea {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: 0.4pt solid #d8d2c6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ficha-rotulo,
+.ficha-valor {
+  display: table-cell;
+  vertical-align: top;
+  padding: 1mm 0;
+}
+
+.ficha-rotulo {
+  width: 23mm;
+  padding-right: 2.5mm;
+  color: #17645d;
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: none;
+}
+
+.ficha-valor p {
+  margin: 0 0 0.8mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+.ficha-valor p:last-child {
+  margin-bottom: 0;
+}
+
+.ficha-valor .audio-marca {
+  font-size: 7pt;
+}
+
+/* Tiras R1 y cartones asociados: diálogo siempre en HTML, sin flexbox. */
+.tira-r1 {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 1.6mm 0;
+  margin: 2mm 0 3mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tira-r1 .quadro {
+  display: table-cell;
+  vertical-align: top;
+  background: #f6f3ed;
+  border-radius: 1.2mm;
+  padding: 1.4mm;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 .cuadro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56mm;
+  object-fit: contain;
+  border-radius: 0.8mm;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .objeto-img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  object-fit: contain;
+  margin: 0 auto 1mm auto;
+}
+
+.tira-r1 .fala {
+  margin: 0 0 0.7mm 0;
+}
+
+.tira-r1 .quien {
+  font-family: 'Libro Sans', 'Liberation Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 8pt;
+  color: #17645d;
+}
+
+.tira-r1 .glosa {
+  margin: 0.5mm 0 0 0;
+  color: #5c6169;
+  font-size: 8pt;
+  line-height: 1.25;
+}
+
+.tira-r1 figcaption {
+  text-align: center;
+  margin-top: 1mm;
+}
+
+.tira-r1 .quadro > :last-child {
+  margin-bottom: 0;
+}
+</style>
+<div lang="es">
+<div class="ebook-page ebook-chapter cap-05">
+<p class="pestaña" aria-hidden="true">5</p><h1 id="cap05" class="chapter-title" data-running="Lo que el español no tiene" data-running-number="Capítulo 5"><span class="chapter-kicker">Capítulo 5</span><span class="chapter-sep"> — </span><span class="chapter-name">Lo que el español no tiene</span><span class="chapter-rule"></span></h1><span class="chapter-running" aria-hidden="true" data-running="Lo que el español no tiene" data-running-number="Capítulo 5"></span>
+<p class="en-una-frase"><strong>En una frase.</strong> Dos formas que tu español no tiene, y un puñado de palabras que las disparan. <em lang="pt-BR">Quando</em>, <em lang="pt-BR">se</em>, <em lang="pt-BR">assim que</em>, <em lang="pt-BR">enquanto</em> y <em lang="pt-BR">quem</em>.</p>
+
+<figure class="ebook-figure abertura"><img src="../../illustrations/v5-01.jpg" alt="Apertura. Llamada en la sala de llegadas, con maleta." /><figcaption>Apertura. Llamada en la sala de llegadas, con maleta.</figcaption></figure>
+<p><strong>Pilar.</strong> Gramática que el español no tiene.</p>
+<p>Al terminar podrás: completar <em lang="pt-BR">tiver</em> y <em lang="pt-BR">chegarem</em> con la tabla ya a la vista (Mini ejercicio 1); traducir una condición al futuro de subjuntivo (Mini ejercicio 2); elegir el infinitivo personal cuando cambia el sujeto (Mini ejercicio 3).</p>
+<p>En los capítulos anteriores el español te ha jugado a favor y en contra: te ha dado palabras que reconoces al vuelo y te ha tendido trampas con las que se parecen. Este capítulo trata de otra cosa. El portugués de Brasil tiene formas verbales que el español estándar no tiene, y si tu lengua no las tiene, no las piensas al construir la frase. La dificultad de este capítulo es esa: son formas sin equivalente que el hispanohablante evita o reemplaza por estructuras españolas. Verás primero el futuro de subjuntivo, con los desencadenantes que lo activan y una regla práctica para formarlo. Después el infinitivo personal. Y al final, dónde aparecen en el habla de Brasil y cómo evitar que tu español se cuele por la puerta trasera.</p>
+<h2>Lo que falta en tu español</h2>
+<p>Antes de entrar en materia, una aclaración sobre ti mismo: lo que traigas de tu español sobre el subjuntivo depende de tu punto de partida, porque no todos los hispanohablantes llegan con el mismo manejo de ese modo <a class="fuente" href="#fuente-F49">[F49]</a>. No importa si vienes de repasar tu propia gramática o si hace años que no la miras; aquí partimos de cero con estas formas.</p>
+<p>Estas son las que vas a trabajar:</p>
+<ul>
+<li><strong>El futuro de subjuntivo.</strong> Es la forma que el portugués de Brasil usa en frases como <em lang="pt-BR">Quando você chegar, me liga.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">5.01</a></span> (Cuando llegues, me llamas.) y <em lang="pt-BR">Se eu puder, vou com você.</em> <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">5.01</a></span> (Si puedo, voy contigo.)</li>
+<li><strong>El infinitivo personal.</strong> Es un infinitivo que se conjuga con sujeto: <em lang="pt-BR">É importante nós falarmos antes da reunião.</em> (Es importante que hablemos antes de la reunión.)</li>
+</ul>
+<p>En el primer caso, el español resuelve la frase con el presente de subjuntivo («Cuando llegues») o con el presente de indicativo («Si puedo»). En el segundo, no hay forma que le corresponda: el español estándar no tiene equivalente del infinitivo personal <a class="fuente" href="#fuente-F29">[F29]</a>. Por eso este capítulo no se aprende comparando palabra por palabra: se aprende como gramática nueva, con tu español de contraste.</p>
+<h2>El futuro de subjuntivo: la forma de las condiciones</h2>
+<p>El nombre suena a examen, pero la forma es de todos los días. Se usa en frases que hablan de algo que todavía no ha pasado: una condición, un momento futuro, algo que depende de que otra cosa ocurra. El portugués de Brasil la usa de manera muy común en el habla <a class="fuente" href="#fuente-F41">[F41]</a> y la vas a encontrar después de unas palabras que la disparan. Los más frecuentes son <em lang="pt-BR">quando</em>, <em lang="pt-BR">assim que</em>, <em lang="pt-BR">enquanto</em>, <em lang="pt-BR">se</em> y <em lang="pt-BR">quem</em> <a class="fuente" href="#fuente-F41">[F41]</a>. En adelante las llamo desencadenantes. También aparece después de <em lang="pt-BR">como</em>, <em lang="pt-BR">onde</em>, <em lang="pt-BR">o que</em>, <em lang="pt-BR">depois que</em> y <em lang="pt-BR">sempre que</em>: <em lang="pt-BR">Pode sentar onde quiser.</em> (Puedes sentarte donde quieras.)</p>
+<p>Mira cómo resuelve el portugués lo que tu español resuelve de otra manera:</p>
+<ul>
+<li><em lang="pt-BR">Quando você chegar, me liga.</em> (Cuando llegues, me llamas.) En español, presente de subjuntivo.</li>
+<li><em lang="pt-BR">Assim que ele terminar o trabalho, podemos sair.</em> (En cuanto termine el trabajo, podemos salir.) En español, presente de subjuntivo.</li>
+<li><em lang="pt-BR">Enquanto você estiver aqui, pode usar meu carro.</em> (Mientras estés aquí, puedes usar mi carro.) En español, presente de subjuntivo.</li>
+<li><em lang="pt-BR">Quem quiser participar, precisa se inscrever até sexta.</em> (Quien quiera participar tiene que inscribirse a más tardar el viernes.) En español, presente de subjuntivo.</li>
+<li><em lang="pt-BR">Se eu puder, vou com você.</em> (Si puedo, voy contigo.) En español, presente de indicativo.</li>
+<li><em lang="pt-BR">Se precisar de ajuda, me liga.</em> (Si necesitas ayuda, llámame.)</li>
+<li><em lang="pt-BR">Quando eu tiver tempo, te explico.</em> (Cuando tenga tiempo, te lo explico.)</li>
+</ul>
+<p class="nota-regional"><strong>Nota regional · España.</strong> En el ejemplo de arriba, «carro» es «coche».</p>
+<figure class="ebook-figure"><img src="../../illustrations/img08-futuro-subjuntivo.png" alt="Quando, se y assim que, solo si todavía no pasó. El verbo en color es la forma nueva. Se eu puder, vou com você, sin espacio antes de la coma. Un hábito real va en indicativo." /><figcaption>Quando, se y assim que, solo si todavía no pasó. El verbo en color es la forma nueva. Se eu puder, vou com você, sin espacio antes de la coma. Un hábito real va en indicativo.</figcaption></figure>
+<p>El dibujo marca el verbo nuevo en <em lang="pt-BR">quando</em>, <em lang="pt-BR">se</em> y <em lang="pt-BR">assim que</em>, y escribe el límite en cada ficha: todavía no pasó. Si el hábito ya es real, la lámina no se aplica: <em lang="pt-BR">Se chove, eu fico em casa.</em></p>
+<p>Lo que tienes que grabar es más estrecho que «todo el subjuntivo». Estos desencadenantes piden futuro de subjuntivo cuando la frase habla de algo que todavía no ha pasado <a class="fuente" href="#fuente-F41">[F41]</a>:</p>
+<ul>
+<li>donde tu español pone presente de subjuntivo («cuando llegues», «en cuanto termine», «mientras estés», «quien quiera»);</li>
+<li>y donde tu español pone indicativo con un «si» de futuro («si puedo»).</li>
+</ul>
+<p>No traslades esa forma al resto del subjuntivo. «Quiero que vengas» sigue en presente de subjuntivo: <em lang="pt-BR">Quero que você venha.</em> El futuro de subjuntivo no entra ahí.</p>
+<p>El presente de subjuntivo irregular no se forma como el futuro. No es una conjugación; es un contraste para lo que ya viste y para lo que viene:</p>
+<p><em lang="pt-BR">seja, esteja, tenha, vá, saiba, queira, possa, faça.</em></p>
+<p>En el <a href="#cap04">capítulo 4</a> aparecen <em lang="pt-BR">chova</em> y <em lang="pt-BR">esteja</em>; aquí, <em lang="pt-BR">venha</em> y <em lang="pt-BR">saibam</em>. Son de ese presente, no del futuro de subjuntivo.</p>
+<p>Tampoco entra cuando <em lang="pt-BR">se</em> o <em lang="pt-BR">enquanto</em> hablan de un hábito o de algo que ya está pasando. Ahí va el indicativo:</p>
+<ul>
+<li><em lang="pt-BR">Se chove, eu fico em casa.</em> (Si llueve, me quedo en casa.) Es un hábito.</li>
+<li><em lang="pt-BR">Se chover amanhã, eu fico em casa.</em> (Si llueve mañana, me quedo en casa.) Todavía no pasó: futuro de subjuntivo.</li>
+<li><em lang="pt-BR">Enquanto você fala, eu escuto.</em> (Mientras hablas, yo escucho.) Está pasando ahora.</li>
+<li><em lang="pt-BR">Enquanto você estiver aqui, pode usar meu carro.</em> (Mientras estés aquí, puedes usar mi carro.) Ese tiempo todavía no empezó, o todavía no terminó.</li>
+</ul>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-03-habito.jpg" alt="Hábito: cuando llueve, Lucía se queda en casa." /><figcaption class="glosa">Hábito real: indicativo.</figcaption></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-03-amanha.jpg" alt="Plan: si mañana llueve, Lucía se quedará en casa." /><figcaption class="glosa">Todavía no pasó: futuro de subjuntivo.</figcaption></figure>
+</div>
+
+<p>La regla sin excepciones es la de más abajo, y vale para construir la forma. No vale para decidir el momento: eso depende de si la situación ya es real.</p>
+<h2>Cómo se forma: una regla sin excepciones</h2>
+<p>La regla práctica es corta: parte de la tercera persona del plural del pretérito perfecto simple («ellos hicieron»), y quítale el final <em lang="pt-BR">-am</em>. Lo que queda es el futuro de subjuntivo. La regla no tiene excepciones y vale tanto para los verbos regulares como para los irregulares <a class="fuente" href="#fuente-F41">[F41]</a>.</p>
+<p>El pretérito perfecto simple regular (<em lang="pt-BR">falei/falou</em>, <em lang="pt-BR">comi/comeu</em>, <em lang="pt-BR">parti/partiu</em>) está en el <a href="#cap07">capítulo 7</a>, en «Unas formas, no una tabla». La regla de aquí parte de la tercera persona del plural de ese pretérito (<em lang="pt-BR">falaram</em> → <em lang="pt-BR">falar</em>).</p>
+<p>Con los irregulares, que son los que más te van a servir:</p>
+<ul>
+<li><em lang="pt-BR">fizeram</em> da lugar a <em lang="pt-BR">fizer</em> (hacer).</li>
+<li><em lang="pt-BR">puderam</em> da lugar a <em lang="pt-BR">puder</em> (poder).</li>
+<li><em lang="pt-BR">tiveram</em> da lugar a <em lang="pt-BR">tiver</em> (tener).</li>
+<li><em lang="pt-BR">foram</em> da lugar a <em lang="pt-BR">for</em> (ser, ir).</li>
+<li><em lang="pt-BR">quiseram</em> da lugar a <em lang="pt-BR">quiser</em> (querer).</li>
+<li><em lang="pt-BR">souberam</em> da lugar a <em lang="pt-BR">souber</em> (saber).</li>
+</ul>
+<p>Ojo con el par <em lang="pt-BR">vier</em> (venir) × <em lang="pt-BR">vir</em> (ver): suenan parecido y se escriben casi igual. <em lang="pt-BR">Quando você vier, a gente conversa.</em> (Cuando vengas, conversamos.) × <em lang="pt-BR">Quando você vir o resultado, me conta.</em> (Cuando veas el resultado, me cuentas.) <span class="audio-marca"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M4 10v4h3l4 3V7L7 10H4zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><a href="#audio-libro">5.02</a></span></p>
+<p>Con los regulares la forma coincide con el infinitivo: <em lang="pt-BR">falaram</em> da lugar a <em lang="pt-BR">falar</em>, <em lang="pt-BR">comeram</em> da lugar a <em lang="pt-BR">comer</em> y <em lang="pt-BR">partiram</em> da lugar a <em lang="pt-BR">partir</em>. No te confundas: en <em lang="pt-BR">Quando você falar com ela, explica a situação.</em> (Cuando hables con ella, explica la situación.) el verbo está en futuro de subjuntivo, aunque tenga la misma forma que el infinitivo.</p>
+<p>El resto de las personas usa estas terminaciones, las mismas del infinitivo personal:</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Forma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eu</td>
+<td><em lang="pt-BR">chegar</em></td>
+</tr>
+<tr>
+<td>tu</td>
+<td><em lang="pt-BR">chegares</em></td>
+</tr>
+<tr>
+<td>você, ele, ela, a gente</td>
+<td><em lang="pt-BR">chegar</em></td>
+</tr>
+<tr>
+<td>nós</td>
+<td><em lang="pt-BR">chegarmos</em></td>
+</tr>
+<tr>
+<td>vocês, eles, elas</td>
+<td><em lang="pt-BR">chegarem</em></td>
+</tr>
+</tbody>
+</table>
+<p>En Brasil vas a necesitar sobre todo <em lang="pt-BR">você</em>, <em lang="pt-BR">a gente</em>, <em lang="pt-BR">nós</em> y <em lang="pt-BR">vocês</em>. <em lang="pt-BR">A gente</em> va con la forma de <em lang="pt-BR">você</em> (<em lang="pt-BR">quando a gente chegar</em>), no con la de <em lang="pt-BR">nós</em>. <em lang="pt-BR">Chegares</em> es la forma de <em lang="pt-BR">tu</em>: reconócela si la oyes. Si tú dices <em lang="pt-BR">você</em>, no la necesitas para hablar.</p>
+<p>Así tienes <em lang="pt-BR">Quando eu tiver o resultado, te aviso.</em> (Cuando tenga el resultado, te aviso.) y <em lang="pt-BR">Se não fizer sol, ficamos em casa.</em> (Si no hace sol, nos quedamos en casa.)</p>
+<h3 class="exercise">Mini ejercicio 1: completa con la forma correcta</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Completa cada frase con el futuro de subjuntivo del verbo entre paréntesis.</p>
+<ol>
+<li>Quando nós (ter) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> tempo, vamos conversar.</li>
+<li>Se você (poder) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, traz o computador.</li>
+<li>Quem (querer) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> café, avisa.</li>
+<li>Assim que eles (chegar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, começamos.</li>
+<li>Enquanto ela (estar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> aqui, fica tranquilo.</li>
+</ol>
+<p>Las respuestas de este capítulo están en Soluciones, al final. Los pedidos de los ejemplos (<em lang="pt-BR">me liga</em>, <em lang="pt-BR">traz</em>, <em lang="pt-BR">avisa</em>) usan la forma del habla. El <a href="#cap06">capítulo 6</a> explica por qué no dicen <em lang="pt-BR">ligue</em> o <em lang="pt-BR">traga</em>.</p>
+<h3 class="exercise">Mini ejercicio 2: traduce al portugués</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Usa el futuro de subjuntivo en cada frase.</p>
+<ol>
+<li>Cuando puedas, me mandas el mensaje.</li>
+<li>Quien quiera venir, es bienvenido.</li>
+<li>En cuanto lleguen, empezamos.</li>
+<li>Si no hace sol, nos quedamos en casa.</li>
+</ol>
+<h2>El infinitivo personal: el verbo con sujeto</h2>
+<p>El infinitivo personal es un infinitivo con persona. Además del <em lang="pt-BR">-r</em> final, tiene <em lang="pt-BR">-res</em>, <em lang="pt-BR">-rmos</em> y <em lang="pt-BR">-rem</em>. Con <em lang="pt-BR">falar</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Forma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eu</td>
+<td><em lang="pt-BR">falar</em></td>
+</tr>
+<tr>
+<td>tu</td>
+<td><em lang="pt-BR">falares</em></td>
+</tr>
+<tr>
+<td>você, ele, ela, a gente</td>
+<td><em lang="pt-BR">falar</em></td>
+</tr>
+<tr>
+<td>nós</td>
+<td><em lang="pt-BR">falarmos</em></td>
+</tr>
+<tr>
+<td>vocês, eles, elas</td>
+<td><em lang="pt-BR">falarem</em></td>
+</tr>
+</tbody>
+</table>
+<p>La primera orientación, y la más útil, es esta: se usa cuando esa acción tiene un sujeto distinto del de la frase principal. No es la descripción completa de todos los casos. Ahí el español estándar no tiene forma que le corresponda <a class="fuente" href="#fuente-F29">[F29]</a>. Tu lengua resuelve el hueco con «para que» más subjuntivo, o con un infinitivo sin sujeto.</p>
+<ul>
+<li><em lang="pt-BR">É importante nós falarmos antes da reunião.</em> (Es importante que hablemos antes de la reunión.)</li>
+<li><em lang="pt-BR">Antes de vocês saírem, vou conferir os documentos.</em> (Antes de que salgan, voy a revisar los documentos.)</li>
+<li><em lang="pt-BR">O gerente pediu para nós preenchermos o formulário.</em> (El gerente pidió que completáramos el formulario.)</li>
+<li><em lang="pt-BR">Chegamos cedo para vocês terem tempo de comer.</em> (Llegamos temprano para que tengan tiempo de comer.)</li>
+</ul>
+<p>El español tiene algo parecido, sin terminación: «antes de salir ustedes». El portugués marca la persona en el verbo: <em lang="pt-BR">antes de vocês saírem</em>.</p>
+<p>Compara el par completo. El español dice «para que sepan la respuesta»; el portugués dice <em lang="pt-BR">para eles saberem a resposta</em> (Para que sepan la respuesta). El <em lang="pt-BR">-em</em> de <em lang="pt-BR">saberem</em> es el que lleva la marca de persona: es el sujeto <em lang="pt-BR">eles</em> metido dentro del verbo.</p>
+<p>Cuando quien hace la segunda acción es la misma persona que hace la primera, el portugués usa el infinitivo común, igual que el español: <em lang="pt-BR">Vou sair para saber a resposta.</em> (Voy a salir para saber la respuesta.) La pregunta que decide la forma es una: ¿quién hace esa segunda acción?</p>
+<p><em lang="pt-BR">Até</em> entra en el mismo grupo. Si el sujeto cambia, el infinitivo se conjuga: <em lang="pt-BR">Vamos esperar até eles voltarem.</em> (Vamos a esperar hasta que vuelvan.) Si el sujeto es el mismo, no se conjuga: <em lang="pt-BR">Vou ficar até terminar.</em> (Me quedo hasta terminar.)</p>
+<h3 class="exercise">Mini ejercicio 3: elige la forma</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Completa con el infinitivo personal o con el infinitivo común, según corresponda.</p>
+<ol>
+<li>É importante vocês (responder) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> hoje.</li>
+<li>Vamos esperar aqui até eles (voltar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>.</li>
+<li>Saímos cedo para (resolver) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> isso logo.</li>
+<li>Ele pediu para eu (falar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> com a diretora.</li>
+</ol>
+<h2>Dónde lo vas a oír en Brasil</h2>
+<p>El futuro de subjuntivo es una forma muy común en el habla de Brasil <a class="fuente" href="#fuente-F41">[F41]</a>. Aparece cuando dos personas quedan algo, ponen una condición o hablan de un plan que todavía no es real. No lo piden <em lang="pt-BR">quando</em>, <em lang="pt-BR">se</em> ni <em lang="pt-BR">enquanto</em> cada vez que aparecen: si el hábito ya es real, o si algo está pasando ahora, va el indicativo, como viste arriba. Por eso vas a oír la forma mucho antes de tenerla dominada, y también vas a oír las mismas palabras sin ella.</p>
+<p>Un cambio de planes cualquiera. Lucía llega. Thiago la espera.</p>
+<div class="tira-r1">
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-06-malas-1.jpg" alt="Lucía pide ayuda con las maletas." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Se você puder, me ajuda com as malas.</em></p><p class="glosa">Si puedes, ayúdame con las maletas.</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-06-malas-2.jpg" alt="Thiago lleva las maletas." /><p class="fala"><span class="quien">Thiago.</span> <em lang="pt-BR">Claro. Assim que terminarmos aqui, vamos almoçar.</em></p><p class="glosa">En cuanto terminemos aquí, vamos a almorzar.</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-06-malas-3.jpg" alt="Terminan y proponen ir a almorzar." /><p class="fala"><span class="quien">Lucía.</span> <em lang="pt-BR">Combinado. Quando a gente chegar no centro, te mostro o caminho.</em></p><p class="glosa">De acuerdo. Cuando lleguemos al centro, te enseño el camino.</p></figure>
+<figure class="quadro"><img class="cuadro-img" src="../../illustrations/v5-06-malas-4.jpg" alt="Caminan hacia el centro." /><p class="fala"><span class="quien">Thiago.</span> <em lang="pt-BR">Ótimo. Enquanto você estiver aqui, tem onde ficar.</em></p><p class="glosa">¡Genial! Mientras estés aquí, tienes dónde quedarte.</p></figure>
+</div>
+
+<p>Repara en <em lang="pt-BR">terminarmos</em>: lleva la marca de <em lang="pt-BR">nós</em>, la misma que vas a ver en el infinitivo personal. Las dos formas se tocan, y aprenderlas juntas te ahorra trabajo.</p>
+<p>El infinitivo personal aparece en combinaciones que conviene llevarte enteras: <em lang="pt-BR">para eles...</em>, <em lang="pt-BR">antes de vocês...</em>, <em lang="pt-BR">é importante nós...</em>, <em lang="pt-BR">pedir para alguém...</em>. Si recuerdas el bloque completo, la forma sale sola.</p>
+<h2>Cuando tu español se cuela</h2>
+<p>Aquí va la advertencia de este capítulo. El error típico es copiar el subjuntivo presente del español y decir <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Quando eu tenha tempo</span>, calco de «cuando tenga tiempo», o <span class="incorrecto"><svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg> Assim que eu saiba</span>, calco de «en cuanto sepa». Esas formas existen en portugués en otras frases. Después de <em lang="pt-BR">quando</em> o <em lang="pt-BR">assim que</em>, cuando lo que se dice todavía no pasó, manda el futuro de subjuntivo <a class="fuente" href="#fuente-F41">[F41]</a>. Lo que corresponde es <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Quando eu tiver tempo</em> y <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">Assim que eu souber</em>. Si el hábito ya es real, no fuerces esa forma: <em lang="pt-BR">Se chove, eu fico em casa.</em></p>
+<p>Hay una segunda salida, más silenciosa: evitar la forma. Es fácil preferir una estructura española que suena más segura y saltarse el futuro de subjuntivo o el infinitivo personal. Con el infinitivo personal hay un matiz: el portugués también admite <em lang="pt-BR">para que eles saibam</em>, con subjuntivo, y esa frase no es un error. Si esa es tu única opción, el infinitivo personal sigue fuera de tu repertorio, y es la forma que este capítulo te pide dominar.</p>
+<p>Lo mismo con el futuro de subjuntivo: si lo cambias por el presente, la frase se entiende, pero suena a traducción. <strong>Consejo.</strong> No esperes a tener la forma perfecta para usarla. Empieza por los desencadenantes y por <em lang="pt-BR">ter</em>, <em lang="pt-BR">poder</em>, <em lang="pt-BR">querer</em>, <em lang="pt-BR">saber</em> y <em lang="pt-BR">fazer</em>. El resto se suma con la práctica.</p>
+<h2 class="exercise">Ejercicios</h2><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<h3 class="exercise">Frases para completar</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Completa con el futuro de subjuntivo del verbo entre paréntesis.</p>
+<ol>
+<li>Quando eu (poder) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, te ligo.</li>
+<li>Se ela (querer) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, pode ir junto.</li>
+<li>Assim que nós (terminar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, saímos.</li>
+<li>Quem (saber) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> a resposta, avisa.</li>
+<li>Enquanto você (estar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> no Brasil, fala português.</li>
+<li>Quando eles (fazer) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span> o curso, voltam.</li>
+<li>Assim que você (chegar) <span class="blank">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</span>, me avisa.</li>
+</ol>
+<h3 class="exercise">Traduce al portugués</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Usa el futuro de subjuntivo o el infinitivo personal, según pida cada frase.</p>
+<ol>
+<li>Cuando tengas tiempo, me llamas.</li>
+<li>Quien quiera café, avisa.</li>
+<li>En cuanto termine la reunión, salimos.</li>
+<li>Es importante que nosotros hablemos hoy.</li>
+<li>Antes de que ustedes salgan, revisamos los documentos.</li>
+<li>Para que ellos sepan la respuesta, vamos a llamarlos.</li>
+</ol>
+<h3 class="exercise">Tarjetas de recuperación</h3><p class="nav-ejercicio"><a href="#sol05">Soluciones</a></p>
+<p>Prepara una tarjeta para cada desencadenante y para cada verbo irregular de la lista de formación. En una cara escribes la forma en portugués, en la otra su uso y una frase corta tuya. Empieza por <em lang="pt-BR">quando, assim que, enquanto, se, quem</em> y por <em lang="pt-BR">fizer, puder, tiver, for, quiser, souber</em>. Al repasarlas, intenta decir la solución antes de mirarla.</p>
+<h2 class="routine">Rutina de práctica</h2>
+<h3>Recuperación y autoevaluación</h3>
+<p>Responde sin mirar y comprueba en Soluciones.</p>
+<ol>
+<li>¿Qué desencadenantes activan el futuro de subjuntivo, y en qué caso <em lang="pt-BR">se</em> y <em lang="pt-BR">enquanto</em> no lo activan?</li>
+<li>Escribe sin mirar el futuro de subjuntivo de <em lang="pt-BR">fazer</em>, <em lang="pt-BR">poder</em>, <em lang="pt-BR">ter</em> y <em lang="pt-BR">saber</em>.</li>
+<li>¿Qué regla práctica resume la formación de esa forma y de qué parte del verbo partes?</li>
+<li>Traduce sin mirar: «Cuando llegues, me llamas.»</li>
+<li>¿Qué es el infinitivo personal y qué terminaciones lo marcan?</li>
+<li>Di dos frases con infinitivo personal y tradúcelas al español.</li>
+</ol>
+<p>Marca lo que falló y escríbelo a mano. Eso es lo que repites la próxima vez.</p>
+<h3 class="review">Repaso espaciado</h3>
+<p>Vuelve en otro momento. Cada vuelta se hace intentando recordar antes de mirar.</p>
+<h3 class="know">Lo que ya sabes</h3>
+<p>Ya sabes cuándo el español pone el subjuntivo y cuándo el indicativo: tus frases con <em lang="pt-BR">cuando</em>, <em lang="pt-BR">en cuanto</em>, <em lang="pt-BR">mientras</em>, <em lang="pt-BR">si</em> y <em lang="pt-BR">quien</em> ya funcionan en tu lengua. Reconoces el infinitivo como la forma base del verbo. Y ya tienes el significado de los desencadenantes: lo que cambia es la forma verbal que viene detrás.</p>
+<h3 class="changes">Lo que cambia</h3>
+<p>Tienes que dejar de trasladar tu subjuntivo presente a <em lang="pt-BR">quando</em>, <em lang="pt-BR">assim que</em>, <em lang="pt-BR">enquanto</em>, <em lang="pt-BR">se</em> y <em lang="pt-BR">quem</em> cuando lo que dices todavía no es un hecho: ahí va el futuro de subjuntivo <a class="fuente" href="#fuente-F41">[F41]</a>. Si es un hábito o ya está pasando, <em lang="pt-BR">se</em> y <em lang="pt-BR">enquanto</em> van en indicativo. «Quiero que» y el resto del subjuntivo español no se convierten en esta forma: <em lang="pt-BR">Quero que você venha.</em> La forma se construye desde la tercera persona del plural del pretérito perfecto simple, sin el final <em lang="pt-BR">-am</em>, y esa regla de formación no tiene excepciones <a class="fuente" href="#fuente-F41">[F41]</a>. Tienes que aprender el infinitivo personal, que no tiene equivalente en el español estándar <a class="fuente" href="#fuente-F29">[F29]</a>, también detrás de <em lang="pt-BR">até</em> cuando cambia el sujeto. Y tienes que vigilar la tendencia a evitar estas dos formas: la frase se entiende, pero suena a traducción.</p>
+<section class="soluciones soluciones-cap-5" data-pestana="5">
+<h2 id="sol05" class="solutions"><svg class="icono icono-soluciones" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/></svg><span>Soluciones</span></h2>
+<p class="soluciones-aviso"><strong>Intenta antes de mirar.</strong></p>
+<p class="nav-ejercicio"><a href="#cap05">← volver al capítulo</a></p>
+<p><strong>Mini ejercicio 1.</strong> 1. <em lang="pt-BR">tiver</em>. 2. <em lang="pt-BR">puder</em>. 3. <em lang="pt-BR">quiser</em>. 4. <em lang="pt-BR">chegarem</em>. 5. <em lang="pt-BR">estiver</em>.</p>
+<p><strong>Mini ejercicio 2.</strong> 1. <em lang="pt-BR">Quando você puder, me manda a mensagem.</em> 2. <em lang="pt-BR">Quem quiser vir é bem-vindo.</em> Si la persona es mujer, <em lang="pt-BR">bem-vinda</em>; si el grupo es mixto, <em lang="pt-BR">bem-vindos</em> o <em lang="pt-BR">bem-vindas</em>. 3. <em lang="pt-BR">Assim que eles chegarem, começamos.</em> 4. <em lang="pt-BR">Se não fizer sol, ficamos em casa.</em></p>
+<p><strong>Mini ejercicio 3.</strong> 1. <em lang="pt-BR">responderem</em>. 2. <em lang="pt-BR">voltarem</em>. 3. <em lang="pt-BR">resolver</em>. 4. <svg class="icono marca" aria-hidden="true" viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> <em lang="pt-BR">falar</em>: es infinitivo personal con <em lang="pt-BR">eu</em>; con <em lang="pt-BR">eu</em> la forma coincide con el infinitivo.</p>
+<p><strong>Frases para completar.</strong> 1. <em lang="pt-BR">puder</em>. 2. <em lang="pt-BR">quiser</em>. 3. <em lang="pt-BR">terminarmos</em>. 4. <em lang="pt-BR">souber</em>. 5. <em lang="pt-BR">estiver</em>. 6. <em lang="pt-BR">fizerem</em>. 7. <em lang="pt-BR">chegar</em> (tiene la misma forma que el infinitivo).</p>
+<p><strong>Traduce al portugués.</strong></p>
+<ol>
+<li><em lang="pt-BR">Quando você tiver tempo, me liga.</em></li>
+<li><em lang="pt-BR">Quem quiser café, avisa.</em></li>
+<li><em lang="pt-BR">Assim que a reunião terminar, saímos.</em></li>
+<li><em lang="pt-BR">É importante nós falarmos hoje.</em></li>
+<li><em lang="pt-BR">Antes de vocês saírem, conferimos os documentos.</em></li>
+<li><em lang="pt-BR">Para eles saberem a resposta, vamos ligar para eles.</em></li>
+</ol>
+<p><strong>Rutina.</strong> 1) <em lang="pt-BR">Quando</em>, <em lang="pt-BR">assim que</em>, <em lang="pt-BR">enquanto</em>, <em lang="pt-BR">se</em> y <em lang="pt-BR">quem</em>, cuando lo que se dice todavía no ha pasado <a class="fuente" href="#fuente-F41">[F41]</a>. Si <em lang="pt-BR">se</em> o <em lang="pt-BR">enquanto</em> hablan de un hábito o de algo que ya ocurre, va el indicativo: <em lang="pt-BR">Se chove, eu fico em casa.</em> <em lang="pt-BR">Enquanto você fala, eu escuto.</em> 2) <em lang="pt-BR">fizer</em>, <em lang="pt-BR">puder</em>, <em lang="pt-BR">tiver</em>, <em lang="pt-BR">souber</em>. 3) De la tercera persona del plural del pretérito perfecto simple se quita <em lang="pt-BR">-am</em>. La regla de formación no tiene excepciones <a class="fuente" href="#fuente-F41">[F41]</a>. 4) <em lang="pt-BR">Quando você chegar, me liga.</em> 5) Un infinitivo con sujeto. Las terminaciones son <em lang="pt-BR">-r</em>, <em lang="pt-BR">-res</em>, <em lang="pt-BR">-rmos</em>, <em lang="pt-BR">-rem</em>. 6) Por ejemplo <em lang="pt-BR">É importante nós falarmos hoje</em> (es importante que hablemos hoy) y <em lang="pt-BR">Antes de vocês saírem</em> (antes de que salgáis / salgan).</p>
+</section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="Trapecio vocálico: cinco vocales del español y siete orales tónicas del portugués. Las abiertas son e abierta y o abierta.">
+  <rect width="680" height="340" fill="#f6f3ed"/>
+  <path d="M90 48 L590 48 L470 214 L210 214 Z" fill="#ffffff" stroke="#20272d" stroke-width="1.5"/>
+  <text x="78" y="42" font-family="Liberation Sans, sans-serif" font-size="15" fill="#5c6169">más cerrada</text>
+  <text x="78" y="236" font-family="Liberation Sans, sans-serif" font-size="15" fill="#5c6169">más abierta</text>
+  <circle cx="150" cy="78" r="7" fill="#17645d"/>
+  <text x="162" y="74" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[i]</text>
+  <circle cx="190" cy="128" r="7" fill="#17645d"/>
+  <text x="202" y="124" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[e]</text>
+  <circle cx="230" cy="178" r="11" fill="none" stroke="#886218" stroke-width="2.5"/>
+  <circle cx="230" cy="178" r="7" fill="#17645d"/>
+  <text x="246" y="174" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[ɛ]</text>
+  <circle cx="340" cy="196" r="7" fill="#17645d"/>
+  <text x="352" y="192" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[a]</text>
+  <circle cx="450" cy="178" r="11" fill="none" stroke="#886218" stroke-width="2.5"/>
+  <circle cx="450" cy="178" r="7" fill="#17645d"/>
+  <text x="466" y="174" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[ɔ]</text>
+  <circle cx="490" cy="128" r="7" fill="#17645d"/>
+  <text x="504" y="124" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[o]</text>
+  <circle cx="530" cy="78" r="7" fill="#17645d"/>
+  <text x="544" y="74" font-family="EB Garamond, serif" font-size="20" fill="#17645d">[u]</text>
+  <g font-family="Liberation Sans, sans-serif" font-size="14" fill="#994938">
+    <circle cx="132" cy="96" r="4" fill="#994938"/>
+    <text x="108" y="112">i</text>
+    <circle cx="172" cy="146" r="4" fill="#994938"/>
+    <text x="156" y="164">e</text>
+    <circle cx="318" cy="208" r="4" fill="#994938"/>
+    <text x="300" y="228">a</text>
+    <circle cx="508" cy="146" r="4" fill="#994938"/>
+    <text x="520" y="164">o</text>
+    <circle cx="548" cy="96" r="4" fill="#994938"/>
+    <text x="556" y="112">u</text>
+  </g>
+  <text x="150" y="268" font-family="EB Garamond, serif" font-size="20" font-style="italic" fill="#17645d">café [ɛ]</text>
+  <text x="280" y="268" font-family="EB Garamond, serif" font-size="20" font-style="italic" fill="#17645d">avó [ɔ]</text>
+  <text x="410" y="268" font-family="EB Garamond, serif" font-size="20" font-style="italic" fill="#17645d">você [e]</text>
+  <text x="540" y="268" font-family="EB Garamond, serif" font-size="20" font-style="italic" fill="#17645d">avô [o]</text>
+  <text x="150" y="308" font-family="Liberation Sans, sans-serif" font-size="15" fill="#17645d">● portugués, sílaba fuerte</text>
+  <text x="400" y="308" font-family="Liberation Sans, sans-serif" font-size="15" fill="#994938">● español, las cinco</text>
+  <text x="150" y="330" font-family="Liberation Sans, sans-serif" font-size="15" fill="#886218">Aro dorado: la vocal abierta, [ɛ] y [ɔ].</text>
+</svg>

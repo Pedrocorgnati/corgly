@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chapter 2: Your English Is a Head Start: Cognates and False Friends</title>
+<meta name="author" content="Pedro Corgnati" />
+<meta name="description" content="A strategy guide to Brazilian Portuguese for English speakers who studied before: cognates and false friends, the sounds that change meaning, the grammar traps English sets, and how Brazilians really talk." />
+<meta name="keywords" content="Brazilian Portuguese, Portuguese for English speakers, false beginners, cognates, false friends, pronunciation, self-study" />
+<meta name="dcterms.created" content="2026-10-23" />
+<meta name="dcterms.modified" content="2026-10-23" />
+</head>
+<body>
+<style>
+/*
+ * ebook.css - page furniture for the ebook
+ * "Brazilian Portuguese for English Speakers: A Strategy Guide for False Beginners".
+ *
+ * Inlined into every page by layout/compose_pages.py and applied on top of the
+ * generator's book.css: the body typography (EB Garamond, 10pt, justify,
+ * hyphens) is inherited from there and is not redefined here.
+ * No @import and no other external resource.
+ *
+ * The @font-face rules below repeat the ones in book.css on purpose: the
+ * generator loads book.css without a WeasyPrint FontConfiguration, so its
+ * @font-face rules are ignored and the PDF falls back to a system serif.
+ * Rules inside the page's own <style> are honored. The urls resolve against
+ * the composed pages directory (layout/pages/) and point at the font files
+ * shipped with the generator; they are read, never copied.
+ */
+
+/* --- Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../../../../../../ai-forge/tools/legacy-books-pdf-generator/fonts/eb-garamond/EBGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Functional face: tables, captions, navigation, kickers.
+   Liberation Sans is OFL and covers the Latin and IPA this book sets in type. */
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Fig UI';
+  src: url('file:///usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Phonetic symbols. Charis is SIL OFL and places the combining tilde. */
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('../../fonts/Charis-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+/* --- Page --------------------------------------------------------------- */
+/* 14×21 cm stays. The generator's book.css already sets that size. Type and
+   spacing grow instead of the page, so a longer book is expected. */
+
+@page {
+  background: #faf8f3;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+@page chapter-page {
+  background: #faf8f3;
+  @top-left {
+    content: "Brazilian Portuguese";
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #174b66;
+  }
+  @top-right {
+    content: string(chapter);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8pt;
+    color: #3e5160;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Fig UI', sans-serif;
+    font-size: 8.5pt;
+    color: #174b66;
+  }
+}
+
+/* Cover page: no page number, no running head. The generator's
+   @page cover already sets margin 0, so the painting can reach the edge. */
+@page cover {
+  background: #174b66;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* --- Cover ---------------------------------------------------------------- */
+
+.ebook-cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  color: #faf8f3;
+  box-sizing: border-box;
+  width: 140mm;
+  height: 210mm;
+  padding: 10mm 12mm 5mm 12mm;
+  display: flex;
+  flex-direction: column;
+  hyphens: none;
+  overflow: hidden;
+}
+
+.ebook-cover p {
+  color: #faf8f3;
+  margin: 0;
+}
+
+.ebook-cover .cover-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  hyphens: none;
+  color: #e8b84c;
+  margin: 1mm 0 5mm 0;
+}
+
+.ebook-cover .cover-title {
+  font-size: 32pt;
+  font-weight: bold;
+  line-height: 0.96;
+  text-align: center;
+  hyphens: none;
+  margin: 0 0 4mm 0;
+  color: #faf8f3;
+}
+
+.ebook-cover .cover-subtitle {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  hyphens: none;
+  margin: 0;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-rule {
+  width: 22mm;
+  height: 0;
+  border: 0;
+  border-top: 1.8pt solid #e8b84c;
+  margin: 4mm auto 0 auto;
+}
+
+.ebook-cover .cover-foot {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: none;
+  margin: 3mm 4mm 0 4mm;
+  color: #d7e6ee;
+}
+
+.ebook-cover .cover-art {
+  margin: 5mm -12mm 0 -12mm;
+  line-height: 0;
+}
+
+.ebook-cover .cover-art img {
+  width: 140mm;
+  height: 108mm;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+.ebook-cover .cover-author {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  hyphens: none;
+  color: #faf8f3;
+  margin: 4mm 0 0 0;
+}
+
+/* --- Reading -------------------------------------------------------------- */
+
+.ebook-page {
+  font-size: 11pt;
+  line-height: 1.46;
+  color: #202b35;
+}
+
+.ebook-chapter {
+  page: chapter-page;
+}
+
+.ebook-page p {
+  text-indent: 0;
+  margin: 0 0 2.6mm 0;
+  orphans: 2;
+  widows: 2;
+}
+
+/* --- Headings ------------------------------------------------------------- */
+
+/* Chapter headings start a new page. The credits heading does not:
+   the cover already ended the previous page, and a second break would
+   leave a blank sheet. */
+.ebook-page h1 {
+  break-before: page;
+  page-break-before: always;
+  hyphens: none;
+  font-size: 18pt;
+  line-height: 1.15;
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  margin: 1mm 0 5mm 0;
+  color: #174b66;
+}
+
+/* The kicker and the name are separate blocks, so the default bookmark
+   concatenates them. The label lives on the element, not in the text. */
+h1.chapter-title {
+  bookmark-level: 1;
+  bookmark-label: attr(data-bookmark);
+}
+
+.ebook-page a {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #174b66;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
+.ebook-credits h1,
+.ebook-front h1,
+.ebook-contents h1 {
+  break-before: auto;
+  page-break-before: auto;
+  font-size: 20pt;
+}
+
+.ebook-front {
+  break-after: page;
+  page-break-after: always;
+}
+
+.ebook-contents {
+  break-after: page;
+  page-break-after: always;
+}
+
+.title-kicker {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 18mm 0 8mm 0;
+}
+
+.title-sub {
+  font-size: 13pt;
+  color: #174b66;
+  margin-top: 4mm;
+}
+
+.title-author {
+  margin-top: 18mm;
+  font-size: 14pt;
+}
+
+.audio-line {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #174b66;
+  margin-top: 6mm;
+}
+
+.review-hold {
+  font-size: 9pt;
+  color: #3e5160;
+}
+
+.resp {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+.pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  color: #174b66;
+}
+
+.en {
+  font-family: 'EB Garamond', serif;
+  color: #3b3f42;
+}
+
+.ipa {
+  font-family: 'Charis SIL', 'EB Garamond', serif;
+  font-style: normal;
+  font-size: 0.9em;
+  color: #6f777b;
+  white-space: nowrap;
+}
+
+.chapter-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1.2mm 3mm;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.track {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+}
+
+.ch-kicker {
+  display: block;
+  string-set: chapter content();
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.ch-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8mm;
+  height: 2pt;
+  background: #e8b84c;
+  margin-right: 2.4mm;
+  vertical-align: middle;
+}
+
+.ch-name {
+  display: block;
+  font-size: 18pt;
+  line-height: 1.15;
+  color: #174b66;
+}
+
+.ebook-page h2 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 13pt;
+  line-height: 1.25;
+  hyphens: none;
+  color: #174b66;
+  margin: 6mm 0 2.4mm 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.ebook-page h2::after {
+  content: "";
+  display: block;
+  width: 14mm;
+  height: 1.5pt;
+  background: #e8b84c;
+  margin-top: 1.3mm;
+}
+
+.chapter-opener {
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: page;
+  page-break-after: always;
+}
+
+/* The chapter title h1 lives inside the opener, right under the painting:
+   it must not inherit the global h1 page break, or the opener splits into
+   an image page and a title page. */
+.chapter-opener h1 {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.opener-sign {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+}
+
+.opener-sign .en {
+  display: inline;
+  margin-left: 2mm;
+  font-size: 10pt;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.chapter-opener img {
+  width: 100%;
+  max-height: 105mm;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0 0 4mm 0;
+}
+
+.comic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+  margin: 4mm 0;
+}
+
+.comic figure {
+  flex: 1 1 45%;
+  margin: 0;
+}
+
+.comic img {
+  width: 100%;
+  max-height: 55mm;
+  object-fit: cover;
+}
+
+.ebook-page h3 {
+  text-align: left;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 11.5pt;
+  hyphens: none;
+  color: #202b35;
+  margin: 4mm 0 1.6mm 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* --- Figures -------------------------------------------------------------- */
+
+figure {
+  max-width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.5mm;
+  padding: 2mm 2mm 1.6mm 2mm;
+  margin: 4mm 0;
+}
+
+figure img {
+  max-width: 100%;
+  max-height: 12.4cm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.vsplit {
+  display: flex;
+  gap: 3mm;
+}
+
+.vsplit-3 .vcol {
+  flex: 1;
+}
+
+.vcol {
+  flex: 1;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 2mm;
+}
+
+.vcol-help {
+  border-top: 2.4pt solid #258a77;
+}
+
+.vcol-far {
+  border-top: 2.4pt solid #dc705e;
+}
+
+.vlabel {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+
+.vsub,
+.vnote,
+.vcard .en,
+.vcol .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+}
+
+.vgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.vcard {
+  flex: 1 1 42%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2mm;
+}
+
+.vobj {
+  width: 28mm;
+  height: 22mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm auto;
+}
+
+.vcard .pt,
+.vcol .pt,
+.vmachine .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+.vmachine {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 1.2mm 0;
+  font-size: 11pt;
+}
+
+.varrow {
+  color: #e3b341;
+  font-weight: 700;
+}
+
+.vbad {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #9a3b32;
+  text-decoration: line-through;
+}
+
+.vtag {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #174b66;
+}
+
+.vtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+}
+
+.vtable th,
+.vtable td {
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  border-bottom: 0.4pt solid #d5e0e6;
+  vertical-align: top;
+}
+
+.vtable th {
+  color: #faf8f3;
+  font-size: 8.5pt;
+}
+
+.vpath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+
+.vstep {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 1mm 2.4mm;
+}
+
+.vfan .vcard {
+  flex: 1 1 100%;
+  margin-bottom: 1.5mm;
+}
+
+figcaption {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  hyphens: none;
+  color: #3e5160;
+  margin-top: 1.8mm;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9.25pt;
+  line-height: 1.35;
+  margin: 3.5mm 0;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 0;
+  border-bottom: 0.4pt solid #d5e0e6;
+  padding: 1.8mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+
+th {
+  font-weight: 700;
+  background: #174b66;
+  color: #faf8f3;
+  border-bottom: 0;
+}
+
+tr:nth-child(even) td {
+  background: #e8f1f5;
+}
+
+/* --- Lists ---------------------------------------------------------------- */
+
+ul,
+ol {
+  padding-left: 5.5mm;
+}
+
+li {
+  margin: 1.2mm 0;
+  text-align: left;
+}
+
+/* --- Inline code: body face, no ugly monospace ---------------------------- */
+
+code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+/* --- Links ---------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Table of contents ---------------------------------------------------- */
+
+.ebook-contents ol {
+  list-style: none;
+  padding-left: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+
+.ebook-contents li {
+  margin: 0;
+  padding: 2.6mm 0;
+  text-align: left;
+  hyphens: none;
+  border-bottom: 0.4pt solid #d5e0e6;
+}
+
+.ebook-contents li,
+.ebook-contents a {
+  hyphens: none;
+}
+
+.ebook-contents a {
+  color: #202b35;
+  text-decoration: none;
+}
+
+.ebook-contents a::after {
+  content: leader('.') target-counter(attr(href), page);
+  color: #174b66;
+}
+
+/* --- Callouts: the places a reader should be able to find by color ------ */
+
+.section-spanish-block,
+.section-variety-block,
+.section-test-block,
+.section-priority-block,
+.section-review-block,
+.section-key-block {
+  margin: 5mm 0;
+  padding: 2.5mm 3.5mm 3mm 3.5mm;
+}
+
+.section-priority-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Optional track. Gold bar plus a warm ground. The h2 still names it. */
+.section-spanish-block {
+  background: #fbf3dc;
+  border-left: 0;
+  border-top: 2.4pt solid #e8b84c;
+  border-radius: 0 0 1.5mm 1.5mm;
+}
+
+/* A different English. Blue rule, no fill competing with the Spanish box. */
+.section-variety-block {
+  background: transparent;
+  border: 0.7pt solid #174b66;
+  border-radius: 1.5mm;
+}
+
+/* Practice. Green ground. The list is the exercise. */
+.section-test-block {
+  background: #e6f3ed;
+  border-left: 2.4pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-test-block li {
+  margin: 1.8mm 0;
+}
+
+/* Where the hours go. Coral mark, dark text, not a red page. */
+.section-priority-block {
+  background: #f8e8e4;
+  border-left: 0;
+  border-bottom: 2.4pt solid #d96f5d;
+  border-radius: 1.5mm 1.5mm 0 0;
+}
+
+/* Return later. Open, with a rule, not another filled box. */
+.section-review-block {
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  padding: 1mm 0 0 0;
+  margin-top: 6mm;
+}
+
+.section-review-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Answers start on the next page, so the questions are not in the same view. */
+.section-key-block {
+  break-before: page;
+  page-break-before: always;
+  background: #fffdf8;
+  border: 0.7pt solid #248c78;
+  border-radius: 1.5mm;
+}
+
+.section-spanish-block h2,
+.section-variety-block h2,
+.section-test-block h2,
+.section-priority-block h2,
+.section-review-block h2,
+.section-key-block h2 {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10.5pt;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  background: transparent;
+}
+
+.section-spanish-block h2::after,
+.section-variety-block h2::after,
+.section-test-block h2::after,
+.section-priority-block h2::after,
+.section-review-block h2::after,
+.section-key-block h2::after {
+  content: none;
+}
+
+/* --- Visual program components (spec §7.4/§7.7) --------------------------- */
+
+/* Audio chip: pill + inline headphone icon (§7.4.2).
+   The chip sits after punctuation: no right margin, small left margin. */
+.track {
+  background: #e8f1f5;
+  border-radius: 999px;
+  padding: 0.2mm 1.8mm 0.3mm 1.4mm;
+  margin-left: 0.25em;
+  margin-right: 0;
+}
+.track svg.ticon {
+  width: 2.7mm;
+  height: 2.7mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* Section icons at box titles (§7.4.3). */
+h2 svg.secicon,
+h3.listening-check svg.secicon {
+  width: 4.4mm;
+  height: 4.4mm;
+  vertical-align: -0.9mm;
+  margin-right: 1.7mm;
+}
+
+/* Minimal-pair cards (V-20). Fixed two columns, no empty trailing row. */
+.vpairgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+}
+.vpair {
+  flex: 0 0 40%;
+  min-width: 0;
+  display: flex;
+  gap: 1.6mm;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vpair-flat {
+  flex: 0 1 auto;
+  background: transparent;
+  padding: 0;
+  gap: 2mm;
+}
+.vtile {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.vtile .vobj {
+  width: 11mm;
+  height: 9mm;
+}
+.vobj-vowel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11mm;
+  height: 11mm;
+  border: 1.4pt solid #dc705e;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #dc705e;
+  margin-bottom: 1mm;
+}
+.vtile .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vmeta {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  white-space: nowrap;
+}
+.vtile .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+.vcontrast {
+  align-self: center;
+  flex: 0 0 auto;
+  background: #fffdf8;
+  border: 0.8pt solid #e3b341;
+  border-radius: 999px;
+  padding: 0.3mm 1.6mm 0.5mm 1.6mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #174b66;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 1;
+}
+
+/* False-friend cards (V-16). */
+.vcard-ff .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vcard-ff .vobj {
+  width: 19mm;
+  height: 9.5mm;
+}
+.vtrue {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #258a77;
+  margin: 0.3mm 0;
+}
+.vsay {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  margin-top: 0.4mm;
+}
+
+/* Paper-test panels (V-19). */
+.vpaper {
+  display: flex;
+  gap: 2.5mm;
+}
+.vpanel {
+  flex: 1;
+  min-width: 0;
+}
+.vpanel svg {
+  width: 100%;
+  display: block;
+}
+.vcap {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  text-align: center;
+  color: #3b3f42;
+  margin: 1mm 0 0 0;
+}
+
+/* Verb-color tags (V-28). */
+.vgrid-3 .vcard {
+  flex: 1 1 29%;
+}
+.vcard-verb .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+}
+.vcard-verb .vobj {
+  width: 24mm;
+  height: 12mm;
+}
+.vverb {
+  display: inline-block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.2mm 2.2mm 0.4mm 2.2mm;
+  margin: 0.6mm 0;
+  color: #faf8f3;
+}
+.vverb-ser { background: #174b66; }
+.vverb-estar { background: #258a77; }
+.vverb-ficar { background: #e3b341; color: #174b66; }
+.vcard-verb .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+}
+
+/* Chat x email mockup (V-35). */
+.vmock-chat,
+.vmock-mail {
+  background: #fffdf8;
+}
+.vchat-a,
+.vchat-b {
+  border-radius: 3mm;
+  padding: 1.4mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vchat-a {
+  background: #ffffff;
+  border: 0.6pt solid #d5e0e6;
+  margin-right: 8mm;
+  border-bottom-left-radius: 0.8mm;
+}
+.vchat-b {
+  background: #e8f1f5;
+  margin-left: 8mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vchat-a .pt,
+.vchat-b .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vchat-a .en,
+.vchat-b .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vmail-head {
+  border-bottom: 0.6pt solid #d5e0e6;
+  margin-bottom: 1.6mm;
+}
+.vmail-head span {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  padding: 0.5mm 0;
+}
+.vmail-head span:first-child {
+  border-bottom: 0.4pt solid #e8e1d3;
+}
+.vmail-line .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmail-line .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin-bottom: 1.6mm;
+}
+
+/* Speech balloons (V-40). */
+.vbal {
+  background: #e8f1f5;
+  border-radius: 3mm;
+  border-bottom-left-radius: 0.8mm;
+  padding: 1.6mm 2.4mm;
+  margin: 0 0 1.6mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vbal-alt {
+  background: #fbf3dc;
+  border-bottom-left-radius: 3mm;
+  border-bottom-right-radius: 0.8mm;
+}
+.vbal-warn {
+  background: #f8e8e4;
+}
+.vbal .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vbal .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vtagline {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  margin: 0.6mm 0 0 0;
+}
+.vtagline-warn {
+  color: #9a3b32;
+}
+
+/* Ear-training poster (V-48). */
+.vcol-poster .vposter-line {
+  margin: 0 0 1.1mm 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vposter-line .pt {
+  font-weight: 600;
+  margin-right: 1mm;
+}
+.vcol-poster .vposter-hint {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0 0 1.6mm 0;
+}
+
+/* Chapter-opener checklist ("After this chapter you can", §7.4.1). */
+.after-can {
+  background: #fffdf8;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm 2.6mm 3mm;
+  margin: 3mm 0 2mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.after-label {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #174b66;
+  margin: 0 0 1.2mm 0;
+}
+.after-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.after-list li {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-start;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: #202b35;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.after-list svg {
+  flex: 0 0 3.4mm;
+  width: 3.4mm;
+  height: 3.4mm;
+  margin-top: 0.9mm;
+}
+
+/* Priority ladder ("Where to spend your time", §7.4.4). */
+.vladder {
+  list-style: none;
+  padding-left: 0;
+  margin: 2mm 0 0 0;
+}
+.vladder li {
+  display: flex;
+  gap: 2.6mm;
+  align-items: flex-start;
+  margin: 0 0 1.6mm 0;
+}
+.vladder-n {
+  position: relative;
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  background: #e8f1f5;
+  color: #174b66;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  margin-top: 0.5mm;
+}
+.vladder li:not(:last-child) .vladder-n::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4.8mm;
+  bottom: -2.1mm;
+  width: 0.6pt;
+  background: #b9cbd6;
+}
+.vladder p {
+  margin: 0;
+}
+
+/* Write-in lines for the listening checks (§7.4.10). */
+.writelines {
+  margin: 1.6mm 0 1mm 0;
+}
+.writelines i {
+  display: block;
+  height: 5.6mm;
+  border-bottom: 0.5pt solid #9aa4a9;
+  margin-bottom: 0.8mm;
+}
+
+/* In-manuscript components (R3). */
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vthermo,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket {
+  margin: 3.5mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vanatomy {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 3mm 3.5mm;
+}
+.vanatomy-word {
+  font-family: 'EB Garamond', serif;
+  font-size: 17pt;
+  letter-spacing: 0.04em;
+  color: #174b66;
+  margin: 0 0 2mm 0;
+  text-align: center;
+}
+.vanatomy-word .vsyl-p {
+  display: inline-block;
+  border: 0.8pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 0 1.6mm;
+  margin: 0 0.4mm;
+}
+.vanatomy-word .vsyl-on {
+  border: 1.4pt solid #dc705e;
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 19pt;
+}
+.vanatomy-calls {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.vanatomy-calls li {
+  display: flex;
+  gap: 2mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #3b3f42;
+  margin: 0 0 1mm 0;
+  text-align: left;
+}
+.vanatomy-calls .vcallmark {
+  flex: 0 0 2.4mm;
+  width: 2.4mm;
+  height: 2.4mm;
+  border-radius: 50%;
+  border: 1.2pt solid #dc705e;
+  margin-top: 0.6mm;
+}
+.vanatomy-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.4mm;
+}
+.vanatomy-note .pt {
+  font-weight: 600;
+}
+
+/* V-14: the two labels. */
+.vband {
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.6mm;
+  margin: 0 0 1.8mm 0;
+}
+.vband-coral {
+  background: #f8e8e4;
+  border-left: 2.4pt solid #dc705e;
+}
+.vband-blue {
+  background: #e8f1f5;
+  border-left: 2.4pt solid #174b66;
+}
+.vband-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 0.6mm 0;
+}
+.vband-coral .vband-title { color: #9a3b32; }
+.vband-words {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+  margin: 0;
+}
+.vband-words .pt { font-weight: 600; }
+.vband-order {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 1.2mm 0 0 0;
+}
+
+/* V-17: the PUXE/EMPURRE door. */
+.vdoorwrap svg {
+  width: 100%;
+  display: block;
+}
+
+/* V-18: extended-list minicards (inline-block: robust in WeasyPrint). */
+.vextlist {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vmini {
+  display: inline-block;
+  vertical-align: top;
+  width: 30.5%;
+  margin: 0 1% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.4mm 1.8mm;
+  text-align: center;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vmini .vobj {
+  width: 15mm;
+  height: 9mm;
+  margin-bottom: 0.6mm;
+}
+.vmini-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9mm;
+  height: 9mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9pt;
+  color: #174b66;
+  margin-bottom: 0.6mm;
+}
+.vmini .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vmini .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-26: stress blocks. */
+.vstress-row {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.2mm;
+  margin: 0 0 1.6mm 0;
+}
+.vsyls {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vsyl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.6mm;
+  height: 7.6mm;
+  padding: 0 1mm;
+  border: 1.2pt solid #174b66;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #174b66;
+  white-space: nowrap;
+}
+.vsyl-stress {
+  min-width: 9.4mm;
+  height: 9.4mm;
+  border: 1.6pt solid #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+  font-size: 11.5pt;
+}
+.vstress-word {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5c6b73;
+}
+.vstress-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+.vstress-row .vobj {
+  width: 10mm;
+  height: 8mm;
+  margin: 0;
+}
+
+/* V-27/V-47: step ladders. */
+.vstepline {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vstepline-n {
+  flex: 0 0 5.2mm;
+  width: 5.2mm;
+  height: 5.2mm;
+  border-radius: 50%;
+  background: #174b66;
+  color: #faf8f3;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 5.2mm;
+}
+.vstepline.listen .vstepline-n { background: #258a77; }
+.vstepline p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  color: #202b35;
+}
+.vstepline .pt { font-weight: 600; font-size: 10.5pt; }
+.vpath .vstep svg {
+  width: 2.8mm;
+  height: 2.8mm;
+  vertical-align: -0.5mm;
+  margin-right: 0.7mm;
+}
+
+/* V-30: quando/se timeline. */
+.vtl {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vtl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vtl-tag {
+  flex: 0 0 20mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6b73;
+  hyphens: none;
+}
+.vtl-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #202b35;
+}
+.vtl-line .pt { font-weight: 600; color: #174b66; }
+.vtl-verb {
+  background: #fbf3dc;
+  border-bottom: 1.4pt solid #e3b341;
+  padding: 0 0.8mm;
+}
+.vtl-arrow {
+  margin: 0.6mm 0 1.4mm 22.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #258a77;
+}
+.vtl-habit {
+  border-top: 0.4pt solid #e8e1d3;
+  margin-top: 1.4mm;
+  padding-top: 1.6mm;
+}
+.vtl-habit .vtl-tag { color: #258a77; }
+.vtl-habit .vtl-line { font-size: 10pt; color: #3b3f42; }
+.vtl-habit svg {
+  width: 3mm;
+  height: 3mm;
+  vertical-align: -0.5mm;
+  margin-right: 1mm;
+}
+
+/* V-31: preposition puzzle + contractions. */
+.vpieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin-bottom: 2.2mm;
+}
+.vpiece {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  padding: 1mm 2mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  background: #fffdf8;
+}
+.vpiece .pv { font-weight: 600; color: #174b66; }
+.vpiece .pp { color: #dc705e; font-weight: 700; }
+.vcontractions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+.vcontraction {
+  flex: 1 1 28%;
+  background: #e8f1f5;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.2mm 1mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vcontraction .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+
+/* V-32: gender cards. */
+.vgenderwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vgender {
+  flex: 1 1 29%;
+  min-width: 26mm;
+  background: #fff;
+  border-radius: 1.2mm;
+  overflow: hidden;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vgender-art {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #faf8f3;
+  padding: 0.8mm 0 1mm 0;
+}
+.vgender-art .vgender-g {
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 1.2mm;
+}
+.vgender-o .vgender-art { background: #174b66; }
+.vgender-a .vgender-art { background: #dc705e; }
+.vgender .vobj {
+  width: 15mm;
+  height: 10mm;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender-typo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10mm;
+  height: 10mm;
+  border: 1.2pt solid #b9cbd6;
+  border-radius: 50%;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  margin: 1.2mm auto 0.4mm auto;
+}
+.vgender .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11pt;
+  color: #174b66;
+  padding-bottom: 1.4mm;
+}
+
+/* V-34: shrinking forms. */
+.vshrink {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm 0;
+}
+.vshrink-full {
+  flex: 0 0 22mm;
+  font-family: 'EB Garamond', serif;
+  font-size: 10.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vshrink-arrow {
+  color: #dc705e;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.vshrink-short {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  color: #174b66;
+}
+.vshrink-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vshrink-cade {
+  border: 1.2pt dashed #e3b341;
+  border-radius: 1.2mm;
+  padding: 1.6mm 2.4mm;
+  margin-top: 2mm;
+}
+.vshrink-cade .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+  margin-right: 2mm;
+}
+.vshrink-cade span {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+}
+
+/* V-36: you-map. */
+.vyoumap {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vyoumap-q {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vyoumap-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.4mm 0;
+}
+.vyoumap-when {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  text-align: right;
+}
+.vyoumap-row svg {
+  flex: 0 0 3mm;
+  width: 3mm;
+  height: 3mm;
+}
+.vyoumap-pick {
+  flex: 1;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: #174b66;
+}
+.vyoumap-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.6mm 0 0 0;
+  padding-top: 1.2mm;
+}
+
+/* V-37: politeness thermometer. */
+.vthermo-step {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.5mm 0;
+}
+.vthermo-n {
+  flex: 0 0 4.8mm;
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: 50%;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.8mm;
+  color: #faf8f3;
+  background: #dc705e;
+}
+.vthermo-step:nth-child(2) .vthermo-n { background: #e39a5e; }
+.vthermo-step:nth-child(3) .vthermo-n { background: #8db5a0; }
+.vthermo-step:nth-child(4) .vthermo-n { background: #258a77; }
+.vthermo-line {
+  font-family: 'EB Garamond', serif;
+  font-size: 11pt;
+  color: #174b66;
+}
+.vthermo-line .pt { font-weight: 600; }
+.vthermo-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+.vthermo-note {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  border-top: 0.4pt solid #e8e1d3;
+  margin: 1.4mm 0 0 0;
+  padding-top: 1.2mm;
+}
+.vthermo-note .pt { font-weight: 600; }
+
+/* V-38: "Vou ver e te aviso" decoder. */
+.vdecoder {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.6mm 3mm;
+}
+.vnode {
+  border: 1.2pt solid #174b66;
+  border-radius: 1.2mm;
+  background: #fffdf8;
+  padding: 1.2mm 2.4mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vnode .pt { font-weight: 600; color: #174b66; }
+.vnode-decision {
+  border-color: #e3b341;
+  background: #fbf3dc;
+  font-weight: 700;
+  color: #174b66;
+}
+.vnode-end {
+  border-color: #dc705e;
+  background: #f8e8e4;
+  color: #9a3b32;
+  font-weight: 700;
+}
+.varrow-down {
+  width: 0.6pt;
+  height: 3.4mm;
+  background: #b9cbd6;
+  margin: 0.8mm auto;
+}
+.vdecoder-split {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+.vdecoder-branch {
+  flex: 1;
+  text-align: center;
+}
+.vbranch-tag {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #258a77;
+  margin-bottom: 0.8mm;
+}
+.vbranch-tag.no { color: #dc705e; }
+
+/* V-41: diminutives strip (inline-block). */
+.vdimin {
+  display: block;
+  font-size: 0;
+  text-align: left;
+}
+.vdimin-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 22.5%;
+  margin: 0 1.4% 2mm 0;
+  background: #fff;
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1.6mm 1.6mm 1.8mm 1.6mm;
+  font-size: 11pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.vdimin-card .vobj {
+  width: 14mm;
+  height: 10mm;
+  margin-bottom: 0.6mm;
+}
+.vdimin-card .pt {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10pt;
+  color: #174b66;
+  hyphens: none;
+}
+.vdimin-card .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  line-height: 1.25;
+}
+
+/* V-43: Spanish false friends. */
+.vffwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+.vff {
+  flex: 1 1 45%;
+  background: #fff;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vff .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #174b66;
+}
+.vff-sense {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 1mm;
+}
+.vff-sense .vobj {
+  width: 9mm;
+  height: 7mm;
+  margin: 0;
+  flex: 0 0 9mm;
+}
+.vff-sense .vobj-vowel {
+  width: 7mm;
+  height: 7mm;
+  font-size: 8pt;
+  margin: 0;
+  flex: 0 0 7mm;
+}
+.vff-sense p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #3b3f42;
+  line-height: 1.3;
+}
+.vff-sense .vff-lang {
+  font-weight: 700;
+  color: #174b66;
+}
+.vff-sense.es .vff-lang { color: #9a3b32; }
+
+/* V-45: model flashcards. */
+.vflashwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4mm;
+}
+.vflash {
+  flex: 1 1 29%;
+  min-width: 27mm;
+  background: #fff;
+  border: 0.7pt solid #e8e1d3;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+}
+.vflash-side {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa4a9;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-front p {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  color: #202b35;
+  margin: 0 0 0.6mm 0;
+}
+.vflash-sep {
+  border-top: 0.7pt dashed #d5e0e6;
+  margin: 1.4mm 0;
+}
+.vflash-back .pt {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: #174b66;
+}
+.vflash-back .en {
+  display: block;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+}
+
+/* V-46: week planner. */
+.vplanner {
+  background: #fff;
+  border-radius: 1.5mm;
+  padding: 2.4mm 3mm;
+}
+.vplanner-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 1.4mm 0;
+}
+.vplanner-when {
+  flex: 0 0 24mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+}
+.vplanner-row p {
+  margin: 0;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  color: #202b35;
+}
+
+/* V-49: survival pocket card. */
+.vpocket {
+  position: relative;
+  border: 1.2pt dashed #174b66;
+  border-radius: 2mm;
+  padding: 4mm 3.5mm 3mm 3.5mm;
+  background: #fffdf8;
+}
+.vpocket-cut {
+  position: absolute;
+  top: 1.2mm;
+  left: 3mm;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 7.5pt;
+  color: #5c6b73;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+.vpocket-cut svg {
+  width: 3.2mm;
+  height: 3.2mm;
+}
+.vpocket-title {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #174b66;
+  text-align: center;
+  margin: 0 0 2mm 0;
+}
+.vpocket-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.1mm 0;
+}
+.vpocket-icon {
+  flex: 0 0 3.6mm;
+  width: 3.6mm;
+  height: 3.6mm;
+}
+.vpocket-pt {
+  flex: 1.4;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 9.5pt;
+  color: #174b66;
+  text-align: left;
+}
+.vpocket-en {
+  flex: 1;
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #3b3f42;
+  text-align: left;
+}
+
+
+/* --- Final polish round (spec §5/§6/§7, 2026-10-23) ------------------------ */
+
+/* No hyphenation or word-breaking inside figures, cards, balloons, tables. */
+figure,
+.vcard,
+.vbal,
+.vchat-a,
+.vchat-b,
+.vmail-mini,
+.vpair,
+.vtile,
+.vcol,
+.vnode,
+.vmini,
+.vgender,
+.vdimin-card,
+.vflash,
+.vpocket-row,
+.vthermo-step,
+.vyoumap-row,
+.vplanner-row,
+.vfull-block,
+.vpaper,
+.vanatomy,
+.vstress,
+.vtl,
+.vpuzzlewrap,
+.vgenderwrap,
+.vshrinkwrap,
+.vyoumap,
+.vdecoder,
+.vdimin,
+.vflashwrap,
+.vplanner,
+.vdoorwrap,
+.vextlist,
+.vffwrap,
+.vpocket,
+.comic,
+figcaption {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Citations are raised numbers, still linked (spec §5.6). */
+sup.cite {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+sup.cite a {
+  font-size: inherit;
+}
+
+/* Chapter opener: the audio chip lives inside the goal box (spec §6), and
+   a tall goal box (4+ items) caps the painting at 52% of the usable height. */
+.after-audio {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #174b66;
+  background: #e8f1f5;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+  margin: 1.2mm 0 0 0;
+  padding: 1mm 3mm;
+}
+.chapter-opener-tall img {
+  max-height: 90mm;
+}
+
+/* The word PUXE is set in type over the blank sign in the ch02 painting. */
+.opener-fig {
+  position: relative;
+  margin: 0 0 4mm 0;
+}
+.opener-fig img {
+  width: 100%;
+  display: block;
+  border-radius: 1.5mm;
+  margin: 0;
+}
+.opener-puxe {
+  position: absolute;
+  left: 52%;
+  top: 27%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fig UI', sans-serif;
+  font-weight: 700;
+  font-size: 12pt;
+  letter-spacing: 0.12em;
+  color: #174b66;
+}
+
+/* In-chapter scene figures (spec §9.3): 70% of the column, rounded. */
+figure.vscene {
+  width: 70%;
+  margin: 4mm auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.vscene img {
+  width: 100%;
+  border-radius: 1.5mm;
+}
+
+/* Chat x full text (spec §5.1). The full form is a plain block with a side
+   rule, not an email; the mini email below is a real two-line example. */
+.vmock-full {
+  background: #fffdf8;
+}
+.vfull-block {
+  border-left: 2pt solid #e3b341;
+  padding-left: 2.6mm;
+}
+.vmail-mini {
+  margin-top: 2.4mm;
+  background: #fffdf8;
+  border: 0.6pt solid #d5e0e6;
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.4mm;
+}
+.vmail-mini-sub {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #174b66;
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line {
+  margin: 0 0 1mm 0;
+}
+.vmail-mini-line .pt {
+  font-weight: 600;
+  color: #174b66;
+}
+.vmail-mini .en {
+  font-family: 'Fig UI', sans-serif;
+  font-size: 8pt;
+  color: #5c6b73;
+  margin: 0;
+}
+
+/* Bank icons (R2) and generated icons sit on the same tiles as the objects. */
+.vobj-icon {
+  object-fit: contain;
+}
+
+/* Audio chips inside diminutive cards. */
+.vdimin-card .track {
+  display: inline-block;
+  margin-top: 0.6mm;
+}
+
+/* The Sources list is set tighter so it closes on the previous page
+   (spec §6). */
+#sources ~ ul li {
+  line-height: 1.18;
+  margin: 0.35mm 0;
+  font-size: 9.6pt;
+}
+
+/* "Come back to this chapter" may rise to the previous page: no forced
+   break, just keep the block together (spec §6). */
+.section-review-block {
+  margin-top: 3mm;
+}
+
+/* "(continued)" label between the two halves of the false-friends grid. */
+.vgrid-continued {
+  margin: 1.6mm 0 1.2mm 0;
+  color: #5c6b73;
+  font-weight: 400;
+}
+</style>
+<div lang="en" class="ebook-page ebook-chapter">
+<section class="chapter-opener"><div class="opener-fig"><img src="../../illustrations/scenes/ch02-opener-bookstore-door.jpg" alt="Daniel pushes a bookstore door labeled PUXE (pull) while the assistant mimes pulling it toward her." /><span class="opener-puxe" lang="pt-BR">PUXE</span></div><h1 id="ch02" class="chapter-title" data-bookmark="Chapter 2 — Your English Is a Head Start: Cognates and False Friends"><span class="ch-kicker">Chapter 2</span><span class="ch-name">Your English Is a Head Start: Cognates and False Friends</span></h1><div class="after-can"><p class="after-label">After this chapter you can</p><ul class="after-list"><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>guess a Portuguese form from an English ending and then check it</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>catch the ten false friends in a sentence</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.4" fill="none" stroke="#258A77" stroke-width="1.8"/></svg><span>tell a plausible guess from a meaning you have confirmed.</span></li></ul><p class="after-audio">Chapter 2 audio · A2.01–A2.21 · corgly.app</p></div></section>
+
+<p>Chapter 1 split your English in two. The learned layer overlaps with Portuguese. The everyday core does not. This chapter turns the overlap into a converter, and then puts a brake on it.</p>
+<p>Run the converter without the brake and you will say the wrong word with confidence. Run the brake without the converter and you will learn from zero words you could have guessed. Use both, for ten minutes a day.</p>
+
+
+<h2 class="section-teach">The converter: endings that turn English into Portuguese</h2>
+<p>A large share of the Portuguese words you meet in writing can be guessed from an English cousin. The guess runs through the ending. These correspondences are tendencies, not laws <sup class="cite"><a href="#src-8">8</a></sup>. Guess, then check.</p>
+<p>Read each arrow from English to Portuguese only. The reverse is not guaranteed. Say the Portuguese word out loud.</p>
+<table>
+<thead>
+<tr>
+<th>English ending</th>
+<th>Portuguese ending</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ph</td>
+<td>f</td>
+<td>philosophy becomes filosofia, photo becomes foto <sup class="cite"><a href="#src-9">9</a></sup></td>
+</tr>
+<tr>
+<td>-ize</td>
+<td>-izar</td>
+<td>organize becomes <span lang="pt-BR">organizar</span>, memorize becomes memorizar <sup class="cite"><a href="#src-9">9</a></sup></td>
+</tr>
+<tr>
+<td>-fy</td>
+<td>-<span lang="pt-BR">ficar</span></td>
+<td>justify becomes justificar, specify becomes especificar <sup class="cite"><a href="#src-9">9</a></sup></td>
+</tr>
+<tr>
+<td>-age</td>
+<td>-agem</td>
+<td>message becomes mensagem, courage becomes coragem <sup class="cite"><a href="#src-9">9</a></sup></td>
+</tr>
+<tr>
+<td>-tion</td>
+<td>-<span lang="pt-BR">ção</span></td>
+<td>nation becomes <span lang="pt-BR">nação</span>, information becomes <span lang="pt-BR">informação</span> <sup class="cite"><a href="#src-8">8</a></sup></td>
+</tr>
+<tr>
+<td>-ous</td>
+<td>-oso</td>
+<td>nervous becomes nervoso, curious becomes curioso <sup class="cite"><a href="#src-8">8</a></sup></td>
+</tr>
+<tr>
+<td>-ly</td>
+<td>-mente</td>
+<td>normally becomes normalmente, absolutely becomes absolutamente <sup class="cite"><a href="#src-8">8</a></sup></td>
+</tr>
+<tr>
+<td>-ence, -ency</td>
+<td>-<span lang="pt-BR">ência</span></td>
+<td>science becomes <span lang="pt-BR">ciência</span>, emergency becomes <span lang="pt-BR">emergência</span></td>
+</tr>
+<tr>
+<td>-ble</td>
+<td>-vel</td>
+<td>possible becomes <span lang="pt-BR">possível</span>, incredible becomes <span lang="pt-BR">incrível</span></td>
+</tr>
+<tr>
+<td>-ty</td>
+<td>-dade</td>
+<td>city becomes cidade, university becomes universidade</td>
+</tr>
+</tbody>
+</table>
+<p>The -tion line covers much of the formal vocabulary you will read.</p>
+<p>Words in -vel (from English -ble) make their plural in -veis, not -vels: <span style="white-space:nowrap"><span lang="pt-BR">possível</span> → <span lang="pt-BR">possíveis</span></span>, <span style="white-space:nowrap"><span lang="pt-BR">incrível</span> → <span lang="pt-BR">incríveis</span></span> <sup class="cite"><a href="#src-8">8</a></sup>.</p>
+<p>Learn one exception on day one: -ence usually becomes -<span lang="pt-BR">ência</span>, but &quot;difference&quot; is <span lang="pt-BR">diferença</span>, with a cedilla — not <span lang="pt-BR">diferência</span> <sup class="cite"><a href="#src-8">8</a></sup>.</p>
+<p>The converter will also hand you a word that is not the word you want. &quot;Realize&quot; converts neatly to <span lang="pt-BR">realizar</span>. <span lang="pt-BR">Realizar</span> is in the brake list. The converter gives you the form. The brake checks the meaning.</p>
+<figure class="ebook-figure ebook-diagram" id="img02"><div class="vmachine"><span class="en">information</span><span class="varrow">→</span><span class="pt" lang="pt-BR">informação</span></div><div class="vmachine"><span class="en">science</span><span class="varrow">→</span><span class="pt" lang="pt-BR">ciência</span></div><div class="vmachine"><span class="en">possible</span><span class="varrow">→</span><span class="pt" lang="pt-BR">possível</span></div><div class="vmachine"><span class="en">city</span><span class="varrow">→</span><span class="pt" lang="pt-BR">cidade</span></div><p class="vnote"><span class="pt" lang="pt-BR">diferença</span><span class="en">, not <span lang="pt-BR">diferência</span>. And realize is not <span lang="pt-BR">realizar</span>: check the meaning.</span></p><figcaption>Endings that usually convert: -tion to -<span lang="pt-BR">ção</span>, -ence to -<span lang="pt-BR">ência</span>, -ble to -vel, -ty to -dade. Difference is <span lang="pt-BR">diferença</span>, not <span lang="pt-BR">diferência</span></figcaption></figure><h2 class="section-teach">The brake: ten false friends to fix first</h2>
+<p>A false friend looks like an English word and is not that word. You will not slow down to look it up. You will sail past it. Fix these ten first. They are frequent, and the wrong meaning is the one English suggests.</p>
+<p>The respelling follows the key in Chapter 1. Capitals mark stress. <span lang="pt-BR">ê</span> is the still vowel of &quot;day&quot;, with no y. A tilde is nasal: do not add m, n or g. &quot;chee&quot; is the Brazilian t-before-ee of Chapter 4. &quot;aw&quot; is the vowel of &quot;cow&quot;, which is how &quot;al&quot; sounds before a consonant. A single r between vowels is a quick tap, not an English r. An r at the start, or rr, is the strong h of Chapter 1. On an infinitive, the final r is quiet in ordinary speech, so the spoken shape stops on the vowel.</p>
+<p>The last column is the English word you were about to say, and the Portuguese word to say instead. Learn the pair.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Say it</th>
+<th>Meaning</th>
+<th>Say this instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pretender</td>
+<td><span class="resp">pre-tẽ-DÊ</span></td>
+<td>to intend <sup class="cite"><a href="#src-10">10</a></sup></td>
+<td>to pretend is fingir</td>
+</tr>
+<tr>
+<td>puxar</td>
+<td><span class="resp">poo-SHAH</span></td>
+<td>to pull <sup class="cite"><a href="#src-11">11</a></sup></td>
+<td>to push is empurrar</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">assistir</span></td>
+<td><span class="resp">ah-sees-CHEE</span></td>
+<td>to watch: <span lang="pt-BR">assistir a um filme</span>. To assist only in medical or formal use <sup class="cite"><a href="#src-12">12</a></sup></td>
+<td>to assist is <span lang="pt-BR">ajudar</span></td>
+</tr>
+<tr>
+<td>livraria</td>
+<td><span class="resp">lee-vrah-REE-ah</span></td>
+<td>a bookstore <sup class="cite"><a href="#src-13">13</a></sup></td>
+<td>a library is biblioteca</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">atualmente</span></td>
+<td><span lang="pt-BR">ah-too-aw-MẼ-chee</span></td>
+<td>currently <sup class="cite"><a href="#src-14">14</a></sup></td>
+<td>actually is <span lang="pt-BR">na verdade</span></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">eventualmente</span></td>
+<td><span lang="pt-BR">e-vẽ-too-aw-MẼ-chee</span></td>
+<td>occasionally <sup class="cite"><a href="#src-15">15</a></sup></td>
+<td>&quot;in the end&quot; is por fim</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">realizar</span></td>
+<td><span class="resp">he-ah-lee-ZAH</span></td>
+<td>to carry out <sup class="cite"><a href="#src-16">16</a></sup></td>
+<td>&quot;to notice&quot; is perceber or dar-se conta <sup class="cite"><a href="#src-16">16</a></sup></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">parentes</span></td>
+<td><span lang="pt-BR">pah-RẼ-chees</span></td>
+<td>relatives <sup class="cite"><a href="#src-17">17</a></sup></td>
+<td>parents are pais <sup class="cite"><a href="#src-17">17</a></sup></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">oficina</span></td>
+<td><span class="resp">o-fee-SEE-nah</span></td>
+<td>a workshop or a garage</td>
+<td>an office is <span lang="pt-BR">escritório</span></td>
+</tr>
+<tr>
+<td><span lang="pt-BR">particular</span></td>
+<td><span class="resp">pah-chee-koo-LAH</span></td>
+<td>usually private: <span lang="pt-BR">escola particular</span></td>
+<td>if you need &quot;specific&quot; and you are unsure, say <span lang="pt-BR">específico</span></td>
+</tr>
+</tbody>
+</table>
+<p>Two rows keep a second sense, and the everyday sense is the one that will trick you. <span lang="pt-BR">Assistir</span> can mean to assist in a hospital or in formal writing. On an ordinary day it means to watch, and it takes a: <span lang="pt-BR">assistir a um filme</span> <sup class="cite"><a href="#src-12">12</a></sup>. <span lang="pt-BR">Realizar</span> is the tidy conversion of &quot;realize&quot;, and it means to carry something out. Noticing is another verb <sup class="cite"><a href="#src-16">16</a></sup>.</p>
+<p>Learn the pair, not the single word. Livraria comes with biblioteca. <span lang="pt-BR">Parentes</span> comes with pais <sup class="cite"><a href="#src-17">17</a></sup>. The wrong member of the pair still makes a fluent sentence.</p>
+<p>Learn each row inside a sentence. These sentences are illustrations. Check any one you will send to someone.</p>
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>Ela pretende viajar em julho.</strong></span> She intends to travel in July. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.01</span> To pretend: <strong><span lang="pt-BR">Não finja que não viu</span>.</strong> <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.02</span></li>
+<li><span class="pt" lang="pt-BR"><strong>A porta diz &quot;Puxe&quot;.</strong></span> Puxar is pull. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.03</span></li>
+<li>The other side says <strong>&quot;Empurre&quot;.</strong> Empurrar is push. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.04</span></li>
+</ul>
+<div class="vdoorwrap" role="img" aria-label="A glass door seen from both sides. The inside plate reads PUXE, pull, with an arrow pointing out toward the reader. The outside plate reads EMPURRE, push, with an arrow pointing into the door.">
+<svg viewBox="0 0 220 132">
+<line x1="110" y1="8" x2="110" y2="124" stroke="#D5E0E6" stroke-width="1"/>
+<text x="55" y="14" text-anchor="middle" font-size="6.5" fill="#4A5A63" font-family="sans-serif">inside</text>
+<rect x="15" y="20" width="80" height="102" fill="#FFFDF8" stroke="#174B66" stroke-width="1.6"/>
+<rect x="23" y="28" width="64" height="50" fill="#E8F1F5" stroke="#174B66" stroke-width="1"/>
+<circle cx="82" cy="88" r="3" fill="#174B66"/>
+<rect x="32" y="84" width="46" height="16" rx="2" fill="#FFFFFF" stroke="#174B66" stroke-width="1.2"/>
+<text x="55" y="95" text-anchor="middle" font-size="8" font-weight="bold" fill="#174B66" font-family="sans-serif">PUXE</text>
+<path d="M32 92 h-13 m5 -4 l-6 4 6 4" fill="none" stroke="#DC705E" stroke-width="1.6"/>
+<text x="55" y="115" text-anchor="middle" font-size="6" fill="#4A5A63" font-family="sans-serif">pull — toward you</text>
+<text x="165" y="14" text-anchor="middle" font-size="6.5" fill="#4A5A63" font-family="sans-serif">outside</text>
+<rect x="125" y="20" width="80" height="102" fill="#FFFDF8" stroke="#174B66" stroke-width="1.6"/>
+<rect x="133" y="28" width="64" height="50" fill="#E8F1F5" stroke="#174B66" stroke-width="1"/>
+<circle cx="192" cy="88" r="3" fill="#174B66"/>
+<rect x="142" y="84" width="46" height="16" rx="2" fill="#FFFFFF" stroke="#174B66" stroke-width="1.2"/>
+<text x="165" y="95" text-anchor="middle" font-size="8" font-weight="bold" fill="#174B66" font-family="sans-serif">EMPURRE</text>
+<path d="M188 92 h13 m-5 -4 l6 4 -6 4" fill="none" stroke="#DC705E" stroke-width="1.6"/>
+<text x="165" y="115" text-anchor="middle" font-size="6" fill="#4A5A63" font-family="sans-serif">push — away from you</text>
+</svg>
+</div>
+
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>Vou assistir a esse filme.</strong></span> I am going to watch this movie. In everyday speech most Brazilians say <span lang="pt-BR">assistir o filme</span>, without a. Both are understood; use <span lang="pt-BR">assistir a</span> in careful writing. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.05</span> <strong><span lang="pt-BR">Preciso de alguém para me ajudar</span>.</strong> I need someone to help me. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.06</span></li>
+<li><span class="pt" lang="pt-BR"><strong>A livraria vende livros. A biblioteca empresta.</strong></span> The bookstore sells books. The library lends them. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.07</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Atualmente eu trabalho em casa.</strong></span> At the moment I work from home. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.08</span> <strong><span lang="pt-BR">Na verdade</span>, <span lang="pt-BR">eu gosto disso</span>.</strong> Actually, I like it. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.09</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Eu como peixe eventualmente.</strong></span> I eat fish now and then. In everyday speech, de vez em quando is more common for &quot;now and then&quot;. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.10</span> <strong>Por fim, <span lang="pt-BR">a gente decidiu ficar</span>.</strong> In the end, we decided to stay. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.11</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Vou realizar o projeto em maio.</strong></span> I am going to carry the project out in May. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.12</span> <strong>Percebi que esqueci as chaves.</strong> I realized I had forgotten the keys. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.13</span></li>
+<li><span class="pt" lang="pt-BR"><strong>Meus parentes moram em vários estados.</strong></span> My relatives live in several states. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.14</span> <strong><span lang="pt-BR">Meus</span> pais <span lang="pt-BR">moram em Recife</span>.</strong> My parents live in <span lang="pt-BR">Recife</span>. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.15</span></li>
+<li><span class="pt" lang="pt-BR"><strong>O escritório é pequeno. A oficina do carro fica na esquina.</strong></span> The office is small. The garage is on the corner. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.16</span></li>
+<li><span class="pt" lang="pt-BR"><strong>É uma escola particular.</strong></span> It is a private school. <strong><span lang="pt-BR">Esse é um caso específico</span>.</strong> This is a specific case. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.17</span></li>
+</ul>
+<p>You will also hear <span lang="pt-BR">eventualmente</span> where English says &quot;if it happens&quot;: <span lang="pt-BR">Se eventualmente você</span> precisar, me liga. That sentence is still not &quot;eventually&quot;.</p>
+<p>A few of these words have a second, real sense. The everyday trap is still the one to learn first. The second sense is why the row is not an absolute law.</p>
+<ul>
+<li><span class="pt" lang="pt-BR"><strong>particular.</strong></span> Most of the time it means private: <span lang="pt-BR">escola particular</span>, a private school. In careful writing, <span lang="pt-BR">um caso particular</span> can mean &quot;<span lang="pt-BR">a particular</span> case&quot;, close to the English word. If you need &quot;specific&quot; and the context is not obvious, <span lang="pt-BR">específico</span> is the safe choice. Read the sentence before you decide.</li>
+<li><span class="pt" lang="pt-BR"><strong>assistir.</strong></span> Careful writing: to watch, or to be present, with a: <span lang="pt-BR">assistir a um filme</span> <sup class="cite"><a href="#src-12">12</a></sup>. In everyday speech most Brazilians say <span lang="pt-BR">assistir o filme</span>, without a. Both are understood. The &quot;help&quot; sense is medical or formal. Helping a friend is <span lang="pt-BR">ajudar</span>.</li>
+<li><span class="pt" lang="pt-BR"><strong>realizar.</strong></span> To carry something out <sup class="cite"><a href="#src-16">16</a></sup>. &quot;I realize&quot; as in &quot;I notice&quot; is perceber or dar-se conta. Do not let the tidy ending -izar decide the meaning.</li>
+<li><span class="pt" lang="pt-BR"><strong>eventualmente.</strong></span> Occasionally, or &quot;if it happens&quot;. Not &quot;at the end&quot;. Por fim is the phrase for the end of a story.</li>
+<li><span class="pt" lang="pt-BR"><strong>compromisso, educado, oficina.</strong></span> A compromisso is usually a commitment or an appointment, not a compromise (that is more like um acordo). Educado usually means polite, not &quot;schooled&quot; (<span lang="pt-BR">instruído</span>). <span lang="pt-BR">Oficina</span> is a workshop or a garage, not an office (<span lang="pt-BR">escritório</span>).</li>
+</ul>
+<p>A guess from an ending is a hypothesis. A meaning you have checked in a sentence is a word you can use. If you cannot point at a sentence, you have not confirmed it yet.</p>
+<figure class="ebook-figure ebook-diagram" id="img03"><div class="vgrid"><div class="vcard vcard-ff"><img class="vobj vobj-icon" src="../../illustrations/icons/i13-pretender.png" alt="A suitcase with a boarding pass, for pretender, to intend (to travel)." /><span class="pt" lang="pt-BR">pretender</span><span class="vbad">✗ to pretend</span><span class="vtrue">✓ to intend</span><span class="vsay">to pretend → fingir</span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/porta.jpg" alt="A door with a handle, for puxar, to pull." /><span class="pt" lang="pt-BR">puxar</span><span class="vbad">✗ to push</span><span class="vtrue">✓ to pull</span><span class="vsay">to push → empurrar</span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/televisao.jpg" alt="A television, for assistir, to watch." /><span class="pt" lang="pt-BR">assistir</span><span class="vbad">✗ to assist</span><span class="vtrue">✓ to watch</span><span class="vsay">to assist → <span lang="pt-BR">ajudar</span></span></div><div class="vcard vcard-ff"><img class="vobj vobj-icon" src="../../illustrations/icons/i17-livraria.png" alt="A small bookstore, for livraria, a bookstore." /><span class="pt" lang="pt-BR">livraria</span><span class="vbad">✗ library</span><span class="vtrue">✓ a bookstore</span><span class="vsay">library → biblioteca</span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/relogio.jpg" alt="A clock, for atualmente, currently." /><span class="pt" lang="pt-BR">atualmente</span><span class="vbad">✗ actually</span><span class="vtrue">✓ currently</span><span class="vsay">actually → <span lang="pt-BR">na verdade</span></span></div><div class="vcard vcard-ff"><img class="vobj vobj-icon" src="../../illustrations/icons/i14-eventualmente.png" alt="A calendar with two days far apart, for eventualmente, occasionally." /><span class="pt" lang="pt-BR">eventualmente</span><span class="vbad">✗ eventually</span><span class="vtrue">✓ occasionally</span><span class="vsay">eventually → por fim</span></div></div><p class="vlabel vgrid-continued">(continued)</p><div class="vgrid"><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/lista.jpg" alt="A checklist, for realizar, to carry out." /><span class="pt" lang="pt-BR">realizar</span><span class="vbad">✗ to realize (notice)</span><span class="vtrue">✓ to carry out</span><span class="vsay">to realize → perceber</span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/familia.jpg" alt="A family group, for parentes, relatives." /><span class="pt" lang="pt-BR">parentes</span><span class="vbad">✗ parents</span><span class="vtrue">✓ relatives</span><span class="vsay">parents → pais</span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/wrench.jpg" alt="A wrench, for oficina, a workshop." /><span class="pt" lang="pt-BR">oficina</span><span class="vbad">✗ office</span><span class="vtrue">✓ a workshop or garage</span><span class="vsay">office → <span lang="pt-BR">escritório</span></span></div><div class="vcard vcard-ff"><img class="vobj" src="../../illustrations/objects/escola.jpg" alt="A school building, for particular, usually private." /><span class="pt" lang="pt-BR">particular</span><span class="vbad">✗ <span lang="pt-BR">particular</span> (usually)</span><span class="vtrue">✓ private</span><span class="vsay">specific → <span lang="pt-BR">específico</span></span></div></div><figcaption>Ten false friends. The English look-alike is crossed out; the real meaning is in green; the last line gives the word you actually wanted</figcaption></figure><h2 class="section-teach">The longer list, and the words that only look safe</h2>
+<p>One published list collects 22 Portuguese–English false cognates <sup class="cite"><a href="#src-18">18</a></sup>. Use a list of that kind as a checking tool while you read. The eight below are the usual mismatches to memorize. The article supports the existence of a 22-item list, not a separate proof of each gloss. Confirm any word you will rely on in writing.</p>
+<table>
+<thead>
+<tr>
+<th>Portuguese</th>
+<th>Usual meaning</th>
+<th>The English trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jornal</td>
+<td>a newspaper</td>
+<td>an academic journal</td>
+</tr>
+<tr>
+<td>data</td>
+<td>a calendar date</td>
+<td>data, which is dados</td>
+</tr>
+<tr>
+<td>taxa</td>
+<td>a fee or a rate</td>
+<td>a tax, which is imposto</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">êxito</span></td>
+<td>success</td>
+<td>an exit, which is <span lang="pt-BR">saída</span></td>
+</tr>
+<tr>
+<td>resumir</td>
+<td>to summarize</td>
+<td>to resume, which is retomar</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">sensível</span></td>
+<td>sensitive</td>
+<td>sensible, which is sensato</td>
+</tr>
+<tr>
+<td>aluno</td>
+<td>a student</td>
+<td>an alumnus</td>
+</tr>
+<tr>
+<td>recordar</td>
+<td>to remember</td>
+<td>to record, which is gravar</td>
+</tr>
+</tbody>
+</table>
+<p>Six more are common enough to learn now, on the same terms: usual mismatch, confirm before you stake anything on it.</p>
+<table>
+<thead>
+<tr>
+<th>Portuguese</th>
+<th>Usual meaning</th>
+<th>The English trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>esquisito</td>
+<td>strange, odd</td>
+<td>exquisite</td>
+</tr>
+<tr>
+<td>educado</td>
+<td>polite</td>
+<td>educated, in the sense of schooling, which is <span lang="pt-BR">instruído</span></td>
+</tr>
+<tr>
+<td>costume</td>
+<td>a custom or a habit</td>
+<td>a costume, which is fantasia</td>
+</tr>
+<tr>
+<td>compromisso</td>
+<td>a commitment or an appointment</td>
+<td>a compromise</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">fábrica</span></td>
+<td>a factory</td>
+<td>fabric, which is tecido</td>
+</tr>
+<tr>
+<td><span lang="pt-BR">colégio</span></td>
+<td>a school, often a secondary school</td>
+<td>a college or university, which is faculdade</td>
+</tr>
+</tbody>
+</table>
+<div class="vextlist" role="img" aria-label="Fourteen more words that only look safe: jornal, data, taxa, êxito, resumir, sensível, aluno, recordar, esquisito, educado, costume, compromisso, fábrica, colégio, each with its usual meaning.">
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/jornal.jpg" alt="A newspaper, for jornal." /><span class="pt" lang="pt-BR">jornal</span><span class="en">a newspaper</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/calendario.jpg" alt="A wall calendar, for data, a date." /><span class="pt" lang="pt-BR">data</span><span class="en">a calendar date</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/recibo.jpg" alt="A receipt, for taxa, a fee or rate." /><span class="pt" lang="pt-BR">taxa</span><span class="en">a fee or a rate</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/trofeu.jpg" alt="A trophy, for êxito, success." /><span class="pt" lang="pt-BR">êxito</span><span class="en">success</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i01-resumir.png" alt="A long page with a short highlighted summary, for resumir, to summarize." /><span class="pt" lang="pt-BR">resumir</span><span class="en">to summarize</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i02-sensivel.png" alt="A sensitive plant folding its leaves at a touch, for sensível, sensitive." /><span class="pt" lang="pt-BR">sensível</span><span class="en">sensitive</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/aluno.jpg" alt="A student at a desk, for aluno." /><span class="pt" lang="pt-BR">aluno</span><span class="en">a student</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i03-recordar.png" alt="An open photo album of memories, for recordar, to remember." /><span class="pt" lang="pt-BR">recordar</span><span class="en">to remember</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i04-esquisito.png" alt="An odd teapot, for esquisito, strange." /><span class="pt" lang="pt-BR">esquisito</span><span class="en">strange, odd</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i05-educado.png" alt="A man politely holding a door open, for educado, polite." /><span class="pt" lang="pt-BR">educado</span><span class="en">polite</span></div>
+<div class="vmini"><img class="vobj vobj-icon" src="../../illustrations/icons/i06-costume.png" alt="A morning routine of coffee, toothbrush and alarm clock, for costume, a habit." /><span class="pt" lang="pt-BR">costume</span><span class="en">a custom or a habit</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/agenda.jpg" alt="An agenda, for compromisso, a commitment." /><span class="pt" lang="pt-BR">compromisso</span><span class="en">a commitment</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/fabrica.jpg" alt="A factory, for fábrica." /><span class="pt" lang="pt-BR">fábrica</span><span class="en">a factory</span></div>
+<div class="vmini"><img class="vobj" src="../../illustrations/objects/escola.jpg" alt="A school building, for colégio." /><span class="pt" lang="pt-BR">colégio</span><span class="en">a school</span></div>
+</div>
+
+<p>Add one of these to the error deck in Chapter 9 only after it has tripped you. A false friend that has never caused a mistake does not need a card yet.</p>
+<p>Build the collection by frequency, not by how exotic the word feels. The share of words you know in a text and how much of that text you understand rise together, with no magic threshold <sup class="cite"><a href="#src-19">19</a></sup>. There is no number of words at which Portuguese &quot;unlocks&quot; <sup class="cite"><a href="#src-19">19</a></sup>. Learn the frequent words you need. Let the rare ones arrive when a real sentence needs them.</p>
+<h2 class="section-teach">Why a false friend costs more than a gap</h2>
+<p>An unknown word makes you stop. A false friend does not. In a study of false cognates in translation, they were processed more slowly and less accurately, and seeing them once did not make the next time easier <sup class="cite"><a href="#src-20">20</a></sup>. The participants were Brazilians translating into English, the reverse of your direction <sup class="cite"><a href="#src-20">20</a></sup>. What you should take is the mechanism: a look-alike with the wrong meaning interferes. It is not a measured error rate for English speakers learning Portuguese.</p>
+<p>The help, when it comes, comes from the spelling and from a shared meaning, not from the sound. That finding is also from Brazilians meeting English for the first time <sup class="cite"><a href="#src-21">21</a></sup>. Information and <span lang="pt-BR">informação</span> are cousins on the page. The stress and the vowels still have to be learned.</p>
+<p>Cognates, and words for concrete things, are learned better and forgotten more slowly <sup class="cite"><a href="#src-22">22</a></sup>. When you convert a word, tie it to an object, a picture or a sentence about your own day. The abstract pair that exists only on the page is the one you will lose.</p>
+<h2 class="section-teach">Phrases to buy whole, and the ten-minute routine</h2>
+<p>Formulaic sequences are read faster than the same words assembled one by one, by native speakers and by learners <sup class="cite"><a href="#src-23">23</a></sup>. Learn these four as single items. The respellings are first shapes, not dictionary transcriptions.</p>
+<ul>
+<li><span lang="pt-BR">Tudo bem</span>? = <span class="resp">TOO-doo</span> <span lang="pt-BR">BẼY</span>. &quot;All good?&quot; It is a greeting, the answer to that greeting, and &quot;OK?&quot; after a proposal. The last vowel is nasal. There is no m, n or g after it. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.18</span></li>
+<li><span lang="pt-BR">Pois é</span> = poys <span lang="pt-BR">É</span>. It agrees with something obvious or mildly unfortunate, close to &quot;tell me about it&quot;, or to &quot;exactly / yeah, right.&quot; <span lang="pt-BR">The é</span> is the vowel of &quot;bet&quot;. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.19</span></li>
+<li>Tanto faz. = <span class="resp">TÃ-too</span> FAHS. &quot;Either way.&quot; The first vowel is nasal. The final z sounds like s. Use it when you really have no preference. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.20</span></li>
+<li><span lang="pt-BR">Dar uma</span> olhada = DAH <span class="resp">OO-mah</span> <span class="resp">ô-LYAH-dah</span>. &quot;To take a look.&quot; <span lang="pt-BR">The ô</span> is held still, with no w at the end. Keep the block: <span lang="pt-BR">Vou dar uma</span> olhada. <span class="track" role="img" aria-label="Audio track"><svg class="ticon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 10 V6.6 a4.2 4.2 0 0 1 8.4 0 V10" fill="none" stroke="#174B66" stroke-width="1.3"/><rect x="0.7" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/><rect x="9" y="6.4" width="2.3" height="3.4" rx="1" fill="#174B66"/></svg> A2.21</span></li>
+</ul>
+<p>Ten minutes, three steps, every day.</p>
+<ol>
+<li>Convert. Take English words you met today, predict the Portuguese form from the table, then check it.</li>
+<li>Read aloud. Say the new word with the stress in the right place, inside a phrase.</li>
+<li>Test the meaning in a full sentence. Cover the meaning, say what the Portuguese word means, then say one sentence that uses it. A word you only know as a pair is a word you cannot use yet.</li>
+</ol>
+<p>Incidental exposure on its own yields little <sup class="cite"><a href="#src-24">24</a></sup>. Words stick when the task makes you need the word, search for it, and judge whether the meaning fits <sup class="cite"><a href="#src-25">25</a></sup>. The three steps manufacture that on purpose.</p>
+<section class="section-spanish-block">
+<h2 class="section-spanish"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="2" width="6.4" height="4.6" rx="1.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M3 6.6 L3 8 L4.6 6.6" fill="none" stroke="#174B66" stroke-width="1.4"/><rect x="8.6" y="8.4" width="6.4" height="4.6" rx="1.4" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M13 13 L13 14.4 L11.6 13" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M7.4 5 H8.6 M8 4.2 L8.6 5 L8 5.8" fill="none" stroke="#174B66" stroke-width="1.2"/></svg>If you speak Spanish</h2>
+<p>Three traps in this chapter:</p>
+<ol>
+<li><span lang="pt-BR">Spanish oficina</span> is an office. <span lang="pt-BR">Portuguese oficina</span> is a workshop or a garage. The office is <span lang="pt-BR">escritório</span>.</li>
+<li>Spanish asistir often means to attend a meeting. <span lang="pt-BR">Portuguese assistir</span>, in ordinary use, means to watch or to be present at something, as in <span lang="pt-BR">assistir a um filme</span>. The assisting sense is the medical and formal one <sup class="cite"><a href="#src-12">12</a></sup>.</li>
+<li>In informal Brazilian usage, propina is a bribe <sup class="cite"><a href="#src-26">26</a></sup>. Spanish propina is the tip you leave. The Brazilian word for that tip is gorjeta. Do not import the Spanish meaning.</li>
+</ol>
+<p><span lang="pt-BR">Put oficina</span> and <span lang="pt-BR">escritório</span> in one sentence of your own before you leave the box.</p>
+</section>
+<section class="section-test-block">
+<h2 class="section-test"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 12.8 L4.2 9.6 L10.4 3.4 L12.6 5.6 L6.4 11.8 Z" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M9.4 4.4 L11.6 6.6" fill="none" stroke="#174B66" stroke-width="1.2"/></svg>Self-test</h2>
+<p>Cover the key. Answer from memory. Testing yourself beats rereading <sup class="cite"><a href="#src-7">7</a></sup>. Read each Portuguese sentence as a whole. A gloss of the isolated word is not enough.</p>
+<ol>
+<li>Read: <span lang="pt-BR">Pretendo viajar em maio</span>. What does the speaker mean? How do you say &quot;to pretend&quot;?</li>
+<li>Read: <span lang="pt-BR">Atualmente moro em Recife</span>. When is this true? How do you say &quot;Actually, I live in <span lang="pt-BR">Recife</span>&quot;?</li>
+<li>Read: <span lang="pt-BR">Meus parentes</span> chegam sexta. Who is arriving? What do you say for &quot;my parents&quot;?</li>
+<li>Read: <span lang="pt-BR">É uma escola particular</span>, <span lang="pt-BR">mas esse caso é muito particular</span>. What can <span lang="pt-BR">particular</span> mean in each half, and what do you say if you only need &quot;specific&quot;?</li>
+<li>You need to push the door, and you reach for puxar. What is wrong, and which verb do you use?</li>
+<li>Read: <span lang="pt-BR">Você</span> realizou o plano? What is being asked? How do you say you noticed that you forgot your keys?</li>
+<li>Read: <span lang="pt-BR">Eu como peixe eventualmente</span>. What does that say? What phrase is &quot;in the end&quot;?</li>
+<li>Read: <span lang="pt-BR">Tenho um</span> compromisso <span lang="pt-BR">às três</span>. O gerente foi muito educado. What do compromisso and educado mean here, and what do they not mean?</li>
+<li>At the door someone says <span lang="pt-BR">Tudo bem</span>? After your story they say <span lang="pt-BR">Pois é</span>. You offer two times and they say Tanto faz. What is each one doing? What does <span lang="pt-BR">dar uma</span> olhada ask for?</li>
+<li>You turned photo into foto, and &quot;difference&quot; into a guess. What spelling do you refuse, and what do you do after the guess before the word goes into a message?</li>
+</ol>
+</section>
+<section class="section-key-block">
+<h2 class="section-key"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M5 8.4 L7.4 10.8 L11.4 5.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>Answer key</h2>
+<ol>
+<li>The speaker intends to travel in May <sup class="cite"><a href="#src-10">10</a></sup>. To pretend is fingir.</li>
+<li>They live in <span lang="pt-BR">Recife</span> currently, at the present time <sup class="cite"><a href="#src-14">14</a></sup>. Actually is <span lang="pt-BR">na verdade</span>. <span lang="pt-BR">Atualmente</span> is not &quot;actually&quot;.</li>
+<li>Relatives <sup class="cite"><a href="#src-17">17</a></sup>. Parents are pais.</li>
+<li>The school is private. In careful writing, <span lang="pt-BR">um caso particular</span> can mean <span lang="pt-BR">a particular</span> case, close to English. If you only need &quot;specific&quot; and you are unsure, say <span lang="pt-BR">específico</span>.</li>
+<li>Puxar is to pull <sup class="cite"><a href="#src-11">11</a></sup>. To push is empurrar.</li>
+<li>Did you carry the plan out, or make it happen <sup class="cite"><a href="#src-16">16</a></sup>? Noticing is perceber or dar-se conta <sup class="cite"><a href="#src-16">16</a></sup>. <span lang="pt-BR">Realizar</span> is the wrong verb for &quot;I noticed&quot;. Any sentence with perceber or dar-se conta that means you noticed the keys is enough.</li>
+<li>I eat fish now and then, or occasionally <sup class="cite"><a href="#src-15">15</a></sup>. It is not &quot;eventually&quot;. &quot;In the end&quot; is por fim.</li>
+<li>A commitment or an appointment, not a compromise. A compromise is closer to um acordo. Educado here is polite, not &quot;schooled&quot;. Schooling in that sense is <span lang="pt-BR">instruído</span>.</li>
+<li><span lang="pt-BR">Tudo bem</span>? is a greeting, the answer to that greeting, or &quot;OK?&quot; after a proposal. <span lang="pt-BR">Pois é</span> agrees with something obvious or mildly unfortunate, close to &quot;tell me about it.&quot; Tanto faz is &quot;either way&quot;, when you really have no preference. <span lang="pt-BR">Dar uma</span> olhada is &quot;to take a look&quot;.</li>
+<li><span lang="pt-BR">Diferença</span>, not <span lang="pt-BR">diferência</span>. -ence usually becomes -<span lang="pt-BR">ência</span>; difference is the exception <sup class="cite"><a href="#src-8">8</a></sup>. The endings are tendencies. Read the guess aloud, then test the meaning in a full sentence. A guess becomes a word you can send once the sentence supports it.</li>
+</ol>
+</section>
+<section class="section-review-block">
+<h2 class="section-review"><svg class="secicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.8 8 a4.8 4.8 0 1 1 -1.6 -3.6" fill="none" stroke="#174B66" stroke-width="1.4"/><path d="M13.4 2.4 V5.4 H10.4" fill="none" stroke="#174B66" stroke-width="1.4"/></svg>Come back to this chapter</h2>
+<p>Come back on the rhythm in How to use this book. Answer from memory before you reread.</p>
+<p>On the way back, cover the meaning column and gloss <span lang="pt-BR">atualmente</span>, <span lang="pt-BR">parentes</span> and <span lang="pt-BR">particular</span> inside a sentence.</p></section>
+
+</div>
+</body>
+</html>
