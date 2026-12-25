@@ -11,8 +11,10 @@
  *   EXERCISE_003   422  exercicio sem itens
  *   EXERCISE_004   422  posicoes nao contiguas, repetidas, ou item de outro exercicio
  *   EXERCISE_005   422  payload/answerKey recusados pelo schema do kind, ou midia sem alt
- *   EXERCISE_006   422  falta traducao PT_BR ou traducao no idioma de apoio
+ *   EXERCISE_006   422  falta traducao PT_BR ou no idioma de apoio, ou locale repetido
  *   EXERCISE_007   409  transicao de status impossivel (arquivado nao volta)
+ *   EXERCISE_008   409  mudanca estrutural de item fora de DRAFT
+ *   EXERCISE_009   422  midia obrigatoria ausente (reservado; Fase 2)
  *   ASSIGNMENT_001 404  liberacao nao encontrada
  *   ASSIGNMENT_002 409  liberar exercicio que nao esta PUBLISHED
  *   ASSIGNMENT_003 409  aluno ja tem liberacao ACTIVE
@@ -24,6 +26,7 @@
  */
 
 import { Prisma } from '@prisma/client';
+import type { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { AppError } from '@/lib/errors';
 import { auditLog } from '@/lib/audit/audit-logger';
@@ -39,6 +42,7 @@ import {
   EXERCISE_ANSWER_SCHEMAS_BY_KIND,
   PUBLISHABLE_SUPPORT_LANGUAGES,
   type CreateExerciseInput,
+  type ExerciseAnswerKind,
   type ExerciseListQuery,
   type StudentExerciseListQuery,
   type UpdateExerciseInput,
@@ -57,10 +61,10 @@ import {
  * Locale ausente ou desconhecido usa PT. O idioma de apoio do exercicio nao
  * participa dessa escolha, e a ordem recebida das traducoes nunca e fallback.
  */
-function pickReaderTranslation<T extends { locale: string }>(
+function findReaderTranslation<T extends { locale: string }>(
   translations: readonly T[],
   readerLocale: string | null,
-): T {
+): T | null {
   const requestedLocales =
     readerLocale === 'IT_IT'
       ? (['EN_US', 'PT_BR'] as const)
@@ -73,11 +77,47 @@ function pickReaderTranslation<T extends { locale: string }>(
     if (translation) return translation;
   }
 
+  return null;
+}
+
+/** Como `findReaderTranslation`, mas recusa com EXERCISE_006 quando a cadeia nao acha nada. */
+function pickReaderTranslation<T extends { locale: string }>(
+  translations: readonly T[],
+  readerLocale: string | null,
+): T {
+  const translation = findReaderTranslation(translations, readerLocale);
+  if (translation) return translation;
+
   throw new AppError(
     'EXERCISE_006',
     'Traducao obrigatoria do exercicio nao encontrada.',
     422,
   );
+}
+
+/**
+ * Uma traducao por locale (`@@unique([exerciseId, locale])`). Sem este check, a
+ * duplicata so aparece como P2002 do banco no meio da escrita.
+ */
+function assertUniqueTranslationLocales(translations: readonly { locale: string }[]): void {
+  const seen = new Set<string>();
+  translations.forEach((translation) => {
+    if (seen.has(translation.locale)) {
+      throw new AppError(
+        'EXERCISE_006',
+        `Traducao ${translation.locale} repetida na lista.`,
+        422,
+      );
+    }
+    seen.add(translation.locale);
+  });
+}
+
+/** P2002 da tabela de traducoes: o alvo do indice cita `locale`. */
+function isTranslationLocaleConflict(error: Prisma.PrismaClientKnownRequestError): boolean {
+  const target = error.meta?.target;
+  const fields = Array.isArray(target) ? target.join(',') : String(target ?? '');
+  return fields.includes('locale');
 }
 
 /** `preferredLanguage` do aluno. Ausente (aluno sumiu entre queries) = null. */
@@ -226,6 +266,57 @@ function assertValidItemContent(items: readonly ItemContentInput[]): void {
   });
 }
 
+type StudentAnswer = z.infer<(typeof EXERCISE_ANSWER_SCHEMAS_BY_KIND)[ExerciseAnswerKind]>;
+
+/**
+ * Regra cruzada da resposta do aluno com o item LIDO DO BANCO (ST001, ST009).
+ *
+ * O schema de resposta so ve o corpo do cliente; faixa do indice, existencia
+ * dos ids e cardinalidade dos pares dependem do item e por isso moram aqui.
+ * Sem esta checagem, indice fora da faixa ou par com id inventado era gravado
+ * como resposta errada em vez de recusado com EXERCISE_005 (D4).
+ *
+ * O item gravado passa pelo schema CRUZADO (`exerciseItemContentSchema`, as
+ * duas colunas juntas), nunca pelos schemas por kind: este caminho tem
+ * `payload` e `answerKey` na mao ao mesmo tempo (criterios 12 e 14).
+ */
+function assertAnswerFitsItem(
+  storedItem: { kind: string; payload: unknown; answerKey: unknown },
+  answer: StudentAnswer,
+): void {
+  const content = exerciseItemContentSchema.safeParse(storedItem);
+  if (!content.success || content.data.kind !== answer.kind) {
+    throw new AppError('EXERCISE_005', `Conteudo ${storedItem.kind} invalido.`, 422);
+  }
+  const item = content.data;
+
+  switch (item.kind) {
+    case 'MULTIPLE_CHOICE':
+    case 'TEXT_CHOICE': {
+      if (answer.kind !== item.kind) return;
+      if (answer.selectedIndex >= item.payload.options.length) {
+        throw new AppError('EXERCISE_005', 'selectedIndex fora das alternativas do item.', 422);
+      }
+      return;
+    }
+    case 'MATCH_CLICK': {
+      if (answer.kind !== 'MATCH_CLICK') return;
+      if (answer.pairs.length !== item.payload.left.length) {
+        throw new AppError('EXERCISE_005', 'Quantidade de pares difere das colunas do item.', 422);
+      }
+      const leftIds = new Set(item.payload.left.map((entry) => entry.id));
+      const rightIds = new Set(item.payload.right.map((entry) => entry.id));
+      if (answer.pairs.some((pair) => !leftIds.has(pair.leftId) || !rightIds.has(pair.rightId))) {
+        throw new AppError('EXERCISE_005', 'Par com id inexistente nas colunas do item.', 422);
+      }
+      return;
+    }
+    case 'VERB_CLOZE':
+      // Texto livre: nada a cruzar com o item; a comparacao e matchesAnswerKey.
+      return;
+  }
+}
+
 /**
  * Imagem anexada exige texto alternativo.
  *
@@ -243,6 +334,37 @@ function assertMediaIntegrity(items: readonly ItemContentInput[]): void {
         422,
       );
     }
+  });
+}
+
+/**
+ * Midia obrigatoria por kind: a sexta pre-condicao de publicacao.
+ *
+ * Na Fase 1 os quatro kinds nao exigem midia, entao esta checagem sempre passa;
+ * a Fase 2 ativa a regra preenchendo o mapa, sem mudar o fluxo de publicacao.
+ */
+const REQUIRED_MEDIA_BY_KIND: Partial<
+  Record<string, readonly ('promptAudioAssetId' | 'answerAudioAssetId' | 'imageAssetId')[]>
+> = {
+  MULTIPLE_CHOICE: [],
+  TEXT_CHOICE: [],
+  VERB_CLOZE: [],
+  MATCH_CLICK: [],
+};
+
+/** Recusa item que nao entrega a midia que o proprio kind exige (422). */
+function assertRequiredMedia(items: readonly ItemContentInput[]): void {
+  items.forEach((item) => {
+    const required = REQUIRED_MEDIA_BY_KIND[item.kind] ?? [];
+    required.forEach((field) => {
+      if (!item[field]) {
+        throw new AppError(
+          'EXERCISE_009',
+          `Item na posicao ${item.position} nao entrega ${field} exigido por ${item.kind}.`,
+          422,
+        );
+      }
+    });
   });
 }
 
@@ -301,8 +423,8 @@ export class ExerciseService {
   /**
    * Biblioteca do admin.
    *
-   * `contains` sem `mode: 'insensitive'`: o conector MySQL do Prisma nao gera
-   * esse campo, e a insensibilidade ja vem da collation `utf8mb4_*_ci` da
+   * `contains` sem o modo de busca sem caixa do Prisma: o conector MySQL nao
+   * gera esse campo, e a insensibilidade ja vem da collation `utf8mb4_*_ci` da
    * coluna. Passar o campo aqui nem compilaria.
    */
   async listForAdmin(query: ExerciseListQuery) {
@@ -394,6 +516,7 @@ export class ExerciseService {
 
   async create(input: CreateExerciseInput, adminId: string) {
     assertPublishableSupportLanguage(input.supportLanguage);
+    assertUniqueTranslationLocales(input.translations);
     if (input.items.length === 0) {
       throw new AppError('EXERCISE_003', 'Exercicio precisa de pelo menos um item.', 422);
     }
@@ -452,11 +575,20 @@ export class ExerciseService {
    * respondida viraria tentativa vazia. Por isso a lista que chega e conciliada:
    * item com `id` conhecido e atualizado, item sem `id` e criado, item do banco
    * que sumiu da lista e apagado.
+   *
+   * Fora de DRAFT a estrutura fica travada (EXERCISE_008, 409): so o conteudo de
+   * item existente se edita, e o conjunto de `id`/`position` continua o mesmo. E
+   * em exercicio PUBLISHED o conjunto final de traducoes e revalidado dentro da
+   * transacao (EXERCISE_006, 422), porque `translations` substitui o conjunto.
    */
   async update(exerciseId: string, input: UpdateExerciseInput, adminId: string) {
     const existing = await prisma.exercise.findUnique({
       where: { id: exerciseId },
-      include: { items: { select: { id: true } } },
+      select: {
+        status: true,
+        supportLanguage: true,
+        items: { select: { id: true, position: true } },
+      },
     });
 
     if (!existing) {
@@ -464,6 +596,9 @@ export class ExerciseService {
     }
     if (input.supportLanguage !== undefined) {
       assertPublishableSupportLanguage(input.supportLanguage);
+    }
+    if (input.translations) {
+      assertUniqueTranslationLocales(input.translations);
     }
 
     const incomingItems = input.items as unknown as ItemContentInput[] | undefined;
@@ -478,77 +613,185 @@ export class ExerciseService {
       assertMediaIntegrity(incomingItems);
 
       const knownIds = new Set(existing.items.map((item) => item.id));
+      const seenIds = new Set<string>();
       incomingItems.forEach((item) => {
-        if (item.id && !knownIds.has(item.id)) {
+        if (!item.id) return;
+        if (!knownIds.has(item.id)) {
           throw new AppError(
             'EXERCISE_004',
             `Item ${item.id} nao pertence a este exercicio.`,
             422,
           );
         }
-      });
-    }
-
-    await prisma.$transaction(async (tx) => {
-      await tx.exercise.update({
-        where: { id: exerciseId },
-        data: {
-          ...(input.internalTitle !== undefined ? { internalTitle: input.internalTitle } : {}),
-          ...(input.supportLanguage !== undefined
-            ? { supportLanguage: input.supportLanguage }
-            : {}),
-          ...(input.level !== undefined ? { level: input.level } : {}),
-          ...(input.subject !== undefined ? { subject: input.subject ?? null } : {}),
-          ...(input.tags !== undefined ? { tags: input.tags as Prisma.InputJsonValue } : {}),
-          ...(input.timeEstimateMin !== undefined
-            ? { timeEstimateMin: input.timeEstimateMin ?? null }
-            : {}),
-        },
+        // Id repetido passaria na contiguidade do payload e gravaria o mesmo
+        // item duas vezes, deixando buraco na ordem final.
+        if (seenIds.has(item.id)) {
+          throw new AppError('EXERCISE_004', `Item ${item.id} repetido na lista.`, 422);
+        }
+        seenIds.add(item.id);
       });
 
-      if (input.translations) {
-        await tx.exerciseTranslation.deleteMany({ where: { exerciseId } });
-        await tx.exerciseTranslation.createMany({
-          data: input.translations.map((translation) => ({
-            exerciseId,
-            locale: translation.locale,
-            title: translation.title,
-            summary: translation.summary ?? null,
-          })),
-        });
-      }
+      // Trava estrutural fora de rascunho (EXERCISE_008): item nasce, morre ou
+      // troca de posicao so em DRAFT. Conteudo de item existente segue editavel.
+      if (existing.status === 'PUBLISHED' || existing.status === 'ARCHIVED') {
+        const current = new Map(
+          existing.items.map((item) => [item.id, item.position] as [string, number]),
+        );
+        const sameStructure =
+          incomingItems.length === current.size &&
+          incomingItems.every(
+            (item) => item.id !== undefined && current.get(item.id) === item.position,
+          );
 
-      if (incomingItems) {
-        const keptIds = incomingItems
-          .map((item) => item.id)
-          .filter((id): id is string => Boolean(id));
-
-        await tx.exerciseItem.deleteMany({
-          where: { exerciseId, id: { notIn: keptIds.length > 0 ? keptIds : ['__none__'] } },
-        });
-
-        for (const item of incomingItems) {
-          const data = {
-            kind: item.kind as Prisma.ExerciseItemCreateManyExerciseInput['kind'],
-            position: item.position,
-            payload: item.payload as Prisma.InputJsonValue,
-            answerKey: item.answerKey as Prisma.InputJsonValue,
-            acceptWithoutAccent: item.acceptWithoutAccent ?? false,
-            maxSeconds: item.maxSeconds ?? null,
-            promptAudioAssetId: item.promptAudioAssetId ?? null,
-            answerAudioAssetId: item.answerAudioAssetId ?? null,
-            imageAssetId: item.imageAssetId ?? null,
-            imageAlt: item.imageAlt ?? null,
-          };
-
-          if (item.id) {
-            await tx.exerciseItem.update({ where: { id: item.id }, data });
-          } else {
-            await tx.exerciseItem.create({ data: { ...data, exerciseId } });
-          }
+        if (!sameStructure) {
+          throw new AppError(
+            'EXERCISE_008',
+            'Exercicio fora de rascunho nao pode acrescentar, remover ou reposicionar itens.',
+            409,
+          );
         }
       }
-    });
+    }
+
+    try {
+      await prisma.$transaction(async (tx) => {
+        await tx.exercise.update({
+          where: { id: exerciseId },
+          data: {
+            ...(input.internalTitle !== undefined ? { internalTitle: input.internalTitle } : {}),
+            ...(input.supportLanguage !== undefined
+              ? { supportLanguage: input.supportLanguage }
+              : {}),
+            ...(input.level !== undefined ? { level: input.level } : {}),
+            ...(input.subject !== undefined ? { subject: input.subject ?? null } : {}),
+            ...(input.tags !== undefined ? { tags: input.tags as Prisma.InputJsonValue } : {}),
+            ...(input.timeEstimateMin !== undefined
+              ? { timeEstimateMin: input.timeEstimateMin ?? null }
+              : {}),
+          },
+        });
+
+        if (input.translations) {
+          await tx.exerciseTranslation.deleteMany({ where: { exerciseId } });
+          await tx.exerciseTranslation.createMany({
+            data: input.translations.map((translation) => ({
+              exerciseId,
+              locale: translation.locale,
+              title: translation.title,
+              summary: translation.summary ?? null,
+            })),
+          });
+        }
+
+        // Revalidacao do conjunto FINAL de traducoes em exercicio publicado. Sem
+        // ela, remover PT_BR aqui esgotaria a cadeia de traducao do aluno. O throw
+        // dentro do callback aborta a transacao e nada e gravado.
+        if (
+          existing.status === 'PUBLISHED' &&
+          (input.translations !== undefined || input.supportLanguage !== undefined)
+        ) {
+          const finalLocales = new Set(
+            (
+              await tx.exerciseTranslation.findMany({
+                where: { exerciseId },
+                select: { locale: true },
+              })
+            ).map((translation) => translation.locale),
+          );
+          const finalSupport = input.supportLanguage ?? existing.supportLanguage;
+
+          if (!finalLocales.has('PT_BR') || !finalLocales.has(finalSupport)) {
+            throw new AppError(
+              'EXERCISE_006',
+              'Falta traducao PT_BR ou traducao no idioma de apoio.',
+              422,
+            );
+          }
+        }
+
+        if (incomingItems) {
+          const keptIds = incomingItems
+            .map((item) => item.id)
+            .filter((id): id is string => Boolean(id));
+
+          await tx.exerciseItem.deleteMany({
+            where: { exerciseId, id: { notIn: keptIds.length > 0 ? keptIds : ['__none__'] } },
+          });
+
+          // `@@unique([exerciseId, position])` e checado linha a linha no MySQL,
+          // sem unique diferido: gravar direto a posicao final de dois itens que
+          // trocam de lugar colide no meio da transacao (P2002). Os itens mantidos
+          // que mudam de posicao estacionam antes em posicoes negativas, fora da
+          // faixa 1..N, e so depois recebem a final.
+          const currentPositions = new Map(
+            existing.items.map((item) => [item.id, item.position] as [string, number]),
+          );
+          let parking = 0;
+          for (const item of incomingItems) {
+            if (!item.id || currentPositions.get(item.id) === item.position) continue;
+            parking += 1;
+            await tx.exerciseItem.update({ where: { id: item.id }, data: { position: -parking } });
+          }
+
+          for (const item of incomingItems) {
+            const data = {
+              kind: item.kind as Prisma.ExerciseItemCreateManyExerciseInput['kind'],
+              position: item.position,
+              payload: item.payload as Prisma.InputJsonValue,
+              answerKey: item.answerKey as Prisma.InputJsonValue,
+              acceptWithoutAccent: item.acceptWithoutAccent ?? false,
+              maxSeconds: item.maxSeconds ?? null,
+              promptAudioAssetId: item.promptAudioAssetId ?? null,
+              answerAudioAssetId: item.answerAudioAssetId ?? null,
+              imageAssetId: item.imageAssetId ?? null,
+              imageAlt: item.imageAlt ?? null,
+            };
+
+            if (item.id) {
+              await tx.exerciseItem.update({ where: { id: item.id }, data });
+            } else {
+              await tx.exerciseItem.create({ data: { ...data, exerciseId } });
+            }
+          }
+
+          // Contiguidade revalidada sobre o que ficou GRAVADO (ST006): a checagem
+          // antes da transacao so ve o payload. O throw aborta a transacao.
+          const finalItems = await tx.exerciseItem.findMany({
+            where: { exerciseId },
+            select: { position: true },
+          });
+          if (finalItems.length !== incomingItems.length) {
+            throw new AppError(
+              'EXERCISE_004',
+              'Itens do exercicio mudaram durante a gravacao. Recarregue e tente novamente.',
+              422,
+            );
+          }
+          assertContiguousPositions(finalItems);
+        }
+      });
+    } catch (error) {
+      // Unique que ainda escape (edicao concorrente do mesmo exercicio) e erro
+      // do catalogo, nao 500. O alvo do indice separa traducao de posicao.
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        if (isTranslationLocaleConflict(error)) {
+          throw new AppError(
+            'EXERCISE_006',
+            'Traducoes do exercicio conflitam com outra edicao. Recarregue e tente novamente.',
+            422,
+          );
+        }
+        throw new AppError(
+          'EXERCISE_004',
+          'Posicoes dos itens conflitam com outra edicao. Recarregue e tente novamente.',
+          422,
+        );
+      }
+      throw error;
+    }
 
     const updated = await prisma.exercise.findUnique({
       where: { id: exerciseId },
@@ -593,6 +836,8 @@ export class ExerciseService {
       payload: item.payload,
       answerKey: item.answerKey,
       position: item.position,
+      promptAudioAssetId: item.promptAudioAssetId,
+      answerAudioAssetId: item.answerAudioAssetId,
       imageAssetId: item.imageAssetId,
       imageAlt: item.imageAlt,
     }));
@@ -616,11 +861,11 @@ export class ExerciseService {
       );
     }
 
-    // 6. Midia integra. Na Fase 1 nenhum dos quatro kinds anexa imagem, entao
-    // esta checagem passa por vacuidade; ela fica escrita porque o dia em que
-    // um kind com imagem entrar, publicar sem alt seria uma regressao de
-    // acessibilidade silenciosa.
+    // 6. Midia integra (alt obrigatorio junto da imagem) e midia obrigatoria do
+    // kind. Na Fase 1 nenhuma e exigida, entao as duas checagens passam por
+    // vacuidade; ficam escritas para a Fase 2 ativar a regra sem tocar no fluxo.
     assertMediaIntegrity(items);
+    assertRequiredMedia(items);
 
     const published = await prisma.exercise.update({
       where: { id: exerciseId },
@@ -911,6 +1156,7 @@ export class ExerciseService {
           exercise: {
             select: {
               id: true,
+              internalTitle: true,
               supportLanguage: true,
               level: true,
               subject: true,
@@ -938,10 +1184,10 @@ export class ExerciseService {
 
     const items: StudentExerciseListRow[] = assignments.map((assignment) => {
       const exercise = assignment.exercise;
-      const translation = pickReaderTranslation(
-        exercise.translations,
-        readerLocale,
-      );
+      // Na lista, um exercicio sem traducao na cadeia (dado inconsistente: a
+      // publicacao exige PT_BR) cai no titulo interno em vez de derrubar a
+      // listagem inteira. A rota jogavel continua recusando com EXERCISE_006.
+      const translation = findReaderTranslation(exercise.translations, readerLocale);
       const attempt = exercise.attempts[0];
       const latestAttempt =
         attempt && (attempt.status === 'IN_PROGRESS' || attempt.status === 'COMPLETED')
@@ -955,8 +1201,8 @@ export class ExerciseService {
 
       return {
         id: exercise.id,
-        title: translation.title,
-        summary: translation.summary ?? null,
+        title: translation?.title ?? exercise.internalTitle,
+        summary: translation?.summary ?? null,
         predominantKind: getPredominantItemKind(exercise.items),
         supportLanguage: exercise.supportLanguage,
         level: exercise.level,
@@ -1142,6 +1388,53 @@ export class ExerciseService {
   }
 
   /**
+   * Revalida o estado mutavel da tentativa antes de escrever.
+   *
+   * Roda fora e DENTRO da transacao: revogar ou arquivar entre a leitura e a
+   * escrita nao pode deixar resposta entrar nem a tentativa ser encerrada. A
+   * ordem e fixa: exercicio publicado (EXERCISE_001), liberacao ACTIVE
+   * (ATTEMPT_004) e so entao o status da tentativa (ATTEMPT_002).
+   */
+  private async assertAttemptWritable(
+    client: Prisma.TransactionClient | typeof prisma,
+    exerciseId: string,
+    attemptId: string,
+    studentId: string,
+  ): Promise<void> {
+    const exercise = await client.exercise.findUnique({
+      where: { id: exerciseId },
+      select: { status: true },
+    });
+
+    if (!exercise || exercise.status !== 'PUBLISHED') {
+      throw new AppError('EXERCISE_001', 'Exercicio nao encontrado.', 404);
+    }
+
+    const assignment = await client.exerciseAssignment.findUnique({
+      where: { exerciseId_studentId: { exerciseId, studentId } },
+      select: { status: true },
+    });
+
+    if (!assignment || assignment.status !== 'ACTIVE') {
+      throw new AppError('ATTEMPT_004', 'Exercicio nao liberado para este aluno.', 403);
+    }
+
+    const current = await client.exerciseAttempt.findUnique({
+      where: { id: attemptId },
+      select: { status: true },
+    });
+
+    // Linha que sumiu responde como ATTEMPT_001, igual a `loadOwnAttemptById`;
+    // o caminho normal nunca chega aqui, porque a linha ja foi lida acima.
+    if (!current) {
+      throw new AppError('ATTEMPT_001', 'Tentativa nao encontrada.', 404);
+    }
+    if (current.status !== 'IN_PROGRESS') {
+      throw new AppError('ATTEMPT_002', 'Tentativa ja finalizada.', 409);
+    }
+  }
+
+  /**
    * Valida um unico candidato de MATCH_CLICK sem gravar resposta, alterar
    * contador ou devolver qualquer parte do gabarito.
    */
@@ -1212,8 +1505,8 @@ export class ExerciseService {
    *
    * Responder de novo e `upsert`, porque `@@unique([attemptId, itemId])` diz que
    * ha no maximo uma resposta por item. Os contadores da tentativa sao
-   * RECONTADOS por `count` dentro da mesma transacao, nunca incrementados:
-   * `increment` sobre um upsert contaria a segunda resposta do mesmo item como
+   * RECONTADOS por `count` dentro da mesma transacao, nunca somados em +1:
+   * somar sobre um upsert contaria a segunda resposta do mesmo item como
    * item novo e o aluno terminaria com `answeredCount > itemCount`.
    */
   async submitAnswer(
@@ -1224,9 +1517,9 @@ export class ExerciseService {
   ) {
     const attempt = await this.loadOwnAttempt(exerciseId, attemptId, studentId);
 
-    if (attempt.status !== 'IN_PROGRESS') {
-      throw new AppError('ATTEMPT_002', 'Tentativa ja finalizada.', 409);
-    }
+    // Ordem fixa: EXERCISE_001 -> ATTEMPT_004 -> ATTEMPT_002, refeita dentro da
+    // transacao para que revogar ou arquivar entre leitura e escrita nao passe.
+    await this.assertAttemptWritable(prisma, exerciseId, attemptId, studentId);
 
     const item = await prisma.exerciseItem.findUnique({
       where: { id: input.itemId },
@@ -1234,6 +1527,7 @@ export class ExerciseService {
         id: true,
         exerciseId: true,
         kind: true,
+        payload: true,
         answerKey: true,
         acceptWithoutAccent: true,
       },
@@ -1262,6 +1556,8 @@ export class ExerciseService {
       );
     }
 
+    assertAnswerFitsItem(item, parsed.data);
+
     const answer = parsed.data as unknown as Record<string, unknown>;
     const isCorrect = isAnswerCorrect(
       item.kind,
@@ -1271,6 +1567,8 @@ export class ExerciseService {
     );
 
     const result = await prisma.$transaction(async (tx) => {
+      await this.assertAttemptWritable(tx, exerciseId, attemptId, studentId);
+
       await tx.exerciseItemAnswer.upsert({
         where: { attemptId_itemId: { attemptId, itemId: item.id } },
         create: {
@@ -1350,10 +1648,45 @@ export class ExerciseService {
     return { ...closed, ...deriveAttemptScore(closed.correctCount, closed.answeredCount) };
   }
 
-  /** Finaliza o fluxo e devolve a revisao completa com score derivado no servidor. */
+  /**
+   * Encerra a tentativa como COMPLETED e devolve a revisao completa.
+   *
+   * Encerrar com itens em branco e permitido (P8): `status: 'COMPLETED'` e
+   * sempre gravado e a lacuna aparece nos contadores. O score nao e derivado
+   * aqui - `score: null` com `scorePending: true` ate o item 013 fechar o
+   * calculo (P6) - e o gabarito de todo item volta, porque tentativa fechada
+   * revela o gabarito.
+   */
   async finishAttempt(exerciseId: string, attemptId: string, studentId: string) {
     const attempt = await this.loadOwnAttempt(exerciseId, attemptId, studentId);
-    const closed = await this.closeAttempt(attemptId, studentId);
+    await this.assertAttemptWritable(prisma, exerciseId, attemptId, studentId);
+
+    const closed = await prisma.$transaction(async (tx) => {
+      await this.assertAttemptWritable(tx, exerciseId, attemptId, studentId);
+
+      const [answeredCount, correctCount] = await Promise.all([
+        tx.exerciseItemAnswer.count({ where: { attemptId } }),
+        tx.exerciseItemAnswer.count({ where: { attemptId, isCorrect: true } }),
+      ]);
+
+      return tx.exerciseAttempt.update({
+        where: { id: attemptId },
+        data: {
+          status: 'COMPLETED',
+          finishedAt: new Date(),
+          answeredCount,
+          correctCount,
+        },
+        select: {
+          id: true,
+          status: true,
+          answeredCount: true,
+          correctCount: true,
+          itemCount: true,
+          finishedAt: true,
+        },
+      });
+    });
 
     const items = await prisma.exerciseItem.findMany({
       where: { exerciseId: attempt.exerciseId },
@@ -1379,8 +1712,8 @@ export class ExerciseService {
       correctCount: closed.correctCount,
       itemCount: closed.itemCount,
       finishedAt: closed.finishedAt,
-      score: closed.score,
-      scorePercent: closed.scorePercent,
+      score: null,
+      scorePending: true,
       items: items.map((item) => {
         const answer = item.answers[0];
         return {
@@ -1388,7 +1721,7 @@ export class ExerciseService {
           kind: item.kind,
           position: item.position,
           payload: item.payload,
-          answerKey: closed.status === 'IN_PROGRESS' && !answer ? null : item.answerKey,
+          answerKey: item.answerKey,
           answer: answer?.payload ?? null,
           isCorrect: answer?.isCorrect ?? null,
           answeredAt: answer?.answeredAt ?? null,

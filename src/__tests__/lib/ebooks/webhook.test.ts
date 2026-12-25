@@ -12,6 +12,9 @@ import { pendingEbookWebhookPorts, type EbookWebhookPorts } from '@/lib/ebooks/w
 vi.mock('../../../../content/ebooks/brazilian-portuguese-for-english-speakers/sales/cover.webp', () => ({
   default: { src: '/_next/static/media/cover.bp-en.webp', width: 800, height: 1200 },
 }));
+vi.mock('../../../../content/ebooks/portoghese-brasiliano-per-italofoni/sales/cover.webp', () => ({
+  default: { src: '/_next/static/media/cover.pb-it.webp', width: 800, height: 1200 },
+}));
 
 // Nucleo do webhook de ebooks (tabela D-B5, reembolso/disputa D-B9 e tarefa
 // agendada D-B7) com Prisma em memoria, SDK Stripe real para assinar e ports

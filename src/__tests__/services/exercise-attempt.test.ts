@@ -4,8 +4,8 @@
 /**
  * Testes do ciclo de vida da tentativa de exercicio:
  * - criar tentativa com itemCount congelado
- * - salvar resposta e incrementar contadores
- * - encerrar tentativa e calcular score no servidor
+ * - salvar resposta e recontar contadores por count (nunca increment)
+ * - encerrar tentativa como COMPLETED com score pendente (item 004, P6)
  * - retomar tentativa IN_PROGRESS
  * - itemCount nao muda apos edicao do exercicio
  */
@@ -157,6 +157,13 @@ describe('ExerciseAttempt lifecycle', () => {
   });
 
   describe('submitAnswer', () => {
+    // Item 004: submitAnswer e finishAttempt refazem EXERCISE_001/ATTEMPT_004/ATTEMPT_002
+    // antes e dentro da transacao; o par precisa estar PUBLISHED e ACTIVE.
+    beforeEach(() => {
+      vi.mocked(prisma.exercise.findUnique).mockResolvedValue({ status: 'PUBLISHED' } as any);
+      vi.mocked(prisma.exerciseAssignment.findUnique).mockResolvedValue({ status: 'ACTIVE' } as any);
+    });
+
     it('rejeita tentativa ja finalizada', async () => {
       const mockAttempt = {
         id: mockAttemptId,
@@ -196,16 +203,20 @@ describe('ExerciseAttempt lifecycle', () => {
         id: 'item-1',
         exerciseId: mockExerciseId,
         kind: 'MULTIPLE_CHOICE',
+        payload: { prompt: 'Test?', options: ['A', 'B', 'C', 'D'] },
         answerKey: { correctIndex: 0 },
         acceptWithoutAccent: false,
       } as any);
 
       const mockTx = {
+        exercise: { findUnique: vi.fn().mockResolvedValue({ status: 'PUBLISHED' }) },
+        exerciseAssignment: { findUnique: vi.fn().mockResolvedValue({ status: 'ACTIVE' }) },
         exerciseItemAnswer: {
           upsert: vi.fn(),
           count: vi.fn().mockResolvedValueOnce(1).mockResolvedValueOnce(1),
         },
         exerciseAttempt: {
+          findUnique: vi.fn().mockResolvedValue({ status: 'IN_PROGRESS' }),
           update: vi.fn().mockResolvedValue({
             answeredCount: 1,
             correctCount: 1,
@@ -232,7 +243,16 @@ describe('ExerciseAttempt lifecycle', () => {
   });
 
   describe('finishAttempt', () => {
-    it('calcula score no servidor', async () => {
+    // Item 004: submitAnswer e finishAttempt refazem EXERCISE_001/ATTEMPT_004/ATTEMPT_002
+    // antes e dentro da transacao; o par precisa estar PUBLISHED e ACTIVE.
+    beforeEach(() => {
+      vi.mocked(prisma.exercise.findUnique).mockResolvedValue({ status: 'PUBLISHED' } as any);
+      vi.mocked(prisma.exerciseAssignment.findUnique).mockResolvedValue({ status: 'ACTIVE' } as any);
+    });
+
+    // Item 004 (P6/P8): encerrar grava COMPLETED mesmo com lacuna e devolve o
+    // score como pendente; a derivacao do percentual mora em closeAttempt.
+    it('encerra como COMPLETED com contadores do servidor e score pendente', async () => {
       const mockAttempt = {
         id: mockAttemptId,
         exerciseId: mockExerciseId,
@@ -248,15 +268,18 @@ describe('ExerciseAttempt lifecycle', () => {
 
       // Mock transacao
       const mockTx = {
+        exercise: { findUnique: vi.fn().mockResolvedValue({ status: 'PUBLISHED' }) },
+        exerciseAssignment: { findUnique: vi.fn().mockResolvedValue({ status: 'ACTIVE' }) },
         exerciseItemAnswer: {
           count: vi.fn()
             .mockResolvedValueOnce(4) // answeredCount
             .mockResolvedValueOnce(3), // correctCount
         },
         exerciseAttempt: {
+          findUnique: vi.fn().mockResolvedValue({ status: 'IN_PROGRESS' }),
           update: vi.fn().mockResolvedValue({
             id: mockAttemptId,
-            status: 'IN_PROGRESS',
+            status: 'COMPLETED',
             answeredCount: 4,
             correctCount: 3,
             itemCount: 5,
@@ -286,9 +309,14 @@ describe('ExerciseAttempt lifecycle', () => {
 
       expect(result.answeredCount).toBe(4);
       expect(result.correctCount).toBe(3);
-      expect(result.status).toBe('IN_PROGRESS');
-      expect(result.score).toBe(0.75);
-      expect(result.scorePercent).toBe(75);
+      expect(result.status).toBe('COMPLETED');
+      expect(result.score).toBeNull();
+      expect(result.scorePending).toBe(true);
+      expect(mockTx.exerciseAttempt.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ status: 'COMPLETED', answeredCount: 4, correctCount: 3 }),
+        }),
+      );
     });
   });
 

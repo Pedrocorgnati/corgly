@@ -15,7 +15,7 @@ import { AppError } from '@/lib/errors';
 const mockPrisma = vi.hoisted(() => ({
   $transaction: vi.fn(),
   exercise: { findUnique: vi.fn(), findMany: vi.fn(), count: vi.fn(), create: vi.fn(), update: vi.fn() },
-  exerciseTranslation: { deleteMany: vi.fn(), createMany: vi.fn() },
+  exerciseTranslation: { deleteMany: vi.fn(), createMany: vi.fn(), findMany: vi.fn() },
   exerciseItem: { findUnique: vi.fn(), findMany: vi.fn(), deleteMany: vi.fn(), update: vi.fn(), create: vi.fn() },
   exerciseAssignment: {
     findUnique: vi.fn(),
@@ -24,6 +24,7 @@ const mockPrisma = vi.hoisted(() => ({
     count: vi.fn(),
     update: vi.fn(),
     upsert: vi.fn(),
+    delete: vi.fn(),
   },
   exerciseAttempt: { findFirst: vi.fn(), findUnique: vi.fn(), create: vi.fn(), update: vi.fn() },
   exerciseItemAnswer: { upsert: vi.fn(), count: vi.fn() },
@@ -235,6 +236,22 @@ describe('create', () => {
     expect(mockPrisma.exercise.create).not.toHaveBeenCalled();
   });
 
+  it('recusa traducao com locale repetido com EXERCISE_006 sem gravar', async () => {
+    await expect(
+      exerciseService.create(
+        createInput({
+          translations: [
+            { locale: 'PT_BR', title: 'Presente' },
+            { locale: 'PT_BR', title: 'Presente de novo' },
+          ],
+        }),
+        ADMIN,
+      ),
+    ).rejects.toMatchObject({ code: 'EXERCISE_006', status: 422 });
+
+    expect(mockPrisma.exercise.create).not.toHaveBeenCalled();
+  });
+
   it('recusa posicoes nao contiguas com EXERCISE_004', async () => {
     await expect(
       exerciseService.create(createInput({ items: [mcItem(1), mcItem(3)] }), ADMIN),
@@ -282,6 +299,24 @@ describe('create', () => {
 });
 
 describe('update', () => {
+  // Releitura de contiguidade no fim da transacao (ST006): o default projeta o
+  // que as escritas deixaram gravado, ultima posicao por id e criados no fim.
+  function projectedItemPositions() {
+    const finalById = new Map<string, number>();
+    mockPrisma.exerciseItem.update.mock.calls.forEach(([arg]) => {
+      const { where, data } = arg as { where: { id: string }; data: { position: number } };
+      finalById.set(where.id, data.position);
+    });
+    const created = mockPrisma.exerciseItem.create.mock.calls.map(
+      ([arg]) => (arg as { data: { position: number } }).data.position,
+    );
+    return [...finalById.values(), ...created].map((position) => ({ position }));
+  }
+
+  beforeEach(() => {
+    mockPrisma.exerciseItem.findMany.mockImplementation(async () => projectedItemPositions());
+  });
+
   it('recusa item que pertence a outro exercicio com EXERCISE_004', async () => {
     mockPrisma.exercise.findUnique.mockResolvedValue({ id: 'ex-1', items: [{ id: 'it-1' }] });
 
@@ -328,6 +363,334 @@ describe('update', () => {
     await expect(
       exerciseService.update('sumiu', { internalTitle: 'x' } as never, ADMIN),
     ).rejects.toMatchObject({ code: 'EXERCISE_001', status: 404 });
+  });
+
+  // (b) `itemCount` da tentativa congela o tamanho do exercicio: acrescentar
+  // item em DRAFT nao reescreve tentativa ja criada.
+  it('nao reescreve itemCount de tentativa quando o admin acrescenta item em DRAFT', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({
+      id: 'ex-1',
+      status: 'DRAFT',
+      supportLanguage: 'PT_BR',
+      items: [{ id: 'it-1', position: 1 }],
+    });
+
+    await exerciseService.update(
+      'ex-1',
+      { items: [mcItem(1, { id: 'it-1' }), mcItem(2)] } as never,
+      ADMIN,
+    );
+
+    expect(mockPrisma.exerciseItem.create).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
+  });
+
+  // N1: `@@unique([exerciseId, position])` nao e diferido no MySQL. Trocar duas
+  // posicoes gravando direto a final colidiria (P2002 -> 500); os itens que
+  // mudam de lugar estacionam antes em posicao negativa.
+  describe('reordenacao em DRAFT sem colidir na unicidade de posicao', () => {
+    const DRAFT_ITEMS = {
+      id: 'ex-1',
+      status: 'DRAFT',
+      supportLanguage: 'PT_BR',
+      items: [
+        { id: 'it-1', position: 1 },
+        { id: 'it-2', position: 2 },
+      ],
+    };
+
+    function positionWrites() {
+      return mockPrisma.exerciseItem.update.mock.calls.map(([arg]) => {
+        const { where, data } = arg as { where: { id: string }; data: { position: number } };
+        return [where.id, data.position];
+      });
+    }
+
+    it('estaciona os dois itens antes de gravar a troca de posicao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+
+      await exerciseService.update(
+        'ex-1',
+        { items: [mcItem(2, { id: 'it-1' }), mcItem(1, { id: 'it-2' })] } as never,
+        ADMIN,
+      );
+
+      expect(positionWrites()).toEqual([
+        ['it-1', -1],
+        ['it-2', -2],
+        ['it-1', 2],
+        ['it-2', 1],
+      ]);
+      expect(mockAuditLog).toHaveBeenCalledTimes(1);
+    });
+
+    it('libera a posicao ocupada antes de criar item novo nela', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue({
+        ...DRAFT_ITEMS,
+        items: [{ id: 'it-1', position: 1 }],
+      });
+
+      await exerciseService.update(
+        'ex-1',
+        { items: [mcItem(1), mcItem(2, { id: 'it-1' })] } as never,
+        ADMIN,
+      );
+
+      const parkOrder = mockPrisma.exerciseItem.update.mock.invocationCallOrder[0];
+      const createOrder = mockPrisma.exerciseItem.create.mock.invocationCallOrder[0];
+      expect(positionWrites()[0]).toEqual(['it-1', -1]);
+      expect(parkOrder).toBeLessThan(createOrder);
+      expect(mockPrisma.exerciseItem.create).toHaveBeenCalledWith(
+        expect.objectContaining({ data: expect.objectContaining({ position: 1, exerciseId: 'ex-1' }) }),
+      );
+    });
+
+    it('nao estaciona item que fica na mesma posicao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+
+      await exerciseService.update(
+        'ex-1',
+        { items: [mcItem(1, { id: 'it-1' }), mcItem(2, { id: 'it-2' })] } as never,
+        ADMIN,
+      );
+
+      expect(positionWrites()).toEqual([
+        ['it-1', 1],
+        ['it-2', 2],
+      ]);
+    });
+
+    it('converte P2002 residual da transacao em EXERCISE_004 e nao audita', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+      mockPrisma.exerciseItem.update.mockRejectedValueOnce(
+        new Prisma.PrismaClientKnownRequestError('Unique constraint failed', {
+          code: 'P2002',
+          clientVersion: 'test',
+        }),
+      );
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(2, { id: 'it-1' }), mcItem(1, { id: 'it-2' })] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_004', status: 422 });
+
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    // S1: locale repetido nao pode virar mensagem de conflito de posicao.
+    it('recusa traducao com locale repetido com EXERCISE_006 sem abrir transacao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          {
+            translations: [
+              { locale: 'PT_BR', title: 'Presente' },
+              { locale: 'PT_BR', title: 'Presente de novo' },
+            ],
+          } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_006', status: 422 });
+
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    it('converte P2002 do indice de traducoes em EXERCISE_006, nao em erro de posicao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+      mockPrisma.exerciseTranslation.createMany.mockRejectedValueOnce(
+        new Prisma.PrismaClientKnownRequestError('Unique constraint failed', {
+          code: 'P2002',
+          clientVersion: 'test',
+          meta: { target: 'exercise_translations_exerciseId_locale_key' },
+        }),
+      );
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { translations: [{ locale: 'PT_BR', title: 'Presente' }] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_006', status: 422 });
+
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    // R4: id repetido passa na contiguidade do payload e gravaria o mesmo item
+    // duas vezes, deixando buraco na ordem final.
+    it('recusa id repetido na lista com EXERCISE_004 sem abrir transacao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(1, { id: 'it-1' }), mcItem(2, { id: 'it-1' })] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_004', status: 422 });
+
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    // ST006: a contiguidade e relida do que ficou gravado; buraco ou item a
+    // mais/menos aborta a transacao.
+    it('aborta com EXERCISE_004 quando a ordem gravada nao fica contigua', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+      mockPrisma.exerciseItem.findMany.mockResolvedValue([{ position: 1 }, { position: 3 }]);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(1, { id: 'it-1' }), mcItem(2, { id: 'it-2' })] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_004', status: 422 });
+
+      expect(mockPrisma.exerciseItem.findMany).toHaveBeenCalledWith({
+        where: { exerciseId: 'ex-1' },
+        select: { position: true },
+      });
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    it('aborta com EXERCISE_004 quando a quantidade gravada difere da enviada', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(DRAFT_ITEMS);
+      mockPrisma.exerciseItem.findMany.mockResolvedValue([
+        { position: 1 },
+        { position: 2 },
+        { position: 3 },
+      ]);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(1, { id: 'it-1' }), mcItem(2, { id: 'it-2' })] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_004', status: 422 });
+    });
+  });
+
+  // (k) Trava estrutural de exercicio publicado: item nasce, morre ou troca de
+  // posicao so em DRAFT (EXERCISE_008, 409), antes de qualquer escrita.
+  describe('trava estrutural fora de rascunho (EXERCISE_008)', () => {
+    const PUBLISHED_ITEMS = {
+      id: 'ex-1',
+      status: 'PUBLISHED',
+      supportLanguage: 'PT_BR',
+      items: [
+        { id: 'it-1', position: 1 },
+        { id: 'it-2', position: 2 },
+      ],
+    };
+
+    it('recusa acrescentar item sem id sem abrir transacao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(PUBLISHED_ITEMS);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(1, { id: 'it-1' }), mcItem(2, { id: 'it-2' }), mcItem(3)] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_008', status: 409 });
+
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    it('recusa remover item sem abrir transacao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(PUBLISHED_ITEMS);
+
+      await expect(
+        exerciseService.update('ex-1', { items: [mcItem(1, { id: 'it-1' })] } as never, ADMIN),
+      ).rejects.toMatchObject({ code: 'EXERCISE_008', status: 409 });
+
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('recusa trocar a posicao de item existente sem abrir transacao', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(PUBLISHED_ITEMS);
+
+      await expect(
+        exerciseService.update(
+          'ex-1',
+          { items: [mcItem(2, { id: 'it-1' }), mcItem(1, { id: 'it-2' })] } as never,
+          ADMIN,
+        ),
+      ).rejects.toMatchObject({ code: 'EXERCISE_008', status: 409 });
+
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('deixa editar o conteudo de item existente com os mesmos ids e posicoes', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue(PUBLISHED_ITEMS);
+
+      await exerciseService.update(
+        'ex-1',
+        {
+          items: [
+            mcItem(1, { id: 'it-1', answerKey: { correctIndex: 1 } }),
+            mcItem(2, { id: 'it-2' }),
+          ],
+        } as never,
+        ADMIN,
+      );
+
+      expect(mockPrisma.exerciseItem.update).toHaveBeenCalledTimes(2);
+      expect(mockPrisma.exerciseItem.create).not.toHaveBeenCalled();
+      expect(mockAuditLog).toHaveBeenCalledWith(
+        'EXERCISE_UPDATE',
+        { type: 'Exercise', id: 'ex-1' },
+        ADMIN,
+        expect.any(Object),
+      );
+    });
+  });
+
+  // (i) `translations` substitui o conjunto inteiro; em PUBLISHED o conjunto
+  // final e revalidado dentro da transacao e o erro aborta tudo.
+  describe('revalidacao de traducoes em exercicio publicado (EXERCISE_006)', () => {
+    const SEM_PT_BR = [{ locale: 'EN_US', title: 'Sem portugues' }];
+
+    it('lanca EXERCISE_006 quando o conjunto final fica sem PT_BR e nao audita', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue({
+        id: 'ex-1',
+        status: 'PUBLISHED',
+        supportLanguage: 'PT_BR',
+        items: [],
+      });
+      mockPrisma.exerciseTranslation.findMany.mockResolvedValue([{ locale: 'EN_US' }]);
+
+      await expect(
+        exerciseService.update('ex-1', { translations: SEM_PT_BR } as never, ADMIN),
+      ).rejects.toMatchObject({ code: 'EXERCISE_006', status: 422 });
+
+      expect(mockPrisma.exerciseTranslation.findMany).toHaveBeenCalledWith({
+        where: { exerciseId: 'ex-1' },
+        select: { locale: true },
+      });
+      expect(mockAuditLog).not.toHaveBeenCalled();
+    });
+
+    it('nao checa o conjunto final em DRAFT', async () => {
+      mockPrisma.exercise.findUnique.mockResolvedValue({
+        id: 'ex-1',
+        status: 'DRAFT',
+        supportLanguage: 'PT_BR',
+        items: [],
+      });
+
+      await exerciseService.update('ex-1', { translations: SEM_PT_BR } as never, ADMIN);
+
+      expect(mockPrisma.exerciseTranslation.findMany).not.toHaveBeenCalled();
+    });
   });
 });
 
@@ -388,6 +751,68 @@ describe('publish', () => {
       code: 'EXERCISE_006',
       status: 422,
     });
+  });
+
+  it('recusa idioma de apoio IT_IT com EXERCISE_002', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({
+      ...baseExercise,
+      supportLanguage: 'IT_IT',
+    });
+
+    await expect(exerciseService.publish('ex-1', ADMIN)).rejects.toMatchObject({
+      code: 'EXERCISE_002',
+      status: 422,
+    });
+    expect(mockPrisma.exercise.update).not.toHaveBeenCalled();
+  });
+
+  it('recusa posicoes nao contiguas com EXERCISE_004', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({
+      ...baseExercise,
+      items: [
+        { ...mcItem(1), imageAssetId: null, imageAlt: null },
+        { ...mcItem(3), imageAssetId: null, imageAlt: null },
+      ],
+    });
+
+    await expect(exerciseService.publish('ex-1', ADMIN)).rejects.toMatchObject({
+      code: 'EXERCISE_004',
+      status: 422,
+    });
+    expect(mockPrisma.exercise.update).not.toHaveBeenCalled();
+  });
+
+  it('recusa conteudo invalido do item com EXERCISE_005', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({
+      ...baseExercise,
+      items: [
+        { ...mcItem(1, { answerKey: { correctIndex: 9 } }), imageAssetId: null, imageAlt: null },
+      ],
+    });
+
+    await expect(exerciseService.publish('ex-1', ADMIN)).rejects.toMatchObject({
+      code: 'EXERCISE_005',
+      status: 422,
+    });
+    expect(mockPrisma.exercise.update).not.toHaveBeenCalled();
+  });
+
+  // Fase 1: nenhum kind exige midia, entao item valido sem nenhuma midia tem
+  // que publicar. Guarda contra a checagem vacia recusar item legitimo.
+  it('publica item da Fase 1 sem nenhuma midia anexada', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue(baseExercise);
+    mockPrisma.exercise.update.mockResolvedValue({ id: 'ex-1', status: 'PUBLISHED' });
+
+    await expect(exerciseService.publish('ex-1', ADMIN)).resolves.toMatchObject({
+      id: 'ex-1',
+      status: 'PUBLISHED',
+    });
+    expect(mockAuditLog).toHaveBeenCalledWith(
+      'EXERCISE_PUBLISH',
+      { type: 'Exercise', id: 'ex-1' },
+      ADMIN,
+      expect.any(Object),
+    );
   });
 
   it('publica e carimba publishedAt uma unica vez', async () => {
@@ -584,6 +1009,9 @@ describe('revoke', () => {
         data: expect.objectContaining({ status: 'REVOKED' }),
       }),
     );
+    expect(mockPrisma.exerciseAssignment.delete).not.toHaveBeenCalled();
+    expect(mockPrisma.exerciseAttempt.create).not.toHaveBeenCalled();
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
     expect(mockAuditLog).toHaveBeenCalledWith(
       'EXERCISE_REVOKE',
       { type: 'ExerciseAssignment', id: 'as-1' },
@@ -756,6 +1184,7 @@ describe('listForStudent', () => {
       firstSeenAt: seenAt,
       exercise: {
         id: 'exercise-id',
+        internalTitle: 'Titulo interno do exercicio',
         supportLanguage: 'ES_ES',
         level: 2,
         subject: 'Gramática',
@@ -818,6 +1247,7 @@ describe('listForStudent', () => {
         exercise: {
           select: {
             id: true,
+            internalTitle: true,
             supportLanguage: true,
             level: true,
             subject: true,
@@ -957,13 +1387,14 @@ describe('listForStudent', () => {
     expect(result.items[0]?.title).toBe('Português canônico');
   });
 
-  it('lança EXERCISE_006/422 quando a cadeia precisa de PT_BR e ele falta', async () => {
-    await expect(
-      listWith('ES_ES', [
-        { locale: 'IT_IT', title: 'Primeira proibida', summary: null },
-        { locale: 'EN_US', title: 'Support language proibido', summary: null },
-      ], { supportLanguage: 'EN_US' }),
-    ).rejects.toMatchObject({ code: 'EXERCISE_006', status: 422 });
+  it('cai no titulo interno quando a cadeia precisa de PT_BR e ele falta, sem derrubar a lista', async () => {
+    const result = await listWith('ES_ES', [
+      { locale: 'IT_IT', title: 'Primeira proibida', summary: null },
+      { locale: 'EN_US', title: 'Support language proibido', summary: null },
+    ], { supportLanguage: 'EN_US' });
+
+    expect(result.items[0]?.title).toBe('Titulo interno do exercicio');
+    expect(result.items[0]?.summary).toBeNull();
   });
 
   it('o locale do leitor não altera os ids pertencentes ao aluno', async () => {
@@ -1046,6 +1477,7 @@ describe('submitAnswer', () => {
     id: 'it-1',
     exerciseId: 'ex-1',
     kind: 'MULTIPLE_CHOICE',
+    payload: { prompt: 'Eu ___ italiano.', options: ['falo', 'fala', 'falam', 'falamos'] },
     answerKey: { correctIndex: 1 },
     acceptWithoutAccent: false,
   };
@@ -1054,12 +1486,31 @@ describe('submitAnswer', () => {
     return { itemId: 'it-1', answer: payload };
   }
 
+  // O caminho agora revalida exercicio publicado e liberacao ACTIVE antes de
+  // corrigir; o default deixa os testes de correcao falharem so no que importa.
+  beforeEach(() => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({ id: 'ex-1', status: 'PUBLISHED' });
+    mockPrisma.exerciseAssignment.findUnique.mockResolvedValue({ id: 'as-1', status: 'ACTIVE' });
+  });
+
   it('devolve ATTEMPT_001 quando a tentativa e de outro aluno', async () => {
     mockPrisma.exerciseAttempt.findUnique.mockResolvedValue({ ...ATTEMPT, studentId: 'outro' });
 
     await expect(
       exerciseService.submitAnswer('ex-1', 'at-1', STUDENT, answer({})),
     ).rejects.toMatchObject({ code: 'ATTEMPT_001', status: 404 });
+  });
+
+  // ST017(g): a tentativa precisa ser do exercicio da URL, nao so do aluno.
+  it('devolve ATTEMPT_001 quando a tentativa e de outro exercicio e nao grava', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue({ ...ATTEMPT, exerciseId: 'ex-outro' });
+
+    await expect(
+      exerciseService.submitAnswer('ex-1', 'at-1', STUDENT, answer({})),
+    ).rejects.toMatchObject({ code: 'ATTEMPT_001', status: 404 });
+
+    expect(mockPrisma.exerciseItem.findUnique).not.toHaveBeenCalled();
+    expect(mockPrisma.exerciseItemAnswer.upsert).not.toHaveBeenCalled();
   });
 
   it('devolve ATTEMPT_002 quando a tentativa ja foi finalizada', async () => {
@@ -1131,11 +1582,169 @@ describe('submitAnswer', () => {
     expect(res.isCorrect).toBe(false);
   });
 
+  // R1 / D4: o schema de resposta so ve a forma. Faixa do indice, ids e
+  // cardinalidade dependem do item do BANCO e sao recusados com EXERCISE_005,
+  // nunca gravados como resposta errada.
+  describe('regra cruzada com o item do banco (EXERCISE_005)', () => {
+    const TEXT_ITEM = {
+      id: 'it-1',
+      exerciseId: 'ex-1',
+      kind: 'TEXT_CHOICE',
+      payload: {
+        readingText: 'Marco mora em Roma.',
+        prompt: 'Onde mora Marco?',
+        options: ['Roma', 'Milao'],
+      },
+      answerKey: { correctIndex: 0 },
+      acceptWithoutAccent: false,
+    };
+    const MATCH_ITEM = {
+      id: 'it-1',
+      exerciseId: 'ex-1',
+      kind: 'MATCH_CLICK',
+      payload: {
+        left: [
+          { id: 'l1', text: 'one' },
+          { id: 'l2', text: 'two' },
+          { id: 'l3', text: 'three' },
+        ],
+        right: [
+          { id: 'r1', text: 'um' },
+          { id: 'r2', text: 'dois' },
+          { id: 'r3', text: 'tres' },
+        ],
+      },
+      answerKey: {
+        pairs: [
+          { leftId: 'l1', rightId: 'r1' },
+          { leftId: 'l2', rightId: 'r2' },
+          { leftId: 'l3', rightId: 'r3' },
+        ],
+      },
+      acceptWithoutAccent: false,
+    };
+    const PAIRS_OK = [
+      { leftId: 'l1', rightId: 'r1' },
+      { leftId: 'l2', rightId: 'r2' },
+      { leftId: 'l3', rightId: 'r3' },
+    ];
+
+    async function expectRejected(item: unknown, payload: unknown) {
+      mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+      mockPrisma.exerciseItem.findUnique.mockResolvedValue(item);
+
+      await expect(
+        exerciseService.submitAnswer('ex-1', 'at-1', STUDENT, answer(payload)),
+      ).rejects.toMatchObject({ code: 'EXERCISE_005', status: 422 });
+
+      expect(mockPrisma.exerciseItemAnswer.upsert).not.toHaveBeenCalled();
+      expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+    }
+
+    it('le o payload do item junto do gabarito', async () => {
+      await expectRejected(MC_ITEM, { kind: 'MULTIPLE_CHOICE', selectedIndex: 4 });
+
+      expect(mockPrisma.exerciseItem.findUnique).toHaveBeenCalledWith(
+        expect.objectContaining({ select: expect.objectContaining({ payload: true }) }),
+      );
+    });
+
+    it('recusa selectedIndex fora das alternativas de MULTIPLE_CHOICE', async () => {
+      await expectRejected(MC_ITEM, { kind: 'MULTIPLE_CHOICE', selectedIndex: 4 });
+    });
+
+    it('recusa selectedIndex fora das alternativas de TEXT_CHOICE', async () => {
+      await expectRejected(TEXT_ITEM, { kind: 'TEXT_CHOICE', selectedIndex: 2 });
+    });
+
+    it('recusa leftId que nao existe na coluna da esquerda', async () => {
+      await expectRejected(MATCH_ITEM, {
+        kind: 'MATCH_CLICK',
+        pairs: [{ leftId: 'l9', rightId: 'r1' }, PAIRS_OK[1], PAIRS_OK[2]],
+      });
+    });
+
+    it('recusa rightId que nao existe na coluna da direita', async () => {
+      await expectRejected(MATCH_ITEM, {
+        kind: 'MATCH_CLICK',
+        pairs: [PAIRS_OK[0], PAIRS_OK[1], { leftId: 'l3', rightId: 'r9' }],
+      });
+    });
+
+    it('recusa quantidade de pares diferente das colunas do item', async () => {
+      const FOUR_COLUMNS = {
+        ...MATCH_ITEM,
+        payload: {
+          left: [...MATCH_ITEM.payload.left, { id: 'l4', text: 'four' }],
+          right: [...MATCH_ITEM.payload.right, { id: 'r4', text: 'quatro' }],
+        },
+      };
+
+      await expectRejected(FOUR_COLUMNS, { kind: 'MATCH_CLICK', pairs: PAIRS_OK });
+    });
+
+    // O item do banco passa pelo schema CRUZADO (criterios 12 e 14): gabarito
+    // gravado fora da faixa do payload e recusado, nao corrigido.
+    it('recusa item gravado com gabarito fora da faixa do payload', async () => {
+      await expectRejected(
+        { ...TEXT_ITEM, answerKey: { correctIndex: 5 } },
+        { kind: 'TEXT_CHOICE', selectedIndex: 0 },
+      );
+    });
+
+    it('aceita a ultima alternativa valida e corrige normalmente', async () => {
+      mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+      mockPrisma.exerciseItem.findUnique.mockResolvedValue(TEXT_ITEM);
+      mockPrisma.exerciseItemAnswer.count.mockResolvedValue(1);
+      mockPrisma.exerciseAttempt.update.mockResolvedValue({
+        answeredCount: 1,
+        correctCount: 0,
+        itemCount: 4,
+      });
+
+      const res = await exerciseService.submitAnswer(
+        'ex-1',
+        'at-1',
+        STUDENT,
+        answer({ kind: 'TEXT_CHOICE', selectedIndex: 1 }),
+      );
+
+      expect(res.isCorrect).toBe(false);
+      expect(mockPrisma.exerciseItemAnswer.upsert).toHaveBeenCalledTimes(1);
+    });
+
+    it('aceita pares completos com ids das colunas', async () => {
+      mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+      mockPrisma.exerciseItem.findUnique.mockResolvedValue(MATCH_ITEM);
+      mockPrisma.exerciseItemAnswer.count.mockResolvedValue(1);
+      mockPrisma.exerciseAttempt.update.mockResolvedValue({
+        answeredCount: 1,
+        correctCount: 1,
+        itemCount: 4,
+      });
+
+      const res = await exerciseService.submitAnswer(
+        'ex-1',
+        'at-1',
+        STUDENT,
+        answer({ kind: 'MATCH_CLICK', pairs: PAIRS_OK }),
+      );
+
+      expect(res.isCorrect).toBe(true);
+    });
+  });
+
   it('corrige VERB_CLOZE ignorando acento quando o item permite', async () => {
     mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
     mockPrisma.exerciseItem.findUnique.mockResolvedValue({
       ...MC_ITEM,
       kind: 'VERB_CLOZE',
+      payload: {
+        infinitive: 'essere',
+        tense: 'PRESENTE_INDICATIVO',
+        person: 'EU',
+        sentence: 'Io {{verbo}} stanco.',
+      },
       answerKey: { canonical: 'sono', accepted: ['sono io'] },
       acceptWithoutAccent: true,
     });
@@ -1208,6 +1817,26 @@ describe('submitAnswer', () => {
     );
 
     expect(mockAuditLog).not.toHaveBeenCalled();
+  });
+
+  // (l) Apos a revogacao a tentativa IN_PROGRESS nao aceita resposta, embora
+  // continue gravada no historico.
+  it('recusa com ATTEMPT_004 apos revogacao e nao grava resposta', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+    mockPrisma.exerciseAssignment.findUnique.mockResolvedValue({ id: 'as-1', status: 'REVOKED' });
+
+    await expect(
+      exerciseService.submitAnswer(
+        'ex-1',
+        'at-1',
+        STUDENT,
+        answer({ kind: 'MULTIPLE_CHOICE', selectedIndex: 1 }),
+      ),
+    ).rejects.toMatchObject({ code: 'ATTEMPT_004', status: 403 });
+
+    expect(mockPrisma.exerciseItemAnswer.upsert).not.toHaveBeenCalled();
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
+    expect(mockPrisma.$transaction).not.toHaveBeenCalled();
   });
 });
 
@@ -1349,6 +1978,23 @@ describe('finishAttempt', () => {
     itemCount: 2,
   };
 
+  beforeEach(() => {
+    mockPrisma.exercise.findUnique.mockResolvedValue({ id: 'ex-1', status: 'PUBLISHED' });
+    mockPrisma.exerciseAssignment.findUnique.mockResolvedValue({ id: 'as-1', status: 'ACTIVE' });
+  });
+
+  // ST017(g): tentativa de outro exercicio nao e encerrada pela URL errada.
+  it('devolve ATTEMPT_001 quando a tentativa e de outro exercicio e nao encerra', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue({ ...ATTEMPT, exerciseId: 'ex-outro' });
+
+    await expect(exerciseService.finishAttempt('ex-1', 'at-1', STUDENT)).rejects.toMatchObject({
+      code: 'ATTEMPT_001',
+      status: 404,
+    });
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
+    expect(mockPrisma.$transaction).not.toHaveBeenCalled();
+  });
+
   it('devolve ATTEMPT_002 ao finalizar duas vezes', async () => {
     mockPrisma.exerciseAttempt.findUnique.mockResolvedValue({ ...ATTEMPT, status: 'COMPLETED' });
 
@@ -1356,20 +2002,21 @@ describe('finishAttempt', () => {
       code: 'ATTEMPT_002',
       status: 409,
     });
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
   });
 
-  // Uma tentativa parcial continua retomavel; o score e derivado no servidor
-  // sem transformar saida no meio em conclusao.
-  it('mantem itens em branco em andamento e devolve score derivado', async () => {
+  // P8: encerrar com lacuna e permitido. P6: o score nao e derivado aqui - ele
+  // nasce no servidor quando o item 013 fechar o calculo, e ate la e pendente.
+  it('encerra como COMPLETED mesmo com itens em branco e devolve score pendente', async () => {
     mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
     mockPrisma.exerciseItemAnswer.count.mockResolvedValue(1);
     mockPrisma.exerciseAttempt.update.mockResolvedValue({
       id: 'at-1',
-      status: 'IN_PROGRESS',
+      status: 'COMPLETED',
       answeredCount: 1,
       correctCount: 1,
       itemCount: 2,
-      finishedAt: null,
+      finishedAt: new Date('2026-01-02T00:00:00.000Z'),
     });
     mockPrisma.exerciseItem.findMany.mockResolvedValue([
       { id: 'it-1', kind: 'MULTIPLE_CHOICE', position: 1, payload: {}, answerKey: { correctIndex: 0 }, answers: [{ payload: {}, isCorrect: true, answeredAt: new Date() }] },
@@ -1378,12 +2025,38 @@ describe('finishAttempt', () => {
 
     const result = await exerciseService.finishAttempt('ex-1', 'at-1', STUDENT);
 
-    expect(result.status).toBe('IN_PROGRESS');
-    expect(result.score).toBe(1);
-    expect(result.scorePercent).toBe(100);
+    expect(mockPrisma.exerciseAttempt.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'at-1' },
+        data: expect.objectContaining({ status: 'COMPLETED', finishedAt: expect.any(Date) }),
+      }),
+    );
+    expect(result.status).toBe('COMPLETED');
+    expect(result.score).toBeNull();
+    expect(result.scorePending).toBe(true);
+    expect(result).not.toHaveProperty('scorePercent');
     expect(result.answeredCount).toBe(1);
-    // Tentativa ainda em andamento nao revela gabarito de item nao respondido.
-    expect(result.items[1]).toMatchObject({ answer: null, isCorrect: null, answerKey: null });
+    // Tentativa fechada revela o gabarito de todo item, respondido ou nao.
+    expect(result.items[1]).toMatchObject({
+      answer: null,
+      isCorrect: null,
+      answerKey: { correctIndex: 1 },
+    });
+  });
+
+  // (l) Apos a revogacao a tentativa IN_PROGRESS nao e encerrada.
+  it('recusa com ATTEMPT_004 apos revogacao e nao encerra a tentativa', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+    mockPrisma.exerciseAssignment.findUnique.mockResolvedValue({ id: 'as-1', status: 'REVOKED' });
+
+    await expect(exerciseService.finishAttempt('ex-1', 'at-1', STUDENT)).rejects.toMatchObject({
+      code: 'ATTEMPT_004',
+      status: 403,
+    });
+
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
+    expect(mockPrisma.exerciseItemAnswer.upsert).not.toHaveBeenCalled();
+    expect(mockPrisma.$transaction).not.toHaveBeenCalled();
   });
 });
 
@@ -1440,5 +2113,60 @@ describe('getAttemptSummary', () => {
     });
     expect(result.attempt.score).toBe(1);
     expect(result.attempt.scorePercent).toBe(100);
+  });
+});
+
+// (j) Criterio 21: arquivar corta o acesso do aluno na hora, inclusive pela URL
+// direta. Os quatro caminhos do aluno respondem EXERCISE_001 (404), nao 403.
+describe('exercicio ARCHIVED corta o acesso do aluno', () => {
+  const ARCHIVED = { id: 'ex-1', status: 'ARCHIVED' };
+  const ATTEMPT = {
+    id: 'at-1',
+    exerciseId: 'ex-1',
+    studentId: STUDENT,
+    status: 'IN_PROGRESS',
+    itemCount: 2,
+  };
+
+  it('getPlayableForStudent devolve EXERCISE_001 antes da liberacao', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue(ARCHIVED);
+
+    await expect(
+      exerciseService.getPlayableForStudent('ex-1', STUDENT),
+    ).rejects.toMatchObject({ code: 'EXERCISE_001', status: 404 });
+
+    expect(mockPrisma.exerciseAssignment.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('startOrResumeAttempt devolve EXERCISE_001', async () => {
+    mockPrisma.exercise.findUnique.mockResolvedValue(ARCHIVED);
+
+    await expect(
+      exerciseService.startOrResumeAttempt('ex-1', STUDENT),
+    ).rejects.toMatchObject({ code: 'EXERCISE_001', status: 404 });
+
+    expect(mockPrisma.exerciseAttempt.findFirst).not.toHaveBeenCalled();
+  });
+
+  it('submitAnswer devolve EXERCISE_001 sem gravar resposta', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+    mockPrisma.exercise.findUnique.mockResolvedValue(ARCHIVED);
+
+    await expect(
+      exerciseService.submitAnswer('ex-1', 'at-1', STUDENT, { itemId: 'it-1', answer: {} }),
+    ).rejects.toMatchObject({ code: 'EXERCISE_001', status: 404 });
+
+    expect(mockPrisma.exerciseItemAnswer.upsert).not.toHaveBeenCalled();
+  });
+
+  it('finishAttempt devolve EXERCISE_001 sem encerrar a tentativa', async () => {
+    mockPrisma.exerciseAttempt.findUnique.mockResolvedValue(ATTEMPT);
+    mockPrisma.exercise.findUnique.mockResolvedValue(ARCHIVED);
+
+    await expect(
+      exerciseService.finishAttempt('ex-1', 'at-1', STUDENT),
+    ).rejects.toMatchObject({ code: 'EXERCISE_001', status: 404 });
+
+    expect(mockPrisma.exerciseAttempt.update).not.toHaveBeenCalled();
   });
 });

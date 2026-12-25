@@ -19,25 +19,36 @@ export function AssignmentList({ exercise, activeCount }: AssignmentListProps) {
   return (
     <Card data-testid="exercise-info-panel">
       <CardHeader className="pb-3">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+        <nav
+          aria-label="Breadcrumb"
+          data-testid="exercise-assignments-breadcrumb"
+          className="flex items-center gap-2 text-sm text-muted-foreground mb-2"
+        >
           <Link
-            href={ROUTES.ADMIN_EXERCISES}
+            href={ROUTES.ADMIN_DASHBOARD}
             className="hover:text-foreground hover:underline"
           >
             Admin
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link
-            href={`${ROUTES.ADMIN_EXERCISES}/${exercise.id}`}
+            href={ROUTES.ADMIN_EXERCISES}
             className="hover:text-foreground hover:underline"
           >
             Exercícios
           </Link>
-          <span>/</span>
-          <span className="text-foreground">{exercise.internalTitle}</span>
-          <span>/</span>
-          <span className="text-foreground font-medium">Liberações</span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={`${ROUTES.ADMIN_EXERCISES}/${exercise.id}`}
+            className="hover:text-foreground hover:underline"
+          >
+            {exercise.internalTitle}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-foreground font-medium" aria-current="page">
+            Liberações
+          </span>
+        </nav>
         <CardTitle className="text-lg">{exercise.internalTitle}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -48,15 +59,22 @@ export function AssignmentList({ exercise, activeCount }: AssignmentListProps) {
           >
             {statusConfig.label}
           </Badge>
-          <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-            {exercise.supportLanguage}
-          </Badge>
           <Badge
             variant="outline"
             className={`${levelConfig.color} ${levelConfig.bg} ${levelConfig.border}`}
           >
             Nível {exercise.level}
           </Badge>
+        </div>
+
+        <div data-testid="exercise-support-language-info">
+          <p className="text-xs text-muted-foreground">Idioma do conteúdo (informativo)</p>
+          <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+            {exercise.supportLanguage}
+          </Badge>
+          <p className="text-xs text-muted-foreground mt-1">
+            Não restringe quais alunos podem receber este exercício.
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-4 pt-2">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAdminExercise, getAdminExerciseAssignments } from '@/actions/admin-exercises';
 import { getAdminStudents } from '@/actions/admin-students';
@@ -6,7 +7,7 @@ import { ErrorState } from '@/components/ui/error-state';
 import { PageWrapper } from '@/components/shared';
 import { AssignmentList } from '@/components/admin/exercises/assignment-list';
 import { StudentToggleList } from '@/components/admin/exercises/student-toggle-list';
-import { PAGINATION } from '@/lib/constants';
+import { PAGINATION, ROUTES } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Admin — Liberações de Exercício',
@@ -50,6 +51,22 @@ export default async function ExerciseAssignmentsPage(props: Props) {
           <p className="text-muted-foreground text-sm mt-1">
             Este exercício ainda não foi publicado. Publique-o primeiro para gerenciar liberações.
           </p>
+          <div className="flex flex-wrap gap-4 mt-4">
+            <Link
+              href={`${ROUTES.ADMIN_EXERCISES}/${exercise.id}`}
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+              data-testid="exercise-assignments-back-to-exercise"
+            >
+              Voltar para o exercício
+            </Link>
+            <Link
+              href={ROUTES.ADMIN_EXERCISES}
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+              data-testid="exercise-assignments-back-to-library"
+            >
+              Voltar para a biblioteca
+            </Link>
+          </div>
         </div>
       </PageWrapper>
     );
@@ -108,7 +125,13 @@ export default async function ExerciseAssignmentsPage(props: Props) {
               search={search}
               page={page}
             />
-          ) : null}
+          ) : (
+            <ErrorState
+              data-testid="exercise-assignments-students-error"
+              title="Erro ao carregar liberações"
+              message="Não foi possível carregar a lista de alunos. Tente novamente."
+            />
+          )}
         </div>
       </div>
     </PageWrapper>

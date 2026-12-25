@@ -329,6 +329,9 @@ export function StudentToggleList({
     isKnownStudentId,
   } = usePersistentSelection(exerciseId, currentlyKnownStudentIds);
   const [loadingStudentIds, setLoadingStudentIds] = useState<Set<string>>(new Set());
+  const [optimisticStates, setOptimisticStates] = useState<Map<string, AssignmentState>>(
+    () => new Map(),
+  );
   const [bulkPending, setBulkPending] = useState(false);
   const [mutationPending, setMutationPending] = useState(false);
   const mutationLockRef = useRef(false);
@@ -390,6 +393,23 @@ export function StudentToggleList({
     });
   }, []);
 
+  const setOptimisticState = useCallback((studentId: string, state: AssignmentState) => {
+    setOptimisticStates((current) => {
+      const next = new Map(current);
+      next.set(studentId, state);
+      return next;
+    });
+  }, []);
+
+  const clearOptimisticState = useCallback((studentId: string) => {
+    setOptimisticStates((current) => {
+      if (!current.has(studentId)) return current;
+      const next = new Map(current);
+      next.delete(studentId);
+      return next;
+    });
+  }, []);
+
   const acquireMutation = useCallback(
     (studentIds: readonly string[], bulk: boolean) => {
       if (mutationLockRef.current) return false;
@@ -432,10 +452,26 @@ export function StudentToggleList({
     [assignmentForStudent, isKnownStudentId, selectedStudentIds],
   );
 
+  const { revokeEligibleCount, revokeIgnoredCount } = useMemo(() => {
+    let eligible = 0;
+    let ignored = 0;
+    selectedStudentIds.forEach((studentId) => {
+      if (!isKnownStudentId(studentId)) return;
+      if (getAssignmentState(assignmentForStudent(studentId)) === 'ACTIVE') {
+        eligible += 1;
+      } else {
+        ignored += 1;
+      }
+    });
+    return { revokeEligibleCount: eligible, revokeIgnoredCount: ignored };
+  }, [assignmentForStudent, isKnownStudentId, selectedStudentIds]);
+
   const handleToggle = useCallback(
     async (studentId: string, currentAssignment?: AssignmentRecord) => {
       const currentState = getAssignmentState(currentAssignment);
       if (!acquireMutation([studentId], false)) return;
+
+      setOptimisticState(studentId, currentState === 'ACTIVE' ? 'REVOKED' : 'ACTIVE');
 
       try {
         if (currentState === 'ACTIVE' && currentAssignment) {
@@ -449,7 +485,9 @@ export function StudentToggleList({
           const envelope = await readEnvelope(response);
 
           if (!response.ok) {
-            toast.error(responseError(envelope, 'Erro ao revogar acesso'));
+            toast.error(
+              `${responseError(envelope, 'Erro ao revogar acesso')} — alteração desfeita`,
+            );
             return;
           }
 
@@ -459,7 +497,7 @@ export function StudentToggleList({
             revoked.studentId !== studentId ||
             revoked.status !== 'REVOKED'
           ) {
-            toast.error('Resposta inválida ao revogar acesso');
+            toast.error('Resposta inválida ao revogar acesso — alteração desfeita');
             return;
           }
 
@@ -477,13 +515,15 @@ export function StudentToggleList({
         const envelope = await readEnvelope(response);
 
         if (!response.ok) {
-          toast.error(responseError(envelope, 'Erro ao liberar acesso'));
+          toast.error(
+            `${responseError(envelope, 'Erro ao liberar acesso')} — alteração desfeita`,
+          );
           return;
         }
 
         const granted = activeAssignmentsFromResponse(envelope, [studentId])[0];
         if (!granted) {
-          toast.error('Resposta inválida ao liberar acesso');
+          toast.error('Resposta inválida ao liberar acesso — alteração desfeita');
           return;
         }
 
@@ -491,12 +531,21 @@ export function StudentToggleList({
         router.refresh();
         toast.success(currentState === 'REVOKED' ? 'Acesso reativado' : 'Acesso liberado');
       } catch {
-        toast.error('Erro de conexão');
+        toast.error('Erro de conexão — alteração desfeita');
       } finally {
+        clearOptimisticState(studentId);
         releaseMutation([studentId]);
       }
     },
-    [acquireMutation, exerciseId, releaseMutation, router, setConfirmedAssignments],
+    [
+      acquireMutation,
+      clearOptimisticState,
+      exerciseId,
+      releaseMutation,
+      router,
+      setConfirmedAssignments,
+      setOptimisticState,
+    ],
   );
 
   const handleSelectAll = useCallback(
@@ -534,11 +583,9 @@ export function StudentToggleList({
           : revokeEligibleAssignments().length;
 
       if (count === 0) {
-        toast.info(
-          type === 'grant'
-            ? 'Nenhum aluno selecionado precisa de liberação'
-            : 'Nenhum aluno selecionado tem acesso ativo para revogar',
-        );
+        if (type === 'grant') {
+          toast.info('Nenhum aluno selecionado precisa de liberação');
+        }
         return;
       }
 
@@ -555,6 +602,14 @@ export function StudentToggleList({
     }
     if (!acquireMutation(studentIds, true)) return;
 
+    const alreadyActiveCount = Array.from(selectedStudentIds).filter(
+      (studentId) =>
+        isKnownStudentId(studentId) &&
+        getAssignmentState(assignmentForStudent(studentId)) === 'ACTIVE',
+    ).length;
+    const alreadyActiveSuffix =
+      alreadyActiveCount > 0 ? `; ${alreadyActiveCount} já estavam liberados` : '';
+
     try {
       const response = await fetch(`/api/v1/admin/exercises/${exerciseId}/assignments`, {
         method: 'POST',
@@ -568,11 +623,12 @@ export function StudentToggleList({
         return;
       }
 
-      const assignments = activeAssignmentsFromResponse(envelope, studentIds);
-      if (assignments.length === 0) {
+      if (!Array.isArray(envelope?.data)) {
         toast.error('Resposta inválida ao liberar em massa');
         return;
       }
+
+      const assignments = activeAssignmentsFromResponse(envelope, studentIds);
 
       setConfirmedAssignments(assignments);
       router.refresh();
@@ -587,10 +643,12 @@ export function StudentToggleList({
       });
 
       if (assignments.length === studentIds.length) {
-        toast.success(`${assignments.length} aluno(s) liberado(s)`);
+        toast.success(
+          `${assignments.length} alunos liberados com sucesso${alreadyActiveSuffix}`,
+        );
       } else {
         toast.warning(
-          `${assignments.length} liberado(s), ${studentIds.length - assignments.length} não confirmado(s)`,
+          `${assignments.length} alunos liberados com sucesso, ${studentIds.length - assignments.length} não confirmados${alreadyActiveSuffix}`,
         );
       }
     } catch {
@@ -601,10 +659,13 @@ export function StudentToggleList({
     }
   }, [
     acquireMutation,
+    assignmentForStudent,
     exerciseId,
     grantEligibleStudentIds,
+    isKnownStudentId,
     releaseMutation,
     router,
+    selectedStudentIds,
     setConfirmedAssignments,
     updateSelection,
   ]);
@@ -615,6 +676,11 @@ export function StudentToggleList({
       setConfirmModal(null);
       return;
     }
+
+    // Recorte de ignorados congelado antes das requisicoes para o resumo final.
+    const ignored = revokeIgnoredCount;
+    const ignoredSuffix =
+      ignored > 0 ? `; ${ignored} ignorados: sem liberação ativa` : '';
 
     const studentIds = assignments.map((assignment) => assignment.studentId);
     if (!acquireMutation(studentIds, true)) return;
@@ -670,13 +736,15 @@ export function StudentToggleList({
       }
 
       if (failureMessages.length === 0) {
-        toast.success(`${revokedAssignments.length} aluno(s) tiveram acesso revogado`);
+        toast.success(
+          `${revokedAssignments.length} alunos tiveram acesso revogado${ignoredSuffix}`,
+        );
       } else if (revokedAssignments.length > 0) {
         toast.warning(
-          `${revokedAssignments.length} revogado(s), ${failureMessages.length} falhou/falharam`,
+          `${revokedAssignments.length} revogados, ${failureMessages.length} falharam${ignoredSuffix}`,
         );
       } else {
-        toast.error(failureMessages[0] ?? 'Erro ao revogar em massa');
+        toast.error(`${failureMessages[0] ?? 'Erro ao revogar em massa'}${ignoredSuffix}`);
       }
     } finally {
       releaseMutation(studentIds);
@@ -687,6 +755,7 @@ export function StudentToggleList({
     exerciseId,
     releaseMutation,
     revokeEligibleAssignments,
+    revokeIgnoredCount,
     router,
     setConfirmedAssignments,
     updateSelection,
@@ -767,10 +836,12 @@ export function StudentToggleList({
                 size="sm"
                 variant="destructive"
                 onClick={() => handleBulkAction('revoke')}
-                disabled={mutationPending}
+                disabled={mutationPending || revokeEligibleCount === 0}
                 data-testid="bulk-revoke-button"
               >
-                Revogar selecionados
+                {revokeEligibleCount === 0
+                  ? 'Nenhum aluno selecionado tem liberação ativa'
+                  : 'Revogar selecionados'}
               </Button>
               <Button
                 size="sm"
@@ -815,7 +886,8 @@ export function StudentToggleList({
                 {studentsWithAssignments.map((student) => {
                   const isLoading = loadingStudentIds.has(student.id);
                   const isSelected = selectedStudentIds.has(student.id);
-                  const assignmentState = getAssignmentState(student.assignment);
+                  const assignmentState =
+                    optimisticStates.get(student.id) ?? getAssignmentState(student.assignment);
 
                   return (
                     <div
@@ -864,6 +936,21 @@ export function StudentToggleList({
                         </Badge>
                       </div>
                       <div className="flex items-center gap-2">
+                        <Switch
+                          checked={assignmentState === 'ACTIVE'}
+                          onCheckedChange={() =>
+                            void handleToggle(student.id, student.assignment)
+                          }
+                          disabled={mutationPending}
+                          data-testid={`student-toggle-${student.id}`}
+                          aria-label={
+                            assignmentState === 'ACTIVE'
+                              ? `Revogar acesso de ${student.name}`
+                              : assignmentState === 'REVOKED'
+                                ? `Reativar acesso para ${student.name}`
+                                : `Liberar acesso para ${student.name}`
+                          }
+                        />
                         {isLoading ? (
                           <div
                             role="status"
@@ -878,23 +965,7 @@ export function StudentToggleList({
                               Atualizando acesso de {student.name}
                             </span>
                           </div>
-                        ) : (
-                          <Switch
-                            checked={assignmentState === 'ACTIVE'}
-                            onCheckedChange={() =>
-                              void handleToggle(student.id, student.assignment)
-                            }
-                            disabled={mutationPending}
-                            data-testid={`student-toggle-${student.id}`}
-                            aria-label={
-                              assignmentState === 'ACTIVE'
-                                ? `Revogar acesso de ${student.name}`
-                                : assignmentState === 'REVOKED'
-                                  ? `Reativar acesso para ${student.name}`
-                                  : `Liberar acesso para ${student.name}`
-                            }
-                          />
-                        )}
+                        ) : null}
                       </div>
                     </div>
                   );
@@ -952,13 +1023,13 @@ export function StudentToggleList({
           }
           title={
             confirmModal.type === 'grant'
-              ? `Liberar ${confirmModal.count} alunos?`
+              ? `Liberar ${confirmModal.count} alunos para este exercício?`
               : `Revogar acesso de ${confirmModal.count} alunos?`
           }
           message={
             confirmModal.type === 'grant'
               ? `Os ${confirmModal.count} alunos elegíveis terão acesso a este exercício.`
-              : 'As tentativas em andamento serão mantidas no histórico.'
+              : 'As tentativas em andamento serão mantidas.'
           }
           confirmText={confirmModal.type === 'grant' ? 'Liberar' : 'Revogar'}
           dangerLevel={confirmModal.type === 'revoke' ? 'high' : 'low'}

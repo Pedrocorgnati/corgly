@@ -154,6 +154,14 @@ describe('PATCH /api/v1/admin/exercises/[id]', () => {
     expect(res.status).toBe(422);
   });
 
+  it('devolve 409 quando o service recusa mudanca estrutural fora de rascunho', async () => {
+    mockService.update.mockRejectedValue(new AppError('EXERCISE_008', 'x', 409));
+
+    const res = await PATCH(patchRequest({ internalTitle: 'Novo titulo' }), { params });
+
+    expect(res.status).toBe(409);
+  });
+
   it('devolve 404 quando o exercicio nao existe', async () => {
     mockService.update.mockRejectedValue(
       new AppError('EXERCISE_001', 'Exercicio nao encontrado.', 404),

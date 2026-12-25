@@ -33,6 +33,16 @@ import {
 } from '@/lib/exercises';
 import type { ExerciseItemForm } from '../exercise-editor';
 
+/**
+ * Pares de gabarito de MATCH_CLICK, com o mesmo filtro literal que `buildItem`
+ * (exercise-editor.tsx) aplica antes de gravar `answerKey.pairs`: o form cria
+ * pares em branco (`{ leftId: '', rightId: '' }`) que nao entram no gabarito
+ * e nao devem contar na completude.
+ */
+function answerPairsOf(item: ExerciseItemForm): MatchPair[] {
+  return item.pairs.filter((pair) => pair.leftId && pair.rightId);
+}
+
 const VERB_TENSE_LABELS: Record<string, string> = {
   PRESENTE_INDICATIVO: 'Presente do indicativo',
 };
@@ -74,7 +84,7 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
       return selected !== null;
     }
     if (item.kind === 'MATCH_CLICK') {
-      return matchPairs.length === item.pairs.length;
+      return matchPairs.length === answerPairsOf(item).length;
     }
     if (item.kind === 'VERB_CLOZE') {
       return verbAnswer.trim().length > 0;
@@ -110,11 +120,12 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
       result = { isCorrect, yourAnswer, correctAnswer };
     } else if (item.kind === 'MATCH_CLICK') {
       // Equivalencia por conjunto, independente da ordem de interacao
+      const answerPairs = answerPairsOf(item);
       const expectedSet = new Set(
-        item.pairs.map(({ leftId, rightId }) => `${leftId}>${rightId}`)
+        answerPairs.map(({ leftId, rightId }) => `${leftId}>${rightId}`)
       );
       const isCorrect =
-        matchPairs.length === item.pairs.length &&
+        matchPairs.length === answerPairs.length &&
         matchPairs.every((p) => expectedSet.has(`${p.leftId}>${p.rightId}`));
       result = { isCorrect };
     } else if (item.kind === 'VERB_CLOZE') {
@@ -236,7 +247,7 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
         );
       }
       case 'MATCH_CLICK': {
-        const correctPairs = phase === 'checked' ? item.pairs : undefined;
+        const correctPairs = phase === 'checked' ? answerPairsOf(item) : undefined;
         return (
           <MatchColumns
             left={item.left}
@@ -251,7 +262,6 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
       case 'VERB_CLOZE': {
         const tenseLabel = VERB_TENSE_LABELS[item.tense] ?? item.tense;
         const isCorrect = phase === 'checked' ? checkResult?.isCorrect : undefined;
-        const correctForm = phase === 'checked' && !isCorrect ? item.canonical : undefined;
         return (
           <ClozeText
             infinitive={item.infinitive}
@@ -260,7 +270,7 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
             value={verbAnswer}
             phase={rendererPhase}
             isCorrect={isCorrect}
-            correctForm={correctForm}
+            correctForm={item.canonical}
             onChange={handleVerbAnswerChange}
             onSubmit={handleCheck}
           />
@@ -300,7 +310,7 @@ export function ExercisePreview({ items, onClose }: ExercisePreviewProps) {
   return (
     <div
       data-testid="admin-exercise-preview"
-      className="flex max-h-[90dvh] max-w-2xl flex-col overflow-y-auto"
+      className="flex flex-col"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b px-4 py-3">

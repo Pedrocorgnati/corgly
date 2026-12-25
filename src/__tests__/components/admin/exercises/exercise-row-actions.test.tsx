@@ -133,10 +133,13 @@ describe('ExerciseRowActions', () => {
       'href',
       `/admin/exercises/${EXERCISE_ID}`,
     );
-    expect(within(actions).getByTestId(`exercise-row-assign-${EXERCISE_ID}`)).toHaveAttribute(
+    const assignLink = within(actions).getByTestId(`exercise-row-assign-${EXERCISE_ID}`);
+    expect(assignLink).toHaveAttribute(
       'href',
       `/admin/exercises/${EXERCISE_ID}/assignments`,
     );
+    expect(assignLink).toHaveAttribute('aria-label', 'Liberações');
+    expect(assignLink).toHaveAttribute('title', 'Liberações');
     expect(
       within(actions).getByTestId(`exercise-row-preview-${EXERCISE_ID}`),
     ).toHaveAttribute(
@@ -263,7 +266,10 @@ describe('ExerciseRowActions', () => {
     renderActions('ARCHIVED');
 
     const actions = screen.getByTestId(`exercise-row-actions-${EXERCISE_ID}`);
-    expect(within(actions).getAllByRole('link')).toHaveLength(3);
+    expect(within(actions).getAllByRole('link')).toHaveLength(2);
+    expect(
+      within(actions).queryByTestId(`exercise-row-assign-${EXERCISE_ID}`),
+    ).not.toBeInTheDocument();
 
     const archiveButton = within(actions).getByTestId(`exercise-row-archive-${EXERCISE_ID}`);
     expect(archiveButton).toBeDisabled();
@@ -274,5 +280,23 @@ describe('ExerciseRowActions', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(mocks.archiveAdminExercise).not.toHaveBeenCalled();
     expect(mocks.router.refresh).not.toHaveBeenCalled();
+  });
+
+  it('renderiza somente editar e preview para exercício em DRAFT, sem link de liberações', () => {
+    renderActions('DRAFT');
+
+    const actions = screen.getByTestId(`exercise-row-actions-${EXERCISE_ID}`);
+    expect(within(actions).getAllByRole('link')).toHaveLength(2);
+    expect(
+      within(actions).queryByTestId(`exercise-row-assign-${EXERCISE_ID}`),
+    ).not.toBeInTheDocument();
+    expect(within(actions).getByTestId(`exercise-row-edit-${EXERCISE_ID}`)).toHaveAttribute(
+      'href',
+      `/admin/exercises/${EXERCISE_ID}`,
+    );
+    expect(
+      within(actions).getByTestId(`exercise-row-preview-${EXERCISE_ID}`),
+    ).toHaveAttribute('href', `/admin/exercises/${EXERCISE_ID}?tab=review&preview=1`);
+    expect(within(actions).getByTestId(`exercise-row-archive-${EXERCISE_ID}`)).toBeEnabled();
   });
 });

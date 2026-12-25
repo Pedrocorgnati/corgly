@@ -49,6 +49,9 @@ vi.mock('@/lib/ebooks/pdf-check', () => ({ checkEbookPdf: mocks.checkPdf }));
 vi.mock('../../../../content/ebooks/brazilian-portuguese-for-english-speakers/sales/cover.webp', () => ({
   default: { src: '/_next/static/media/cover.bp-en.webp', width: 800, height: 1200 },
 }));
+vi.mock('../../../../content/ebooks/portoghese-brasiliano-per-italofoni/sales/cover.webp', () => ({
+  default: { src: '/_next/static/media/cover.pb-it.webp', width: 800, height: 1200 },
+}));
 
 const entry = ebookCatalogEntrySchema.parse(regressionEbookInput);
 const fakeDeps = { marker: 'deps-fake' } as unknown as EbookFulfillmentDeps;

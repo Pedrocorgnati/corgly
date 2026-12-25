@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import type { PropsWithChildren } from 'react';
+import type { AnchorHTMLAttributes, PropsWithChildren } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -13,6 +13,18 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('next/navigation', () => ({
   notFound: mocks.notFound,
+}));
+
+vi.mock('next/link', () => ({
+  default: ({
+    href,
+    children,
+    ...props
+  }: PropsWithChildren<{ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>>) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
 }));
 
 vi.mock('@/actions/admin-exercises', () => ({
@@ -172,6 +184,38 @@ describe('/admin/exercises/[id]/assignments', () => {
 
     expect(screen.getByTestId('exercise-assignments-students-error')).toHaveTextContent(
       'Falha ao consultar liberações.',
+    );
+    expect(screen.queryByTestId('student-toggle-list-probe')).not.toBeInTheDocument();
+  });
+
+  it('exibe links de volta e não monta a lista para exercício não publicado', async () => {
+    mocks.getAdminExercise.mockResolvedValue({
+      data: { ...publishedExercise, status: 'DRAFT' },
+      error: null,
+    });
+
+    await renderPage();
+
+    expect(
+      screen.getByTestId('page-exercise-assignments-not-published'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId('exercise-assignments-back-to-exercise'),
+    ).toHaveAttribute('href', '/admin/exercises/exercise-1');
+    expect(
+      screen.getByTestId('exercise-assignments-back-to-library'),
+    ).toHaveAttribute('href', '/admin/exercises');
+    expect(screen.queryByTestId('student-toggle-list-probe')).not.toBeInTheDocument();
+    expect(mocks.getAdminStudents).not.toHaveBeenCalled();
+  });
+
+  it('sinaliza erro quando o envelope de alunos vem sem data e sem error', async () => {
+    mocks.getAdminStudents.mockResolvedValue({ data: null, error: null });
+
+    await renderPage();
+
+    expect(screen.getByTestId('exercise-assignments-students-error')).toHaveTextContent(
+      'Não foi possível carregar a lista de alunos. Tente novamente.',
     );
     expect(screen.queryByTestId('student-toggle-list-probe')).not.toBeInTheDocument();
   });

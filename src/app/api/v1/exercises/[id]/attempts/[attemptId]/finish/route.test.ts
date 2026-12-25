@@ -83,9 +83,10 @@ describe('POST /api/v1/exercises/[id]/attempts/[attemptId]/finish', () => {
       answeredCount: 2,
       correctCount: 1,
       itemCount: 4,
-      status: 'IN_PROGRESS',
-      score: 0.5,
-      scorePercent: 50,
+      status: 'COMPLETED',
+      finishedAt: new Date('2026-01-02T00:00:00.000Z'),
+      score: null,
+      scorePending: true,
       items: [{ id: 'it-1', answerKey: { correctIndex: 0 }, isCorrect: true }],
     });
 
@@ -94,8 +95,9 @@ describe('POST /api/v1/exercises/[id]/attempts/[attemptId]/finish', () => {
 
     expect(res.status).toBe(200);
     expect(body.data.items[0].answerKey).toEqual({ correctIndex: 0 });
-    expect(body.data.score).toBe(0.5);
-    expect(body.data.scorePercent).toBe(50);
+    expect(body.data.score).toBeNull();
+    expect(body.data.scorePending).toBe(true);
+    expect(body.data).not.toHaveProperty('scorePercent');
     expect(mockService.finishAttempt).toHaveBeenCalledWith('ex-1', 'at-1', 'stu-1');
   });
 });

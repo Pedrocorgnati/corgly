@@ -69,15 +69,17 @@ export function ExerciseRowActions({
         >
           <Pencil className="h-4 w-4" aria-hidden />
         </Link>
-        <Link
-          href={`${editHref}/assignments`}
-          className={actionLinkClass}
-          aria-label="Liberar exercício"
-          title="Liberar exercício"
-          data-testid={`exercise-row-assign-${exerciseId}`}
-        >
-          <Send className="h-4 w-4" aria-hidden />
-        </Link>
+        {status === 'PUBLISHED' && (
+          <Link
+            href={`${editHref}/assignments`}
+            className={actionLinkClass}
+            aria-label="Liberações"
+            title="Liberações"
+            data-testid={`exercise-row-assign-${exerciseId}`}
+          >
+            <Send className="h-4 w-4" aria-hidden />
+          </Link>
+        )}
         <Link
           href={`${editHref}?tab=review&preview=1`}
           className={actionLinkClass}

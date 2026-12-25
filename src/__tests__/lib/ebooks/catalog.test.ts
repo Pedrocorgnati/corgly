@@ -17,6 +17,9 @@ import { makeEbookInput, regressionEbookInput } from '../../fixtures/ebooks/regr
 vi.mock('../../../../content/ebooks/brazilian-portuguese-for-english-speakers/sales/cover.webp', () => ({
   default: { src: '/_next/static/media/cover.bp-en.webp', width: 800, height: 1200 },
 }));
+vi.mock('../../../../content/ebooks/portoghese-brasiliano-per-italofoni/sales/cover.webp', () => ({
+  default: { src: '/_next/static/media/cover.pb-it.webp', width: 800, height: 1200 },
+}));
 
 const REGISTRY_MODULE = '../../../../content/ebooks/index';
 

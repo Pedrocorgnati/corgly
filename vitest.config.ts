@@ -1,9 +1,31 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
+import type { Plugin } from 'vite'
+
+/**
+ * Em producao o Next entrega `import cover from './cover.webp'` como
+ * StaticImageData (`{ src, width, height }`). O vitest usa o asset plugin do
+ * Vite, que devolve so a URL em string, e `cover.src` vira undefined. Este
+ * duble global devolve o mesmo formato para QUALQUER .webp, entao um ebook novo
+ * no registro nao exige vi.mock da capa em cada teste que importa o catalogo.
+ * Um vi.mock explicito no arquivo de teste continua tendo precedencia.
+ */
+function staticImageWebp(): Plugin {
+  return {
+    name: 'corgly:static-image-webp',
+    enforce: 'pre',
+    load(id) {
+      const file = id.split('?')[0]
+      if (!file.endsWith('.webp')) return null
+      const src = `/_test/${path.basename(file)}`
+      return `export default ${JSON.stringify({ src, width: 800, height: 1200 })}`
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [staticImageWebp(), react()],
   test: {
     environment: 'jsdom',
     globals: true,

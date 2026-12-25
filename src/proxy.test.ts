@@ -585,7 +585,6 @@ describe('proxy: pagina de venda de ebook com slug fora do catalogo', () => {
   const rewriteOf = (res: Response) => res.headers.get('x-middleware-rewrite');
 
   it.each([
-    '/ebooks/brazilian-portuguese-for-english-speakers',
     '/ebooks/slug-inexistente-404',
     '/ebooks/slug-inexistente-404/',
     // Reservado: nunca esta no registro, entao tambem sai 404.
@@ -600,6 +599,8 @@ describe('proxy: pagina de venda de ebook com slug fora do catalogo', () => {
 
   it.each([
     '/ebooks',
+    // Registrado no catalogo pelo item 014 do loop de ebooks.
+    '/ebooks/brazilian-portuguese-for-english-speakers',
     '/ebooks/portugues-brasileno-para-hispanohablantes',
     '/ebooks/portoghese-brasiliano-per-italofoni',
     '/ebooks/portoghese-brasiliano-per-italofoni/sucesso',

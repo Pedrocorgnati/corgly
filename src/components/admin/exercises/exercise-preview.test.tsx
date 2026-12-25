@@ -249,6 +249,28 @@ describe('ExercisePreview', () => {
     expect(screen.queryByTestId('match-correct-pairs')).not.toBeInTheDocument();
   });
 
+  it('ignora o par em branco do formulário ao exigir completude e corrigir MATCH_CLICK', async () => {
+    const { user } = renderPreview([
+      {
+        ...matchItem(),
+        pairs: [
+          { leftId: 'left-1', rightId: 'right-1' },
+          { leftId: 'left-2', rightId: 'right-2' },
+          { leftId: '', rightId: '' },
+        ],
+      },
+    ]);
+
+    await user.click(screen.getByTestId('match-entry-left-left-1'));
+    await user.click(screen.getByTestId('match-entry-right-right-1'));
+    await user.click(screen.getByTestId('match-entry-left-left-2'));
+    await user.click(screen.getByTestId('match-entry-right-right-2'));
+    await user.click(screen.getByRole('button', { name: 'Conferir' }));
+
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(resultBar()).toHaveTextContent('Você acertou');
+  });
+
   it('usa a barra compartilhada e o renderer de pares como gabarito no erro de MATCH_CLICK', async () => {
     const { user } = renderPreview([matchItem()]);
 

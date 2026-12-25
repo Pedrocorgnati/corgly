@@ -248,10 +248,12 @@ function requestBody(callIndex = 0): unknown {
 
 function deferred<T>() {
   let resolve!: (value: T | PromiseLike<T>) => void;
-  const promise = new Promise<T>((resolver) => {
-    resolve = resolver;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
   });
-  return { promise, resolve };
+  return { promise, resolve, reject };
 }
 
 describe('StudentToggleList', () => {
@@ -345,23 +347,40 @@ describe('StudentToggleList', () => {
     expect(screen.getByTestId('student-status-reconcile')).toHaveTextContent('Revogado');
   });
 
-  it('libera individualmente um aluno sem assignment somente após o POST confirmado', async () => {
-    fetchMock.mockResolvedValueOnce(
-      apiResponse(201, [mutationAssignment('none', 'ACTIVE', 'assignment-new')]),
-    );
+  it('libera individualmente um aluno sem assignment com estado otimista e confirma após o POST', async () => {
+    const pendingResponse = deferred<Response>();
+    fetchMock.mockReturnValueOnce(pendingResponse.promise);
     renderList({ visibleStudents: [student('none')] });
 
     fireEvent.click(screen.getByTestId('student-toggle-none'));
 
-    await waitFor(() => {
-      expect(screen.getByTestId('student-status-none')).toHaveTextContent('Liberado');
-    });
+    // O estado otimista aparece antes da confirmação do servidor.
+    expect(screen.getByTestId('student-status-none')).toHaveTextContent('Liberado');
+    expect(screen.getByTestId('student-toggle-none')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('student-toggle-none')).toHaveAttribute(
+      'aria-label',
+      'Revogar acesso de Aluno none',
+    );
+    expect(screen.getByTestId('student-loading-none')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       `/api/v1/admin/exercises/${EXERCISE_ID}/assignments`,
       expect.objectContaining({ method: 'POST' }),
     );
     expect(requestBody()).toEqual({ studentIds: ['none'] });
-    expect(mocks.toast.success).toHaveBeenCalledWith('Acesso liberado');
+    expect(mocks.toast.success).not.toHaveBeenCalled();
+
+    pendingResponse.resolve(
+      apiResponse(201, [mutationAssignment('none', 'ACTIVE', 'assignment-new')]),
+    );
+
+    await waitFor(() => {
+      expect(mocks.toast.success).toHaveBeenCalledWith('Acesso liberado');
+    });
+    expect(screen.getByTestId('student-status-none')).toHaveTextContent('Liberado');
+    expect(screen.queryByTestId('student-loading-none')).not.toBeInTheDocument();
     expect(mocks.router.refresh).toHaveBeenCalledOnce();
   });
 
@@ -468,13 +487,18 @@ describe('StudentToggleList', () => {
     fireEvent.click(screen.getByTestId('select-all-checkbox'));
     expect(screen.getByTestId('selected-students-count')).toHaveTextContent('3 selecionado(s)');
     fireEvent.click(screen.getByTestId('bulk-grant-button'));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Liberar 2 alunos?');
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      'Liberar 2 alunos para este exercício?',
+    );
     fireEvent.click(screen.getByTestId('confirm-bulk-action'));
 
     await waitFor(() => {
       expect(screen.getByTestId('student-status-none')).toHaveTextContent('Liberado');
       expect(screen.getByTestId('student-status-revoked')).toHaveTextContent('Liberado');
     });
+    expect(mocks.toast.success).toHaveBeenCalledWith(
+      '2 alunos liberados com sucesso; 1 já estavam liberados',
+    );
     expect(requestBody()).toEqual({ studentIds: ['none', 'revoked'] });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('selected-students-count')).toHaveTextContent('1 selecionado(s)');
@@ -531,7 +555,7 @@ describe('StudentToggleList', () => {
 
     await waitFor(() => {
       expect(mocks.toast.warning).toHaveBeenCalledWith(
-        '1 liberado(s), 1 não confirmado(s)',
+        '1 alunos liberados com sucesso, 1 não confirmados',
       );
     });
     expect(screen.getByTestId('student-status-partial-ok')).toHaveTextContent('Liberado');
@@ -642,12 +666,15 @@ describe('StudentToggleList', () => {
 
     selectStudent('active');
     selectStudent('revoked');
-    fireEvent.click(screen.getByTestId('bulk-revoke-button'));
+    const revokeButton = screen.getByTestId('bulk-revoke-button');
+    expect(revokeButton).toBeDisabled();
+    expect(revokeButton).toHaveTextContent(
+      'Nenhum aluno selecionado tem liberação ativa',
+    );
+    fireEvent.click(revokeButton);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(mocks.toast.info).toHaveBeenCalledWith(
-      'Nenhum aluno selecionado tem acesso ativo para revogar',
-    );
+    expect(mocks.toast.info).toHaveBeenCalledTimes(1);
   });
 
   it('preserva a seleção ao pesquisar, trocar de página e retornar', async () => {
@@ -796,10 +823,15 @@ describe('StudentToggleList', () => {
     });
 
     fireEvent.click(screen.getByTestId('bulk-grant-button'));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Liberar 2 alunos?');
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      'Liberar 2 alunos para este exercício?',
+    );
     fireEvent.click(screen.getByTestId('confirm-bulk-action'));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(mocks.toast.success).toHaveBeenCalledWith(
+      '2 alunos liberados com sucesso; 1 já estavam liberados',
+    );
     expect(requestBody()).toEqual({ studentIds: ['off-none', 'off-revoked'] });
     expect(JSON.stringify(requestBody())).not.toContain('stale-adulterado');
     expect(screen.getByTestId('selected-students-count')).toHaveTextContent('1 selecionado(s)');
@@ -877,8 +909,9 @@ describe('StudentToggleList', () => {
     expect(screen.queryByTestId('selected-students-count')).not.toBeInTheDocument();
   });
 
-  it('falha 4xx individual não altera o estado nem remove a seleção', async () => {
-    fetchMock.mockResolvedValueOnce(apiResponse(409, null, 'Conflito ao reativar.'));
+  it('falha 4xx individual desfaz o estado otimista, mantém loading ao lado do Switch e preserva a seleção', async () => {
+    const pendingResponse = deferred<Response>();
+    fetchMock.mockReturnValueOnce(pendingResponse.promise);
     renderList({
       visibleStudents: [student('revoked')],
       assignments: [assignment('revoked', 'REVOKED')],
@@ -887,10 +920,36 @@ describe('StudentToggleList', () => {
 
     fireEvent.click(screen.getByTestId('student-toggle-revoked'));
 
+    // Estado otimista visível durante o fetch pendente.
+    expect(screen.getByTestId('student-status-revoked')).toHaveTextContent('Liberado');
+    expect(screen.getByTestId('student-toggle-revoked')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('student-toggle-revoked')).toHaveAttribute(
+      'aria-label',
+      'Revogar acesso de Aluno revoked',
+    );
+    expect(screen.getByTestId('student-loading-revoked')).toBeInTheDocument();
+    expect(screen.getByTestId('student-toggle-revoked')).toBeDisabled();
+
+    pendingResponse.resolve(apiResponse(409, null, 'Conflito ao reativar.'));
+
     await waitFor(() => {
-      expect(mocks.toast.error).toHaveBeenCalledWith('Conflito ao reativar.');
+      expect(mocks.toast.error).toHaveBeenCalledWith(
+        'Conflito ao reativar. — alteração desfeita',
+      );
     });
+    expect(screen.queryByTestId('student-loading-revoked')).not.toBeInTheDocument();
     expect(screen.getByTestId('student-status-revoked')).toHaveTextContent('Revogado');
+    expect(screen.getByTestId('student-toggle-revoked')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(screen.getByTestId('student-toggle-revoked')).toHaveAttribute(
+      'aria-label',
+      'Reativar acesso para Aluno revoked',
+    );
     expect(screen.getByTestId('student-checkbox-revoked')).toHaveAttribute(
       'aria-checked',
       'true',
@@ -905,7 +964,7 @@ describe('StudentToggleList', () => {
       )
       .mockResolvedValueOnce(apiResponse(500, null, 'Falha ao revogar active-2.'));
     renderList({
-      visibleStudents: [student('active-1'), student('active-2')],
+      visibleStudents: [student('active-1'), student('active-2'), student('sem-liberacao')],
       assignments: [
         assignment('active-1', 'ACTIVE', 'assignment-active-1'),
         assignment('active-2', 'ACTIVE', 'assignment-active-2'),
@@ -917,7 +976,9 @@ describe('StudentToggleList', () => {
     fireEvent.click(screen.getByTestId('confirm-bulk-action'));
 
     await waitFor(() => {
-      expect(mocks.toast.warning).toHaveBeenCalledWith('1 revogado(s), 1 falhou/falharam');
+      expect(mocks.toast.warning).toHaveBeenCalledWith(
+        '1 revogados, 1 falharam; 1 ignorados: sem liberação ativa',
+      );
     });
     expect(screen.getByTestId('student-status-active-1')).toHaveTextContent('Revogado');
     expect(screen.getByTestId('student-status-active-2')).toHaveTextContent('Liberado');
@@ -926,6 +987,141 @@ describe('StudentToggleList', () => {
       'false',
     );
     expect(screen.getByTestId('student-checkbox-active-2')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('student-checkbox-sem-liberacao')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('selected-students-count')).toHaveTextContent('2 selecionado(s)');
+  });
+
+  it('desfaz o estado otimista quando o revoke individual falha por conexão', async () => {
+    const pendingResponse = deferred<Response>();
+    fetchMock.mockReturnValueOnce(pendingResponse.promise);
+    renderList({
+      visibleStudents: [student('active')],
+      assignments: [assignment('active', 'ACTIVE', 'assignment-active')],
+    });
+    selectStudent('active');
+
+    fireEvent.click(screen.getByTestId('student-toggle-active'));
+
+    expect(screen.getByTestId('student-status-active')).toHaveTextContent('Revogado');
+    expect(screen.getByTestId('student-toggle-active')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(screen.getByTestId('student-toggle-active')).toHaveAttribute(
+      'aria-label',
+      'Reativar acesso para Aluno active',
+    );
+    expect(screen.getByTestId('student-loading-active')).toBeInTheDocument();
+    expect(screen.getByTestId('student-toggle-active')).toBeDisabled();
+
+    pendingResponse.reject(new Error('network down'));
+
+    await waitFor(() => {
+      expect(mocks.toast.error).toHaveBeenCalledWith(
+        'Erro de conexão — alteração desfeita',
+      );
+    });
+    expect(screen.queryByTestId('student-loading-active')).not.toBeInTheDocument();
+    expect(screen.getByTestId('student-status-active')).toHaveTextContent('Liberado');
+    expect(screen.getByTestId('student-toggle-active')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('student-toggle-active')).toHaveAttribute(
+      'aria-label',
+      'Revogar acesso de Aluno active',
+    );
+    expect(screen.getByTestId('student-checkbox-active')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('selected-students-count')).toHaveTextContent('1 selecionado(s)');
+  });
+
+  it('bulk revoke com sucesso total resume os ignorados e não envia DELETE para eles', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        apiResponse(200, mutationAssignment('rev-ok-1', 'REVOKED', 'assignment-rev-ok-1')),
+      )
+      .mockResolvedValueOnce(
+        apiResponse(200, mutationAssignment('rev-ok-2', 'REVOKED', 'assignment-rev-ok-2')),
+      );
+    renderList({
+      visibleStudents: [
+        student('rev-ok-1'),
+        student('rev-ok-2'),
+        student('rev-revoked'),
+        student('rev-none'),
+      ],
+      assignments: [
+        assignment('rev-ok-1', 'ACTIVE', 'assignment-rev-ok-1'),
+        assignment('rev-ok-2', 'ACTIVE', 'assignment-rev-ok-2'),
+        assignment('rev-revoked', 'REVOKED', 'assignment-rev-revoked'),
+      ],
+    });
+
+    fireEvent.click(screen.getByTestId('select-all-checkbox'));
+    fireEvent.click(screen.getByTestId('bulk-revoke-button'));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Revogar acesso de 2 alunos?');
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      'As tentativas em andamento serão mantidas.',
+    );
+    fireEvent.click(screen.getByTestId('confirm-bulk-action'));
+
+    await waitFor(() => {
+      expect(mocks.toast.success).toHaveBeenCalledWith(
+        '2 alunos tiveram acesso revogado; 2 ignorados: sem liberação ativa',
+      );
+    });
+    expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
+      `/api/v1/admin/exercises/${EXERCISE_ID}/assignments/assignment-rev-ok-1`,
+      `/api/v1/admin/exercises/${EXERCISE_ID}/assignments/assignment-rev-ok-2`,
+    ]);
+    expect(screen.getByTestId('student-checkbox-rev-revoked')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('student-checkbox-rev-none')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('selected-students-count')).toHaveTextContent('2 selecionado(s)');
+  });
+
+  it('bulk revoke com 404 parcial mantém o aluno que falhou selecionado e ACTIVE', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        apiResponse(200, mutationAssignment('rev-p1', 'REVOKED', 'assignment-rev-p1')),
+      )
+      .mockResolvedValueOnce(apiResponse(404, null, 'Liberação não encontrada.'));
+    renderList({
+      visibleStudents: [student('rev-p1'), student('rev-p2')],
+      assignments: [
+        assignment('rev-p1', 'ACTIVE', 'assignment-rev-p1'),
+        assignment('rev-p2', 'ACTIVE', 'assignment-rev-p2'),
+      ],
+    });
+
+    fireEvent.click(screen.getByTestId('select-all-checkbox'));
+    fireEvent.click(screen.getByTestId('bulk-revoke-button'));
+    fireEvent.click(screen.getByTestId('confirm-bulk-action'));
+
+    await waitFor(() => {
+      expect(mocks.toast.warning).toHaveBeenCalledWith('1 revogados, 1 falharam');
+    });
+    expect(screen.getByTestId('student-status-rev-p1')).toHaveTextContent('Revogado');
+    expect(screen.getByTestId('student-status-rev-p2')).toHaveTextContent('Liberado');
+    expect(screen.getByTestId('student-checkbox-rev-p1')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(screen.getByTestId('student-checkbox-rev-p2')).toHaveAttribute(
       'aria-checked',
       'true',
     );

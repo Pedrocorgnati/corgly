@@ -1368,7 +1368,7 @@ export function ExerciseEditor({
             <DialogContent
               data-testid="admin-exercise-editor-preview-dialog"
               showCloseButton={false}
-              className="max-w-2xl p-0"
+              className="max-h-[90dvh] max-w-2xl overflow-y-auto p-0 sm:max-w-2xl"
             >
               <DialogTitle className="sr-only">Preview</DialogTitle>
               <ExercisePreview
